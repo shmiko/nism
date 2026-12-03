@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GRC Explorer</title>
+  <script>
+    window.API_BASE = window.location.pathname.replace(/\/ui2\/?$/, '');
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = window.API_BASE + '/ui-assets/styles.css';
+    document.head.appendChild(l);
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>ISM, PSPF &amp; NIST GRC Explorer</h1>
+        <p>Browse, compare, and assess Australian ISM, PSPF, and US NIST SP 800-53 controls.</p>
+        
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="explorer">ISM Explore &amp; Compare</button>
+        <button class="tab-btn" data-tab="pspf">PSPF Requirements</button>
+        <button class="tab-btn" data-tab="nist">NIST 800-53</button>
+        <button class="tab-btn" data-tab="soa">GRC Statement of Applicability</button>
+        <a id="navApiLink" class="btn" href="#">API Docs</a>
+        <a id="navDroneLink" class="btn" href="#">Drone / UAS Compliance</a>
+        <a id="v1UiLink" class="tab-btn ext-link" href="#" title="Switch to the NEW layout" style="color:var(--accent);">&#8644; NEW View</a>
+      </div>
+    </header>
+
+    <div id="tab-explorer" class="tab-panel active">
+      <div class="grid-2">
+        <fieldset>
+          <legend>Select newest publication release</legend>
+          <div class="row"><label class="inline" for="toRelease">Publication:</label><select id="toRelease"></select></div>
+          <div class="meta-line" id="toDetails">Loading releases...</div>
+        </fieldset>
+        <fieldset>
+          <legend>Compare to a previous publication release</legend>
+          <div class="row"><label class="inline" for="fromRelease">Publication:</label><select id="fromRelease"></select></div>
+          <div class="meta-line" id="fromDetails">-</div>
+        </fieldset>
+      </div>
+
+      <fieldset>
+        <legend>Comparison filters &amp; export</legend>
+        <div class="row" id="statusRow"></div>
+        <div class="row">
+          <label class="inline">Marking:</label><div class="check-group" id="markingGroup"></div>
+          <label class="inline" style="margin-left:10px;">Maturity:</label><div class="check-group" id="maturityGroup"></div>
+        </div>
+        <div class="row">
+          <label class="inline" for="guidelineSelect">Guideline:</label>
+          <select id="guidelineSelect"><option value="">All Guidelines</option></select>
+          <input type="text" id="searchInput" class="search-box" placeholder="Search control ID or content..." />
+          <a id="exportCurrentBtn" class="btn primary" href="#">Export Current CSV</a>
+          <a id="exportCompareBtn" class="btn" href="#">Export Diff CSV</a>
+        </div>
+      </fieldset>
+
+      <div class="summary-bar"><div id="matchCount">Loading controls...</div><div id="apiLink"></div></div>
+      <div id="controlsList"></div>
+      <div style="text-align:center;margin:16px 0;"><button id="showAllBtn" class="btn" style="display:none;">Show all matching controls</button></div>
+    </div>
+
+    <div id="tab-soa" class="tab-panel">
+      <div id="soaAuthArea"></div>
+      <div id="soaWorkspace" style="display:none;">
+        <fieldset>
+          <legend>System &amp; Assessment Scope</legend>
+          <div class="row">
+            <label class="inline" for="soaSystem">System:</label><select id="soaSystem"></select>
+            <button id="toggleNewSysBtn" class="btn">+ New System</button>
+            <label class="inline" for="soaFramework">Framework:</label>
+            <select id="soaFramework"><option value="ISM">ISM</option><option value="PSPF">PSPF</option><option value="NIST">NIST 800-53</option></select>
+            <label class="inline" for="soaRelease">Release:</label><select id="soaRelease"></select>
+            <label class="check-chip"><input type="checkbox" id="soaScopeOnly" checked> Applicable to system classification only</label>
+          </div>
+          <div id="newSysBox" class="row" style="display:none;padding-top:8px;border-top:1px dashed var(--border);">
+            <input type="text" id="newSysName" placeholder="System name (e.g. Corporate Cloud)" />
+            <select id="newSysClass">
+              <option value="NC">NC (Non-classified)</option><option value="OS">OS (OFFICIAL: Sensitive)</option>
+              <option value="P" selected>P (PROTECTED)</option><option value="S">S (SECRET)</option><option value="TS">TS (TOP SECRET)</option>
+            </select>
+            <input type="text" id="newSysDesc" placeholder="Short description (optional)" />
+            <button id="createSysBtn" class="btn primary">Create System</button>
+          </div>
+        </fieldset>
+
+        <div class="stats-grid" id="soaStats"></div>
+        <div id="soaDashboard"></div>
+        <div id="soaMappingsBox"></div>
+        <div id="soaRaidBox"></div>
+        <fieldset>
+          <legend>Filter Assessments</legend>
+          <div class="row">
+            <label class="inline" for="soaStatusFilter">Status:</label>
+            <select id="soaStatusFilter">
+              <option value="">All Statuses</option><option value="Not Assessed">Not Assessed</option>
+              <option value="Compliant">Compliant</option><option value="Partially Compliant">Partially Compliant</option>
+              <option value="Non-Compliant">Non-Compliant</option><option value="Not Applicable">Not Applicable</option>
+            </select>
+            <label class="inline" for="soaGuidelineFilter">Guideline:</label>
+            <select id="soaGuidelineFilter"><option value="">All Guidelines</option></select>
+            <label class="check-chip"><input type="checkbox" id="soaNeedsReview"> Needs Re-review only</label>
+            <input type="text" id="soaSearch" class="search-box" placeholder="Search ID, text, owner, or notes..." />
+            <button id="soaExportBtn" class="btn primary">Export SoA CSV</button>
+          </div>
+        </fieldset>
+
+        <div class="summary-bar"><div id="soaMatchCount">Open this tab to load SoA...</div></div>
+        <div id="soaList"></div>
+        <div style="text-align:center;margin:16px 0;"><button id="soaShowAllBtn" class="btn" style="display:none;">Show all matching controls</button></div>
+      </div>
+    </div>
+
+    <div id="tab-pspf" class="tab-panel">
+      <fieldset>
+        <legend>Select PSPF Publication</legend>
+        <div class="row">
+          <label class="inline" for="pspfToRelease">Current:</label><select id="pspfToRelease"></select>
+          <label class="inline" for="pspfFromRelease">Previous:</label><select id="pspfFromRelease"></select>
+          <span class="meta-line" id="pspfDetails">Loading PSPF...</span>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>PSPF Filters &amp; Export</legend>
+        <div class="row" id="pspfStatusRow"></div>
+        <div class="row"><label class="inline">Domain:</label><div class="check-group" id="pspfDomainGroup"></div></div>
+        <div class="row">
+          <label class="inline">Applicability:</label><div class="check-group" id="pspfEntityGroup"></div>
+          <label class="inline" style="margin-left:10px;">Marking:</label><div class="check-group" id="pspfMarkingGroup"></div>
+        </div>
+        <div class="row">
+          <label class="inline" for="pspfSectionFilter">Section:</label>
+          <select id="pspfSectionFilter"><option value="">All Sections</option></select>
+          <input type="text" id="pspfSearch" class="search-box" placeholder="Search PSPF requirement ID or content..." />
+          <a id="pspfExportBtn" class="btn primary" href="#">Export PSPF CSV</a>
+        </div>
+      </fieldset>
+      <div class="summary-bar"><div id="pspfMatchCount">Open this tab to load PSPF requirements...</div></div>
+      <div id="pspfList"></div>
+    </div>
+
+    <div id="tab-nist" class="tab-panel">
+      <fieldset>
+        <legend>NIST SP 800-53 Publication &amp; Filters</legend>
+        <div class="row">
+          <label class="inline" for="nistRelease">Catalog:</label><select id="nistRelease"></select>
+          <span class="meta-line" id="nistDetails">Open this tab to load NIST controls...</span>
+        </div>
+        <div class="row">
+          <label class="inline">Baselines:</label><div class="check-group" id="nistBaselineGroup"></div>
+          <label class="check-chip"><input type="checkbox" id="nistEnhCheck" checked> Include Enhancements</label>
+        </div>
+        <div class="row">
+          <label class="inline" for="nistFamilyFilter">Family:</label>
+          <select id="nistFamilyFilter"><option value="">All Families</option></select>
+          <input type="text" id="nistSearch" class="search-box" placeholder="Search ID, title, statement, or guidance..." />
+          <a id="nistExportBtn" class="btn primary" href="#">Export NIST CSV</a>
+        </div>
+      </fieldset>
+      <div class="summary-bar"><div id="nistMatchCount"></div></div>
+      <div id="nistList"></div>
+      <div style="text-align:center;margin:16px 0;"><button id="nistShowAllBtn" class="btn" style="display:none;">Show all matching controls</button></div>
+    </div>
+  </div>
+  <footer style="margin-top:32px;padding-top:14px;border-top:1px solid var(--border);font-size:0.84rem;color:var(--muted);text-align:center;">
+      <div>
+        Inspired by <b>Joffy's ISM Project</b> (<a href="https://cyber.mouat.au/web/" target="_blank" rel="noopener noreferrer">https://cyber.mouat.au/web/</a>).
+      </div>
+      <div style="margin-top:4px;">
+        Disclaimer: This is an independent GRC tool provided for reference and assessment support. Always verify compliance obligations against the official publications from ASD, the Department of Home Affairs, and NIST.
+      </div>
+    </footer>
+  <script>
+    document.getElementById('navApiLink').href = (window.API_BASE || '') + '/api';
+    document.getElementById('navDroneLink').href = (window.API_BASE || '') + '/drone';
+    document.getElementById('v1UiLink').href = (window.API_BASE || '') + '/ui';
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'soa' && window.initAuthAndSoa) window.initAuthAndSoa();
+        if (btn.dataset.tab === 'pspf' && window.initPspfTab) window.initPspfTab();
+        if (btn.dataset.tab === 'nist' && window.initNistTab) window.initNistTab();
+      });
+    });
+    ['explorer.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js', 'raidUi.js', 'soa.js', 'pspf.js', 'nist.js'].forEach(function (file) {
+      var s = document.createElement('script');
+      s.src = window.API_BASE + '/ui-assets/' + file + '?v=31';
+      s.async = false;
+      document.body.appendChild(s);
+    });
+  </script>
+</body>
+</html>

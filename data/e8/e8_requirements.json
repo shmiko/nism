@@ -1,0 +1,78 @@
+{
+  "release": "2024",
+  "title": "ASD Essential Eight Maturity Model",
+  "strategies": [
+    {
+      "id": "E8-AC",
+      "name": "Application Control",
+      "requirements": [
+        { "id": "E8-AC-01", "level": "ML1", "text": "Application control is implemented on all workstations to restrict the execution of unapproved/malicious programs including .exe, DLLs, and scripts." },
+        { "id": "E8-AC-02", "level": "ML2", "text": "Application control is implemented on all servers and workstations to restrict execution to approved binaries and script libraries." },
+        { "id": "E8-AC-03", "level": "ML3", "text": "Application control rules are validated annually, enforce digital signatures, and prevent execution from user-writable directories." }
+      ]
+    },
+    {
+      "id": "E8-PA",
+      "name": "Patch Applications",
+      "requirements": [
+        { "id": "E8-PA-01", "level": "ML1", "text": "Security vulnerabilities in office productivity suites, web browsers, and PDF software are patched within one month of release (or 48 hours for critical/exploited flaws)." },
+        { "id": "E8-PA-02", "level": "ML2", "text": "Security vulnerabilities in all internet-facing applications are patched within two weeks of release (or 48 hours for critical/exploited flaws)." },
+        { "id": "E8-PA-03", "level": "ML3", "text": "Automated patch scanning is conducted at least fortnightly to verify patch currency and identify unsupported or end-of-life software." }
+      ]
+    },
+    {
+      "id": "E8-MO",
+      "name": "Configure Microsoft Office Macro Settings",
+      "requirements": [
+        { "id": "E8-MO-01", "level": "ML1", "text": "Microsoft Office macros are blocked from running in documents originating from the internet (e.g. email attachments, web downloads)." },
+        { "id": "E8-MO-02", "level": "ML2", "text": "Only digitally signed macros from trusted publishers or macros stored in secure trusted locations are permitted to execute." },
+        { "id": "E8-MO-03", "level": "ML3", "text": "Macro runtime environment blocks Win32 API calls and prevents macros from modifying security controls." }
+      ]
+    },
+    {
+      "id": "E8-UAH",
+      "name": "User Application Hardening",
+      "requirements": [
+        { "id": "E8-UAH-01", "level": "ML1", "text": "Web browsers block or disable unneeded Flash, Java, and untrusted browser extensions." },
+        { "id": "E8-UAH-02", "level": "ML2", "text": "Internet-facing web browsers block ads and disable browser features that can be abused for code execution." },
+        { "id": "E8-UAH-03", "level": "ML3", "text": "PowerShell, command line interpreters, and script hosts are hardened with Constrained Language Mode and Script Block Logging enabled." }
+      ]
+    },
+    {
+      "id": "E8-RA",
+      "name": "Restrict Administrative Privileges",
+      "requirements": [
+        { "id": "E8-RA-01", "level": "ML1", "text": "Requests for privileged access are validated and administrative accounts are prevented from accessing the internet, email, and web browsing." },
+        { "id": "E8-RA-02", "level": "ML2", "text": "Separate dedicated administrative accounts are enforced for local workstation administration vs. domain/cloud infrastructure administration." },
+        { "id": "E8-RA-03", "level": "ML3", "text": "Privileged activities, account creation, and privilege escalations are logged, continuously monitored, and reviewed at least quarterly." }
+      ]
+    },
+    {
+      "id": "E8-POS",
+      "name": "Patch Operating Systems",
+      "requirements": [
+        { "id": "E8-POS-01", "level": "ML1", "text": "Operating systems on workstations and servers with critical or exploited vulnerabilities are patched within one month (or 48 hours for active exploits)." },
+        { "id": "E8-POS-02", "level": "ML2", "text": "Operating system patches are applied within two weeks of release; legacy operating systems are replaced or isolated in restricted network segments." },
+        { "id": "E8-POS-03", "level": "ML3", "text": "Automated OS patch deployment and vulnerability scanning is performed weekly to ensure 100% currency across all endpoints." }
+      ]
+    },
+    {
+      "id": "E8-MFA",
+      "name": "Multi-Factor Authentication",
+      "requirements": [
+        { "id": "E8-MFA-01", "level": "ML1", "text": "MFA is required for all users accessing organizational systems remotely (VPNs, web portals, cloud services)." },
+        { "id": "E8-MFA-02", "level": "ML2", "text": "MFA is required for all administrative access and for users processing sensitive information on internal networks." },
+        { "id": "E8-MFA-03", "level": "ML3", "text": "Phishing-resistant MFA (FIDO2/WebAuthn or smart cards) is enforced for all authentications, preventing push-fatigue and credential interception." }
+      ]
+    },
+    {
+      "id": "E8-RB",
+      "name": "Regular Backups",
+      "requirements": [
+        { "id": "E8-RB-01", "level": "ML1", "text": "Backups of critical data, configurations, and software are performed regularly and stored securely off-site or in cloud backups." },
+        { "id": "E8-RB-02", "level": "ML2", "text": "Backups are protected with immutable storage, separate unprivileged credentials, or physical air-gaps to prevent ransomware deletion." },
+        { "id": "E8-RB-03", "level": "ML3", "text": "Restoration of full system backups is tested at least annually to verify disaster recovery and business continuity procedures." }
+      ]
+    }
+  ]
+}

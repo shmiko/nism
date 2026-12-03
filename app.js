@@ -1,0 +1,103 @@
+const express = require('express');
+const path = require('path');
+const { loadStore } = require('./ismStore');
+const { loadPspfStore } = require('./pspfStore');
+const { loadNistStore } = require('./nistStore');
+const { loadE8Store } = require('./e8Store');
+const { loadDispStore } = require('./dispStore');
+const { createGrcRouter } = require('./grcRoutes');
+const { createAuthRouter } = require('./authRoutes');
+const { createPspfRouter } = require('./pspfRoutes');
+const { createNistRouter } = require('./nistRoutes');
+const { createMappingRouter } = require('./mappingRoutes');
+const { createRaidRouter } = require('./raidRoutes');
+const { securityHeaders } = require('./security');
+
+const app = express();
+const api = express.Router();
+const PORT = process.env.PORT || 3000;
+
+// Load Data
+const store = loadStore();
+const pspfStore = loadPspfStore();
+const nistStore = loadNistStore();
+const e8Store = loadE8Store();
+const dispStore = loadDispStore();
+
+app.use(express.json());
+app.use(securityHeaders);
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
+
+// Auth Routes
+api.use('/v1/auth', createAuthRouter());
+
+// GRC Assessment Routes
+api.use('/v1', createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore));
+
+// RAID ROUTES
+api.use('/v1', createRaidRouter());
+
+// Framework Specific Routes
+api.use('/v1/pspf', createPspfRouter(pspfStore));
+api.use('/v1/nist', createNistRouter(nistStore));
+api.use('/v1/mappings', createMappingRouter(store, pspfStore, nistStore));
+
+// ISM Generic Routes
+api.get('/v1/health', (req, res) => res.json({ status: 'healthy' }));
+api.get('/v1/releases', (req, res) => res.json({ latest: store.latestRelease, count: store.releases.length, releases: store.releases }));
+api.get('/v1/taxonomy', (req, res) => {
+  const rel = store.getRelease(req.query.release);
+  if (!rel) return res.status(404).json({ error: 'Release not found' });
+  res.json({ release: rel.metadata.release, guidelines: rel.getTaxonomy() });
+});
+api.get('/v1/controls', (req, res) => {
+  const rel = store.getRelease(req.query.release);
+  if (!rel) return res.status(404).json({ error: 'Release not found' });
+  res.json(rel.searchControls(req.query, 5000));
+});
+api.get('/v1/controls/:id', (req, res) => {
+  const rel = store.getRelease(req.query.release);
+  if (!rel) return res.status(404).json({ error: 'Release not found' });
+  const c = rel.findById(req.params.id);
+  if (!c) return res.status(404).json({ error: 'Control not found' });
+  res.json(c);
+});
+api.get('/v1/compare', (req, res) => {
+  const result = store.compareReleases(req.query.from, req.query.to, req.query);
+  if (result.error) return res.status(result.status || 400).json({ error: result.error });
+  res.json(result);
+});
+api.get('/v1/words', (req, res) => {
+  const rel = store.getRelease(req.query.release);
+  if (!rel) return res.status(404).json({ error: 'Release not found' });
+  res.json(rel.getWordFrequencies(req.query));
+});
+api.get('/v1/maturity', (req, res) => {
+  const info = store.getMaturityInfo(req.query.level);
+  if (!info) return res.status(404).json({ error: 'Maturity not found' });
+  res.json(info);
+});
+api.get('/v1/export.csv', (req, res) => {
+  const mode = String(req.query.mode || '').toLowerCase();
+  const rel = store.getRelease(req.query.release);
+  if (!rel) return res.status(404).json({ error: 'Release not found' });
+  const data = rel.searchControls(Object.assign({}, req.query, { limit: 5000 }), 5000);
+  const csv = store.buildControlsCsv(data.results);
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename="ism-controls-${rel.metadata.release}.csv"`);
+  res.send(csv);
+});
+
+// UI Routes
+api.get('/ui', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index2.html')));
+api.get('/ui-classic', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index_classic.html')));
+api.get('/drone', (req, res) => res.sendFile(path.join(__dirname, 'public', 'drone.html')));
+api.get('/api', (req, res) => res.sendFile(path.join(__dirname, 'public', 'api.html')));
+api.use('/ui-assets', express.static(path.join(__dirname, 'public'), { maxAge: '1d' }));
+
+// Final Mount
+app.use('/nism', api);
+app.use('/', api);
+
+app.listen(process.env.PORT || 3000);

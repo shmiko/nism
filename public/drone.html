@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Drone / UAS Fleet Security &amp; ISO 21384-3 Compliance</title>
+  <link rel="stylesheet" href="/nism/ui-assets/styles2.css?v=36" />
+  <script>
+    window.API_BASE = window.location.pathname.replace(/\/drone\/?$/, '');
+  </script>
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="top-nav">
+    <div class="brand">
+      <span>&#9670;</span> Drone &amp; UAS Fleet Compliance
+    </div>
+    <div class="nav-tabs">
+      <a id="backToGrcLink" class="tab-btn ext-link" href="#">&larr; Back to Main GRC UI</a>
+      <a id="droneApiLink" class="tab-btn ext-link" href="#">API Docs</a>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <div id="droneAuthArea"></div>
+
+    <div id="droneWorkspace" style="display:none;">
+      <div class="grc-grid">
+        <!-- Left Sidebar: Aircraft Selection & Filters -->
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">Aircraft Registry</div>
+            <div class="row">
+              <select id="droneSelect"></select>
+            </div>
+            <div class="row" style="margin-top:6px;">
+              <button id="toggleNewDroneBtn" class="btn primary" style="flex:1;">+ Add Aircraft</button>
+              <button id="deleteDroneBtn" class="btn" style="color:#dc2626;" title="Delete this aircraft">Delete</button>
+            </div>
+
+            <div id="newDroneBox" style="display:none;padding-top:8px;margin-top:8px;border-top:1px dashed var(--border);">
+              <input type="text" id="ndName" placeholder="Name (e.g. Matrice 350 #1)" style="margin-bottom:4px;" />
+              <input type="text" id="ndReg" placeholder="CASA Reg / Serial" style="margin-bottom:4px;" />
+              <input type="text" id="ndModel" placeholder="Make / Model" style="margin-bottom:4px;" />
+              <select id="ndOpCat" style="margin-bottom:4px;">
+                <option value="VLOS">VLOS</option><option value="BVLOS">BVLOS</option>
+                <option value="EVLOS">EVLOS</option><option value="ReOC">ReOC Commercial</option><option value="Excluded">Excluded</option>
+              </select>
+              <input type="text" id="ndGcs" placeholder="GCS Tablet / Controller" style="margin-bottom:4px;" />
+              <input type="text" id="ndC2" placeholder="C2 Encryption (e.g. AES-256)" style="margin-bottom:4px;" />
+              <input type="text" id="ndFw" placeholder="Firmware Version" style="margin-bottom:6px;" />
+              <button id="createDroneBtn" class="btn primary" style="width:100%;">Save Aircraft</button>
+            </div>
+
+            <div class="meta-line" id="droneSpecs" style="margin-top:8px;line-height:1.4;">-</div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-title">Filters &amp; Search</div>
+            <input type="text" id="dSearch" placeholder="Search code, title, notes..." style="margin-bottom:6px;" />
+            <div class="row"><select id="dSourceFilter">
+              <option value="">All Sources</option>
+              <option value="ISO 21384-3">ISO 21384-3</option>
+              <option value="Drone Cyber">Drone Cyber</option>
+              <option value="CASA / Custom">CASA / Custom</option>
+            </select></div>
+            <div class="row"><select id="dCatFilter"><option value="">All Categories</option></select></div>
+            <div class="row"><select id="dStatusFilter">
+              <option value="">All Statuses</option>
+              <option value="Not Assessed">Not Assessed</option>
+              <option value="Compliant">Compliant</option>
+              <option value="Partially Compliant">Partially Compliant</option>
+              <option value="Non-Compliant">Non-Compliant</option>
+              <option value="Not Applicable">Not Applicable</option>
+            </select></div>
+            <button id="dExportBtn" class="btn primary" style="width:100%;margin-top:6px;">Export Audit CSV</button>
+          </div>
+
+          <!-- ISO 21384-3 & Custom Controls Drawer -->
+          <div class="dash-card">
+            <details id="droneLibDetails">
+              <summary style="cursor:pointer;font-size:0.82rem;font-weight:700;color:var(--text);">+ Add Clause / Import CSV</summary>
+              <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">
+                <input type="text" id="ncCode" placeholder="Code (e.g. ISO-5.2.1)" style="margin-bottom:4px;" />
+                <select id="ncSource" style="margin-bottom:4px;">
+                  <option value="ISO 21384-3">ISO 21384-3</option>
+                  <option value="Drone Cyber">Drone Cyber</option>
+                  <option value="CASA / Custom">CASA / Custom</option>
+                </select>
+                <input type="text" id="ncCat" placeholder="Category (e.g. Pre-flight)" style="margin-bottom:4px;" />
+                <input type="text" id="ncTitle" placeholder="Short Title" style="margin-bottom:4px;" />
+                <textarea id="ncDesc" rows="2" placeholder="Requirement description..." style="margin-bottom:4px;"></textarea>
+                <input type="text" id="ncGuid" placeholder="Guidance / notes (optional)" style="margin-bottom:6px;" />
+                <button id="addCtrlBtn" class="btn primary" style="width:100%;">Add Control</button>
+                <div id="addCtrlMsg" class="save-msg" style="margin-top:4px;"></div>
+
+                <hr style="border:0;border-top:1px dashed var(--border);margin:10px 0;" />
+                <div class="meta-line" style="margin-bottom:4px;"><b>Bulk CSV Import:</b></div>
+                <input type="file" id="csvFileInput" accept=".csv" style="margin-bottom:4px;font-size:0.75rem;" />
+                <textarea id="csvPasteBox" rows="2" placeholder="Or paste CSV rows here..." style="margin-bottom:6px;"></textarea>
+                <button id="importCsvBtn" class="btn" style="width:100%;">Import CSV Rows</button>
+                <div id="importMsg" class="save-msg" style="margin-top:4px;"></div>
+              </div>
+            </details>
+          </div>
+        </aside>
+
+        <!-- Right Main Stream: Stats Bar + Checklist Cards -->
+        <section class="main-stream">
+          <div class="stats-grid" id="droneStats"></div>
+          <div id="droneProgressBar"></div>
+          <div class="summary-bar"><div id="droneMatchCount">Loading aircraft checklist...</div></div>
+          <div id="droneList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer style="margin-top:40px;padding:16px 20px;border-top:1px solid var(--border);font-size:0.8rem;color:var(--muted);text-align:center;">
+    UAS Fleet Compliance &amp; ISO 21384-3 Operational Procedures Workspace.
+  </footer>
+
+  <script>
+    document.getElementById('backToGrcLink').href = (window.API_BASE || '') + '/ui';
+    document.getElementById('droneApiLink').href = (window.API_BASE || '') + '/api';
+
+    var files = ['droneAuth.js', 'droneImport.js', 'drone.js'];
+    var idx = 0;
+    function loadNext() {
+      if (idx >= files.length) return;
+      var s = document.createElement('script');
+      s.src = (window.API_BASE || '') + '/ui-assets/' + files[idx] + '?v=36';
+      s.onload = function () { idx++; loadNext(); };
+      document.body.appendChild(s);
+    }
+    loadNext();
+  </script>
+</body>
+</html>

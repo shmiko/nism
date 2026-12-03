@@ -1,0 +1,269 @@
+(function () {
+  const { escapeHtml, fetchJson } = window.NismHelpers;
+  let currentUser = null;
+  let showUsersPanel = false;
+
+  function setToken(token) {
+    if (token) localStorage.setItem('nism_auth_token', token);
+    else localStorage.removeItem('nism_auth_token');
+  }
+
+  function renderSetupCard() {
+    const ws = document.getElementById('soaWorkspace');
+    if (ws) ws.style.display = 'none';
+    const area = document.getElementById('soaAuthArea');
+    if (!area) return;
+
+    area.innerHTML = `
+      <fieldset style="max-width:480px;">
+        <legend>First-Time Admin Setup</legend>
+        <p class="meta-line" style="margin-top:0;">Create the initial Admin account. Any existing systems in MySQL will be assigned to this account.</p>
+        <div class="row">
+          <input type="text" id="setupUser" placeholder="Admin username" style="width:100%;" />
+        </div>
+        <div class="row">
+          <input type="password" id="setupPass" placeholder="Password (min 8 characters)" style="width:100%;padding:6px 10px;border:1px solid var(--border);border-radius:6px;" />
+        </div>
+        <div class="row">
+          <button id="setupBtn" class="btn primary">Create Admin Account</button>
+          <span id="authMsg" class="save-msg"></span>
+        </div>
+      </fieldset>
+    `;
+
+    document.getElementById('setupBtn').addEventListener('click', async () => {
+      const msg = document.getElementById('authMsg');
+      msg.textContent = 'Creating...';
+      try {
+        const res = await fetchJson('/v1/auth/setup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('setupUser').value.trim(),
+            password: document.getElementById('setupPass').value,
+          }),
+        });
+        setToken(res.token);
+        await window.initAuthAndSoa();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.style.color = '#a40e26';
+      }
+    });
+  }
+
+  function renderLoginCard() {
+    const ws = document.getElementById('soaWorkspace');
+    if (ws) ws.style.display = 'none';
+    const area = document.getElementById('soaAuthArea');
+    if (!area) return;
+
+    area.innerHTML = `
+      <fieldset style="max-width:440px;">
+        <legend>Sign In to GRC Workspace</legend>
+        <p class="meta-line" style="margin-top:0;">Sign in to view and edit your isolated Systems and Statements of Applicability.</p>
+        <div class="row">
+          <input type="text" id="loginUser" placeholder="Username" style="width:100%;" />
+        </div>
+        <div class="row">
+          <input type="password" id="loginPass" placeholder="Password" style="width:100%;padding:6px 10px;border:1px solid var(--border);border-radius:6px;" />
+        </div>
+        <div class="row">
+          <button id="loginBtn" class="btn primary">Sign In</button>
+          <span id="authMsg" class="save-msg"></span>
+        </div>
+      </fieldset>
+    `;
+
+    const doLogin = async () => {
+      const msg = document.getElementById('authMsg');
+      msg.textContent = 'Signing in...';
+      msg.style.color = '#656d76';
+      try {
+        const res = await fetchJson('/v1/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('loginUser').value.trim(),
+            password: document.getElementById('loginPass').value,
+          }),
+        });
+        setToken(res.token);
+        await window.initAuthAndSoa();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.style.color = '#a40e26';
+      }
+    };
+
+    document.getElementById('loginBtn').addEventListener('click', doLogin);
+    document.getElementById('loginPass').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') doLogin();
+    });
+  }
+
+  async function renderAdminUsers() {
+    const box = document.getElementById('adminUsersBox');
+    if (!box) return;
+    if (!showUsersPanel) { box.style.display = 'none'; return; }
+
+    box.style.display = 'block';
+    box.innerHTML = '<div class="meta-line">Loading users...</div>';
+    try {
+      const data = await fetchJson('/v1/auth/users');
+      const rows = (data.users || []).map((u) => `
+        <tr>
+          <td style="padding:6px 8px;">${escapeHtml(u.username)}</td>
+          <td style="padding:6px 8px;">${escapeHtml(u.role)}</td>
+          <td style="padding:6px 8px;">${u.is_active ? 'Active' : 'Disabled'}</td>
+          <td style="padding:6px 8px;">
+            ${u.id !== currentUser.id ? `<button class="btn toggle-user-btn" data-uid="${u.id}" data-active="${u.is_active ? 0 : 1}">${u.is_active ? 'Disable' : 'Enable'}</button>` : '<span class="meta-line">(You)</span>'}
+            <button class="btn reset-pw-btn" data-uid="${u.id}">Reset Password</button>
+          </td>
+        </tr>
+      `).join('');
+
+      box.innerHTML = `
+        <div style="padding-top:10px;border-top:1px dashed var(--border);">
+          <div class="row">
+            <input type="text" id="newUserName" placeholder="New username" style="max-width:180px;" />
+            <input type="password" id="newUserPass" placeholder="Password (min 8 chars)" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;max-width:180px;" />
+            <select id="newUserRole" style="max-width:100px;"><option value="user">user</option><option value="admin">admin</option></select>
+            <button id="createUserBtn" class="btn primary">Create User</button>
+            <button id="syncIsmBtn" class="btn" title="Check GitHub for new ISM releases">Sync ISM from GitHub</button>
+            <span id="adminMsg" class="save-msg"></span>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:0.86rem;margin-top:8px;">
+            <thead><tr style="text-align:left;border-bottom:1px solid var(--border);">
+              <th style="padding:6px 8px;">Username</th><th>Role</th><th>Status</th><th>Actions</th>
+            </tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('createUserBtn').addEventListener('click', async () => {
+        const msg = document.getElementById('adminMsg');
+        try {
+          await fetchJson('/v1/auth/users', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: document.getElementById('newUserName').value.trim(),
+              password: document.getElementById('newUserPass').value,
+              role: document.getElementById('newUserRole').value,
+            }),
+          });
+          await renderAdminUsers();
+        } catch (err) {
+          msg.textContent = err.message;
+          msg.style.color = '#a40e26';
+        }
+      });
+
+      const syncBtn = document.getElementById('syncIsmBtn');
+      if (syncBtn) {
+        syncBtn.addEventListener('click', async () => {
+          const msg = document.getElementById('adminMsg');
+          msg.textContent = 'Checking GitHub releases...';
+          msg.style.color = '#64748b';
+          try {
+            const res = await fetchJson('/v1/admin/sync-ism?max=4', { method: 'POST' });
+            msg.textContent = `Sync complete! Downloaded ${res.result.totalDownloaded} new release(s). Active: ${res.activeReleases.join(', ')}`;
+            msg.style.color = '#15803d';
+          } catch (err) {
+            msg.textContent = 'Sync failed: ' + err.message;
+            msg.style.color = '#b91c1c';
+          }
+        });
+      }
+
+      box.querySelectorAll('.toggle-user-btn').forEach((btn) => btn.addEventListener('click', async () => {
+        await fetchJson('/v1/auth/users/' + btn.dataset.uid, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ is_active: btn.dataset.active === '1' }),
+        });
+        await renderAdminUsers();
+      }));
+
+      box.querySelectorAll('.reset-pw-btn').forEach((btn) => btn.addEventListener('click', async () => {
+        const pw = window.prompt('Enter new password (min 8 characters):');
+        if (!pw) return;
+        try {
+          await fetchJson('/v1/auth/users/' + btn.dataset.uid, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: pw }),
+          });
+          window.alert('Password updated.');
+        } catch (err) {
+          window.alert('Error: ' + err.message);
+        }
+      }));
+    } catch (err) {
+      box.innerHTML = `<div class="meta-line" style="color:#a40e26;">${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  function renderAuthenticatedBar(user) {
+    currentUser = user;
+    const ws = document.getElementById('soaWorkspace');
+    if (ws) ws.style.display = 'block';
+    const area = document.getElementById('soaAuthArea');
+    if (!area) return;
+
+    area.innerHTML = `
+      <fieldset>
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            Signed in as <b>${escapeHtml(user.username)}</b>
+            <span class="badge original">${escapeHtml(user.role)}</span>
+            <button id="toggleApiKeyBtn" class="btn" style="margin-left:8px;">Show API Key</button>
+            <code id="apiKeyVal" style="display:none;margin-left:6px;font-size:0.8rem;">${escapeHtml(user.api_key || '')}</code>
+          </div>
+          <div>
+            ${user.role === 'admin' ? '<button id="manageUsersBtn" class="btn">Manage Users</button>' : ''}
+            <button id="logoutBtn" class="btn">Sign Out</button>
+          </div>
+        </div>
+        <div id="adminUsersBox" style="display:none;"></div>
+      </fieldset>
+    `;
+
+    document.getElementById('toggleApiKeyBtn').addEventListener('click', () => {
+      const el = document.getElementById('apiKeyVal');
+      el.style.display = el.style.display === 'none' ? 'inline' : 'none';
+    });
+
+    if (user.role === 'admin') {
+      document.getElementById('manageUsersBtn').addEventListener('click', () => {
+        showUsersPanel = !showUsersPanel;
+        renderAdminUsers();
+      });
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      try { await fetchJson('/v1/auth/logout', { method: 'POST' }); } catch (e) {}
+      setToken(null);
+      currentUser = null;
+      showUsersPanel = false;
+      if (window.resetSoaWorkspace) window.resetSoaWorkspace();
+      await window.initAuthAndSoa();
+    });
+  }
+
+  window.initAuthAndSoa = async function () {
+    const status = await fetchJson('/v1/auth/status');
+    if (status.needsSetup) {
+      renderSetupCard();
+      return;
+    }
+    if (!status.authenticated || !status.user) {
+      renderLoginCard();
+      return;
+    }
+    renderAuthenticatedBar(status.user);
+    if (window.loadSoaWorkspace) await window.loadSoaWorkspace();
+  };
+})();

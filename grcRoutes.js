@@ -1,0 +1,189 @@
+const express = require('express');
+const db = require('./db');
+const { requireAuth } = require('./auth');
+const { normalizeClassification } = require('./ismParser');
+const { parseFramework, loadFrameworkItems, findFrameworkControl } = require('./soaFrameworkHelper');
+
+const VALID_STATUSES = ['Not Assessed', 'Compliant', 'Partially Compliant', 'Non-Compliant', 'Not Applicable'];
+const VALID_RATINGS = ['Low', 'Medium', 'High', 'Extreme'];
+
+function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore) {
+  const router = express.Router();
+
+  router.get('/db-health', async (req, res) => {
+    try {
+      await db.query('SELECT 1 AS ok');
+      res.json({ status: 'connected' });
+    } catch (err) {
+      res.status(500).json({ status: 'error', error: err.message });
+    }
+  });
+
+  router.get('/systems', requireAuth, async (req, res) => {
+    try {
+      const rows = await db.query(`
+        SELECT s.*,
+          COUNT(a.id) AS assessed_rows,
+          SUM(CASE WHEN a.status = 'Compliant' THEN 1 ELSE 0 END) AS compliant_count,
+          SUM(CASE WHEN a.status = 'Partially Compliant' THEN 1 ELSE 0 END) AS partial_count,
+          SUM(CASE WHEN a.status = 'Non-Compliant' THEN 1 ELSE 0 END) AS non_compliant_count,
+          SUM(CASE WHEN a.status = 'Not Applicable' THEN 1 ELSE 0 END) AS na_count
+        FROM grc_systems s
+        LEFT JOIN grc_assessments a ON a.system_id = s.id
+        WHERE s.user_id = ?
+        GROUP BY s.id
+        ORDER BY s.id ASC
+      `, [req.user.id]);
+      res.json({ systems: rows });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  router.post('/systems', requireAuth, async (req, res) => {
+    try {
+      const name = String((req.body && req.body.name) || '').trim();
+      const classification = normalizeClassification((req.body && req.body.classification) || 'P') || 'P';
+      const description = req.body && req.body.description ? String(req.body.description).trim() : null;
+      if (!name) return res.status(400).json({ error: 'System name is required' });
+
+      const [result] = await db.getPool().execute(
+        'INSERT INTO grc_systems (user_id, name, classification, description) VALUES (?, ?, ?, ?)',
+        [req.user.id, name, classification, description]
+      );
+      const rows = await db.query('SELECT * FROM grc_systems WHERE id = ?', [result.insertId]);
+      res.status(201).json(rows[0]);
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  router.get('/systems/:systemId/soa', requireAuth, async (req, res) => {
+    try {
+      const systemId = parseInt(req.params.systemId, 10);
+      if (isNaN(systemId)) return res.status(400).json({ error: 'Invalid systemId' });
+
+      const sysRows = await db.query('SELECT * FROM grc_systems WHERE id = ? AND user_id = ?', [systemId, req.user.id]);
+      if (!sysRows.length) return res.status(404).json({ error: 'System not found' });
+      const system = sysRows[0];
+
+      const framework = parseFramework(req.query.framework);
+      const loaded = loadFrameworkItems(framework, req.query.release, store, pspfStore, nistStore, e8Store, dispStore);
+      if (loaded.error) return res.status(404).json({ error: loaded.error });
+
+      const assessRows = await db.query(
+        'SELECT * FROM grc_assessments WHERE system_id = ? AND framework = ?',
+        [systemId, framework]
+      );
+      const assessMap = new Map();
+      for (const a of assessRows) assessMap.set(a.control_id.toUpperCase(), a);
+
+      const sysClass = normalizeClassification(system.classification);
+      const scopeOnly = String(req.query.scope || '').toLowerCase() === 'system';
+      const statusFilter = req.query.status ? String(req.query.status).trim() : '';
+      const needsReviewOnly = String(req.query.needsReview || '').toLowerCase() === 'true';
+      const guideline = (req.query.guideline || '').trim().toLowerCase();
+      const q = (req.query.q || '').trim().toLowerCase();
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      const limit = Math.max(1, Math.min(5000, parseInt(req.query.limit, 10) || 200));
+      const offset = Math.max(0, parseInt(req.query.offset, 10) || 0);
+
+      const summary = { totalControls: 0, compliant: 0, partiallyCompliant: 0, nonCompliant: 0, notApplicable: 0, notAssessed: 0, needsReview: 0 };
+      const rows = [];
+
+      for (const c of loaded.items) {
+        const applicableToSystem = !c.useSystemScope || !sysClass || c.applicability.some((a) => a.toUpperCase() === sysClass);
+        if (scopeOnly && !applicableToSystem) continue;
+
+        const a = assessMap.get(c.id);
+        const status = a ? a.status : 'Not Assessed';
+        const needsReview = Boolean(a && a.assessed_revision !== null && c.revision !== null && Number(c.revision) > Number(a.assessed_revision));
+
+        summary.totalControls += 1;
+        if (status === 'Compliant') summary.compliant += 1;
+        else if (status === 'Partially Compliant') summary.partiallyCompliant += 1;
+        else if (status === 'Non-Compliant') summary.nonCompliant += 1;
+        else if (status === 'Not Applicable') summary.notApplicable += 1;
+        else summary.notAssessed += 1;
+        if (needsReview) summary.needsReview += 1;
+
+        if (statusFilter && status !== statusFilter) continue;
+        if (needsReviewOnly && !needsReview) continue;
+        if (guideline && (!c.guideline || c.guideline.toLowerCase().indexOf(guideline) === -1)) continue;
+        if (terms.length) {
+          const hay = [c.id, c.label, c.title, c.guideline, c.section, c.topic, c.description, a ? a.notes : '', a ? a.owner : ''].filter(Boolean).join(' ').toLowerCase();
+          if (!terms.every((t) => hay.indexOf(t) !== -1)) continue;
+        }
+
+        rows.push({
+          id: c.id, label: c.label, title: c.title, framework, revision: c.revision, updated: c.updated,
+          guideline: c.guideline, section: c.section, topic: c.topic, applicability: c.applicability,
+          maturityLevels: c.maturityLevels, applicableToSystem, description: c.description,
+          assessment: {
+            status, assessed_revision: a ? a.assessed_revision : null, needsReview,
+            owner: a ? a.owner : null, risk_rating: a ? a.risk_rating : null,
+            notes: a ? a.notes : null, evidence_ref: a ? a.evidence_ref : null, updated_at: a ? a.updated_at : null,
+          },
+        });
+      }
+
+      res.json({
+        system, framework, release: loaded.release, summary,
+        totalMatched: rows.length, limit, offset, results: rows.slice(offset, offset + limit),
+      });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  router.put('/systems/:systemId/assessments/:controlId', requireAuth, async (req, res) => {
+    try {
+      const systemId = parseInt(req.params.systemId, 10);
+      if (isNaN(systemId)) return res.status(400).json({ error: 'Invalid systemId' });
+
+      const sysRows = await db.query('SELECT id FROM grc_systems WHERE id = ? AND user_id = ?', [systemId, req.user.id]);
+      if (!sysRows.length) return res.status(404).json({ error: 'System not found' });
+
+      const body = req.body || {};
+      const framework = parseFramework(body.framework || req.query.framework);
+      const found = findFrameworkControl(framework, body.release || req.query.release, req.params.controlId, store, pspfStore, nistStore, e8Store, dispStore);
+      if (found.error) return res.status(404).json({ error: found.error });
+      const control = found.control;
+
+      const status = body.status || 'Not Assessed';
+      if (VALID_STATUSES.indexOf(status) === -1) return res.status(400).json({ error: `Invalid status. Allowed: ${VALID_STATUSES.join(', ')}` });
+
+      const riskRating = body.risk_rating ? String(body.risk_rating).trim() : null;
+      if (riskRating !== null && VALID_RATINGS.indexOf(riskRating) === -1) return res.status(400).json({ error: `Invalid risk_rating. Allowed: ${VALID_RATINGS.join(', ')}` });
+
+      const assessedRevision = body.assessed_revision !== undefined && body.assessed_revision !== null
+        ? Number(body.assessed_revision)
+        : (typeof control.revision === 'number' ? control.revision : null);
+
+      await db.query(`
+        INSERT INTO grc_assessments (system_id, framework, control_id, status, assessed_revision, owner, risk_rating, notes, evidence_ref)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON DUPLICATE KEY UPDATE
+          status = VALUES(status), assessed_revision = VALUES(assessed_revision),
+          owner = VALUES(owner), risk_rating = VALUES(risk_rating),
+          notes = VALUES(notes), evidence_ref = VALUES(evidence_ref)
+      `, [
+        systemId, framework, control.id, status, assessedRevision,
+        body.owner ? String(body.owner).trim() : null, riskRating,
+        body.notes ? String(body.notes) : null, body.evidence_ref ? String(body.evidence_ref).trim() : null,
+      ]);
+
+      const saved = await db.query(
+        'SELECT * FROM grc_assessments WHERE system_id = ? AND framework = ? AND control_id = ?',
+        [systemId, framework, control.id]
+      );
+      res.json(saved[0]);
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  return router;
+}
+
+module.exports = { createGrcRouter };

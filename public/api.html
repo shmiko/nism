@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ISM, PSPF &amp; NIST GRC API Reference</title>
+  <script>
+    window.API_BASE = window.location.pathname.replace(/\/api\/?$/, '');
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = window.API_BASE + '/ui-assets/styles.css';
+    document.head.appendChild(l);
+  </script>
+  <style>
+    .api-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 18px; font-size: 0.88rem; }
+    .api-table th { background: #f0f3f6; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    .api-table td { padding: 8px 10px; border-bottom: 1px solid #eaeef2; vertical-align: top; }
+    .api-table tr:last-child td { border-bottom: 0; }
+    .m { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+    .m-get { background: #ddf4ff; color: #0550ae; }
+    .m-post { background: #dafbe1; color: #116329; }
+    .m-put { background: #fff8c5; color: #7d4e00; }
+    .m-patch { background: #fbefff; color: #8250df; }
+    code { background: #f0f3f6; padding: 1px 5px; border-radius: 4px; font-size: 0.84rem; }
+    pre { background: #1f2328; color: #f0f6fc; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 0.84rem; }
+    h2 { margin: 22px 0 8px; font-size: 1.15rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>ISM, PSPF &amp; NIST GRC API</h1>
+        <p>Base URL: <code id="baseUrlText"></code></p>
+      </div>
+      <div class="tabs">
+        <a id="uiLink" class="btn primary" href="#">Open Web Explorer &amp; SoA UI</a>
+      </div>
+    </header>
+
+    <h2>System &amp; Health</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Query / Notes</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/health</code></td><td>Loaded ISM releases &amp; startup status.</td><td><a data-href="/v1/health" target="_blank">Health</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/db-health</code></td><td>MySQL database connectivity check.</td><td><a data-href="/v1/db-health" target="_blank">DB Health</a></td></tr>
+    </table>
+
+    <h2>ISM (Information Security Manual)</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/releases</code></td><td>List all loaded ISM catalog releases (newest first).</td><td><a data-href="/v1/releases" target="_blank">Releases</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/meta</code></td><td><code>?release=</code> Metadata, applicability legend, sample IDs.</td><td><a data-href="/v1/meta" target="_blank">Metadata</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/taxonomy</code></td><td><code>?release=</code> Nested Guidelines &rarr; Sections &rarr; Topics tree.</td><td><a data-href="/v1/taxonomy" target="_blank">Taxonomy</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/controls</code></td><td><code>?release=&amp;q=&amp;classification=&amp;maturity=&amp;guideline=&amp;section=&amp;topic=&amp;limit=&amp;offset=</code></td><td><a data-href="/v1/controls?q=multi-factor&amp;classification=P" target="_blank">MFA + Protected</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/controls/:id</code></td><td>Lookup by ID or shorthand number (e.g. <code>ISM-1997</code> or <code>1997</code>).</td><td><a data-href="/v1/controls/ISM-1997" target="_blank">ISM-1997</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/compare</code></td><td><code>?from=&amp;to=&amp;status=added,updated,removed&amp;classification=&amp;maturity=&amp;q=</code></td><td><a data-href="/v1/compare?status=added,updated,removed" target="_blank">Compare Latest</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/words</code></td><td><code>?release=&amp;limit=100&amp;minLength=3&amp;includeStopwords=false</code></td><td><a data-href="/v1/words?limit=25" target="_blank">Top Words</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/maturity</code></td><td><code>?level=1|2|3</code> Essential Eight Maturity Level mappings.</td><td><a data-href="/v1/maturity" target="_blank">Maturity Levels</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/export.csv</code></td><td><code>?release=</code> or <code>?mode=compare&amp;from=&amp;to=&amp;status=</code></td><td><a data-href="/v1/export.csv?classification=P" target="_blank">Export CSV</a></td></tr>
+    </table>
+
+    <h2>PSPF (Protective Security Policy Framework)</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/pspf/releases</code></td><td>List loaded PSPF datasets.</td><td><a data-href="/v1/pspf/releases" target="_blank">PSPF Releases</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/pspf/domains</code></td><td><code>?release=</code> Domain counts across the publication.</td><td><a data-href="/v1/pspf/domains" target="_blank">PSPF Domains</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/pspf/requirements</code></td><td><code>?release=&amp;domain=&amp;applicability=&amp;marking=&amp;section=&amp;q=&amp;limit=</code></td><td><a data-href="/v1/pspf/requirements?domain=technology&amp;limit=10" target="_blank">Tech Reqs</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/pspf/requirements/:id</code></td><td>Get single PSPF requirement (e.g. <code>TECH-099</code>).</td><td><a data-href="/v1/pspf/requirements/TECH-099" target="_blank">TECH-099</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/pspf/compare</code></td><td><code>?from=&amp;to=</code> Compare two PSPF releases.</td><td>-</td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/pspf/export.csv</code></td><td><code>?release=&amp;domain=&amp;section=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/pspf/export.csv" target="_blank">PSPF CSV</a></td></tr>
+    </table>
+
+    <h2>NIST SP 800-53 Rev. 5</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/nist/releases</code></td><td>List loaded NIST OSCAL catalogs.</td><td><a data-href="/v1/nist/releases" target="_blank">NIST Releases</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/nist/families</code></td><td><code>?release=</code> Control family breakdown.</td><td><a data-href="/v1/nist/families" target="_blank">Families</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/nist/controls</code></td><td><code>?release=&amp;family=&amp;baseline=&amp;enhancements=true|false&amp;q=&amp;limit=</code></td><td><a data-href="/v1/nist/controls?family=Access+Control&amp;limit=10" target="_blank">Access Control</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/nist/controls/:id</code></td><td>Supports <code>AC-1</code>, <code>AC-2(1)</code>, or <code>AC-2.1</code>.</td><td><a data-href="/v1/nist/controls/AC-2(1)" target="_blank">AC-2(1)</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/nist/export.csv</code></td><td><code>?release=&amp;family=&amp;baseline=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/nist/export.csv?family=Access+Control" target="_blank">NIST CSV</a></td></tr>
+    </table>
+
+    <h2>Authentication &amp; GRC Statement of Applicability (Auth Required)</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:290px;">Path</th><th>Body / Headers / Notes</th><th style="width:110px;">Access</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/auth/status</code></td><td>Check setup state and current user (<a data-href="/v1/auth/status" target="_blank">Status</a>).</td><td>Public</td></tr>
+      <tr><td><span class="m m-post">POST</span></td><td><code>/v1/auth/login</code></td><td>Body: <code>{"username":"...","password":"..."}</code> &rarr; returns <code>token</code> &amp; <code>api_key</code>.</td><td>Public</td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/auth/users</code></td><td>List users. Also <code>POST /v1/auth/users</code> &amp; <code>PATCH /v1/auth/users/:id</code>.</td><td>Admin</td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems</code></td><td>List your isolated GRC systems &amp; compliance counts.</td><td>User / Key</td></tr>
+      <tr><td><span class="m m-post">POST</span></td><td><code>/v1/systems</code></td><td>Body: <code>{"name":"...","classification":"P","description":"..."}</code>.</td><td>User / Key</td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems/:id/soa</code></td><td><code>?framework=ISM|PSPF|NIST&amp;release=&amp;scope=system|all&amp;status=&amp;needsReview=true&amp;q=</code></td><td>User / Key</td></tr>
+      <tr><td><span class="m m-put">PUT</span></td><td><code>/v1/systems/:id/assessments/:controlId</code></td><td>Body: <code>{"framework":"ISM|PSPF|NIST","status":"Compliant","risk_rating":"Low","owner":"...","notes":"...","evidence_ref":"..."}</code></td><td>User / Key</td></tr>
+    </table>
+
+    <h2>API Key Example (<code>curl</code>)</h2>
+    <pre id="curlExample"></pre>
+  </div>
+
+  <script>
+    (function () {
+      var base = window.API_BASE || '';
+      var fullBase = window.location.origin + base;
+      document.getElementById('baseUrlText').textContent = fullBase;
+      document.getElementById('uiLink').href = base + '/ui';
+      document.querySelectorAll('a[data-href]').forEach(function (a) {
+        a.href = base + a.getAttribute('data-href');
+      });
+      document.getElementById('curlExample').textContent =
+        '# Public query (no key needed):\n' +
+        'curl "' + fullBase + '/v1/controls?q=multi-factor&classification=P"\n\n' +
+        '# Authenticated GRC SoA query (copy your API key from the SoA tab):\n' +
+        'curl -H "X-API-Key: YOUR_API_KEY" "' + fullBase + '/v1/systems/1/soa?framework=NIST&limit=10"';
+    })();
+  </script>
+</body>
+</html>
