@@ -1,9 +1,11 @@
-name: Deploy Node.js App to cPanel
+
+name: Deploy Node.js to cPanel
 
 on:
   push:
     branches:
       - main
+
   workflow_dispatch:
 
 jobs:
@@ -11,73 +13,43 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 🧩 Checkout code
-        uses: actions/checkout@v5
-
-      - name: ⚙️ Set up Node.js
-        uses: actions/setup-node@v5
+      - name: Configure SSH
+        uses: webfactory/ssh-agent@v0.9.0
         with:
-          node-version: '22'
+          ssh-private-key: ${{ secrets.SSH_PASSWORD }}
 
-      - name: 🏗️ Verify syntax
-        run: npm run build || node --check app.js
-
-      - name: 📦 Package app files
-        run: |
-          tar \
-            --exclude='.git' \
-            --exclude='.github' \
-            --exclude='node_modules' \
-            --exclude='.env' \
-            --exclude='*Zone.Identifier' \
-            -czf /tmp/nism-deploy.tar.gz .
-          ls -lh /tmp/nism-deploy.tar.gz
-
-      - name: 🚀 Upload and restart on cPanel via SSH
+      - name: Configure known hosts
         env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
-          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
-          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
         run: |
-          set -e
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq sshpass
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
 
-          export SSHPASS="$SSH_PASSWORD"
-          SSH_HOST="$(printf '%s' "$SSH_HOST" | tr -d '[:space:]')"
-          SSH_USERNAME="$(printf '%s' "$SSH_USERNAME" | tr -d '[:space:]')"
-          SSH_PORT="$(printf '%s' "${SSH_PORT:-22}" | tr -d '[:space:]')"
-          [ -z "$SSH_PORT" ] && SSH_PORT="22"
+      - name: Deploy to cPanel
+        env:
+          HOST: ${{ secrets.SSH_HOST }}
+          PORT: ${{ secrets.SSH_PORT }}
+          USER: ${{ secrets.SSH_USERNAME }}
+        run: |
+          ssh -p "$PORT" "$USER@$HOST" 'bash -s' <<'REMOTE'
+            set -e
 
-          echo "📤 Uploading archive to /home3/calmapit/nism on port $SSH_PORT..."
-          sshpass -e scp -4 -v -P "$SSH_PORT" \
-            -o StrictHostKeyChecking=no \
-            -o ConnectTimeout=15 \
-            /tmp/nism-deploy.tar.gz \
-            "$SSH_USERNAME@$SSH_HOST:/tmp/nism-deploy.tar.gz"
+            cd "/home3/calmapit/nism"
 
-          echo "📂 Extracting files and restarting Passenger..."
-          sshpass -e ssh -4 -p "$SSH_PORT" \
-            -o StrictHostKeyChecking=no \
-            -o ConnectTimeout=15 \
-            "$SSH_USERNAME@$SSH_HOST" '
-              set -e
-              mkdir -p /home3/calmapit/nism
-              tar -xzf /tmp/nism-deploy.tar.gz -C /home3/calmapit/nism
-              rm -f /tmp/nism-deploy.tar.gz
+            if [ -n "$(git status --porcelain)" ]; then
+              echo "Deployment stopped: repository is not clean"
+              exit 1
+            fi
 
-              ACTIVATE_SCRIPT=$(ls /home3/calmapit/nodevenv/nism/*/bin/activate 2>/dev/null | head -n 1 || true)
-              if [ -n "$ACTIVATE_SCRIPT" ]; then
-                source "$ACTIVATE_SCRIPT"
-              fi
+            git pull --ff-only origin main
 
-              cd /home3/calmapit/nism
-              npm install --omit=dev
+            # Activate cPanel Node.js environment here
 
-              echo "✅ Node version: $(node --version)"
-              echo "✅ NPM version: $(npm --version)"
+            npm ci --omit=dev
 
-              mkdir -p tmp && touch tmp/restart.txt
-              echo "✅ Deployed and restarted Passenger in /home3/calmapit/nism"
-            '
+            mkdir -p tmp
+            touch tmp/restart.txt
+
+            echo "Deployment completed"
+          REMOTE
