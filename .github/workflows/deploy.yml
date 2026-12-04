@@ -45,16 +45,20 @@ jobs:
           sudo apt-get install -y -qq sshpass
 
           export SSHPASS="$SSH_PASSWORD"
+          SSH_HOST="$(printf '%s' "$SSH_HOST" | tr -d '[:space:]')"
+          SSH_USERNAME="$(printf '%s' "$SSH_USERNAME" | tr -d '[:space:]')"
+          SSH_PORT="$(printf '%s' "${SSH_PORT:-22}" | tr -d '[:space:]')"
+          [ -z "$SSH_PORT" ] && SSH_PORT="22"
 
           echo "📤 Uploading archive to /home3/calmapit/nism on port $SSH_PORT..."
-          sshpass -e scp -P "$SSH_PORT" \
+          sshpass -e scp -4 -v -P "$SSH_PORT" \
             -o StrictHostKeyChecking=no \
             -o ConnectTimeout=15 \
             /tmp/nism-deploy.tar.gz \
             "$SSH_USERNAME@$SSH_HOST:/tmp/nism-deploy.tar.gz"
 
           echo "📂 Extracting files and restarting Passenger..."
-          sshpass -e ssh -p "$SSH_PORT" \
+          sshpass -e ssh -4 -p "$SSH_PORT" \
             -o StrictHostKeyChecking=no \
             -o ConnectTimeout=15 \
             "$SSH_USERNAME@$SSH_HOST" '
