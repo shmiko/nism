@@ -2,6 +2,12 @@
   "name": "nism",
   "version": "1.0.0",
   "main": "app.js",
+  "scripts": {
+    "dev": "node app.js",
+    "start": "node app.js",
+    "build": "node --check app.js",
+    "lint": "node --check app.js"
+  },
   "dependencies": {
     "express": "^4.19.0",
     "mysql2": "^2.3.3"

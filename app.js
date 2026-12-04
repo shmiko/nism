@@ -90,6 +90,7 @@ api.get('/v1/export.csv', (req, res) => {
 });
 
 // UI Routes
+api.get('/', (req, res) => res.redirect((req.baseUrl || '') + '/ui'));
 api.get('/ui', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index2.html')));
 api.get('/ui-classic', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index_classic.html')));
 api.get('/drone', (req, res) => res.sendFile(path.join(__dirname, 'public', 'drone.html')));
@@ -100,4 +101,6 @@ api.use('/ui-assets', express.static(path.join(__dirname, 'public'), { maxAge: '
 app.use('/nism', api);
 app.use('/', api);
 
-app.listen(process.env.PORT || 3000);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`GRC Command Center listening on http://0.0.0.0:${PORT}`);
+});
