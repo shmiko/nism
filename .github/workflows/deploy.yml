@@ -22,44 +22,58 @@ jobs:
       - name: 🏗️ Verify syntax
         run: npm run build || node --check app.js
 
-      - name: 🚀 Deploy to cPanel via SSH
-        uses: appleboy/scp-action@master
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USERNAME }}
-          password: ${{ secrets.SSH_PASSWORD }}
-          port: ${{ secrets.SSH_PORT }}
-          source: ".,!.git,!node_modules,!.env"
-          target: "/home3/calmapit/nism"
-          strip_components: 1
+      - name: 📦 Package app files
+        run: |
+          tar \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='node_modules' \
+            --exclude='.env' \
+            --exclude='*Zone.Identifier' \
+            -czf /tmp/nism-deploy.tar.gz .
+          ls -lh /tmp/nism-deploy.tar.gz
 
-      - name: 🔁 Restart Node.js App via Passenger
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USERNAME }}
-          password: ${{ secrets.SSH_PASSWORD }}
-          port: ${{ secrets.SSH_PORT }}
-          script: |
-            echo "🔧 Activating virtual environment..."
-            ACTIVATE_SCRIPT=$(ls /home3/calmapit/nodevenv/nism/*/bin/activate 2>/dev/null | head -n 1)
-            if [ -n "$ACTIVATE_SCRIPT" ]; then
-              source "$ACTIVATE_SCRIPT"
-            fi
+      - name: 🚀 Upload and restart on cPanel via SSH
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq sshpass
 
-            echo "📂 Navigating to app directory..."
-            cd /home3/calmapit/nism
+          export SSHPASS="$SSH_PASSWORD"
 
-            echo "📦 Installing production dependencies..."
-            npm install --omit=dev
+          echo "📤 Uploading archive to /home3/calmapit/nism on port $SSH_PORT..."
+          sshpass -e scp -P "$SSH_PORT" \
+            -o StrictHostKeyChecking=no \
+            -o ConnectTimeout=15 \
+            /tmp/nism-deploy.tar.gz \
+            "$SSH_USERNAME@$SSH_HOST:/tmp/nism-deploy.tar.gz"
 
-            echo "✅ Node version: $(node --version)"
-            echo "✅ NPM version: $(npm --version)"
+          echo "📂 Extracting files and restarting Passenger..."
+          sshpass -e ssh -p "$SSH_PORT" \
+            -o StrictHostKeyChecking=no \
+            -o ConnectTimeout=15 \
+            "$SSH_USERNAME@$SSH_HOST" '
+              set -e
+              mkdir -p /home3/calmapit/nism
+              tar -xzf /tmp/nism-deploy.tar.gz -C /home3/calmapit/nism
+              rm -f /tmp/nism-deploy.tar.gz
 
-            echo "♻️ Restarting Node.js app via Passenger..."
-            mkdir -p tmp && touch tmp/restart.txt
+              ACTIVATE_SCRIPT=$(ls /home3/calmapit/nodevenv/nism/*/bin/activate 2>/dev/null | head -n 1 || true)
+              if [ -n "$ACTIVATE_SCRIPT" ]; then
+                source "$ACTIVATE_SCRIPT"
+              fi
 
-            echo "✅ Application deployed and restarted successfully!"
+              cd /home3/calmapit/nism
+              npm install --omit=dev
 
-      - name: ✅ Deployment Success
-        run: echo "🎉 Deployment to /home3/calmapit/nism was successful!"
+              echo "✅ Node version: $(node --version)"
+              echo "✅ NPM version: $(npm --version)"
+
+              mkdir -p tmp && touch tmp/restart.txt
+              echo "✅ Deployed and restarted Passenger in /home3/calmapit/nism"
+            '
