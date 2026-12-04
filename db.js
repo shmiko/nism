@@ -1,7 +1,41 @@
-// MOCKED — in-memory database for AI Studio preview (data lost on container sleep).
-// Original mysql2 connection disabled because direct TCP/local MySQL is unavailable here.
+const fs = require('fs');
+const path = require('path');
+const mysql = require('mysql2/promise');
 
-const tables = {
+const CONN_ERROR_CODES = new Set([
+  'ECONNREFUSED',
+  'ENOTFOUND',
+  'ETIMEDOUT',
+  'EHOSTUNREACH',
+  'EAI_AGAIN',
+  'ECONNRESET',
+  'PROTOCOL_CONNECTION_LOST',
+]);
+
+let realPool = null;
+let mode = null; // null | 'mysql' | 'mock'
+let initPromise = null;
+
+function getConfig() {
+  let fileCfg = {};
+  const cfgPath = path.join(__dirname, 'dbConfig.json');
+  if (fs.existsSync(cfgPath)) {
+    fileCfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+  }
+  return {
+    host: process.env.DB_HOST || fileCfg.host || 'localhost',
+    user: process.env.DB_USER || fileCfg.user || '',
+    password: process.env.DB_PASS || fileCfg.password || '',
+    database: process.env.DB_NAME || fileCfg.database || '',
+    waitForConnections: true,
+    connectionLimit: 5,
+    queueLimit: 0,
+    connectTimeout: 2000,
+  };
+}
+
+// ---- IN-MEMORY MOCK STORE (used only when USE_MOCK_DB=true or MySQL is unreachable) ----
+let tables = {
   grc_users: [],
   grc_sessions: [],
   grc_systems: [],
@@ -13,7 +47,7 @@ const tables = {
   drone_assessments: [],
 };
 
-const nextIds = {
+let nextIds = {
   grc_users: 1,
   grc_systems: 1,
   grc_assessments: 1,
@@ -32,11 +66,10 @@ function normSql(sql) {
   return String(sql || '').replace(/\s+/g, ' ').trim();
 }
 
-async function executeQuery(sql, params = []) {
+async function executeMock(sql, params = []) {
   const q = normSql(sql);
   const ql = q.toLowerCase();
 
-  // Health check
   if (ql === 'select 1 as ok') {
     return [{ ok: 1 }];
   }
@@ -522,21 +555,74 @@ async function executeQuery(sql, params = []) {
     return { insertId: id, affectedRows: 1 };
   }
 
-  console.warn('[AI Studio] Unhandled mock SQL:', q);
+  console.warn('[db mock] Unhandled SQL:', q);
   return [];
 }
 
+async function resolveMode() {
+  if (mode) return mode;
+  if (initPromise) return initPromise;
+
+  initPromise = (async () => {
+    const mockEnv = String(process.env.USE_MOCK_DB || '').trim().toLowerCase();
+    if (mockEnv === 'true' || mockEnv === '1') {
+      mode = 'mock';
+      console.log('[db] USE_MOCK_DB=true -> using in-memory mock database.');
+      return mode;
+    }
+
+    const cfg = getConfig();
+    realPool = mysql.createPool(cfg);
+
+    if (mockEnv === 'false' || mockEnv === '0') {
+      mode = 'mysql';
+      return mode;
+    }
+
+    try {
+      await realPool.execute('SELECT 1 AS ok');
+      mode = 'mysql';
+      console.log(`[db] Connected to MySQL (${cfg.host}/${cfg.database}).`);
+      return mode;
+    } catch (err) {
+      if (CONN_ERROR_CODES.has(err.code)) {
+        console.warn(`[db] MySQL unreachable (${err.code}); falling back to in-memory mock database.`);
+        try { await realPool.end(); } catch (_) {}
+        realPool = null;
+        mode = 'mock';
+        return mode;
+      }
+      // Non-network error (e.g. bad credentials / missing database) -> surface real MySQL error
+      mode = 'mysql';
+      return mode;
+    }
+  })();
+
+  return initPromise;
+}
+
+const poolProxy = {
+  execute: async (sql, params) => {
+    const active = await resolveMode();
+    if (active === 'mysql') {
+      return realPool.execute(sql, params || []);
+    }
+    const res = await executeMock(sql, params || []);
+    return [res];
+  },
+};
+
 function getPool() {
-  return {
-    execute: async (sql, params) => {
-      const res = await executeQuery(sql, params);
-      return [res];
-    },
-  };
+  return poolProxy;
 }
 
 async function query(sql, params) {
-  return executeQuery(sql, params);
+  const [rows] = await poolProxy.execute(sql, params || []);
+  return rows;
 }
 
-module.exports = { query, getPool };
+function getDbMode() {
+  return mode || 'pending';
+}
+
+module.exports = { query, getPool, getDbMode, getConfig };

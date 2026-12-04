@@ -18,11 +18,8 @@ jobs:
         with:
           node-version: '22'
 
-      - name: 📦 Install dependencies
-        run: npm install
-
-      - name: 🏗️ Build (if needed)
-        run: npm run build || echo "No build script"
+      - name: 🏗️ Verify syntax
+        run: npm run build || node --check app.js
 
       - name: 🚀 Deploy to cPanel via SSH
         uses: appleboy/scp-action@master
@@ -31,8 +28,8 @@ jobs:
           username: ${{ secrets.SSH_USERNAME }}
           password: ${{ secrets.SSH_PASSWORD }}
           port: ${{ secrets.SSH_PORT }}
-          source: "., !.git"
-          target: "/home/webhost123/api.exampledomain.com"
+          source: "., !.git, !node_modules, !.env"
+          target: "/home3/calmapit/nism"
           strip_components: 1
 
       - name: 🔁 Restart Node.js App via Passenger
@@ -44,13 +41,16 @@ jobs:
           port: ${{ secrets.SSH_PORT }}
           script: |
             echo "🔧 Activating virtual environment..."
-            source /home/webhost123/nodevenv/api.exampledomain.com/22/bin/activate
+            ACTIVATE_SCRIPT=$(ls /home3/calmapit/nodevenv/nism/*/bin/activate 2>/dev/null | head -n 1)
+            if [ -n "$ACTIVATE_SCRIPT" ]; then
+              source "$ACTIVATE_SCRIPT"
+            fi
 
             echo "📂 Navigating to app directory..."
-            cd /home/webhost123/api.exampledomain.com
+            cd /home3/calmapit/nism
 
-            echo "📦 Updating dependencies..."
-            npm update
+            echo "📦 Installing production dependencies..."
+            npm install --omit=dev
 
             echo "✅ Node version: $(node --version)"
             echo "✅ NPM version: $(npm --version)"
@@ -61,4 +61,4 @@ jobs:
             echo "✅ Application deployed and restarted successfully!"
 
       - name: ✅ Deployment Success
-        run: echo "🎉 Deployment to api.exampledomain.com was successful!"
+        run: echo "🎉 Deployment to /home3/calmapit/nism was successful!"
