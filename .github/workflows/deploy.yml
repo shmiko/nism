@@ -17,7 +17,8 @@ jobs:
         uses: webfactory/ssh-agent@v0.10.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
-
+          ssh-passphrase: ${{ secrets.SSH_PASSPHRASE }}
+          
       - name: Deploy to cPanel
         env:
           HOST: ${{ secrets.SSH_HOST }}
