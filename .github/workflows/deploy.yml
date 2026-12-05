@@ -14,17 +14,9 @@ jobs:
 
     steps:
       - name: Configure SSH
-        uses: webfactory/ssh-agent@v0.9.0
+        uses: webfactory/ssh-agent@v0.10.0
         with:
           ssh-private-key: ${{ secrets.SSH_KEY }}
-
-      - name: Configure known hosts
-        env:
-          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$KNOWN_HOSTS" >> ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/known_hosts
 
       - name: Deploy to cPanel
         env:
@@ -35,7 +27,7 @@ jobs:
           ssh -p "$PORT" "$USER@$HOST" 'bash -s' <<'REMOTE'
             set -e
 
-            cd "/home3/calmapit/nism"
+            cd "$HOME/calmapit/nism"
 
             if [ -n "$(git status --porcelain)" ]; then
               echo "Deployment stopped: repository is not clean"
