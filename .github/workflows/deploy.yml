@@ -24,7 +24,7 @@ jobs:
           PORT: ${{ secrets.SSH_PORT }}
           USER: ${{ secrets.SSH_USERNAME }}
         run: |
-          ssh -p "$PORT" "$USER@$HOST" 'bash -s' <<'REMOTE'
+          ssh -p "$PORT" -o StrictHostKeyChecking=accept-new"$USER@$HOST" 'bash -s' <<'REMOTE'
             set -e
 
             cd "$HOME/calmapit/nism"
