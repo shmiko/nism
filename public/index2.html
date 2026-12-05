@@ -22,6 +22,7 @@
       <button class="tab-btn" data-tab="explorer">ISM Explore</button>
       <button class="tab-btn" data-tab="pspf">PSPF</button>
       <button class="tab-btn" data-tab="nist">NIST 800-53</button>
+      <button class="tab-btn" data-tab="fips">FIPS</button>
       <button class="tab-btn active" data-tab="soa">GRC Workspace (SoA)</button>
       <button class="tab-btn" data-tab="reports">Compliance Reports</button>
       <a id="navApiLink" class="tab-btn ext-link" href="#">API Docs</a>
@@ -207,6 +208,39 @@
         </section>
       </div>
     </div>
+
+    <!-- TAB 5: FIPS SUITE -->
+    <div id="tab-fips" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">FIPS Publication</div>
+            <div class="row"><select id="fipsRelease"></select></div>
+            <div class="meta-line" id="fipsDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="fipsSearch" placeholder="Search FIPS requirement, level, guidance..." style="margin-bottom:6px;" />
+            <div class="row"><select id="fipsStandardFilter"><option value="">All FIPS Standards</option></select></div>
+            <div class="row"><select id="fipsCategoryFilter"><option value="">All Categories</option></select></div>
+            <label class="inline">Levels / Impact</label>
+            <div class="check-group" id="fipsLevelGroup" style="margin-bottom:6px;"></div>
+            <a id="fipsExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export FIPS CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="fipsOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="fipsMatchCount">Loading FIPS...</div>
+              <div id="fipsApiLink"></div>
+            </div>
+          </div>
+          <div id="fipsList"></div>
+          <div style="text-align:center;margin:16px 0;"><button id="fipsShowAllBtn" class="btn" style="display:none;">Show all matching FIPS items</button></div>
+        </section>
+      </div>
+    </div>
     <div id="tab-reports" class="tab-panel">
       <div class="app-container" id="reportContent"></div>
     </div>
@@ -232,11 +266,12 @@
         if (btn.dataset.tab === 'soa' && window.initAuthAndSoa) window.initAuthAndSoa();
         if (btn.dataset.tab === 'pspf' && window.initPspfTab) window.initPspfTab();
         if (btn.dataset.tab === 'nist' && window.initNistTab) window.initNistTab();
+        if (btn.dataset.tab === 'fips' && window.initFipsTab) window.initFipsTab();
       });
     });
 
     // Sequential script loader to guarantee execution order
-    var files = ['explorer.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js', 'raidUi.js', 'soa.js', 'pspf.js', 'nist.js','reports.js'];
+    var files = ['explorer.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js', 'raidUi.js', 'soa.js', 'pspf.js', 'nist.js', 'fips.js', 'reports.js'];
     var idx = 0;
 
     function loadNext() {
@@ -247,6 +282,7 @@
         if (activeTab === 'soa' && window.initAuthAndSoa) window.initAuthAndSoa();
         else if (activeTab === 'pspf' && window.initPspfTab) window.initPspfTab();
         else if (activeTab === 'nist' && window.initNistTab) window.initNistTab();
+        else if (activeTab === 'fips' && window.initFipsTab) window.initFipsTab();
         return;
       }
       var s = document.createElement('script');

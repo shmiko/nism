@@ -5,10 +5,12 @@ const { loadPspfStore } = require('./pspfStore');
 const { loadNistStore } = require('./nistStore');
 const { loadE8Store } = require('./e8Store');
 const { loadDispStore } = require('./dispStore');
+const { loadFipsStore } = require('./fipsStore');
 const { createGrcRouter } = require('./grcRoutes');
 const { createAuthRouter } = require('./authRoutes');
 const { createPspfRouter } = require('./pspfRoutes');
 const { createNistRouter } = require('./nistRoutes');
+const { createFipsRouter } = require('./fipsRoutes');
 const { createMappingRouter } = require('./mappingRoutes');
 const { createRaidRouter } = require('./raidRoutes');
 const { securityHeaders } = require('./security');
@@ -23,6 +25,7 @@ const pspfStore = loadPspfStore();
 const nistStore = loadNistStore();
 const e8Store = loadE8Store();
 const dispStore = loadDispStore();
+const fipsStore = loadFipsStore();
 
 app.use(express.json());
 app.use(securityHeaders);
@@ -41,6 +44,7 @@ api.use('/v1', createRaidRouter());
 // Framework Specific Routes
 api.use('/v1/pspf', createPspfRouter(pspfStore));
 api.use('/v1/nist', createNistRouter(nistStore));
+api.use('/v1/fips', createFipsRouter(fipsStore));
 api.use('/v1/mappings', createMappingRouter(store, pspfStore, nistStore));
 
 // ISM Generic Routes

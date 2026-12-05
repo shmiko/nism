@@ -80,6 +80,16 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/nist/export.csv</code></td><td><code>?release=&amp;family=&amp;baseline=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/nist/export.csv?family=Access+Control" target="_blank">NIST CSV</a></td></tr>
     </table>
 
+    <h2>FIPS (140-3, 199, 200, 201-3)</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/fips/releases</code></td><td>List loaded FIPS suite datasets.</td><td><a data-href="/v1/fips/releases" target="_blank">FIPS Releases</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/fips/standards</code></td><td><code>?release=</code> Standards, categories, and levels summary.</td><td><a data-href="/v1/fips/standards" target="_blank">FIPS Standards</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/fips/controls</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=&amp;limit=</code></td><td><a data-href="/v1/fips/controls?standard=FIPS+140-3" target="_blank">FIPS 140-3</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/fips/controls/:id</code></td><td>Lookup single requirement (e.g. <code>FIPS-140-3-01</code>).</td><td><a data-href="/v1/fips/controls/FIPS-140-3-01" target="_blank">FIPS-140-3-01</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/fips/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/fips/export.csv" target="_blank">FIPS CSV</a></td></tr>
+    </table>
+
     <h2>Authentication &amp; GRC Statement of Applicability (Auth Required)</h2>
     <table class="api-table">
       <tr><th style="width:75px;">Method</th><th style="width:290px;">Path</th><th>Body / Headers / Notes</th><th style="width:110px;">Access</th></tr>
