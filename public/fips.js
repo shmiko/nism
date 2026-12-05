@@ -4,6 +4,7 @@
 
   const fips = {
     initialized: false,
+    listenersBound: false,
     releases: [],
     release: '',
     items: [],
@@ -174,28 +175,14 @@
     showBtn.textContent = `Show all ${filtered.length} matching FIPS items`;
   }
 
-  window.initFipsTab = async function () {
-    if (fips.initialized) return;
-    fips.initialized = true;
+  function bindListenersOnce() {
+    if (fips.listenersBound) return;
+    fips.listenersBound = true;
 
-    const apiLink = document.getElementById('fipsApiLink');
-    if (apiLink) apiLink.innerHTML = `<a href="${API_BASE}/v1/fips/controls" target="_blank">FIPS JSON API</a>`;
-
-    const relData = await fetchJson('/v1/fips/releases');
-    fips.releases = relData.releases || [];
-    if (!fips.releases.length) {
-      document.getElementById('fipsList').innerHTML = '<div class="empty">No FIPS dataset JSON files found in data/fips/.</div>';
-      return;
-    }
-
-    const rSel = document.getElementById('fipsRelease');
-    rSel.innerHTML = fips.releases.map((r) =>
-      `<option value="${escapeHtml(r.release)}">${escapeHtml(r.title)} (${escapeHtml(r.release)})</option>`
-    ).join('');
-    fips.release = relData.latest || fips.releases[0].release;
-    rSel.value = fips.release;
-
-    rSel.addEventListener('change', (e) => { fips.release = e.target.value; loadFipsData(); });
+    document.getElementById('fipsRelease').addEventListener('change', (e) => {
+      fips.release = e.target.value;
+      loadFipsData();
+    });
     document.getElementById('fipsStandardFilter').addEventListener('change', (e) => {
       fips.standard = e.target.value;
       updateCategoryOptions();
@@ -215,7 +202,38 @@
       fips.renderLimit = 5000;
       renderFipsList();
     });
+  }
 
-    await loadFipsData();
+  window.initFipsTab = async function () {
+    if (fips.initialized) return;
+    fips.initialized = true;
+    bindListenersOnce();
+
+    const apiLink = document.getElementById('fipsApiLink');
+    if (apiLink) apiLink.innerHTML = `<a href="${API_BASE}/v1/fips/controls" target="_blank">FIPS JSON API</a>`;
+
+    try {
+      const relData = await fetchJson('/v1/fips/releases');
+      fips.releases = relData.releases || [];
+      if (!fips.releases.length) {
+        document.getElementById('fipsMatchCount').textContent = 'No FIPS datasets found';
+        document.getElementById('fipsList').innerHTML = '<div class="empty">No FIPS dataset JSON files found in data/fips/.</div>';
+        return;
+      }
+
+      const rSel = document.getElementById('fipsRelease');
+      rSel.innerHTML = fips.releases.map((r) =>
+        `<option value="${escapeHtml(r.release)}">${escapeHtml(r.title)} (${escapeHtml(r.release)})</option>`
+      ).join('');
+      fips.release = relData.latest || fips.releases[0].release;
+      rSel.value = fips.release;
+
+      await loadFipsData();
+    } catch (err) {
+      fips.initialized = false;
+      document.getElementById('fipsMatchCount').textContent = 'Failed to load FIPS';
+      document.getElementById('fipsList').innerHTML =
+        `<div class="empty">Failed to load FIPS API (${escapeHtml(err.message)}). If you recently added FIPS, make sure the Node server has been restarted so <code>/v1/fips/releases</code> is active.</div>`;
+    }
   };
 })();
