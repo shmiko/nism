@@ -3,35 +3,238 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GRC Command Center (v2 Clean)</title>
+  <title>GRC Command Center</title>
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svg">
   <script>
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = window.API_BASE + '/ui-assets/styles2.css?v=40';
+    l.href = window.API_BASE + '/ui-assets/styles2.css?v=42';
     document.head.appendChild(l);
+    var fav = document.getElementById('faviconLink');
+    if (fav) fav.href = window.API_BASE + '/ui-assets/grccommand.svg';
   </script>
 </head>
 <body>
   <!-- Top Navigation Header -->
   <header class="top-nav">
-    <div class="brand">
-      <span>&#9670;</span> GRC Command Center
-    </div>
+    <a id="brandHomeLink" href="#" class="brand" style="text-decoration:none; color:inherit;">
+      <img id="brandLogo" src="/nism/ui-assets/grccommand.svg" alt="Logo" style="width:28px;height:28px;">
+      <span>GRC Command Center</span>
+    </a>
     <div class="nav-tabs tabs">
-      <button class="tab-btn" data-tab="explorer">ISM Explore</button>
+      <button class="tab-btn active" data-tab="home">Overview</button>
+      <button class="tab-btn" data-tab="explorer">ISM</button>
       <button class="tab-btn" data-tab="pspf">PSPF</button>
       <button class="tab-btn" data-tab="nist">NIST 800-53</button>
+      <button class="tab-btn" data-tab="e8">Essential 8</button>
+      <button class="tab-btn" data-tab="disp">DISP</button>
       <button class="tab-btn" data-tab="fips">FIPS</button>
-      <button class="tab-btn active" data-tab="soa">GRC Workspace (SoA)</button>
-      <button class="tab-btn" data-tab="reports">Compliance Reports</button>
+      <button class="tab-btn" data-tab="soa">GRC Workspace</button>
+      <button class="tab-btn" data-tab="reports">Reports</button>
+      <a id="navDroneLink" class="tab-btn ext-link" href="#">Drone</a>
       <a id="navApiLink" class="tab-btn ext-link" href="#">API Docs</a>
-      <a id="navDroneLink" class="tab-btn ext-link" href="#">Drone Fleet</a>
-      <a id="v1UiLink" class="tab-btn ext-link" href="#" title="Switch back to the classic layout" style="color:var(--accent);">&#8644; Classic View</a>
+      <a id="v1UiLink" class="tab-btn ext-link" href="#" title="Classic View">&#8644;</a>
     </div>
   </header>
 
   <main class="app-container">
+    <!-- TAB 0: MODERN INTRODUCTION / OVERVIEW -->
+    <div id="tab-home" class="tab-panel active">
+      <div class="intro-shell">
+        <section class="hero-banner">
+          <div class="hero-pill">&#9670; Multi-Framework Security &amp; Compliance Platform</div>
+          <h1 class="hero-title">GRC Command Center</h1>
+          <p class="hero-sub">
+            Explore security standards side by side, track publication changes across releases, manage Statements of Applicability (SoA), link cross-framework controls, and govern system risks and drone fleets from one unified workspace.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="hero-btn-primary" data-go-tab="soa">Open GRC Workspace (SoA) &rarr;</button>
+            <button type="button" class="hero-btn-ghost" data-go-tab="explorer">Explore ISM Controls</button>
+            <button type="button" class="hero-btn-ghost" data-go-tab="fips">Browse FIPS Suite</button>
+            <a id="introApiBtn" class="hero-btn-ghost" href="#">REST API Docs</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="hero-metric-val">6+ Frameworks</div>
+              <div class="hero-metric-lbl">ISM, PSPF, NIST 800-53, FIPS, E8 &amp; DISP</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">Release Diffing</div>
+              <div class="hero-metric-lbl">Track Added, Updated &amp; Removed controls</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">SoA &amp; RAID Log</div>
+              <div class="hero-metric-lbl">Per-system assessments, risks &amp; mitigations</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">Crosswalk &amp; CSV</div>
+              <div class="hero-metric-lbl">Map controls across frameworks &amp; export</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="intro-section-head">
+          <h2>Platform Capabilities &amp; Pages</h2>
+          <span>Select any module below to jump straight into its workspace</span>
+        </div>
+
+        <section class="intro-grid">
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">Australian Cyber</span>
+                <span class="meta-line">OSCAL Catalogs</span>
+              </div>
+              <h3>ISM Explore &amp; Compare</h3>
+              <p>Browse Australian Information Security Manual publications, filter by marking and Essential Eight maturity, and compare changes between releases.</p>
+              <ul class="intro-list">
+                <li>Filter by <code>NC</code>, <code>OS</code>, <code>P</code>, <code>S</code>, <code>TS</code> &amp; <code>ML1–ML3</code></li>
+                <li>Diff Added, Updated &amp; Removed controls</li>
+                <li>Export filtered lists or diffs to CSV</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="explorer">Open ISM Explore &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">Australian Gov</span>
+                <span class="meta-line">6 Domains</span>
+              </div>
+              <h3>PSPF Requirements</h3>
+              <p>Inspect Protective Security Policy Framework obligations across Governance, Risk, Information, Technology, Personnel, and Physical security.</p>
+              <ul class="intro-list">
+                <li>Filter by entity type (<code>ALL</code>, <code>NCE</code>, <code>CCE</code>)</li>
+                <li>Filter by domain, section &amp; security marking</li>
+                <li>Compare updates across PSPF releases</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="pspf">Open PSPF &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag purple">US Federal</span>
+                <span class="meta-line">SP 800-53 Rev. 5</span>
+              </div>
+              <h3>NIST 800-53</h3>
+              <p>Search NIST SP 800-53 control families, base controls, and control enhancements complete with resolved parameters and supplemental guidance.</p>
+              <ul class="intro-list">
+                <li>Filter by Control Family &amp; Baseline</li>
+                <li>Toggle control enhancements on/off</li>
+                <li>Direct JSON &amp; CSV export endpoints</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="nist">Open NIST 800-53 &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag purple">Cryptographic &amp; PIV</span>
+                <span class="meta-line">140-3 &bull; 199 &bull; 200 &bull; 201-3</span>
+              </div>
+              <h3>FIPS Suite</h3>
+              <p>Review Federal Information Processing Standards covering cryptographic modules, impact categorization, minimum baselines, and PIV identity.</p>
+              <ul class="intro-list">
+                <li>Interactive cards for each FIPS standard</li>
+                <li>Filter by Security Level 1–4 or Impact tier</li>
+                <li>Includes implementation guidance &amp; references</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="fips">Open FIPS &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag green">MySQL Workspace</span>
+                <span class="meta-line">Auth Protected</span>
+              </div>
+              <h3>GRC Workspace (SoA)</h3>
+              <p>Manage system profiles, assess controls across ISM, PSPF, NIST, Essential Eight &amp; DISP, link crosswalk mappings, and maintain a live RAID log.</p>
+              <ul class="intro-list">
+                <li>Automated re-review alerts on updated revisions</li>
+                <li>Readiness dashboard &amp; E8 ML1–ML3 progress</li>
+                <li>Control-linked Risks, Assumptions, Issues &amp; Dependencies</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Sign-in Required</span>
+              <button type="button" class="btn primary" data-go-tab="soa">Open SoA Workspace &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag amber">Reporting &amp; UAS</span>
+                <span class="meta-line">Print / Fleet / API</span>
+              </div>
+              <h3>Reports, Drone Fleet &amp; API</h3>
+              <p>Generate cross-framework executive summaries, audit UAS aircraft against ISO 21384-3, or integrate via the REST API with API key auth.</p>
+              <ul class="intro-list">
+                <li>Print-ready executive compliance summaries</li>
+                <li>Dedicated Drone / UAS compliance &amp; CSV import</li>
+                <li>Programmatic JSON &amp; CSV API endpoints</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <button type="button" class="btn" data-go-tab="reports">Reports</button>
+              <div style="display:flex;gap:6px;">
+                <a id="introDroneBtn" class="btn" href="#">Drone Fleet</a>
+                <a id="introApiDocsBtn" class="btn primary" href="#">API Docs &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <div class="intro-section-head">
+          <h2>Typical Workflow</h2>
+          <span>From standard discovery to audit-ready evidence</span>
+        </div>
+
+        <section class="workflow-grid">
+          <div class="workflow-step">
+            <div class="workflow-num">1</div>
+            <div>
+              <h4>Discover &amp; Compare</h4>
+              <p>Use <b>ISM Explore</b>, <b>PSPF</b>, <b>NIST 800-53</b>, and <b>FIPS</b> to inspect exact control wording, scope applicability, and release deltas.</p>
+            </div>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-num">2</div>
+            <div>
+              <h4>Assess &amp; Crosswalk</h4>
+              <p>Create a system in <b>GRC Workspace (SoA)</b>, record compliance status, owner, and evidence, and link equivalent controls across frameworks.</p>
+            </div>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-num">3</div>
+            <div>
+              <h4>Mitigate &amp; Export</h4>
+              <p>Log control-linked <b>RAID</b> items for gaps, monitor readiness dashboards, and export CSVs or printable compliance reports.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
     <!-- TAB 1: ISM EXPLORE & COMPARE -->
     <div id="tab-explorer" class="tab-panel">
       <div class="grc-grid">
@@ -81,7 +284,7 @@
     </div>
 
     <!-- TAB 2: GRC SOA WORKSPACE -->
-    <div id="tab-soa" class="tab-panel active">
+    <div id="tab-soa" class="tab-panel">
       <div id="soaAuthArea"></div>
       <div id="soaWorkspace" style="display:none;">
         <div class="grc-grid">
@@ -209,6 +412,26 @@
       </div>
     </div>
 
+    <!-- TAB: ESSENTIAL EIGHT -->
+    <div id="tab-e8" class="tab-panel">
+      <div class="app-container">
+        <div class="dash-card">
+          <div class="dash-card-title">Essential Eight Maturity Readiness</div>
+          <div id="e8List"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: DISP -->
+    <div id="tab-disp" class="tab-panel">
+      <div class="app-container">
+        <div class="dash-card">
+          <div class="dash-card-title">DISP Readiness Requirements</div>
+          <div id="dispList"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- TAB 5: FIPS SUITE -->
     <div id="tab-fips" class="tab-panel">
       <div class="grc-grid">
@@ -241,6 +464,7 @@
         </section>
       </div>
     </div>
+    
     <div id="tab-reports" class="tab-panel">
       <div class="app-container" id="reportContent"></div>
     </div>
@@ -250,55 +474,110 @@
     Inspired by <b>Joffy's ISM Project</b> (<a href="https://cyber.mouat.au/web/" target="_blank" rel="noopener noreferrer">https://cyber.mouat.au/web/</a>). Independent reference &amp; GRC support tool.
   </footer>
 
+ 
   <script>
-    document.getElementById('navApiLink').href = (window.API_BASE || '') + '/api';
-    document.getElementById('navDroneLink').href = (window.API_BASE || '') + '/drone';
-    if (document.getElementById('v1UiLink')) {
-      document.getElementById('v1UiLink').href = (window.API_BASE || '') + '/ui2';
-    }
+    document.addEventListener('DOMContentLoaded', function () {
+      var apiBase = window.API_BASE || '';
 
-    document.querySelectorAll('.tab-btn[data-tab]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
+      // 1. Set navigation & intro links safely
+      var logo = document.getElementById('brandLogo');
+      if (logo) logo.src = apiBase + '/ui-assets/grccommand.svg';
+
+      var brandLink = document.getElementById('brandHomeLink');
+      if (brandLink) {
+        brandLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (window.switchGrcTab) window.switchGrcTab('home');
+        });
+      }
+
+      var apiLink = document.getElementById('navApiLink');
+      if (apiLink) apiLink.href = apiBase + '/api';
+
+      var droneLink = document.getElementById('navDroneLink');
+      if (droneLink) droneLink.href = apiBase + '/drone';
+
+      var classicLink = document.getElementById('v1UiLink');
+      if (classicLink) classicLink.href = apiBase + '/ui-classic';
+
+      if (document.getElementById('introApiBtn')) document.getElementById('introApiBtn').href = apiBase + '/api';
+      if (document.getElementById('introApiDocsBtn')) document.getElementById('introApiDocsBtn').href = apiBase + '/api';
+      if (document.getElementById('introDroneBtn')) document.getElementById('introDroneBtn').href = apiBase + '/drone';
+
+      // 2. Unified tab switching logic
+      function initTabContent(tabName) {
+        if (tabName === 'soa' && window.initAuthAndSoa) window.initAuthAndSoa();
+        else if (tabName === 'pspf' && window.initPspfTab) window.initPspfTab();
+        else if (tabName === 'nist' && window.initNistTab) window.initNistTab();
+        else if (tabName === 'e8' && window.initFrameworkTab) window.initFrameworkTab('E8', 'e8List');
+        else if (tabName === 'disp' && window.initFrameworkTab) window.initFrameworkTab('DISP', 'dispList');
+        else if (tabName === 'fips' && window.initFipsTab) window.initFipsTab();
+        else if (tabName === 'reports') {
+          if (window.initReportsTab && window.currentSoaSystemId) {
+            window.initReportsTab();
+          } else {
+            var repEl = document.getElementById('tab-reports');
+            if (repEl) {
+              repEl.innerHTML = '<div class="dash-card"><div class="empty">Sign in and open <b>GRC Workspace</b> first to select a system for compliance reports.</div></div>';
+            }
+          }
+        }
+      }
+
+      window.switchGrcTab = function (tabName) {
+        var btn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
+        var panel = document.getElementById('tab-' + tabName);
+        if (!btn || !panel) return;
         document.querySelectorAll('.tab-btn[data-tab]').forEach(function (b) { b.classList.remove('active'); });
         document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
         btn.classList.add('active');
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-        if (btn.dataset.tab === 'soa' && window.initAuthAndSoa) window.initAuthAndSoa();
-        if (btn.dataset.tab === 'pspf' && window.initPspfTab) window.initPspfTab();
-        if (btn.dataset.tab === 'nist' && window.initNistTab) window.initNistTab();
-        if (btn.dataset.tab === 'fips' && window.initFipsTab) window.initFipsTab();
+        panel.classList.add('active');
+        initTabContent(tabName);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      document.querySelectorAll('.tab-btn[data-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          window.switchGrcTab(btn.dataset.tab);
+        });
       });
-    });
 
-    // Sequential script loader to guarantee execution order
-    var files = ['explorer.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js', 'raidUi.js', 'soa.js', 'pspf.js', 'nist.js', 'fips.js', 'reports.js'];
-    var idx = 0;
+      document.querySelectorAll('[data-go-tab]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          window.switchGrcTab(el.dataset.goTab);
+        });
+      });
 
-    function loadNext() {
-      if (idx >= files.length) {
-        // All scripts loaded — safely initialize the active tab!
-        var activeBtn = document.querySelector('.tab-btn.active[data-tab]');
-        var activeTab = activeBtn ? activeBtn.dataset.tab : 'soa';
-        if (activeTab === 'soa' && window.initAuthAndSoa) window.initAuthAndSoa();
-        else if (activeTab === 'pspf' && window.initPspfTab) window.initPspfTab();
-        else if (activeTab === 'nist' && window.initNistTab) window.initNistTab();
-        else if (activeTab === 'fips' && window.initFipsTab) window.initFipsTab();
-        return;
+      // 3. Load script files sequentially (always advance idx to avoid infinite loops)
+      var files = [
+        'explorer.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
+        'raidUi.js', 'soa.js', 'pspf.js', 'nist.js', 'fips.js',
+        'frameworks.js', 'reports.js'
+      ];
+      var idx = 0;
+
+      function loadNext() {
+        if (idx >= files.length) {
+          var activeBtn = document.querySelector('.tab-btn.active[data-tab]');
+          var activeTab = activeBtn ? activeBtn.dataset.tab : 'home';
+          initTabContent(activeTab);
+          return;
+        }
+        var s = document.createElement('script');
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=42';
+        s.onload = function () {
+          idx += 1;
+          loadNext();
+        };
+        s.onerror = function () {
+          idx += 1;
+          loadNext();
+        };
+        document.body.appendChild(s);
       }
-      var s = document.createElement('script');
-      s.src = (window.API_BASE || '') + '/ui-assets/' + files[idx] + '?v=34';
-      s.onload = function () {
-        idx++;
-        loadNext();
-      };
-      s.onerror = function () {
-        idx++;
-        loadNext();
-      };
-      document.body.appendChild(s);
-    }
 
-    loadNext();
+      loadNext();
+    });
   </script>
 </body>
 </html>

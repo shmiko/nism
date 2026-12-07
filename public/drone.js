@@ -62,7 +62,7 @@
     if (!dState.droneId) {
       dState.items = [];
       dState.summary = null;
-      document.getElementById('droneSpecs').textContent = 'No aircraft added yet — click "+ Add Drone / UAS" above.';
+      document.getElementById('droneSpecs').textContent = 'No aircraft added yet — click "+ Add Aircraft" above.';
       renderStatsAndBar();
       document.getElementById('droneList').innerHTML = '<div class="empty">Add a drone/UAS platform above to begin ISO 21384-3 &amp; cyber compliance assessments.</div>';
       document.getElementById('droneMatchCount').textContent = '';
@@ -70,23 +70,29 @@
     }
 
     document.getElementById('droneList').innerHTML = '<div class="empty">Loading compliance checklist...</div>';
-    const data = await fetchJson(`/v1/drone/assets/${encodeURIComponent(dState.droneId)}/compliance`);
-    dState.drone = data.drone;
-    dState.summary = data.summary;
-    dState.items = data.results || [];
+    document.getElementById('droneMatchCount').textContent = 'Loading aircraft checklist...';
+    try {
+      const data = await fetchJson(`/v1/drone/assets/${encodeURIComponent(dState.droneId)}/compliance`);
+      dState.drone = data.drone;
+      dState.summary = data.summary;
+      dState.items = data.results || [];
 
-    const d = data.drone;
-    document.getElementById('droneSpecs').textContent =
-      `Reg: ${d.registration_id || '-'} | Model: ${d.manufacturer_model || '-'} | Op: ${d.op_category} | GCS: ${d.gcs_type || '-'} | C2: ${d.c2_encryption || '-'} | FW: ${d.firmware_version || '-'}`;
+      const d = data.drone;
+      document.getElementById('droneSpecs').textContent =
+        `Reg: ${d.registration_id || '-'} | Model: ${d.manufacturer_model || '-'} | Op: ${d.op_category} | GCS: ${d.gcs_type || '-'} | C2: ${d.c2_encryption || '-'} | FW: ${d.firmware_version || '-'}`;
 
-    const catSel = document.getElementById('dCatFilter');
-    const prevCat = catSel.value;
-    const cats = Array.from(new Set(dState.items.map((i) => i.category).filter(Boolean)));
-    catSel.innerHTML = '<option value="">All Categories</option>' + cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-    catSel.value = cats.includes(prevCat) ? prevCat : '';
+      const catSel = document.getElementById('dCatFilter');
+      const prevCat = catSel.value;
+      const cats = Array.from(new Set(dState.items.map((i) => i.category).filter(Boolean)));
+      catSel.innerHTML = '<option value="">All Categories</option>' + cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      catSel.value = cats.includes(prevCat) ? prevCat : '';
 
-    renderStatsAndBar();
-    renderList();
+      renderStatsAndBar();
+      renderList();
+    } catch (err) {
+      document.getElementById('droneMatchCount').textContent = 'Failed to load checklist';
+      document.getElementById('droneList').innerHTML = `<div class="empty">Error loading compliance checklist: ${escapeHtml(err.message)}</div>`;
+    }
   }
 
   function getFiltered() {
@@ -226,31 +232,39 @@
     document.getElementById('createDroneBtn').addEventListener('click', async () => {
       const name = document.getElementById('ndName').value.trim();
       if (!name) return;
-      const created = await fetchJson('/v1/drone/assets', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          registration_id: document.getElementById('ndReg').value.trim(),
-          manufacturer_model: document.getElementById('ndModel').value.trim(),
-          op_category: document.getElementById('ndOpCat').value,
-          gcs_type: document.getElementById('ndGcs').value.trim(),
-          c2_encryption: document.getElementById('ndC2').value.trim(),
-          firmware_version: document.getElementById('ndFw').value.trim(),
-        }),
-      });
-      dState.droneId = String(created.id);
-      ['ndName', 'ndReg', 'ndModel', 'ndGcs', 'ndC2', 'ndFw'].forEach((id) => { document.getElementById(id).value = ''; });
-      document.getElementById('newDroneBox').style.display = 'none';
-      await loadAssets();
-      await loadCompliance();
+      try {
+        const created = await fetchJson('/v1/drone/assets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            registration_id: document.getElementById('ndReg').value.trim(),
+            manufacturer_model: document.getElementById('ndModel').value.trim(),
+            op_category: document.getElementById('ndOpCat').value,
+            gcs_type: document.getElementById('ndGcs').value.trim(),
+            c2_encryption: document.getElementById('ndC2').value.trim(),
+            firmware_version: document.getElementById('ndFw').value.trim(),
+          }),
+        });
+        dState.droneId = String(created.id);
+        ['ndName', 'ndReg', 'ndModel', 'ndGcs', 'ndC2', 'ndFw'].forEach((id) => { document.getElementById(id).value = ''; });
+        document.getElementById('newDroneBox').style.display = 'none';
+        await loadAssets();
+        await loadCompliance();
+      } catch (err) {
+        window.alert('Failed to save aircraft: ' + err.message);
+      }
     });
     document.getElementById('deleteDroneBtn').addEventListener('click', async () => {
       if (!dState.droneId || !window.confirm('Delete this aircraft and all its assessments?')) return;
-      await fetchJson('/v1/drone/assets/' + encodeURIComponent(dState.droneId), { method: 'DELETE' });
-      dState.droneId = '';
-      await loadAssets();
-      await loadCompliance();
+      try {
+        await fetchJson('/v1/drone/assets/' + encodeURIComponent(dState.droneId), { method: 'DELETE' });
+        dState.droneId = '';
+        await loadAssets();
+        await loadCompliance();
+      } catch (err) {
+        window.alert('Failed to delete aircraft: ' + err.message);
+      }
     });
     ['dSourceFilter', 'dCatFilter', 'dStatusFilter'].forEach((id) => document.getElementById(id).addEventListener('change', renderList));
     document.getElementById('dSearch').addEventListener('input', renderList);
@@ -261,8 +275,13 @@
   window.loadDroneWorkspace = async function (user) {
     dState.user = user;
     bindOnce();
-    await loadAssets();
-    await loadCompliance();
+    try {
+      await loadAssets();
+      await loadCompliance();
+    } catch (err) {
+      document.getElementById('droneMatchCount').textContent = 'Failed to load drone fleet';
+      document.getElementById('droneList').innerHTML = `<div class="empty">Error loading drone fleet data: ${escapeHtml(err.message)}</div>`;
+    }
   };
 
   window.resetDroneWorkspace = function () {

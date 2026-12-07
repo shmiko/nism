@@ -134,14 +134,14 @@ function loadSingleFipsFile(filePath, filename) {
   return { metadata, controls, byId, findById, searchControls };
 }
 
-function loadFipsStore() {
+function readFipsDisk() {
   if (!fs.existsSync(FIPS_DIR)) {
-    return { releases: [], latestRelease: null, getRelease: () => null, buildFipsCsv };
+    return { releases: [], latestRelease: null, releasesMap: new Map() };
   }
 
   const files = fs.readdirSync(FIPS_DIR).filter((f) => f.toLowerCase().endsWith('.json')).sort();
   if (!files.length) {
-    return { releases: [], latestRelease: null, getRelease: () => null, buildFipsCsv };
+    return { releases: [], latestRelease: null, releasesMap: new Map() };
   }
 
   const loaded = files.map((f) => loadSingleFipsFile(path.join(FIPS_DIR, f), f));
@@ -152,10 +152,26 @@ function loadFipsStore() {
   const releasesList = loaded.map((r) => r.metadata);
   const latestRelease = releasesList.length ? releasesList[0].release : null;
 
+  return { releases: releasesList, latestRelease, releasesMap };
+}
+
+function loadFipsStore() {
+  let state = readFipsDisk();
+
+  function ensureLoaded() {
+    if (!state.latestRelease) {
+      state = readFipsDisk();
+    }
+    return state;
+  }
+
   return {
-    releases: releasesList,
-    latestRelease,
-    getRelease: (id) => releasesMap.get(id || latestRelease) || null,
+    get releases() { return ensureLoaded().releases; },
+    get latestRelease() { return ensureLoaded().latestRelease; },
+    getRelease: (id) => {
+      const s = ensureLoaded();
+      return s.releasesMap.get(id || s.latestRelease) || null;
+    },
     buildFipsCsv,
   };
 }

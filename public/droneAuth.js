@@ -80,17 +80,22 @@
   }
 
   async function initDroneAuth() {
-    const status = await fetchJson('/v1/auth/status');
-    if (status.needsSetup) {
-      document.getElementById('droneAuthArea').innerHTML = `<div class="dash-box">Please create the initial Admin account on the <a href="${API_BASE}/ui">main GRC page</a> first.</div>`;
-      return;
+    try {
+      const status = await fetchJson('/v1/auth/status');
+      if (status.needsSetup) {
+        document.getElementById('droneAuthArea').innerHTML = `<div class="dash-box">Please create the initial Admin account on the <a href="${API_BASE}/ui">main GRC page</a> first.</div>`;
+        return;
+      }
+      if (!status.authenticated || !status.user) {
+        renderLogin();
+        return;
+      }
+      renderUserBar(status.user);
+      if (window.loadDroneWorkspace) await window.loadDroneWorkspace(status.user);
+    } catch (err) {
+      document.getElementById('droneWorkspace').style.display = 'none';
+      document.getElementById('droneAuthArea').innerHTML = `<div class="dash-box" style="color:#b91c1c;">Failed to check authentication status: ${escapeHtml(err.message)}</div>`;
     }
-    if (!status.authenticated || !status.user) {
-      renderLogin();
-      return;
-    }
-    renderUserBar(status.user);
-    if (window.loadDroneWorkspace) await window.loadDroneWorkspace(status.user);
   }
 
   window.DroneHelpers = { escapeHtml, fetchJson, initDroneAuth };

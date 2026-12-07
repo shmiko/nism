@@ -13,6 +13,7 @@ const { createNistRouter } = require('./nistRoutes');
 const { createFipsRouter } = require('./fipsRoutes');
 const { createMappingRouter } = require('./mappingRoutes');
 const { createRaidRouter } = require('./raidRoutes');
+const { createDroneRouter } = require('./droneRoutes');
 const { securityHeaders } = require('./security');
 
 const app = express();
@@ -41,10 +42,23 @@ api.use('/v1', createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore))
 // RAID ROUTES
 api.use('/v1', createRaidRouter());
 
+// Drone / UAS Fleet Compliance Routes
+api.use('/v1/drone', createDroneRouter());
+
 // Framework Specific Routes
 api.use('/v1/pspf', createPspfRouter(pspfStore));
 api.use('/v1/nist', createNistRouter(nistStore));
 api.use('/v1/fips', createFipsRouter(fipsStore));
+api.get('/v1/e8/releases', (req, res) => res.json({ latest: e8Store.metadata.release, count: 1, releases: [e8Store.metadata] }));
+api.get('/v1/e8/requirements', (req, res) => {
+  const results = e8Store.search(req.query);
+  res.json({ release: e8Store.metadata.release, count: results.length, results });
+});
+api.get('/v1/disp/releases', (req, res) => res.json({ latest: dispStore.metadata.release, count: 1, releases: [dispStore.metadata] }));
+api.get('/v1/disp/requirements', (req, res) => {
+  const results = dispStore.search(req.query);
+  res.json({ release: dispStore.metadata.release, count: results.length, results });
+});
 api.use('/v1/mappings', createMappingRouter(store, pspfStore, nistStore));
 
 // ISM Generic Routes
