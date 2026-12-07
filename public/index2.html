@@ -4,7 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
-  <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svg">
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
+  <link rel="stylesheet" href="/nism/ui-assets/styles2.css?v=43" />
+  <script>
+    window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
+  </script>
+  <!--<link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svg">
   <script>
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
     var l = document.createElement('link');
@@ -13,7 +18,7 @@
     document.head.appendChild(l);
     var fav = document.getElementById('faviconLink');
     if (fav) fav.href = window.API_BASE + '/ui-assets/grccommand.svg';
-  </script>
+  </script>-->
 </head>
 <body>
   <!-- Top Navigation Header -->
@@ -317,6 +322,88 @@
             </div>
           </div>
         </section>
+        <div class="intro-section-head">
+          <h2>Official Framework Sources &amp; Authorities</h2>
+          <span>Always verify requirements against the authoritative government or standards body</span>
+        </div>
+
+        <section class="intro-grid">
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">ASD / ACSC</span>
+                <span class="meta-line">ISM &amp; Essential Eight</span>
+              </div>
+              <h3>Australian Signals Directorate</h3>
+              <p>Authoritative source for the Information Security Manual (ISM), Essential Eight Maturity Model, and official ISM OSCAL catalogs.</p>
+            </div>
+            <div class="intro-card-foot">
+              <a class="btn" href="https://www.cyber.gov.au" target="_blank" rel="noopener noreferrer">cyber.gov.au &rarr;</a>
+              <a class="btn" href="https://github.com/AustralianCyberSecurityCentre/ism-oscal" target="_blank" rel="noopener noreferrer">ISM OSCAL GitHub &rarr;</a>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">Home Affairs &amp; Defence</span>
+                <span class="meta-line">PSPF &amp; DISP</span>
+              </div>
+              <h3>Protective Security &amp; Defence</h3>
+              <p>Protective Security Policy Framework (PSPF) via Home Affairs, and Defence Industry Security Program (DISP) via Department of Defence.</p>
+            </div>
+            <div class="intro-card-foot">
+              <a class="btn" href="https://www.protectivesecurity.gov.au" target="_blank" rel="noopener noreferrer">PSPF (Home Affairs) &rarr;</a>
+              <a class="btn" href="https://www.defence.gov.au" target="_blank" rel="noopener noreferrer">DISP (Defence) &rarr;</a>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag purple">NIST</span>
+                <span class="meta-line">SP 800-53 &amp; FIPS</span>
+              </div>
+              <h3>NIST CSRC</h3>
+              <p>Official US National Institute of Standards and Technology publications for SP 800-53 Rev. 5, FIPS 140-3, 199, 200, 201-3, and OSCAL.</p>
+            </div>
+            <div class="intro-card-foot">
+              <a class="btn" href="https://csrc.nist.gov" target="_blank" rel="noopener noreferrer">csrc.nist.gov &rarr;</a>
+              <a class="btn" href="https://pages.nist.gov/OSCAL/" target="_blank" rel="noopener noreferrer">NIST OSCAL &rarr;</a>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag amber">UAS &amp; Aviation</span>
+                <span class="meta-line">ISO 21384-3 &amp; CASA</span>
+              </div>
+              <h3>Drone Standards &amp; Regulator</h3>
+              <p>ISO 21384-3 unmanned aircraft operational procedures (licensed standard) and Australian Civil Aviation Safety Authority (CASA) drone rules.</p>
+            </div>
+            <div class="intro-card-foot">
+              <a class="btn" href="https://www.iso.org" target="_blank" rel="noopener noreferrer">iso.org &rarr;</a>
+              <a class="btn" href="https://www.casa.gov.au" target="_blank" rel="noopener noreferrer">casa.gov.au &rarr;</a>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag green">AU Regulatory</span>
+                <span class="meta-line">SOCI, Privacy &amp; APRA</span>
+              </div>
+              <h3>Critical Infra, Privacy &amp; Finance</h3>
+              <p>Related Australian regulators: CISC (SOCI Act / CIRMP), OAIC (Privacy Act &amp; NDB), and APRA (CPS 234).</p>
+            </div>
+            <div class="intro-card-foot">
+              <a class="btn" href="https://www.cisc.gov.au" target="_blank" rel="noopener noreferrer">CISC &rarr;</a>
+              <a class="btn" href="https://www.oaic.gov.au" target="_blank" rel="noopener noreferrer">OAIC &rarr;</a>
+              <a class="btn" href="https://www.apra.gov.au" target="_blank" rel="noopener noreferrer">APRA &rarr;</a>
+            </div>
+          </article>
+        </section>  
       </div>
     </div>
 
