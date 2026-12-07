@@ -9,7 +9,7 @@
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = window.API_BASE + '/ui-assets/styles2.css?v=42';
+    l.href = window.API_BASE + '/ui-assets/styles2.css?v=43';
     document.head.appendChild(l);
     var fav = document.getElementById('faviconLink');
     if (fav) fav.href = window.API_BASE + '/ui-assets/grccommand.svg';
@@ -34,7 +34,7 @@
       <button class="tab-btn" data-tab="reports">Reports</button>
       <a id="navDroneLink" class="tab-btn ext-link" href="#">Drone</a>
       <a id="navApiLink" class="tab-btn ext-link" href="#">API Docs</a>
-      <a id="v1UiLink" class="tab-btn ext-link" href="#" title="Classic View">&#8644;</a>
+      <!-- <a id="v1UiLink" class="tab-btn ext-link" href="#" title="Classic View">&#8644;</a> -->
     </div>
   </header>
 
@@ -52,12 +52,13 @@
             <button type="button" class="hero-btn-primary" data-go-tab="soa">Open GRC Workspace (SoA) &rarr;</button>
             <button type="button" class="hero-btn-ghost" data-go-tab="explorer">Explore ISM Controls</button>
             <button type="button" class="hero-btn-ghost" data-go-tab="fips">Browse FIPS Suite</button>
+            <a id="introHeroDroneBtn" class="hero-btn-ghost" href="#">Drone Fleet</a>
             <a id="introApiBtn" class="hero-btn-ghost" href="#">REST API Docs</a>
           </div>
           <div class="hero-metrics">
             <div>
-              <div class="hero-metric-val">6+ Frameworks</div>
-              <div class="hero-metric-lbl">ISM, PSPF, NIST 800-53, FIPS, E8 &amp; DISP</div>
+              <div class="hero-metric-val">6 Frameworks</div>
+              <div class="hero-metric-lbl">ISM, PSPF, NIST 800-53, E8, DISP &amp; FIPS</div>
             </div>
             <div>
               <div class="hero-metric-val">Release Diffing</div>
@@ -68,18 +69,18 @@
               <div class="hero-metric-lbl">Per-system assessments, risks &amp; mitigations</div>
             </div>
             <div>
-              <div class="hero-metric-val">Crosswalk &amp; CSV</div>
-              <div class="hero-metric-lbl">Map controls across frameworks &amp; export</div>
+              <div class="hero-metric-val">Fleet &amp; REST API</div>
+              <div class="hero-metric-lbl">UAS compliance, crosswalks &amp; CSV/JSON export</div>
             </div>
           </div>
         </section>
 
         <div class="intro-section-head">
-          <h2>Platform Capabilities &amp; Pages</h2>
-          <span>Select any module below to jump straight into its workspace</span>
+          <h2>Security Frameworks &amp; Standards</h2>
+          <span>Browse requirements, filter by scope or maturity, and compare releases</span>
         </div>
 
-        <section class="intro-grid">
+        <section class="intro-grid-3">
           <article class="intro-card">
             <div>
               <div class="intro-card-top">
@@ -96,7 +97,7 @@
             </div>
             <div class="intro-card-foot">
               <span class="meta-line">Public Explorer</span>
-              <button type="button" class="btn primary" data-go-tab="explorer">Open ISM Explore &rarr;</button>
+              <button type="button" class="btn primary" data-go-tab="explorer">Open ISM &rarr;</button>
             </div>
           </article>
 
@@ -143,6 +144,46 @@
           <article class="intro-card">
             <div>
               <div class="intro-card-top">
+                <span class="intro-tag">ASD Mitigation</span>
+                <span class="meta-line">ML1 &bull; ML2 &bull; ML3</span>
+              </div>
+              <h3>Essential Eight</h3>
+              <p>Explore ASD's eight essential mitigation strategies across Maturity Levels 1 to 3 to benchmark endpoint, patching, macro, MFA, and backup controls.</p>
+              <ul class="intro-list">
+                <li>Filter across all 8 mitigation strategies</li>
+                <li>Toggle <code>ML1</code>, <code>ML2</code> &amp; <code>ML3</code> maturity chips</li>
+                <li>Search requirements &amp; view JSON API</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="e8">Open Essential 8 &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag green">Defence Industry</span>
+                <span class="meta-line">Entry &bull; Levels 1–3</span>
+              </div>
+              <h3>DISP Framework</h3>
+              <p>Review Defence Industry Security Program requirements across Governance, Personnel, Physical, and Information &amp; Cyber Security pillars.</p>
+              <ul class="intro-list">
+                <li>Filter by Governance, Personnel, Physical &amp; Cyber</li>
+                <li>Filter by <code>Entry</code> and <code>Level 1–3</code> tiers</li>
+                <li>Keyword search &amp; JSON endpoint access</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="disp">Open DISP &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
                 <span class="intro-tag purple">Cryptographic &amp; PIV</span>
                 <span class="meta-line">140-3 &bull; 199 &bull; 200 &bull; 201-3</span>
               </div>
@@ -159,7 +200,14 @@
               <button type="button" class="btn primary" data-go-tab="fips">Open FIPS &rarr;</button>
             </div>
           </article>
+        </section>
 
+        <div class="intro-section-head">
+          <h2>Workspaces, Reporting &amp; Integrations</h2>
+          <span>Assess systems, manage risks, audit UAS fleets, and query the REST API</span>
+        </div>
+
+        <section class="intro-grid">
           <article class="intro-card">
             <div>
               <div class="intro-card-top">
@@ -167,39 +215,76 @@
                 <span class="meta-line">Auth Protected</span>
               </div>
               <h3>GRC Workspace (SoA)</h3>
-              <p>Manage system profiles, assess controls across ISM, PSPF, NIST, Essential Eight &amp; DISP, link crosswalk mappings, and maintain a live RAID log.</p>
+              <p>Manage system profiles, assess controls across ISM, PSPF, NIST, E8 &amp; DISP, link crosswalk mappings, and maintain a live RAID log.</p>
               <ul class="intro-list">
-                <li>Automated re-review alerts on updated revisions</li>
-                <li>Readiness dashboard &amp; E8 ML1–ML3 progress</li>
-                <li>Control-linked Risks, Assumptions, Issues &amp; Dependencies</li>
+                <li>Re-review alerts on updated revisions</li>
+                <li>Readiness bar &amp; E8 ML1–ML3 cards</li>
+                <li>Control-linked RAID items &amp; CSV export</li>
               </ul>
             </div>
             <div class="intro-card-foot">
               <span class="meta-line">Sign-in Required</span>
-              <button type="button" class="btn primary" data-go-tab="soa">Open SoA Workspace &rarr;</button>
+              <button type="button" class="btn primary" data-go-tab="soa">Open Workspace &rarr;</button>
             </div>
           </article>
 
           <article class="intro-card">
             <div>
               <div class="intro-card-top">
-                <span class="intro-tag amber">Reporting &amp; UAS</span>
-                <span class="meta-line">Print / Fleet / API</span>
+                <span class="intro-tag amber">Executive Summary</span>
+                <span class="meta-line">Print / PDF</span>
               </div>
-              <h3>Reports, Drone Fleet &amp; API</h3>
-              <p>Generate cross-framework executive summaries, audit UAS aircraft against ISO 21384-3, or integrate via the REST API with API key auth.</p>
+              <h3>Compliance Reports</h3>
+              <p>Generate a cross-framework compliance summary table for your active system across ISM, PSPF, and NIST SP 800-53 with print/PDF output.</p>
               <ul class="intro-list">
-                <li>Print-ready executive compliance summaries</li>
-                <li>Dedicated Drone / UAS compliance &amp; CSV import</li>
-                <li>Programmatic JSON &amp; CSV API endpoints</li>
+                <li>Aggregates Compliant, Partial &amp; Non-Compliant</li>
+                <li>Highlights N/A and unassessed controls</li>
+                <li>One-click print / save as PDF report</li>
               </ul>
             </div>
             <div class="intro-card-foot">
-              <button type="button" class="btn" data-go-tab="reports">Reports</button>
-              <div style="display:flex;gap:6px;">
-                <a id="introDroneBtn" class="btn" href="#">Drone Fleet</a>
-                <a id="introApiDocsBtn" class="btn primary" href="#">API Docs &rarr;</a>
+              <span class="meta-line">Requires Active System</span>
+              <button type="button" class="btn primary" data-go-tab="reports">Open Reports &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag amber">UAS / ISO 21384-3</span>
+                <span class="meta-line">Standalone App</span>
               </div>
+              <h3>Drone &amp; UAS Fleet</h3>
+              <p>Track aircraft registrations, C2 encryption, and firmware versions, and assess UAS platforms against ISO 21384-3 and cyber checklists.</p>
+              <ul class="intro-list">
+                <li>Per-aircraft readiness &amp; compliance bar</li>
+                <li>Add custom clauses or bulk-import CSVs</li>
+                <li>Export audit-ready aircraft CSVs</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Sign-in Required</span>
+              <a id="introDroneBtn" class="btn primary" href="#">Open Drone Fleet &rarr;</a>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">REST API</span>
+                <span class="meta-line">JSON &amp; CSV</span>
+              </div>
+              <h3>API Documentation</h3>
+              <p>Explore public catalog endpoints for ISM, PSPF, NIST, and FIPS, plus authenticated SoA endpoints using Bearer tokens or <code>X-API-Key</code>.</p>
+              <ul class="intro-list">
+                <li>Live clickable example URLs</li>
+                <li>Copy-ready <code>curl</code> snippets</li>
+                <li>CSV export &amp; release comparison routes</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Developer Docs</span>
+              <a id="introApiDocsBtn" class="btn primary" href="#">Open API Docs &rarr;</a>
             </div>
           </article>
         </section>
@@ -214,21 +299,21 @@
             <div class="workflow-num">1</div>
             <div>
               <h4>Discover &amp; Compare</h4>
-              <p>Use <b>ISM Explore</b>, <b>PSPF</b>, <b>NIST 800-53</b>, and <b>FIPS</b> to inspect exact control wording, scope applicability, and release deltas.</p>
+              <p>Use <b>ISM</b>, <b>PSPF</b>, <b>NIST 800-53</b>, <b>Essential 8</b>, <b>DISP</b>, and <b>FIPS</b> to inspect control wording, applicability, and release deltas.</p>
             </div>
           </div>
           <div class="workflow-step">
             <div class="workflow-num">2</div>
             <div>
               <h4>Assess &amp; Crosswalk</h4>
-              <p>Create a system in <b>GRC Workspace (SoA)</b>, record compliance status, owner, and evidence, and link equivalent controls across frameworks.</p>
+              <p>Create a system in <b>GRC Workspace</b> (or an aircraft in <b>Drone Fleet</b>), record compliance status and evidence, and link equivalent controls.</p>
             </div>
           </div>
           <div class="workflow-step">
             <div class="workflow-num">3</div>
             <div>
               <h4>Mitigate &amp; Export</h4>
-              <p>Log control-linked <b>RAID</b> items for gaps, monitor readiness dashboards, and export CSVs or printable compliance reports.</p>
+              <p>Log control-linked <b>RAID</b> items for gaps, monitor readiness dashboards, and export CSVs, REST API feeds, or printable <b>Reports</b>.</p>
             </div>
           </div>
         </section>
@@ -414,21 +499,66 @@
 
     <!-- TAB: ESSENTIAL EIGHT -->
     <div id="tab-e8" class="tab-panel">
-      <div class="app-container">
-        <div class="dash-card">
-          <div class="dash-card-title">Essential Eight Maturity Readiness</div>
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">ASD Essential Eight</div>
+            <div class="meta-line" id="e8Details">Loading Essential Eight metadata...</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="e8Search" placeholder="Search ID, strategy, text..." style="margin-bottom:6px;" />
+            <div class="row"><select id="e8StrategyFilter"><option value="">All 8 Strategies</option></select></div>
+            <label class="inline">Maturity Level</label>
+            <div class="check-group" id="e8LevelGroup" style="margin-bottom:6px;">
+              <label class="check-chip"><input type="checkbox" data-e8lvl="ML1"> ML1</label>
+              <label class="check-chip"><input type="checkbox" data-e8lvl="ML2"> ML2</label>
+              <label class="check-chip"><input type="checkbox" data-e8lvl="ML3"> ML3</label>
+            </div>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="e8MatchCount">Loading Essential Eight...</div>
+              <div id="e8ApiLink"></div>
+            </div>
+          </div>
           <div id="e8List"></div>
-        </div>
+        </section>
       </div>
     </div>
 
     <!-- TAB: DISP -->
     <div id="tab-disp" class="tab-panel">
-      <div class="app-container">
-        <div class="dash-card">
-          <div class="dash-card-title">DISP Readiness Requirements</div>
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">DISP Framework</div>
+            <div class="meta-line" id="dispDetails">Loading DISP metadata...</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="dispSearch" placeholder="Search ID, pillar, title, text..." style="margin-bottom:6px;" />
+            <div class="row"><select id="dispPillarFilter"><option value="">All Pillars</option></select></div>
+            <label class="inline">Membership Level</label>
+            <div class="check-group" id="dispLevelGroup" style="margin-bottom:6px;">
+              <label class="check-chip"><input type="checkbox" data-displvl="Entry"> Entry</label>
+              <label class="check-chip"><input type="checkbox" data-displvl="Level 1"> Level 1</label>
+              <label class="check-chip"><input type="checkbox" data-displvl="Level 2"> Level 2</label>
+              <label class="check-chip"><input type="checkbox" data-displvl="Level 3"> Level 3</label>
+            </div>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="dispMatchCount">Loading DISP...</div>
+              <div id="dispApiLink"></div>
+            </div>
+          </div>
           <div id="dispList"></div>
-        </div>
+        </section>
       </div>
     </div>
 
@@ -471,7 +601,7 @@
   </main>
 
   <footer style="margin-top:40px;padding:16px 20px;border-top:1px solid var(--border);font-size:0.8rem;color:var(--muted);text-align:center;">
-    Inspired by <b>Joffy's ISM Project</b> (<a href="https://cyber.mouat.au/web/" target="_blank" rel="noopener noreferrer">https://cyber.mouat.au/web/</a>). Independent reference &amp; GRC support tool.
+    GRC Command Center tool Inspired by <b>Joffy's ISM Project</b> (<a href="https://cyber.mouat.au/web/" target="_blank" rel="noopener noreferrer">https://cyber.mouat.au/web/</a>). Independent reference &amp; by Paul Jones.
   </footer>
 
  
@@ -503,14 +633,147 @@
       if (document.getElementById('introApiBtn')) document.getElementById('introApiBtn').href = apiBase + '/api';
       if (document.getElementById('introApiDocsBtn')) document.getElementById('introApiDocsBtn').href = apiBase + '/api';
       if (document.getElementById('introDroneBtn')) document.getElementById('introDroneBtn').href = apiBase + '/drone';
+      if (document.getElementById('introHeroDroneBtn')) document.getElementById('introHeroDroneBtn').href = apiBase + '/drone';
 
-      // 2. Unified tab switching logic
+      // 2. Built-in Essential Eight & DISP explorers (no extra frameworks.js file needed)
+      var fwState = {
+        e8: { loaded: false, bound: false, items: [], strategy: '', levels: {}, search: '' },
+        disp: { loaded: false, bound: false, items: [], pillar: '', levels: {}, search: '' }
+      };
+
+      function renderE8List() {
+        var H = window.NismHelpers;
+        var st = fwState.e8;
+        var activeLvls = Object.keys(st.levels).filter(function (k) { return st.levels[k]; });
+        var terms = st.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        var filtered = st.items.filter(function (r) {
+          if (st.strategy && r.strategyName !== st.strategy) return false;
+          if (activeLvls.length && !activeLvls.includes(r.level)) return false;
+          if (terms.length) {
+            var hay = [r.id, r.strategyName, r.level, r.title, r.description].filter(Boolean).join(' ').toLowerCase();
+            if (!terms.every(function (t) { return hay.indexOf(t) !== -1; })) return false;
+          }
+          return true;
+        });
+        document.getElementById('e8MatchCount').innerHTML = 'Showing <b>' + filtered.length + '</b> of <b>' + st.items.length + '</b> Essential Eight requirements';
+        var listEl = document.getElementById('e8List');
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="empty">No Essential Eight requirements match the selected filters.</div>';
+          return;
+        }
+        listEl.innerHTML = filtered.map(function (r, idx) {
+          return '<div class="control-card nochange">' +
+            '<div class="card-top">' +
+              '<span class="ctrl-idx">#' + (idx + 1) + '</span>' +
+              '<span class="ctrl-id">' + H.escapeHtml(r.id) + '</span>' +
+              '<span class="badge ml">' + H.escapeHtml(r.level) + '</span>' +
+              '<span class="badge original">' + H.escapeHtml(r.strategyName) + '</span>' +
+            '</div>' +
+            '<div style="font-weight:700;margin-bottom:4px;">' + H.highlightText(r.title, st.search) + '</div>' +
+            '<div class="stmt-text">' + H.highlightText(r.description, st.search) + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderDispList() {
+        var H = window.NismHelpers;
+        var st = fwState.disp;
+        var activeLvls = Object.keys(st.levels).filter(function (k) { return st.levels[k]; });
+        var terms = st.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        var filtered = st.items.filter(function (r) {
+          if (st.pillar && r.pillarName !== st.pillar) return false;
+          if (activeLvls.length && !activeLvls.includes(r.level)) return false;
+          if (terms.length) {
+            var hay = [r.id, r.pillarCode, r.pillarName, r.level, r.title, r.description].filter(Boolean).join(' ').toLowerCase();
+            if (!terms.every(function (t) { return hay.indexOf(t) !== -1; })) return false;
+          }
+          return true;
+        });
+        document.getElementById('dispMatchCount').innerHTML = 'Showing <b>' + filtered.length + '</b> of <b>' + st.items.length + '</b> DISP requirements';
+        var listEl = document.getElementById('dispList');
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="empty">No DISP requirements match the selected filters.</div>';
+          return;
+        }
+        listEl.innerHTML = filtered.map(function (r, idx) {
+          return '<div class="control-card nochange">' +
+            '<div class="card-top">' +
+              '<span class="ctrl-idx">#' + (idx + 1) + '</span>' +
+              '<span class="ctrl-id">' + H.escapeHtml(r.id) + '</span>' +
+              '<span class="badge ml">' + H.escapeHtml(r.level) + '</span>' +
+              '<span class="badge original">' + H.escapeHtml(r.pillarName) + '</span>' +
+            '</div>' +
+            '<div style="font-weight:700;margin-bottom:4px;">' + H.highlightText(r.title, st.search) + '</div>' +
+            '<div class="stmt-text">' + H.highlightText(r.description, st.search) + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      async function initE8Tab() {
+        var st = fwState.e8;
+        if (!st.bound) {
+          st.bound = true;
+          document.getElementById('e8StrategyFilter').addEventListener('change', function (e) { st.strategy = e.target.value; renderE8List(); });
+          document.getElementById('e8Search').addEventListener('input', function (e) { st.search = e.target.value; renderE8List(); });
+          document.querySelectorAll('#e8LevelGroup input').forEach(function (cb) {
+            cb.addEventListener('change', function (e) { st.levels[e.target.dataset.e8lvl] = e.target.checked; renderE8List(); });
+          });
+        }
+        if (st.loaded) return;
+        st.loaded = true;
+        var apiEl = document.getElementById('e8ApiLink');
+        if (apiEl) apiEl.innerHTML = '<a href="' + apiBase + '/v1/e8/requirements" target="_blank">E8 JSON API</a>';
+        try {
+          var data = await window.NismHelpers.fetchJson('/v1/e8/requirements');
+          st.items = data.results || data.requirements || [];
+          document.getElementById('e8Details').textContent = 'Release: ' + (data.release || '2024') + ' | Total Requirements: ' + st.items.length;
+          var strats = Array.from(new Set(st.items.map(function (r) { return r.strategyName; }).filter(Boolean)));
+          document.getElementById('e8StrategyFilter').innerHTML = '<option value="">All 8 Strategies</option>' +
+            strats.map(function (s) { return '<option value="' + window.NismHelpers.escapeHtml(s) + '">' + window.NismHelpers.escapeHtml(s) + '</option>'; }).join('');
+          renderE8List();
+        } catch (err) {
+          st.loaded = false;
+          document.getElementById('e8MatchCount').textContent = 'Failed to load Essential Eight';
+          document.getElementById('e8List').innerHTML = '<div class="empty">Error loading Essential Eight (' + window.NismHelpers.escapeHtml(err.message) + '). Make sure the Node server has been restarted with the latest app.js.</div>';
+        }
+      }
+
+      async function initDispTab() {
+        var st = fwState.disp;
+        if (!st.bound) {
+          st.bound = true;
+          document.getElementById('dispPillarFilter').addEventListener('change', function (e) { st.pillar = e.target.value; renderDispList(); });
+          document.getElementById('dispSearch').addEventListener('input', function (e) { st.search = e.target.value; renderDispList(); });
+          document.querySelectorAll('#dispLevelGroup input').forEach(function (cb) {
+            cb.addEventListener('change', function (e) { st.levels[e.target.dataset.displvl] = e.target.checked; renderDispList(); });
+          });
+        }
+        if (st.loaded) return;
+        st.loaded = true;
+        var apiEl = document.getElementById('dispApiLink');
+        if (apiEl) apiEl.innerHTML = '<a href="' + apiBase + '/v1/disp/requirements" target="_blank">DISP JSON API</a>';
+        try {
+          var data = await window.NismHelpers.fetchJson('/v1/disp/requirements');
+          st.items = data.results || data.requirements || [];
+          document.getElementById('dispDetails').textContent = 'Release: ' + (data.release || '2024') + ' | Total Requirements: ' + st.items.length;
+          var pillars = Array.from(new Set(st.items.map(function (r) { return r.pillarName; }).filter(Boolean)));
+          document.getElementById('dispPillarFilter').innerHTML = '<option value="">All Pillars</option>' +
+            pillars.map(function (p) { return '<option value="' + window.NismHelpers.escapeHtml(p) + '">' + window.NismHelpers.escapeHtml(p) + '</option>'; }).join('');
+          renderDispList();
+        } catch (err) {
+          st.loaded = false;
+          document.getElementById('dispMatchCount').textContent = 'Failed to load DISP';
+          document.getElementById('dispList').innerHTML = '<div class="empty">Error loading DISP (' + window.NismHelpers.escapeHtml(err.message) + '). Make sure the Node server has been restarted with the latest app.js.</div>';
+        }
+      }
+
+      // 3. Unified tab switching logic
       function initTabContent(tabName) {
         if (tabName === 'soa' && window.initAuthAndSoa) window.initAuthAndSoa();
         else if (tabName === 'pspf' && window.initPspfTab) window.initPspfTab();
         else if (tabName === 'nist' && window.initNistTab) window.initNistTab();
-        else if (tabName === 'e8' && window.initFrameworkTab) window.initFrameworkTab('E8', 'e8List');
-        else if (tabName === 'disp' && window.initFrameworkTab) window.initFrameworkTab('DISP', 'dispList');
+        else if (tabName === 'e8') initE8Tab();
+        else if (tabName === 'disp') initDispTab();
         else if (tabName === 'fips' && window.initFipsTab) window.initFipsTab();
         else if (tabName === 'reports') {
           if (window.initReportsTab && window.currentSoaSystemId) {
@@ -548,11 +811,10 @@
         });
       });
 
-      // 3. Load script files sequentially (always advance idx to avoid infinite loops)
+      // 4. Load script files sequentially (always advance idx to avoid infinite loops)
       var files = [
         'explorer.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
-        'raidUi.js', 'soa.js', 'pspf.js', 'nist.js', 'fips.js',
-        'frameworks.js', 'reports.js'
+        'raidUi.js', 'soa.js', 'pspf.js', 'nist.js', 'fips.js', 'reports.js'
       ];
       var idx = 0;
 
@@ -564,7 +826,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=42';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=43';
         s.onload = function () {
           idx += 1;
           loadNext();
