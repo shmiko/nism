@@ -35,6 +35,7 @@
       <button class="tab-btn" data-tab="e8">Essential 8</button>
       <button class="tab-btn" data-tab="disp">DISP</button>
       <button class="tab-btn" data-tab="fips">FIPS</button>
+      <button class="tab-btn" data-tab="aescsf">AESCSF</button>
       <button class="tab-btn" data-tab="soa">GRC Workspace</button>
       <button class="tab-btn" data-tab="reports">Reports</button>
       <a id="navDroneLink" class="tab-btn ext-link" href="#">Drone</a>
@@ -57,13 +58,14 @@
             <button type="button" class="hero-btn-primary" data-go-tab="soa">Open GRC Workspace (SoA) &rarr;</button>
             <button type="button" class="hero-btn-ghost" data-go-tab="explorer">Explore ISM Controls</button>
             <button type="button" class="hero-btn-ghost" data-go-tab="fips">Browse FIPS Suite</button>
+            <button type="button" class="hero-btn-ghost" data-go-tab="aescsf">Browse AESCSF</button>
             <a id="introHeroDroneBtn" class="hero-btn-ghost" href="#">Drone Fleet</a>
             <a id="introApiBtn" class="hero-btn-ghost" href="#">REST API Docs</a>
           </div>
           <div class="hero-metrics">
             <div>
-              <div class="hero-metric-val">6 Frameworks</div>
-              <div class="hero-metric-lbl">ISM, PSPF, NIST 800-53, E8, DISP &amp; FIPS</div>
+              <div class="hero-metric-val">7 Frameworks</div>
+              <div class="hero-metric-lbl">ISM, PSPF, NIST 800-53, E8, DISP, FIPS &amp; AESCSF</div>
             </div>
             <div>
               <div class="hero-metric-val">Release Diffing</div>
@@ -155,9 +157,9 @@
               <h3>Essential Eight</h3>
               <p>Explore ASD's eight essential mitigation strategies across Maturity Levels 1 to 3 to benchmark endpoint, patching, macro, MFA, and backup controls.</p>
               <ul class="intro-list">
-                <li>Filter across all 8 mitigation strategies</li>
+                <li>Clickable overview cards for all 8 strategies</li>
                 <li>Toggle <code>ML1</code>, <code>ML2</code> &amp; <code>ML3</code> maturity chips</li>
-                <li>Search requirements &amp; view JSON API</li>
+                <li>Includes implementation guidance, ISM refs &amp; CSV export</li>
               </ul>
             </div>
             <div class="intro-card-foot">
@@ -205,6 +207,26 @@
               <button type="button" class="btn primary" data-go-tab="fips">Open FIPS &rarr;</button>
             </div>
           </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag green">Australian Energy</span>
+                <span class="meta-line">11 Domains &bull; MIL 1–3</span>
+              </div>
+              <h3>AESCSF v2 Framework</h3>
+              <p>Inspect Australian Energy Sector Cyber Security Framework IT &amp; OT practices and anti-patterns across all 11 AEMO critical infrastructure domains.</p>
+              <ul class="intro-list">
+                <li>Filter by domain, <code>MIL-1–3</code> &amp; Security Profile (<code>SP-1–3</code>)</li>
+                <li>Separate Practice &amp; Anti-Pattern views</li>
+                <li>OT/IT guidance, SOCI refs &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="aescsf">Open AESCSF &rarr;</button>
+            </div>
+          </article>
         </section>
 
         <div class="intro-section-head">
@@ -220,7 +242,7 @@
                 <span class="meta-line">Auth Protected</span>
               </div>
               <h3>GRC Workspace (SoA)</h3>
-              <p>Manage system profiles, assess controls across ISM, PSPF, NIST, E8 &amp; DISP, link crosswalk mappings, and maintain a live RAID log.</p>
+              <p>Manage system profiles, assess controls across ISM, PSPF, NIST, E8, DISP, FIPS &amp; AESCSF, link crosswalk mappings, and maintain a live RAID log.</p>
               <ul class="intro-list">
                 <li>Re-review alerts on updated revisions</li>
                 <li>Readiness bar &amp; E8 ML1–ML3 cards</li>
@@ -240,7 +262,7 @@
                 <span class="meta-line">Print / PDF</span>
               </div>
               <h3>Compliance Reports</h3>
-              <p>Generate a cross-framework compliance summary table for your active system across ISM, PSPF, and NIST SP 800-53 with print/PDF output.</p>
+              <p>Generate a cross-framework compliance summary table for your active system across ISM, E8, PSPF, NIST, FIPS &amp; AESCSF with print/PDF output.</p>
               <ul class="intro-list">
                 <li>Aggregates Compliant, Partial &amp; Non-Compliant</li>
                 <li>Highlights N/A and unassessed controls</li>
@@ -304,7 +326,7 @@
             <div class="workflow-num">1</div>
             <div>
               <h4>Discover &amp; Compare</h4>
-              <p>Use <b>ISM</b>, <b>PSPF</b>, <b>NIST 800-53</b>, <b>Essential 8</b>, <b>DISP</b>, and <b>FIPS</b> to inspect control wording, applicability, and release deltas.</p>
+              <p>Use <b>ISM</b>, <b>PSPF</b>, <b>NIST 800-53</b>, <b>Essential 8</b>, <b>DISP</b>, <b>FIPS</b>, and <b>AESCSF</b> to inspect control wording, applicability, and release deltas.</p>
             </div>
           </div>
           <div class="workflow-step">
@@ -403,6 +425,20 @@
               <a class="btn" href="https://www.apra.gov.au" target="_blank" rel="noopener noreferrer">APRA &rarr;</a>
             </div>
           </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag green">Energy Sector</span>
+                <span class="meta-line">AESCSF v2</span>
+              </div>
+              <h3>AEMO Energy Security</h3>
+              <p>Authoritative source for the Australian Energy Sector Cyber Security Framework (AESCSF) covering IT and OT energy operations.</p>
+            </div>
+            <div class="intro-card-foot">
+              <a class="btn" href="https://www.aemo.com.au" target="_blank" rel="noopener noreferrer">aemo.com.au &rarr;</a>
+            </div>
+          </article>
         </section>  
       </div>
     </div>
@@ -481,9 +517,11 @@
                 <label class="inline" for="soaFramework">Framework:</label>
                 <select id="soaFramework">
                   <option value="ISM">ISM</option>
+                  <option value="E8">ASD Essential Eight</option>
                   <option value="PSPF">PSPF</option>
                   <option value="NIST">NIST 800-53</option>
-                  <option value="E8">Essential Eight</option>
+                  <option value="FIPS">FIPS</option>
+                  <option value="AESCSF">AESCSF (Energy)</option>
                   <option value="DISP">DISP</option>
                 </select>
               </div>
@@ -590,21 +628,20 @@
         <aside class="side-panel">
           <div class="dash-card">
             <div class="dash-card-title">ASD Essential Eight</div>
+            <div class="row"><select id="e8Release"></select></div>
             <div class="meta-line" id="e8Details">Loading Essential Eight metadata...</div>
           </div>
           <div class="dash-card">
             <div class="dash-card-title">Filters</div>
-            <input type="text" id="e8Search" placeholder="Search ID, strategy, text..." style="margin-bottom:6px;" />
+            <input type="text" id="e8Search" placeholder="Search ID, strategy, guidance, ISM ref..." style="margin-bottom:6px;" />
             <div class="row"><select id="e8StrategyFilter"><option value="">All 8 Strategies</option></select></div>
             <label class="inline">Maturity Level</label>
-            <div class="check-group" id="e8LevelGroup" style="margin-bottom:6px;">
-              <label class="check-chip"><input type="checkbox" data-e8lvl="ML1"> ML1</label>
-              <label class="check-chip"><input type="checkbox" data-e8lvl="ML2"> ML2</label>
-              <label class="check-chip"><input type="checkbox" data-e8lvl="ML3"> ML3</label>
-            </div>
+            <div class="check-group" id="e8LevelGroup" style="margin-bottom:6px;"></div>
+            <a id="e8ExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export E8 CSV</a>
           </div>
         </aside>
         <section class="main-stream">
+          <div id="e8Overview"></div>
           <div class="dash-card" style="margin-bottom:8px;">
             <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
               <div id="e8MatchCount">Loading Essential Eight...</div>
@@ -612,6 +649,7 @@
             </div>
           </div>
           <div id="e8List"></div>
+          <div style="text-align:center;margin:16px 0;"><button id="e8ShowAllBtn" class="btn" style="display:none;">Show all matching Essential Eight controls</button></div>
         </section>
       </div>
     </div>
@@ -681,6 +719,41 @@
         </section>
       </div>
     </div>
+
+    <!-- TAB 6: AESCSF (AUSTRALIAN ENERGY SECTOR) -->
+    <div id="tab-aescsf" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">AESCSF Publication</div>
+            <div class="row"><select id="aescsfRelease"></select></div>
+            <div class="meta-line" id="aescsfDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="aescsfSearch" placeholder="Search domain, practice, anti-pattern, OT..." style="margin-bottom:6px;" />
+            <div class="row"><select id="aescsfDomainFilter"><option value="">All Domains</option></select></div>
+            <div class="row"><select id="aescsfTypeFilter"><option value="">All Types</option><option value="Practice">Practice</option><option value="Anti-Pattern">Anti-Pattern</option></select></div>
+            <label class="inline">Maturity Indicator Level (MIL)</label>
+            <div class="check-group" id="aescsfMilGroup" style="margin-bottom:6px;"></div>
+            <label class="inline">Security Profile</label>
+            <div class="check-group" id="aescsfProfileGroup" style="margin-bottom:6px;"></div>
+            <a id="aescsfExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export AESCSF CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="aescsfOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="aescsfMatchCount">Loading AESCSF...</div>
+              <div id="aescsfApiLink"></div>
+            </div>
+          </div>
+          <div id="aescsfList"></div>
+          <div style="text-align:center;margin:16px 0;"><button id="aescsfShowAllBtn" class="btn" style="display:none;">Show all matching AESCSF items</button></div>
+        </section>
+      </div>
+    </div>
     
     <div id="tab-reports" class="tab-panel">
       <div class="app-container" id="reportContent"></div>
@@ -722,45 +795,10 @@
       if (document.getElementById('introDroneBtn')) document.getElementById('introDroneBtn').href = apiBase + '/drone';
       if (document.getElementById('introHeroDroneBtn')) document.getElementById('introHeroDroneBtn').href = apiBase + '/drone';
 
-      // 2. Built-in Essential Eight & DISP explorers (no extra frameworks.js file needed)
+      // 2. Built-in DISP explorer (Essential Eight & AESCSF use e8.js & aescsf.js)
       var fwState = {
-        e8: { loaded: false, bound: false, items: [], strategy: '', levels: {}, search: '' },
         disp: { loaded: false, bound: false, items: [], pillar: '', levels: {}, search: '' }
       };
-
-      function renderE8List() {
-        var H = window.NismHelpers;
-        var st = fwState.e8;
-        var activeLvls = Object.keys(st.levels).filter(function (k) { return st.levels[k]; });
-        var terms = st.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        var filtered = st.items.filter(function (r) {
-          if (st.strategy && r.strategyName !== st.strategy) return false;
-          if (activeLvls.length && !activeLvls.includes(r.level)) return false;
-          if (terms.length) {
-            var hay = [r.id, r.strategyName, r.level, r.title, r.description].filter(Boolean).join(' ').toLowerCase();
-            if (!terms.every(function (t) { return hay.indexOf(t) !== -1; })) return false;
-          }
-          return true;
-        });
-        document.getElementById('e8MatchCount').innerHTML = 'Showing <b>' + filtered.length + '</b> of <b>' + st.items.length + '</b> Essential Eight requirements';
-        var listEl = document.getElementById('e8List');
-        if (!filtered.length) {
-          listEl.innerHTML = '<div class="empty">No Essential Eight requirements match the selected filters.</div>';
-          return;
-        }
-        listEl.innerHTML = filtered.map(function (r, idx) {
-          return '<div class="control-card nochange">' +
-            '<div class="card-top">' +
-              '<span class="ctrl-idx">#' + (idx + 1) + '</span>' +
-              '<span class="ctrl-id">' + H.escapeHtml(r.id) + '</span>' +
-              '<span class="badge ml">' + H.escapeHtml(r.level) + '</span>' +
-              '<span class="badge original">' + H.escapeHtml(r.strategyName) + '</span>' +
-            '</div>' +
-            '<div style="font-weight:700;margin-bottom:4px;">' + H.highlightText(r.title, st.search) + '</div>' +
-            '<div class="stmt-text">' + H.highlightText(r.description, st.search) + '</div>' +
-          '</div>';
-        }).join('');
-      }
 
       function renderDispList() {
         var H = window.NismHelpers;
@@ -794,35 +832,6 @@
             '<div class="stmt-text">' + H.highlightText(r.description, st.search) + '</div>' +
           '</div>';
         }).join('');
-      }
-
-      async function initE8Tab() {
-        var st = fwState.e8;
-        if (!st.bound) {
-          st.bound = true;
-          document.getElementById('e8StrategyFilter').addEventListener('change', function (e) { st.strategy = e.target.value; renderE8List(); });
-          document.getElementById('e8Search').addEventListener('input', function (e) { st.search = e.target.value; renderE8List(); });
-          document.querySelectorAll('#e8LevelGroup input').forEach(function (cb) {
-            cb.addEventListener('change', function (e) { st.levels[e.target.dataset.e8lvl] = e.target.checked; renderE8List(); });
-          });
-        }
-        if (st.loaded) return;
-        st.loaded = true;
-        var apiEl = document.getElementById('e8ApiLink');
-        if (apiEl) apiEl.innerHTML = '<a href="' + apiBase + '/v1/e8/requirements" target="_blank">E8 JSON API</a>';
-        try {
-          var data = await window.NismHelpers.fetchJson('/v1/e8/requirements');
-          st.items = data.results || data.requirements || [];
-          document.getElementById('e8Details').textContent = 'Release: ' + (data.release || '2024') + ' | Total Requirements: ' + st.items.length;
-          var strats = Array.from(new Set(st.items.map(function (r) { return r.strategyName; }).filter(Boolean)));
-          document.getElementById('e8StrategyFilter').innerHTML = '<option value="">All 8 Strategies</option>' +
-            strats.map(function (s) { return '<option value="' + window.NismHelpers.escapeHtml(s) + '">' + window.NismHelpers.escapeHtml(s) + '</option>'; }).join('');
-          renderE8List();
-        } catch (err) {
-          st.loaded = false;
-          document.getElementById('e8MatchCount').textContent = 'Failed to load Essential Eight';
-          document.getElementById('e8List').innerHTML = '<div class="empty">Error loading Essential Eight (' + window.NismHelpers.escapeHtml(err.message) + '). Make sure the Node server has been restarted with the latest app.js.</div>';
-        }
       }
 
       async function initDispTab() {
@@ -859,19 +868,11 @@
         if (tabName === 'soa' && window.initAuthAndSoa) window.initAuthAndSoa();
         else if (tabName === 'pspf' && window.initPspfTab) window.initPspfTab();
         else if (tabName === 'nist' && window.initNistTab) window.initNistTab();
-        else if (tabName === 'e8') initE8Tab();
+        else if (tabName === 'e8' && window.initE8Tab) window.initE8Tab();
         else if (tabName === 'disp') initDispTab();
         else if (tabName === 'fips' && window.initFipsTab) window.initFipsTab();
-        else if (tabName === 'reports') {
-          if (window.initReportsTab && window.currentSoaSystemId) {
-            window.initReportsTab();
-          } else {
-            var repEl = document.getElementById('tab-reports');
-            if (repEl) {
-              repEl.innerHTML = '<div class="dash-card"><div class="empty">Sign in and open <b>GRC Workspace</b> first to select a system for compliance reports.</div></div>';
-            }
-          }
-        }
+        else if (tabName === 'aescsf' && window.initAescsfTab) window.initAescsfTab();
+        else if (tabName === 'reports' && window.initReportsTab) window.initReportsTab();
       }
 
       window.switchGrcTab = function (tabName) {
@@ -901,7 +902,7 @@
       // 4. Load script files sequentially (always advance idx to avoid infinite loops)
       var files = [
         'explorer.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
-        'raidUi.js', 'soa.js', 'pspf.js', 'nist.js', 'fips.js', 'reports.js'
+        'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'reports.js'
       ];
       var idx = 0;
 
@@ -913,7 +914,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=43';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=44';
         s.onload = function () {
           idx += 1;
           loadNext();
