@@ -1,10 +1,10 @@
 function parseFramework(raw) {
   const f = String(raw || 'ISM').trim().toUpperCase();
-  if (['PSPF', 'NIST', 'E8', 'DISP'].includes(f)) return f;
+  if (['PSPF', 'NIST', 'E8', 'DISP', 'FIPS', 'AESCSF'].includes(f)) return f;
   return 'ISM';
 }
 
-function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore, e8Store, dispStore) {
+function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore) {
   if (framework === 'PSPF') {
     const rel = pspfStore && pspfStore.getRelease(releaseQuery);
     if (!rel) return { error: 'PSPF release not found' };
@@ -50,28 +50,92 @@ function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore
   }
 
   if (framework === 'E8') {
+    const rel = e8Store && (e8Store.getRelease ? e8Store.getRelease(releaseQuery) : e8Store);
+    if (!rel || !rel.requirements || !rel.requirements.length) return { error: 'Essential Eight release not found' };
     return {
-      release: e8Store.metadata.release,
-      items: e8Store.requirements.map(r => ({
-        id: r.id, label: r.id, title: r.title, revision: 1, updated: '2024',
-        guideline: r.strategyName, section: r.level, topic: null,
-        applicability: ['NC', 'OS', 'P', 'S', 'TS'], maturityLevels: [r.level],
-        useSystemScope: false, description: r.description
-      }))
+      release: rel.metadata.release,
+      items: rel.requirements.map((r) => ({
+        id: r.id,
+        label: r.id,
+        title: r.title,
+        revision: 1,
+        updated: rel.metadata.release,
+        guideline: r.strategyName,
+        section: r.level,
+        topic: null,
+        applicability: ['NC', 'OS', 'P', 'S', 'TS'],
+        maturityLevels: [r.level],
+        useSystemScope: false,
+        description: r.description,
+      })),
     };
   }
+
   if (framework === 'DISP') {
+    if (!dispStore || !dispStore.requirements || !dispStore.requirements.length) return { error: 'DISP dataset not found' };
     return {
       release: dispStore.metadata.release,
-      items: dispStore.requirements.map(r => ({
-        id: r.id, label: r.id, title: r.title, revision: 1, updated: '2024',
-        guideline: r.pillarName, section: r.level, topic: null,
-        applicability: ['P', 'S', 'TS'], maturityLevels: [],
-        useSystemScope: false, description: r.description
-      }))
+      items: dispStore.requirements.map((r) => ({
+        id: r.id,
+        label: r.id,
+        title: r.title,
+        revision: 1,
+        updated: dispStore.metadata.release,
+        guideline: r.pillarName,
+        section: r.level,
+        topic: null,
+        applicability: ['P', 'S', 'TS'],
+        maturityLevels: [],
+        useSystemScope: false,
+        description: r.description,
+      })),
     };
   }
-  
+
+  if (framework === 'FIPS') {
+    const rel = fipsStore && fipsStore.getRelease(releaseQuery);
+    if (!rel) return { error: 'FIPS release not found' };
+    return {
+      release: rel.metadata.release,
+      items: rel.controls.map((c) => ({
+        id: c.id,
+        label: c.id,
+        title: c.title || null,
+        revision: 1,
+        updated: rel.metadata.release,
+        guideline: c.standard,
+        section: c.category,
+        topic: c.section || null,
+        applicability: c.levels && c.levels.length ? c.levels : ['All'],
+        maturityLevels: [],
+        useSystemScope: false,
+        description: c.description,
+      })),
+    };
+  }
+
+  if (framework === 'AESCSF') {
+    const rel = aescsfStore && aescsfStore.getRelease(releaseQuery);
+    if (!rel) return { error: 'AESCSF release not found' };
+    return {
+      release: rel.metadata.release,
+      items: rel.controls.map((c) => ({
+        id: c.id,
+        label: c.id,
+        title: c.title || null,
+        revision: 2,
+        updated: rel.metadata.release,
+        guideline: c.domainName,
+        section: `${c.type} (${c.mil})`,
+        topic: c.objective || null,
+        applicability: c.profiles && c.profiles.length ? c.profiles : ['SP-1'],
+        maturityLevels: [c.mil],
+        useSystemScope: false,
+        description: c.description,
+      })),
+    };
+  }
+
   const rel = store.getRelease(releaseQuery);
   if (!rel) return { error: 'ISM release not found' };
   return {
@@ -93,7 +157,7 @@ function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore
   };
 }
 
-function findFrameworkControl(framework, releaseQuery, rawId, store, pspfStore, nistStore, e8Store, dispStore) {
+function findFrameworkControl(framework, releaseQuery, rawId, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore) {
   if (framework === 'PSPF') {
     const rel = pspfStore && pspfStore.getRelease(releaseQuery);
     if (!rel) return { error: 'PSPF release not found' };
@@ -107,9 +171,34 @@ function findFrameworkControl(framework, releaseQuery, rawId, store, pspfStore, 
     const item = rel.findById(rawId);
     return item ? { control: Object.assign({ revision: 5 }, item) } : { error: `NIST control ${rawId} not found` };
   }
-  if (framework === 'E8') return { control: e8Store.byId.get(rawId.toUpperCase()) };
-  if (framework === 'DISP') return { control: dispStore.byId.get(rawId.toUpperCase()) };
-  
+
+  if (framework === 'E8') {
+    const rel = e8Store && (e8Store.getRelease ? e8Store.getRelease(releaseQuery) : e8Store);
+    if (!rel) return { error: 'Essential Eight release not found' };
+    const item = rel.findById ? rel.findById(rawId) : rel.byId.get(String(rawId || '').trim().toUpperCase());
+    return item ? { control: Object.assign({ revision: 1 }, item) } : { error: `Essential Eight control ${rawId} not found` };
+  }
+
+  if (framework === 'DISP') {
+    if (!dispStore || !dispStore.byId) return { error: 'DISP dataset not found' };
+    const item = dispStore.byId.get(String(rawId || '').trim().toUpperCase());
+    return item ? { control: Object.assign({ revision: 1 }, item) } : { error: `DISP control ${rawId} not found` };
+  }
+
+  if (framework === 'FIPS') {
+    const rel = fipsStore && fipsStore.getRelease(releaseQuery);
+    if (!rel) return { error: 'FIPS release not found' };
+    const item = rel.findById(rawId);
+    return item ? { control: Object.assign({ revision: 1 }, item) } : { error: `FIPS control ${rawId} not found` };
+  }
+
+  if (framework === 'AESCSF') {
+    const rel = aescsfStore && aescsfStore.getRelease(releaseQuery);
+    if (!rel) return { error: 'AESCSF release not found' };
+    const item = rel.findById(rawId);
+    return item ? { control: Object.assign({ revision: 2 }, item) } : { error: `AESCSF control ${rawId} not found` };
+  }
+
   const rel = store.getRelease(releaseQuery);
   if (!rel) return { error: 'ISM release not found' };
   const item = rel.findById(rawId);

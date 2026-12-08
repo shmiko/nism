@@ -65,7 +65,15 @@
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(c);
     }
-    const groupTitle = soaState.framework === 'PSPF' ? 'Domain' : (soaState.framework === 'NIST' ? 'Family' : 'Guideline');
+    const groupTitleMap = {
+      PSPF: 'Domain',
+      AESCSF: 'Domain',
+      NIST: 'Family',
+      E8: 'Strategy',
+      FIPS: 'Standard',
+      DISP: 'Pillar',
+    };
+    const groupTitle = groupTitleMap[soaState.framework] || 'Guideline';
     const famRows = Array.from(groups.entries()).map(([name, list]) => {
       const p = calcPct(list);
       return `

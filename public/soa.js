@@ -46,6 +46,8 @@
         'NIST': '/v1/nist/releases',
         'E8': '/v1/e8/releases',
         'DISP': '/v1/disp/releases',
+        'FIPS': '/v1/fips/releases',
+        'AESCSF': '/v1/aescsf/releases',
         'ISM': '/v1/releases'
       };
       const endpoint = endpoints[soa.framework] || '/v1/releases';
@@ -79,7 +81,15 @@
     const gSel = document.getElementById('soaGuidelineFilter');
     const prev = gSel.value;
     const gSet = Array.from(new Set(soa.items.map((i) => i.guideline).filter(Boolean)));
-    const label = soa.framework === 'PSPF' ? 'All Domains' : (soa.framework === 'NIST' ? 'All Families' : 'All Guidelines');
+    const labelMap = {
+      PSPF: 'All Domains',
+      AESCSF: 'All Domains',
+      NIST: 'All Families',
+      E8: 'All Strategies',
+      FIPS: 'All Standards',
+      DISP: 'All Pillars',
+    };
+    const label = labelMap[soa.framework] || 'All Guidelines';
     gSel.innerHTML = `<option value="">${label}</option>` + gSet.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
     gSel.value = gSet.includes(prev) ? prev : '';
 

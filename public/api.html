@@ -90,6 +90,26 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/fips/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/fips/export.csv" target="_blank">FIPS CSV</a></td></tr>
     </table>
 
+    <h2>ASD Essential Eight (Maturity Model)</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/releases</code></td><td>List loaded ASD Essential Eight publications.</td><td><a data-href="/v1/e8/releases" target="_blank">E8 Releases</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/strategies</code></td><td><code>?release=</code> Mitigation strategies and maturity levels (<code>ML1</code>&ndash;<code>ML3</code>).</td><td><a data-href="/v1/e8/strategies" target="_blank">E8 Strategies</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/controls</code></td><td><code>?release=&amp;strategy=&amp;level=ML1|ML2|ML3&amp;q=&amp;limit=</code></td><td><a data-href="/v1/e8/controls?strategy=E8-MFA" target="_blank">E8 MFA</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/controls/:id</code></td><td>Lookup single maturity requirement (e.g. <code>E8-MFA-03</code>).</td><td><a data-href="/v1/e8/controls/E8-MFA-03" target="_blank">E8-MFA-03</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/export.csv</code></td><td><code>?release=&amp;strategy=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/e8/export.csv" target="_blank">E8 CSV</a></td></tr>
+    </table>
+
+    <h2>AESCSF v2 (Australian Energy Sector Cyber Security Framework)</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/aescsf/releases</code></td><td>List loaded AESCSF datasets.</td><td><a data-href="/v1/aescsf/releases" target="_blank">AESCSF Releases</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/aescsf/domains</code></td><td><code>?release=</code> Domains, MIL levels (<code>MIL-1</code>&ndash;<code>MIL-3</code>), and Security Profiles (<code>SP-1</code>&ndash;<code>SP-3</code>).</td><td><a data-href="/v1/aescsf/domains" target="_blank">AESCSF Domains</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/aescsf/controls</code></td><td><code>?release=&amp;domain=&amp;mil=&amp;profile=&amp;type=Practice|Anti-Pattern&amp;q=&amp;limit=</code></td><td><a data-href="/v1/aescsf/controls?domain=ACCESS" target="_blank">AESCSF Access</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/aescsf/controls/:id</code></td><td>Lookup single practice or anti-pattern (e.g. <code>AESCSF-ACCESS-02</code>).</td><td><a data-href="/v1/aescsf/controls/AESCSF-ACCESS-02" target="_blank">AESCSF-ACCESS-02</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/aescsf/export.csv</code></td><td><code>?release=&amp;domain=&amp;mil=&amp;profile=&amp;type=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/aescsf/export.csv" target="_blank">AESCSF CSV</a></td></tr>
+    </table>
+
     <h2>Authentication &amp; GRC Statement of Applicability (Auth Required)</h2>
     <table class="api-table">
       <tr><th style="width:75px;">Method</th><th style="width:290px;">Path</th><th>Body / Headers / Notes</th><th style="width:110px;">Access</th></tr>
@@ -98,8 +118,8 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/auth/users</code></td><td>List users. Also <code>POST /v1/auth/users</code> &amp; <code>PATCH /v1/auth/users/:id</code>.</td><td>Admin</td></tr>
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems</code></td><td>List your isolated GRC systems &amp; compliance counts.</td><td>User / Key</td></tr>
       <tr><td><span class="m m-post">POST</span></td><td><code>/v1/systems</code></td><td>Body: <code>{"name":"...","classification":"P","description":"..."}</code>.</td><td>User / Key</td></tr>
-      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems/:id/soa</code></td><td><code>?framework=ISM|PSPF|NIST&amp;release=&amp;scope=system|all&amp;status=&amp;needsReview=true&amp;q=</code></td><td>User / Key</td></tr>
-      <tr><td><span class="m m-put">PUT</span></td><td><code>/v1/systems/:id/assessments/:controlId</code></td><td>Body: <code>{"framework":"ISM|PSPF|NIST","status":"Compliant","risk_rating":"Low","owner":"...","notes":"...","evidence_ref":"..."}</code></td><td>User / Key</td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems/:id/soa</code></td><td><code>?framework=ISM|E8|PSPF|NIST|FIPS|AESCSF|DISP&amp;release=&amp;scope=system|all&amp;status=&amp;needsReview=true&amp;q=</code></td><td>User / Key</td></tr>
+      <tr><td><span class="m m-put">PUT</span></td><td><code>/v1/systems/:id/assessments/:controlId</code></td><td>Body: <code>{"framework":"ISM|E8|PSPF|NIST|FIPS|AESCSF|DISP","status":"Compliant","risk_rating":"Low","owner":"...","notes":"...","evidence_ref":"..."}</code></td><td>User / Key</td></tr>
     </table>
 
     <h2>API Key Example (<code>curl</code>)</h2>

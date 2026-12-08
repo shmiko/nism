@@ -3,14 +3,21 @@
 
   window.initReportsTab = async function () {
     const el = document.getElementById('tab-reports');
+    if (!window.currentSoaSystemId) {
+      el.innerHTML = '<div class="empty">Sign in on the GRC Workspace (SoA) tab and select a system to generate a Compliance Report.</div>';
+      return;
+    }
     el.innerHTML = '<div class="empty">Generating Compliance Report...</div>';
 
     try {
-      // Fetch data for all frameworks
-      const [ism, pspf, nist] = await Promise.all([
-        fetchJson('/v1/systems/' + encodeURIComponent(window.currentSoaSystemId) + '/soa?framework=ISM'),
-        fetchJson('/v1/systems/' + encodeURIComponent(window.currentSoaSystemId) + '/soa?framework=PSPF'),
-        fetchJson('/v1/systems/' + encodeURIComponent(window.currentSoaSystemId) + '/soa?framework=NIST')
+      const sys = encodeURIComponent(window.currentSoaSystemId);
+      const [ism, e8, pspf, nist, fips, aescsf] = await Promise.all([
+        fetchJson(`/v1/systems/${sys}/soa?framework=ISM`),
+        fetchJson(`/v1/systems/${sys}/soa?framework=E8`),
+        fetchJson(`/v1/systems/${sys}/soa?framework=PSPF`),
+        fetchJson(`/v1/systems/${sys}/soa?framework=NIST`),
+        fetchJson(`/v1/systems/${sys}/soa?framework=FIPS`),
+        fetchJson(`/v1/systems/${sys}/soa?framework=AESCSF`),
       ]);
 
       el.innerHTML = `
@@ -20,8 +27,11 @@
             <thead><tr><th>Framework</th><th>Compliant</th><th>Partial</th><th>Non-Comp</th><th>N/A</th><th>Unassessed</th></tr></thead>
             <tbody>
               ${renderRow('ISM', ism.summary)}
+              ${renderRow('ASD Essential Eight', e8.summary)}
               ${renderRow('PSPF', pspf.summary)}
               ${renderRow('NIST 800-53', nist.summary)}
+              ${renderRow('FIPS', fips.summary)}
+              ${renderRow('AESCSF (Energy)', aescsf.summary)}
             </tbody>
           </table>
           <button class="btn primary" onclick="window.print()" style="margin-top:15px;">Print / Save as PDF Report</button>

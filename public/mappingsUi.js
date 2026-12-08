@@ -115,7 +115,13 @@
       <div class="map-preview" style="display:none;"></div>
       <div class="map-form" style="display:none;">
         <select class="mf-fw">
-          <option value="ISM">ISM</option><option value="PSPF">PSPF</option><option value="NIST">NIST</option>
+          <option value="ISM">ISM</option>
+          <option value="E8">ASD Essential Eight</option>
+          <option value="PSPF">PSPF</option>
+          <option value="NIST">NIST</option>
+          <option value="AESCSF">AESCSF</option>
+          <option value="FIPS">FIPS</option>
+          <option value="DISP">DISP</option>
         </select>
         <input type="text" class="mf-id" placeholder="Control ID (e.g. ISM-1402 or IA-2(1))" style="width:200px;" />
         <select class="mf-rel">${RELS.map((r) => `<option value="${r}">${r}</option>`).join('')}</select>
