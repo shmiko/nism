@@ -8,7 +8,7 @@
     window.API_BASE = window.location.pathname.replace(/\/drone\/?$/, '');
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = window.API_BASE + '/ui-assets/styles2.css?v=41';
+    l.href = window.API_BASE + '/ui-assets/styles2.css?v=47';
     document.head.appendChild(l);
   </script>
 </head>
@@ -18,7 +18,19 @@
     <div class="brand">
       <span>&#9670;</span> Drone &amp; UAS Fleet Compliance
     </div>
-    <div class="nav-tabs">
+    <button type="button" id="navMenuToggle" class="nav-menu-toggle" aria-expanded="false" aria-controls="droneNavMenu" aria-label="Toggle navigation menu">
+      <span class="nav-toggle-label">Menu</span>
+      <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div id="droneNavMenu" class="nav-tabs">
       <a id="backToGrcLink" class="tab-btn ext-link" href="#">&larr; Back to Main GRC UI</a>
       <a id="droneApiLink" class="tab-btn ext-link" href="#">API Docs</a>
     </div>
@@ -126,6 +138,49 @@
   <script>
     document.getElementById('backToGrcLink').href = (window.API_BASE || '') + '/ui';
     document.getElementById('droneApiLink').href = (window.API_BASE || '') + '/api';
+
+    (function () {
+      var topNavEl = document.querySelector('.top-nav');
+      var navMenuToggle = document.getElementById('navMenuToggle');
+      function setOpen(open) {
+        if (!topNavEl || !navMenuToggle) return;
+        topNavEl.classList.toggle('nav-open', Boolean(open));
+        navMenuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      if (navMenuToggle && topNavEl) {
+        navMenuToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setOpen(!topNavEl.classList.contains('nav-open'));
+        });
+        document.addEventListener('click', function (e) {
+          if (topNavEl.classList.contains('nav-open') && !topNavEl.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && topNavEl.classList.contains('nav-open')) {
+            setOpen(false);
+            navMenuToggle.focus();
+          }
+        });
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 1024 && topNavEl.classList.contains('nav-open')) setOpen(false);
+        });
+      }
+    })();
+
+    document.querySelectorAll('.side-panel').forEach(function (panel) {
+      if (panel.querySelector('.mobile-filter-toggle')) return;
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'mobile-filter-toggle';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.innerHTML = '<span>&#9776; Aircraft &amp; Filters</span><span class="mft-state">Show &#9662;</span>';
+      toggle.addEventListener('click', function () {
+        var isOpen = panel.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        toggle.querySelector('.mft-state').innerHTML = isOpen ? 'Hide &#9652;' : 'Show &#9662;';
+      });
+      panel.insertBefore(toggle, panel.firstChild);
+    });
 
     var files = ['droneAuth.js', 'droneImport.js', 'drone.js'];
     var idx = 0;

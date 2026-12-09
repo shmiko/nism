@@ -116,7 +116,7 @@
       <div class="map-form" style="display:none;">
         <select class="mf-fw">
           <option value="ISM">ISM</option>
-          <option value="E8">ASD Essential Eight</option>
+          <option value="E8">E8 / ASD Essentials</option>
           <option value="PSPF">PSPF</option>
           <option value="NIST">NIST</option>
           <option value="AESCSF">AESCSF</option>

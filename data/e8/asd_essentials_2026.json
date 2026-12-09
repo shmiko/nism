@@ -1,0 +1,473 @@
+{
+  "release": "2026-essentials",
+  "title": "ASD Essentials Framework (Oct 2026)",
+  "frameworkType": "ASD_ESSENTIALS",
+  "chapters": [
+    {
+      "id": "Enterprise IT",
+      "name": "Essentials for Enterprise IT",
+      "summary": "Evolution of the Essential Eight for corporate IT environments: 28 principles and 58-action outcome model across 8 domains and Priority Phases 1–3."
+    },
+    {
+      "id": "OT",
+      "name": "Essentials for Operational Technology (OT)",
+      "summary": "Tailored guidance for critical infrastructure, ICS/SCADA, safety systems, and isolating vital OT from corporate IT."
+    },
+    {
+      "id": "Cloud",
+      "name": "Essentials for Cloud",
+      "summary": "Shared-responsibility controls for SaaS and PaaS environments covering identity, control planes, data protection, and CSP assurance."
+    }
+  ],
+  "domains": [
+    {
+      "code": "GOV",
+      "name": "Governance and Culture",
+      "phase": "Continuous",
+      "summary": "Continuous capability domain establishing executive accountability, risk management, cyber culture, AI governance, and supply chain assurance.",
+      "requirements": [
+        {
+          "id": "ASDE-GOV-01",
+          "chapter": "Enterprise IT",
+          "function": "Govern",
+          "phase": "Continuous",
+          "principle": "GOV-01: Clear Cyber Security Accountability & Leadership",
+          "title": "Assign Executive Ownership & Risk Governance",
+          "description": "Establish clear executive accountability for cyber security risk decisions, endorse security policies, and govern security outcomes across all technology domains.",
+          "guidance": "Designate an accountable executive owner for each ASD Essentials domain, integrate action effectiveness reporting into executive risk committees, and review progress quarterly.",
+          "references": "ASD Essentials (Enterprise IT) GOV-01; ISM-0039, ISM-0714"
+        },
+        {
+          "id": "ASDE-GOV-02",
+          "chapter": "Enterprise IT",
+          "function": "Govern",
+          "phase": "Continuous",
+          "principle": "GOV-02: Workforce Cyber Security Capability & Culture",
+          "title": "Role-Based Security Awareness & Phishing Resilience",
+          "description": "Deliver ongoing role-specific cyber security education for general users, privileged administrators, developers, and executives.",
+          "guidance": "Train personnel on phishing recognition, credential hygiene, reporting suspicious events, and safe handling of sensitive or AI-processed data.",
+          "references": "ASD Essentials (Enterprise IT) GOV-02; ISM-0252, ISM-0835"
+        },
+        {
+          "id": "ASDE-GOV-03",
+          "chapter": "Enterprise IT",
+          "function": "Govern",
+          "phase": "Continuous",
+          "principle": "GOV-03: Supply Chain & Third-Party Risk Management",
+          "title": "Assess Managed Service Providers & Software Suppliers",
+          "description": "Identify, assess, and continuously govern cyber security risks introduced by third-party vendors, MSPs, software suppliers, and AI service providers.",
+          "guidance": "Require security attestations, enforce contractual breach-notification SLAs, and limit third-party remote access to audited, just-in-time sessions.",
+          "references": "ASD Essentials (Enterprise IT) GOV-03; ISM-1567, ISM-1790"
+        },
+        {
+          "id": "ASDE-GOV-04",
+          "chapter": "Enterprise IT",
+          "function": "Govern",
+          "phase": "Continuous",
+          "principle": "GOV-04: Safe Adoption & Governance of AI-Enabled Systems",
+          "title": "Govern AI Models, Agents & Data Boundaries",
+          "description": "Maintain an inventory of enterprise AI systems and integrations, enforce approved data classification boundaries, and guard against prompt injection and shadow AI.",
+          "guidance": "Restrict sensitive corporate or government data from unapproved public AI tools, apply least privilege to AI agent API tokens, and validate model outputs before automated execution.",
+          "references": "ASD Essentials (Enterprise IT) GOV-04; ASD Engaging with Artificial Intelligence; ISM-1997"
+        },
+        {
+          "id": "ASDE-GOV-OT1",
+          "chapter": "OT",
+          "function": "Govern",
+          "phase": "Continuous",
+          "principle": "GOV-OT-01: Safety-First OT Cyber Governance",
+          "title": "Align OT Cyber Risk with Physical Safety & Reliability",
+          "description": "Integrate operational technology cyber risk management with process safety engineering, maintenance windows, and physical consequence analysis.",
+          "guidance": "Require joint sign-off from OT engineering and cyber security leads prior to deploying patches, active scans, or architectural changes on safety-instrumented systems.",
+          "references": "ASD Essentials (OT) Governance & Culture; SOCI CIRMP"
+        },
+        {
+          "id": "ASDE-GOV-CLD1",
+          "chapter": "Cloud",
+          "function": "Govern",
+          "phase": "Continuous",
+          "principle": "GOV-CLD-01: Cloud Shared Responsibility Matrix",
+          "title": "Define CSP vs. Customer Security Responsibilities",
+          "description": "Document and verify the Cloud Shared Responsibility Model for every SaaS and PaaS tenant, confirming responsibility for identity, configuration, data, and logging.",
+          "guidance": "Review CSP security advisories and SOC 2 / IRAP assessment reports annually and ensure no control gap exists between provider and customer teams.",
+          "references": "ASD Essentials (Cloud) Governance & Culture; ISM-1570"
+        }
+      ]
+    },
+    {
+      "code": "VIS",
+      "name": "Visibility and Response",
+      "phase": "Continuous",
+      "summary": "Continuous capability domain covering asset discovery, telemetry collection, threat detection, incident response, and tested recovery.",
+      "requirements": [
+        {
+          "id": "ASDE-VIS-01",
+          "chapter": "Enterprise IT",
+          "function": "Identify",
+          "phase": "Continuous",
+          "principle": "IDE-01: Authoritative Asset & Service Inventory",
+          "title": "Maintain Live Inventory of IT, Identities & Exposure",
+          "description": "Continuously discover and record hardware, software, cloud tenants, service accounts, and internet-facing services with assigned owners and criticality.",
+          "guidance": "Reconcile endpoint management, identity directory, and external attack-surface discovery feeds automatically at least weekly.",
+          "references": "ASD Essentials (Enterprise IT) IDE-01; ISM-0336, ISM-1812"
+        },
+        {
+          "id": "ASDE-VIS-02",
+          "chapter": "Enterprise IT",
+          "function": "Detect",
+          "phase": "Continuous",
+          "principle": "DET-01: Centralised Telemetry & Threat Detection",
+          "title": "Ingest & Correlate Security Logs Across All Domains",
+          "description": "Collect authentication, endpoint EDR, DNS, firewall, and cloud control-plane telemetry into a centralised, tamper-resistant SIEM with automated alerting.",
+          "guidance": "Correlate anomalous logins, privilege escalation, lateral movement, and defence evasion against MITRE ATT&CK techniques and retain logs for forensic investigation.",
+          "references": "ASD Essentials (Enterprise IT) DET-01; ISM-0580, ISM-1228; E8 Legacy Alignment"
+        },
+        {
+          "id": "ASDE-VIS-03",
+          "chapter": "Enterprise IT",
+          "function": "Respond",
+          "phase": "Continuous",
+          "principle": "RES-01: Incident Containment, Eradication & Exercises",
+          "title": "Maintain & Rehearse Cyber Incident Response Playbooks",
+          "description": "Establish incident response playbooks covering account compromise, ransomware, and boundary breaches, and test them through regular tabletop and technical exercises.",
+          "guidance": "Pre-authorise rapid isolation actions (session revocation, host quarantine, egress blocking) and conduct at least annual response exercises with executive participation.",
+          "references": "ASD Essentials (Enterprise IT) RES-01; ISM-0123, ISM-1405"
+        },
+        {
+          "id": "ASDE-VIS-OT1",
+          "chapter": "OT",
+          "function": "Detect",
+          "phase": "Continuous",
+          "principle": "DET-OT-01: Passive OT Network & Engineering Fault Visibility",
+          "title": "Deploy Non-Intrusive Passive Monitoring in Vital OT",
+          "description": "Monitor industrial protocols, controller firmware changes, and anomalous IT-to-OT traffic passively without disrupting deterministic control loops.",
+          "guidance": "Use SPAN/TAP sensors to inventory PLCs, RTUs, and HMIs and alert operations on unexpected engineering workstation connections or logic downloads.",
+          "references": "ASD Essentials (OT) Visibility & Response"
+        },
+        {
+          "id": "ASDE-VIS-CLD1",
+          "chapter": "Cloud",
+          "function": "Detect",
+          "phase": "Continuous",
+          "principle": "DET-CLD-01: SaaS / PaaS Audit Trail & OAuth Consent Monitoring",
+          "title": "Monitor Cloud Control-Plane Logs & Third-Party App Grants",
+          "description": "Forward SaaS/PaaS audit logs, sign-in telemetry, mailbox rule changes, and OAuth app consent events into central security monitoring.",
+          "guidance": "Alert immediately on impossible-travel logins, MFA method additions, high-privilege API key creation, and bulk cloud data exfiltration.",
+          "references": "ASD Essentials (Cloud) Visibility & Response; ISM-1778"
+        }
+      ]
+    },
+    {
+      "code": "BND",
+      "name": "Boundary Services",
+      "phase": "Phase 1",
+      "summary": "Priority Phase 1 domain protecting perimeter gateways, internet-facing services, VPNs, APIs, email gateways, and IT/OT network boundaries.",
+      "requirements": [
+        {
+          "id": "ASDE-BND-01",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 1",
+          "principle": "PRO-01: Harden & Patch Internet-Facing Boundary Services",
+          "title": "Eliminate Known Exploited Flaws on Perimeter Gateways",
+          "description": "Patch or mitigate vulnerabilities in VPN appliances, firewalls, reverse proxies, and web applications promptly—within 48 hours for actively exploited flaws.",
+          "guidance": "Subscribe to ACSC advisories, remove management interfaces from the public internet, and run weekly external attack-surface vulnerability scans.",
+          "references": "ASD Essentials (Enterprise IT) Phase 1 — Boundary Services; E8 Patch Applications"
+        },
+        {
+          "id": "ASDE-BND-02",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 1",
+          "principle": "PRO-02: Zero-Trust Perimeter & Egress Control",
+          "title": "Enforce Strict Ingress/Egress Filtering & Email Authentication",
+          "description": "Deny unsolicited inbound traffic by default, restrict outbound internet egress from servers, and enforce DMARC/DKIM/SPF and attachment inspection at email boundaries.",
+          "guidance": "Inspect TLS egress via authenticated proxies, block direct server-to-internet C2 channels, and quarantine high-risk email attachments and macros.",
+          "references": "ASD Essentials (Enterprise IT) Phase 1 — Boundary Services; ISM-0631, ISM-1179"
+        },
+        {
+          "id": "ASDE-BND-03",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 1",
+          "principle": "PRO-03: Secure Remote Access Architecture",
+          "title": "Replace Legacy Exposure with Authenticated ZTNA / VPN",
+          "description": "Ensure remote access to internal services requires phishing-resistant MFA, device health posture checks, and application-level least-privilege routing.",
+          "guidance": "Disable legacy protocols (PPTP, SMBv1, unauthenticated RDP over WAN) and enforce hardware-backed device compliance before granting internal access.",
+          "references": "ASD Essentials (Enterprise IT) Phase 1 — Boundary Services; ISM-1173"
+        },
+        {
+          "id": "ASDE-BND-OT1",
+          "chapter": "OT",
+          "function": "Protect",
+          "phase": "Phase 1",
+          "principle": "PRO-OT-01: Enforce Strict IT/OT Segmentation & OT DMZ",
+          "title": "Isolate Vital OT Networks Behind Demilitarised Zones",
+          "description": "Eliminate direct routing between corporate IT or the internet and Operational Technology control networks; mediate all data flows through a hardened OT DMZ.",
+          "guidance": "Use unidirectional security gateways or protocol-breaking firewalls between Purdue Level 3/3.5 and enterprise IT, and block all external remote vendor direct dial-in.",
+          "references": "ASD Essentials (OT) Phase 1 — Boundary Services; ISM-1834"
+        },
+        {
+          "id": "ASDE-BND-CLD1",
+          "chapter": "Cloud",
+          "function": "Protect",
+          "phase": "Phase 1",
+          "principle": "PRO-CLD-01: Harden Cloud APIs, WAF & SaaS Integration Boundaries",
+          "title": "Secure Cloud Ingress, Webhooks & Cross-Tenant Access",
+          "description": "Protect public PaaS endpoints with Web Application Firewalls, strict TLS, API rate limiting, and restrictive cross-tenant sharing policies.",
+          "guidance": "Disable anonymous public file/storage links by default and validate signed tokens on all webhook and API integrations.",
+          "references": "ASD Essentials (Cloud) Phase 1 — Boundary Services"
+        }
+      ]
+    },
+    {
+      "code": "IDN",
+      "name": "Identity Services",
+      "phase": "Phase 1",
+      "summary": "Priority Phase 1 domain securing identity providers, authentication, phishing-resistant MFA, credential stores, and conditional access.",
+      "requirements": [
+        {
+          "id": "ASDE-IDN-01",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 1",
+          "principle": "PRO-04: Phishing-Resistant Multi-Factor Authentication",
+          "title": "Enforce Phishing-Resistant MFA for All Users & Services",
+          "description": "Require phishing-resistant MFA (FIDO2/WebAuthn security keys or smartcards) for all internet-facing services, remote access, and privileged workflows.",
+          "guidance": "Eliminate SMS, voice, and push-fatigue MFA where phishing-resistant authenticators are supported, and enforce number matching as an interim minimum.",
+          "references": "ASD Essentials (Enterprise IT) Phase 1 — Identity Services; E8 Multi-Factor Authentication; ISM-1679"
+        },
+        {
+          "id": "ASDE-IDN-02",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 1",
+          "principle": "PRO-05: Harden Identity Providers & Directory Infrastructure",
+          "title": "Protect Active Directory, Entra ID & Federation Signing Keys",
+          "description": "Isolate domain controllers and identity federation servers as Tier-0 assets, restrict directory replication permissions, and enforce continuous identity threat detection.",
+          "guidance": "Audit Kerberos delegation, AD CS certificate templates, and Entra global administrator roles to prevent Golden Ticket / token-forgery attacks.",
+          "references": "ASD Essentials (Enterprise IT) Phase 1 — Identity Services; ISM-1617"
+        },
+        {
+          "id": "ASDE-IDN-03",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 1",
+          "principle": "PRO-06: Lifecycle Governance & Least-Privilege Access",
+          "title": "Automate Joiner-Mover-Leaver Provisioning & Token Expiry",
+          "description": "Revoke user and non-human credentials immediately upon offboarding, enforce short-lived session tokens, and audit service account permissions regularly.",
+          "guidance": "Bind identity lifecycle workflows directly to HR authoritative systems and disable dormant accounts automatically after 30 days of inactivity.",
+          "references": "ASD Essentials (Enterprise IT) Phase 1 — Identity Services; ISM-0430"
+        },
+        {
+          "id": "ASDE-IDN-CLD1",
+          "chapter": "Cloud",
+          "function": "Protect",
+          "phase": "Phase 1",
+          "principle": "PRO-CLD-02: Centralised SSO, Conditional Access & OAuth Control",
+          "title": "Federate SaaS/PaaS Apps & Restrict Third-Party App Consent",
+          "description": "Integrate all cloud applications with a central SSO identity provider enforcing phishing-resistant MFA, conditional access, and admin approval for OAuth permissions.",
+          "guidance": "Disable end-user self-consent for third-party OAuth applications and protect break-glass cloud admin accounts with dedicated hardware keys.",
+          "references": "ASD Essentials (Cloud) Phase 1 — Identity Services; ISM-1774"
+        }
+      ]
+    },
+    {
+      "code": "CPS",
+      "name": "Critical Processes and Services",
+      "phase": "Phase 2",
+      "summary": "Priority Phase 2 domain safeguarding core business/mission workloads, backup & recovery infrastructure, and essential OT control processes.",
+      "requirements": [
+        {
+          "id": "ASDE-CPS-01",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 2",
+          "principle": "PRO-07: Protect & Isolate Critical Infrastructure Services",
+          "title": "Segment & Harden DNS, PKI, CI/CD & Core Middleware",
+          "description": "Isolate foundational services (DNS, PKI, hypervisors, CI/CD pipelines, and secret managers) from general user networks and enforce signed, reproducible deployments.",
+          "guidance": "Enforce hardware-backed signing for software builds and prohibit lateral authentication from general workstations into core control-plane infrastructure.",
+          "references": "ASD Essentials (Enterprise IT) Phase 2 — Critical Processes & Services; ISM-1471"
+        },
+        {
+          "id": "ASDE-CPS-02",
+          "chapter": "Enterprise IT",
+          "function": "Respond",
+          "phase": "Phase 2",
+          "principle": "RES-02: Immutable Backups & Tested Restoration",
+          "title": "Maintain Immutable Off-Network Backups & Test Recovery",
+          "description": "Perform automated backups of critical systems, configuration data, and logs to immutable or offline storage, and periodically validate full restoration.",
+          "guidance": "Prevent standard or enterprise IT domain admins from deleting backup snapshots; enforce dual-party authorisation and separate backup identity planes.",
+          "references": "ASD Essentials (Enterprise IT) Phase 2 — Critical Processes & Services; E8 Regular Backups"
+        },
+        {
+          "id": "ASDE-CPS-OT1",
+          "chapter": "OT",
+          "function": "Respond",
+          "phase": "Phase 2",
+          "principle": "RES-OT-01: Recoverable OT Logic, Firmware & Golden Images",
+          "title": "Maintain Offline Verified PLC/RTU Logic & Site Recovery Kits",
+          "description": "Store verified offline backups of PLC/RTU project logic, SCADA configurations, HMI builds, and calibration files to enable safe manual or rapid recovery.",
+          "guidance": "Test restoration procedures during planned outages and store emergency recovery media securely on-site under physical access control.",
+          "references": "ASD Essentials (OT) Phase 2 — Critical Processes & Services"
+        },
+        {
+          "id": "ASDE-CPS-CLD1",
+          "chapter": "Cloud",
+          "function": "Protect",
+          "phase": "Phase 2",
+          "principle": "PRO-CLD-03: Data Classification, Encryption & Cloud Backup",
+          "title": "Protect SaaS/PaaS Data with Customer-Controlled Encryption & Backups",
+          "description": "Apply data sensitivity labels, enforce encryption at rest and in transit, and maintain independent backups of critical cloud SaaS/PaaS data.",
+          "guidance": "Configure DLP policies to prevent unauthorised bulk download or AI ingestion of protected datasets and test point-in-time cloud tenant recovery.",
+          "references": "ASD Essentials (Cloud) Phase 2 — Critical Processes & Services"
+        }
+      ]
+    },
+    {
+      "code": "PRV",
+      "name": "Privileged Environments",
+      "phase": "Phase 2",
+      "summary": "Priority Phase 2 domain restricting administrative privileges, Privileged Access Workstations (PAWs), JIT elevation, and OT engineering jump hosts.",
+      "requirements": [
+        {
+          "id": "ASDE-PRV-01",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 2",
+          "principle": "PRO-08: Restrict & Separate Administrative Privileges",
+          "title": "Enforce Separate Privileged Accounts & Just-in-Time Elevation",
+          "description": "Prohibit privileged accounts from accessing email or general web browsing, enforce dedicated privileged accounts, and adopt Just-in-Time (JIT) elevation.",
+          "guidance": "Validate administrative privileges quarterly, remove standing local admin rights on endpoints, and record privileged sessions.",
+          "references": "ASD Essentials (Enterprise IT) Phase 2 — Privileged Environments; E8 Restrict Administrative Privileges"
+        },
+        {
+          "id": "ASDE-PRV-02",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 2",
+          "principle": "PRO-09: Privileged Access Workstations & Bastion Isolation",
+          "title": "Require Hardened PAWs / Jump Hosts for Tier-0 Administration",
+          "description": "Require administrators to manage identity, cloud control planes, hypervisors, and security tooling exclusively from dedicated, hardened Privileged Access Workstations.",
+          "guidance": "Enforce strict device attestation and IP/conditional access rules ensuring Tier-0 admin portals reject logins from standard corporate laptops.",
+          "references": "ASD Essentials (Enterprise IT) Phase 2 — Privileged Environments; ISM-1380"
+        },
+        {
+          "id": "ASDE-PRV-OT1",
+          "chapter": "OT",
+          "function": "Protect",
+          "phase": "Phase 2",
+          "principle": "PRO-OT-02: Control OT Engineering Workstations & Jump Hosts",
+          "title": "Broker OT Remote Maintenance via Audited DMZ Jump Hosts",
+          "description": "Require all remote OT support and vendor engineering activity to traverse a monitored OT DMZ jump host with phishing-resistant MFA and explicit operator approval.",
+          "guidance": "Disable persistent remote vendor tunnels by default, enforce time-boxed access windows, and record full screen/keystroke sessions during maintenance.",
+          "references": "ASD Essentials (OT) Phase 2 — Privileged Environments"
+        },
+        {
+          "id": "ASDE-PRV-CLD1",
+          "chapter": "Cloud",
+          "function": "Protect",
+          "phase": "Phase 2",
+          "principle": "PRO-CLD-04: Privileged Cloud Role Elevation & Pipeline Secrets",
+          "title": "Use Ephemeral Cloud Admin Roles & Workload Identity Federation",
+          "description": "Replace static long-lived cloud IAM access keys and global admin assignments with Privileged Identity Management (PIM) JIT roles and short-lived OIDC tokens.",
+          "guidance": "Rotate secrets automatically via managed vaults and require peer approval for production infrastructure-as-code deployments.",
+          "references": "ASD Essentials (Cloud) Phase 2 — Privileged Environments"
+        }
+      ]
+    },
+    {
+      "code": "BUS",
+      "name": "Business Systems",
+      "phase": "Phase 3",
+      "summary": "Priority Phase 3 domain hardening internal enterprise applications, databases, server workloads, SaaS configurations, and vulnerability remediation.",
+      "requirements": [
+        {
+          "id": "ASDE-BUS-01",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 3",
+          "principle": "PRO-10: Patch & Remediate Server & Business Applications",
+          "title": "Maintain Patch Currency & Decommission Unsupported Systems",
+          "description": "Apply security updates across internal business systems, databases, and server operating systems within risk-based SLAs and retire end-of-life software.",
+          "guidance": "Patch critical vulnerabilities within 48 hours and high/medium flaws within 2 weeks–1 month; isolate unavoidable legacy workloads with strict compensating controls.",
+          "references": "ASD Essentials (Enterprise IT) Phase 3 — Business Systems; E8 Patch Applications & OS"
+        },
+        {
+          "id": "ASDE-BUS-02",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 3",
+          "principle": "PRO-11: Secure Software Development & Configuration Baselines",
+          "title": "Harden Server Builds & Enforce Secure SDLC / App Control",
+          "description": "Apply CIS/ASD hardening baselines to servers, enforce application control where practicable, and run SAST/DAST/dependency checks in software pipelines.",
+          "guidance": "Disable unused services/ports, protect database credentials in secret stores, and restrict script execution on application servers.",
+          "references": "ASD Essentials (Enterprise IT) Phase 3 — Business Systems; E8 Application Control; ISM-0402"
+        },
+        {
+          "id": "ASDE-BUS-CLD1",
+          "chapter": "Cloud",
+          "function": "Protect",
+          "phase": "Phase 3",
+          "principle": "PRO-CLD-05: Continuous SaaS/PaaS Security Posture Management",
+          "title": "Enforce Secure Cloud Tenant Baselines & Drift Remediation",
+          "description": "Use Cloud Security Posture Management (CSPM/SSPM) to detect and remediate insecure storage buckets, overly permissive RBAC, and disabled audit logging.",
+          "guidance": "Compare PaaS/SaaS settings monthly against ASD cloud hardening blueprints and enforce policy-as-code guardrails.",
+          "references": "ASD Essentials (Cloud) Phase 3 — Business Systems"
+        }
+      ]
+    },
+    {
+      "code": "USR",
+      "name": "User Devices",
+      "phase": "Phase 3",
+      "summary": "Priority Phase 3 domain protecting workstations, laptops, mobile devices, browsers, Office macros, application execution, and EDR.",
+      "requirements": [
+        {
+          "id": "ASDE-USR-01",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 3",
+          "principle": "PRO-12: Trustworthy Software & Application Control on Devices",
+          "title": "Restrict Unapproved Executables, Scripts & Unsigned Binaries",
+          "description": "Implement application control on user workstations to allow only approved, trusted, or signed executables, libraries, scripts, and installers.",
+          "guidance": "Use Windows WDAC/AppLocker or macOS/Linux signed allow-listing, blocking execution from user-writable folders (%TEMP%, Downloads, AppData).",
+          "references": "ASD Essentials (Enterprise IT) Phase 3 — User Devices; E8 Application Control"
+        },
+        {
+          "id": "ASDE-USR-02",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 3",
+          "principle": "PRO-13: Harden Browsers, Office Macros & Script Engines",
+          "title": "Block Internet Macros, Untrusted Extensions & Risky Interpreters",
+          "description": "Harden web browsers, PDF viewers, and Microsoft Office by blocking internet macros, restricting extensions, and enabling Attack Surface Reduction (ASR) rules.",
+          "guidance": "Disable legacy plugins, block Mark-of-the-Web macros, restrict PowerShell/WSH/mshta usage for standard users, and lock browser security policies.",
+          "references": "ASD Essentials (Enterprise IT) Phase 3 — User Devices; E8 Office Macros & User Application Hardening"
+        },
+        {
+          "id": "ASDE-USR-03",
+          "chapter": "Enterprise IT",
+          "function": "Protect",
+          "phase": "Phase 3",
+          "principle": "PRO-14: Endpoint Patching, Encryption & EDR Coverage",
+          "title": "Enforce Automated OS/App Patching, Full-Disk Encryption & EDR",
+          "description": "Ensure all user laptops, desktops, and mobile devices run supported OS versions, automated patching, full-disk encryption, and centrally managed EDR.",
+          "guidance": "Verify endpoint health via MDM/EMM prior to granting corporate or cloud access, and auto-remediate non-compliant devices.",
+          "references": "ASD Essentials (Enterprise IT) Phase 3 — User Devices; E8 Patch OS & Patch Applications; ISM-0459"
+        },
+        {
+          "id": "ASDE-USR-OT1",
+          "chapter": "OT",
+          "function": "Protect",
+          "phase": "Phase 3",
+          "principle": "PRO-OT-03: Removable Media & Portable Device Control in OT",
+          "title": "Scan & Restrict USB / Portable Engineering Laptops in OT Zones",
+          "description": "Prohibit unauthorised USB drives and corporate laptops from plugging directly into OT assets; inspect all transferred files via dedicated OT sanitization kiosks.",
+          "guidance": "Physically lock unused USB ports on HMIs/PLCs and maintain clean, purpose-built OT maintenance laptops that never connect to untrusted networks.",
+          "references": "ASD Essentials (OT) Phase 3 — User Devices; ISM-1589"
+        }
+      ]
+    }
+  ]
+}
