@@ -1,0 +1,426 @@
+(function () {
+  const { escapeHtml, highlightText, fetchJson } = window.NismHelpers;
+
+  const TAB_FILTER_CONFIG = {
+    explorer: {
+      searchId: 'searchInput',
+      selectIds: ['guidelineSelect'],
+      enableStatusNochange: 'statusRow',
+    },
+    pspf: {
+      searchId: 'pspfSearch',
+      selectIds: ['pspfSectionFilter'],
+      enableStatusNochange: 'pspfStatusRow',
+    },
+    nist: {
+      searchId: 'nistSearch',
+      selectIds: ['nistFamilyFilter'],
+      ensureCheckbox: 'nistEnhCheck',
+    },
+    e8: {
+      searchId: 'e8Search',
+      selectIds: ['e8ChapterFilter', 'e8StrategyFilter'],
+      releaseBarId: 'e8ModeBar',
+    },
+    disp: {
+      searchId: 'dispSearch',
+      selectIds: ['dispPillarFilter'],
+    },
+    fips: {
+      searchId: 'fipsSearch',
+      selectIds: ['fipsStandardFilter', 'fipsCategoryFilter'],
+    },
+    aescsf: {
+      searchId: 'aescsfSearch',
+      selectIds: ['aescsfDomainFilter', 'aescsfTypeFilter'],
+    },
+  };
+
+  const state = {
+    isOpen: false,
+    query: '',
+    framework: 'ALL',
+    loading: false,
+    data: null,
+    error: '',
+    timer: null,
+    reqSeq: 0,
+  };
+
+  let modalEl = null;
+  let modalInput = null;
+  let modalSummary = null;
+  let modalFilters = null;
+  let modalResults = null;
+
+  function ensureModal() {
+    if (modalEl) return;
+    modalEl = document.createElement('div');
+    modalEl.id = 'globalSearchModal';
+    modalEl.className = 'gs-backdrop';
+    modalEl.setAttribute('aria-hidden', 'true');
+    modalEl.innerHTML = `
+      <div class="gs-dialog" role="dialog" aria-modal="true" aria-labelledby="gsTitle">
+        <div class="gs-header">
+          <div class="gs-title-row">
+            <div>
+              <h2 id="gsTitle" class="gs-title">Cross-Framework Search</h2>
+              <div class="gs-sub">Search controls, requirements &amp; guidance across all 7 frameworks simultaneously</div>
+            </div>
+            <button type="button" id="gsCloseBtn" class="btn" aria-label="Close search">&times; Close <kbd class="gs-kbd">Esc</kbd></button>
+          </div>
+          <div class="gs-input-wrap">
+            <svg class="gs-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="gsModalInput" class="gs-input" placeholder='Try "MFA", "ISM-1507", "AC-2", "AES-256", "patching", "OT"...' autocomplete="off" />
+            <button type="button" id="gsClearBtn" class="gs-clear-btn" style="display:none;" aria-label="Clear search">&times;</button>
+          </div>
+          <div id="gsFilters" class="gs-filters"></div>
+        </div>
+        <div id="gsSummary" class="gs-summary">Type a keyword or control ID to search across ISM, PSPF, NIST 800-53, ASD Essentials, Essential Eight, DISP, FIPS &amp; AESCSF.</div>
+        <div id="gsResults" class="gs-results"></div>
+      </div>
+    `;
+    document.body.appendChild(modalEl);
+
+    modalInput = document.getElementById('gsModalInput');
+    modalSummary = document.getElementById('gsSummary');
+    modalFilters = document.getElementById('gsFilters');
+    modalResults = document.getElementById('gsResults');
+
+    document.getElementById('gsCloseBtn').addEventListener('click', closeSearchModal);
+    document.getElementById('gsClearBtn').addEventListener('click', () => {
+      state.query = '';
+      state.framework = 'ALL';
+      state.data = null;
+      modalInput.value = '';
+      document.getElementById('gsClearBtn').style.display = 'none';
+      renderSearchBody();
+      modalInput.focus();
+    });
+
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) closeSearchModal();
+    });
+
+    modalInput.addEventListener('input', (e) => {
+      state.query = e.target.value;
+      document.getElementById('gsClearBtn').style.display = state.query ? 'inline-flex' : 'none';
+      scheduleSearch();
+    });
+
+    renderSearchBody();
+  }
+
+  function scheduleSearch() {
+    if (state.timer) clearTimeout(state.timer);
+    if (!state.query.trim()) {
+      state.data = null;
+      state.error = '';
+      state.loading = false;
+      renderSearchBody();
+      return;
+    }
+    state.loading = true;
+    renderSearchBody();
+    state.timer = setTimeout(runSearch, 160);
+  }
+
+  async function runSearch() {
+    const q = state.query.trim();
+    if (!q) return;
+    const seq = ++state.reqSeq;
+    state.loading = true;
+    state.error = '';
+    try {
+      const url = `/v1/search?q=${encodeURIComponent(q)}&framework=${encodeURIComponent(state.framework)}&limit=100`;
+      const data = await fetchJson(url);
+      if (seq !== state.reqSeq) return;
+      state.data = data;
+      state.loading = false;
+      renderSearchBody();
+    } catch (err) {
+      if (seq !== state.reqSeq) return;
+      state.loading = false;
+      state.error = err.message || 'Search failed';
+      renderSearchBody();
+    }
+  }
+
+  function trimSnippet(text, query) {
+    const str = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!str) return '';
+    if (str.length <= 240) return str;
+    const terms = String(query || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let idx = -1;
+    const lower = str.toLowerCase();
+    for (const t of terms) {
+      const pos = lower.indexOf(t);
+      if (pos !== -1 && (idx === -1 || pos < idx)) idx = pos;
+    }
+    if (idx <= 80) return str.slice(0, 240) + '...';
+    const start = Math.max(0, idx - 70);
+    return (start > 0 ? '...' : '') + str.slice(start, start + 240) + (start + 240 < str.length ? '...' : '');
+  }
+
+  function renderFrameworkPills() {
+    if (!modalFilters) return;
+    if (!state.data || !state.query.trim()) {
+      modalFilters.innerHTML = '';
+      return;
+    }
+    const total = state.data.totalMatches || 0;
+    const fws = (state.data.frameworks || []).filter((f) => f.count > 0 || f.key === state.framework);
+    const pills = [
+      `<button type="button" class="gs-chip ${state.framework === 'ALL' ? 'active' : ''}" data-gsfw="ALL">All Frameworks <span>${total}</span></button>`,
+    ].concat(
+      fws.map((f) =>
+        `<button type="button" class="gs-chip ${state.framework === f.key ? 'active' : ''}" data-gsfw="${escapeHtml(f.key)}">${escapeHtml(f.label)} <span>${f.count}</span></button>`
+      )
+    );
+    modalFilters.innerHTML = pills.join('');
+    modalFilters.querySelectorAll('.gs-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextFw = btn.dataset.gsfw;
+        if (nextFw === state.framework) return;
+        state.framework = nextFw;
+        runSearch();
+      });
+    });
+  }
+
+  function renderQuickSuggestions() {
+    const prompts = ['MFA', 'encryption', 'logging', 'patching', 'incident', 'OT', 'ISM-1507', 'AC-2'];
+    return `
+      <div class="gs-empty-state">
+        <div class="gs-empty-title">Search across all frameworks at once</div>
+        <div class="gs-empty-sub">Enter a topic, standard reference, or control ID—or click a quick topic below:</div>
+        <div class="gs-suggestions">
+          ${prompts.map((p) => `<button type="button" class="gs-suggest-btn" data-gssug="${escapeHtml(p)}">${escapeHtml(p)}</button>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSearchBody() {
+    if (!modalEl) return;
+    renderFrameworkPills();
+
+    const q = state.query.trim();
+    if (!q) {
+      modalSummary.textContent = 'Searching ISM, PSPF, NIST 800-53, ASD Essentials, Essential Eight, DISP, FIPS & AESCSF.';
+      modalResults.innerHTML = renderQuickSuggestions();
+      modalResults.querySelectorAll('[data-gssug]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.query = btn.dataset.gssug;
+          state.framework = 'ALL';
+          modalInput.value = state.query;
+          document.getElementById('gsClearBtn').style.display = 'inline-flex';
+          runSearch();
+        });
+      });
+      return;
+    }
+
+    if (state.loading && !state.data) {
+      modalSummary.textContent = 'Searching across all frameworks...';
+      modalResults.innerHTML = '<div class="empty">Searching frameworks...</div>';
+      return;
+    }
+
+    if (state.error) {
+      modalSummary.textContent = 'Search error';
+      modalResults.innerHTML = `<div class="empty">Error: ${escapeHtml(state.error)}</div>`;
+      return;
+    }
+
+    const data = state.data;
+    if (!data) return;
+    const results = data.results || [];
+    const total = data.totalMatches || 0;
+    modalSummary.innerHTML = state.loading
+      ? 'Updating results...'
+      : `Found <b>${total}</b> matching item${total === 1 ? '' : 's'} across frameworks` +
+        (results.length < total && state.framework === 'ALL' ? ` (showing top ${results.length}; click a framework pill above to view all matches)` : '');
+
+    if (!results.length) {
+      modalResults.innerHTML = `<div class="empty">No controls matched "<b>${escapeHtml(q)}</b>"${state.framework !== 'ALL' ? ' in ' + escapeHtml(state.framework) : ''}.</div>`;
+      return;
+    }
+
+    modalResults.innerHTML = results.map((r, idx) => {
+      const crumb = [r.guideline, r.section, r.topic].filter(Boolean).join(' › ');
+      const badges = (r.badges || []).slice(0, 4).map((b) => `<span class="badge nochange">${escapeHtml(b)}</span>`).join(' ');
+      const snippet = trimSnippet(r.description || r.guidance || '', q);
+      return `
+        <article class="gs-result-card">
+          <div class="gs-result-top">
+            <span class="gs-fw-badge gs-fw-${escapeHtml(r.framework.toLowerCase())}">${escapeHtml(r.frameworkLabel)}</span>
+            <button type="button" class="gs-id-link" data-gs-open="${idx}" title="Open in ${escapeHtml(r.frameworkLabel)}">${highlightText(r.id, q)}</button>
+            ${badges}
+            <div class="gs-result-actions">
+              <button type="button" class="btn gs-copy-btn" data-gs-copy="${escapeHtml(r.id)}">Copy ID</button>
+              <button type="button" class="btn primary gs-open-btn" data-gs-open="${idx}">Open &rarr;</button>
+            </div>
+          </div>
+          ${r.title ? `<div class="gs-result-title">${highlightText(r.title, q)}</div>` : ''}
+          ${crumb ? `<div class="breadcrumb" style="margin-bottom:4px;">${highlightText(crumb, q)}</div>` : ''}
+          ${snippet ? `<div class="gs-result-desc">${highlightText(snippet, q)}</div>` : ''}
+        </article>
+      `;
+    }).join('');
+
+    modalResults.querySelectorAll('[data-gs-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = results[parseInt(btn.dataset.gsOpen, 10)];
+        if (item) jumpToControl(item);
+      });
+    });
+
+    modalResults.querySelectorAll('[data-gs-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.gsCopy;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+      });
+    });
+  }
+
+  function applyTargetFilter(item, attempt) {
+    const cfg = TAB_FILTER_CONFIG[item.tab];
+    if (!cfg) return;
+
+    // Wait briefly if E8 mode bar hasn't populated yet on first tab open
+    if (cfg.releaseBarId && item.release) {
+      const bar = document.getElementById(cfg.releaseBarId);
+      const targetBtn = bar ? bar.querySelector(`button[data-e8rel="${item.release}"]`) : null;
+      if (!targetBtn && (attempt || 0) < 15) {
+        setTimeout(() => applyTargetFilter(item, (attempt || 0) + 1), 100);
+        return;
+      }
+      if (targetBtn && !targetBtn.classList.contains('primary')) {
+        targetBtn.click();
+        setTimeout(() => applyTargetFilter(item, 99), 180);
+        return;
+      }
+    }
+
+    if (cfg.selectIds) {
+      cfg.selectIds.forEach((sid) => {
+        const sel = document.getElementById(sid);
+        if (sel && sel.value) {
+          sel.value = '';
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    }
+
+    if (cfg.ensureCheckbox && String(item.id).includes('(')) {
+      const cb = document.getElementById(cfg.ensureCheckbox);
+      if (cb && !cb.checked) {
+        cb.checked = true;
+        cb.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    if (cfg.enableStatusNochange) {
+      const row = document.getElementById(cfg.enableStatusNochange);
+      const nochangeOff = row ? row.querySelector('.pill-toggle.nochange.off') : null;
+      if (nochangeOff) nochangeOff.click();
+    }
+
+    const searchInput = document.getElementById(cfg.searchId);
+    if (searchInput) {
+      searchInput.value = item.id;
+      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  }
+
+  function jumpToControl(item) {
+    closeSearchModal();
+    if (window.switchGrcTab) {
+      window.switchGrcTab(item.tab);
+    }
+    setTimeout(() => applyTargetFilter(item, 0), 80);
+  }
+
+  function openSearchModal(initialQuery) {
+    ensureModal();
+    state.isOpen = true;
+    modalEl.classList.add('is-open');
+    modalEl.setAttribute('aria-hidden', 'false');
+    if (typeof initialQuery === 'string' && initialQuery.trim()) {
+      state.query = initialQuery.trim();
+      state.framework = 'ALL';
+      modalInput.value = state.query;
+      document.getElementById('gsClearBtn').style.display = 'inline-flex';
+      runSearch();
+    } else {
+      renderSearchBody();
+    }
+    setTimeout(() => {
+      if (modalInput) {
+        modalInput.focus();
+        modalInput.select();
+      }
+    }, 30);
+  }
+
+  function closeSearchModal() {
+    if (!modalEl) return;
+    state.isOpen = false;
+    modalEl.classList.remove('is-open');
+    modalEl.setAttribute('aria-hidden', 'true');
+  }
+
+  // Bind header trigger, Snapshot hero search, and keyboard shortcuts
+  function bindTriggers() {
+    const navTrigger = document.getElementById('globalSearchTrigger');
+    if (navTrigger) {
+      navTrigger.addEventListener('click', () => openSearchModal());
+    }
+
+    const heroForm = document.getElementById('heroGlobalSearchForm');
+    const heroInput = document.getElementById('heroGlobalSearchInput');
+    if (heroForm && heroInput) {
+      heroForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        openSearchModal(heroInput.value || '');
+      });
+    }
+
+    document.querySelectorAll('[data-hero-search]').forEach((btn) => {
+      btn.addEventListener('click', () => openSearchModal(btn.dataset.heroSearch));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (state.isOpen) closeSearchModal();
+        else openSearchModal();
+        return;
+      }
+      if (e.key === 'Escape' && state.isOpen) {
+        e.preventDefault();
+        closeSearchModal();
+        return;
+      }
+      if (e.key === '/' && !state.isOpen) {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+          e.preventDefault();
+          openSearchModal();
+        }
+      }
+    });
+  }
+
+  window.openGlobalSearch = openSearchModal;
+  bindTriggers();
+})();

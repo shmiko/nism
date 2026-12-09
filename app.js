@@ -17,6 +17,7 @@ const { createAescsfRouter } = require('./aescsfRoutes');
 const { createMappingRouter } = require('./mappingRoutes');
 const { createRaidRouter } = require('./raidRoutes');
 const { createDroneRouter } = require('./droneRoutes');
+const { createSearchRouter } = require('./searchRoutes');
 const { securityHeaders } = require('./security');
 
 const app = express();
@@ -65,6 +66,7 @@ api.get('/v1/disp/requirements', (req, res) => {
   res.json({ release: dispStore.metadata.release, count: results.length, results });
 });
 api.use('/v1/mappings', createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore));
+api.use('/v1', createSearchRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore));
 
 // ISM Generic Routes
 api.get('/v1/health', (req, res) => res.json({ status: 'healthy' }));
