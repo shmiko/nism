@@ -90,14 +90,15 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/fips/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/fips/export.csv" target="_blank">FIPS CSV</a></td></tr>
     </table>
 
-    <h2>ASD Essential Eight (Maturity Model)</h2>
+    <h2>E8 / ASD Essentials (Oct 2026 &amp; Essential Eight 2024)</h2>
     <table class="api-table">
       <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
-      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/releases</code></td><td>List loaded ASD Essential Eight publications.</td><td><a data-href="/v1/e8/releases" target="_blank">E8 Releases</a></td></tr>
-      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/strategies</code></td><td><code>?release=</code> Mitigation strategies and maturity levels (<code>ML1</code>&ndash;<code>ML3</code>).</td><td><a data-href="/v1/e8/strategies" target="_blank">E8 Strategies</a></td></tr>
-      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/controls</code></td><td><code>?release=&amp;strategy=&amp;level=ML1|ML2|ML3&amp;q=&amp;limit=</code></td><td><a data-href="/v1/e8/controls?strategy=E8-MFA" target="_blank">E8 MFA</a></td></tr>
-      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/controls/:id</code></td><td>Lookup single maturity requirement (e.g. <code>E8-MFA-03</code>).</td><td><a data-href="/v1/e8/controls/E8-MFA-03" target="_blank">E8-MFA-03</a></td></tr>
-      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/export.csv</code></td><td><code>?release=&amp;strategy=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/e8/export.csv" target="_blank">E8 CSV</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/releases</code></td><td>List loaded publications (<code>2026-essentials</code> &amp; <code>2024</code>).</td><td><a data-href="/v1/e8/releases" target="_blank">Releases</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/domains</code></td><td><code>?release=</code> Domains/Strategies, Chapters (<code>Enterprise IT</code>, <code>OT</code>, <code>Cloud</code>), Functions &amp; Phases.</td><td><a data-href="/v1/e8/domains?release=2026-essentials" target="_blank">ASD Essentials Domains</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/strategies</code></td><td><code>?release=</code> Strategy / Domain breakdown and levels.</td><td><a data-href="/v1/e8/strategies?release=2024" target="_blank">E8 Strategies</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/controls</code></td><td><code>?release=&amp;chapter=&amp;domain=&amp;func=&amp;phase=&amp;strategy=&amp;level=&amp;q=&amp;limit=</code></td><td><a data-href="/v1/e8/controls?release=2026-essentials&amp;domain=BND" target="_blank">ASD Essentials BND</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/controls/:id</code></td><td>Lookup single item (e.g. <code>ASDE-BND-01</code> or <code>E8-MFA-03</code>).</td><td><a data-href="/v1/e8/controls/ASDE-BND-01" target="_blank">ASDE-BND-01</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/e8/export.csv</code></td><td><code>?release=&amp;chapter=&amp;domain=&amp;func=&amp;phase=&amp;strategy=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/e8/export.csv?release=2026-essentials" target="_blank">ASD Essentials CSV</a></td></tr>
     </table>
 
     <h2>AESCSF v2 (Australian Energy Sector Cyber Security Framework)</h2>

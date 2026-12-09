@@ -35,10 +35,34 @@ body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "S
   gap: 4px; 
   overflow-x: auto; 
 }
-.tab-btn { padding: 6px 12px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.15s; }
+.tab-btn { padding: 6px 12px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.15s; white-space: nowrap; flex-shrink: 0; }
 .tab-btn:hover { background: #f1f5f9; color: var(--text); }
 .tab-btn.active { background: var(--accent); color: #fff; }
-.tab-btn.ext-link { border: 1px solid var(--border); background: #fff; }
+.tab-btn.ext-link { border: 1px solid var(--border); background: #fff; text-decoration: none; }
+
+/* Hamburger Toggle Button (hidden on desktop) */
+.nav-menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+.nav-menu-toggle:hover { background: #f8fafc; border-color: var(--border-dark); }
+.nav-menu-toggle .nav-toggle-label { color: var(--muted); font-weight: 600; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-menu-toggle .icon-close { display: none; }
+.top-nav.nav-open .nav-menu-toggle { background: #eff6ff; border-color: var(--accent); color: var(--accent); }
+.top-nav.nav-open .nav-menu-toggle .icon-menu { display: none; }
+.top-nav.nav-open .nav-menu-toggle .icon-close { display: block; }
 
 /* Main App Shell Layout */
 .app-container { max-width: 98%; margin: 0 auto; padding: 16px 20px; }
@@ -46,16 +70,11 @@ body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "S
 .tab-panel.active { display: block; }
 
 /* Grid 2-Column: Left Filter Bar + Right Control Stream */
-/* Update this to a dynamic grid */
 .grc-grid { 
   display: grid; 
-  grid-template-columns: minmax(320px, 1fr) 2.5fr; 
+  grid-template-columns: minmax(300px, 1fr) 2.5fr; 
   gap: 20px; 
   align-items: start; 
-}
-/* On medium/smaller screens, stack them */
-@media (max-width: 1024px) { 
-  .grc-grid { grid-template-columns: 1fr; } 
 }
 
 .side-panel { 
@@ -64,6 +83,77 @@ body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "S
   max-height: calc(100vh - 90px); overflow-y: auto; 
 }
 .main-stream { min-width: 0; }
+
+/* Mobile Collapsible Filter Toggle (hidden on desktop) */
+.mobile-filter-toggle {
+  display: none;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  font-family: inherit;
+}
+.mobile-filter-toggle:hover { background: #f8fafc; border-color: var(--border-dark); }
+.mobile-filter-toggle .mft-state {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* On medium/smaller screens, collapse header nav to hamburger and collapse filters */
+@media (max-width: 1024px) { 
+  .top-nav { justify-content: space-between; padding: 8px 14px; gap: 12px; }
+  .nav-menu-toggle { display: inline-flex; }
+  .nav-tabs { display: none; }
+  .top-nav.nav-open .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-dark);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
+    padding: 12px 14px 14px;
+    max-height: calc(100vh - 58px);
+    overflow-y: auto;
+    z-index: 60;
+  }
+  .top-nav .tab-btn {
+    width: 100%;
+    text-align: left;
+    padding: 9px 12px;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .grc-grid { grid-template-columns: 1fr; gap: 12px; } 
+  .side-panel {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+    gap: 10px;
+  }
+  .mobile-filter-toggle { display: flex; }
+  .side-panel:not(.is-open) > :not(.mobile-filter-toggle) {
+    display: none !important;
+  }
+}
 
 /* Cards & Drawers */
 .dash-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
@@ -207,8 +297,12 @@ mark { background: #fef08a; padding: 0 2px; border-radius: 2px; }
 .intro-section-head h2 { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--text); }
 .intro-section-head span { font-size: 0.82rem; color: var(--muted); }
 
+<<<<<<< HEAD
 .intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .intro-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+=======
+.intro-grid, .intro-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 14px; }
+>>>>>>> 99ee9c97c3a811c6b33205c4340c1c693f0c9642
 .intro-card {
   background: var(--card); border: 1px solid var(--border); border-radius: 12px;
   padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
@@ -239,3 +333,16 @@ mark { background: #fef08a; padding: 0 2px; border-radius: 2px; }
 }
 .workflow-step h4 { margin: 0 0 4px; font-size: 0.9rem; font-weight: 700; }
 .workflow-step p { margin: 0; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+
+@media (max-width: 768px) {
+  .brand { font-size: 1.05rem; gap: 8px; }
+  .app-container { max-width: 100%; padding: 12px; }
+  .hero-banner { padding: 22px 16px; border-radius: 12px; }
+  .e8-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .soa-form { grid-template-columns: 1fr; gap: 8px; }
+  .summary-bar { flex-wrap: wrap; gap: 6px; }
+}
+@media (max-width: 540px) {
+  .top-nav.nav-open .nav-tabs { grid-template-columns: 1fr; }
+  .nav-menu-toggle .nav-toggle-label { display: none; }
+}

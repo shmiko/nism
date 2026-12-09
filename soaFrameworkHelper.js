@@ -51,23 +51,41 @@ function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore
 
   if (framework === 'E8') {
     const rel = e8Store && (e8Store.getRelease ? e8Store.getRelease(releaseQuery) : e8Store);
-    if (!rel || !rel.requirements || !rel.requirements.length) return { error: 'Essential Eight release not found' };
+    if (!rel || !rel.requirements || !rel.requirements.length) return { error: 'E8 / ASD Essentials release not found' };
     return {
       release: rel.metadata.release,
-      items: rel.requirements.map((r) => ({
-        id: r.id,
-        label: r.id,
-        title: r.title,
-        revision: 1,
-        updated: rel.metadata.release,
-        guideline: r.strategyName,
-        section: r.level,
-        topic: null,
-        applicability: ['NC', 'OS', 'P', 'S', 'TS'],
-        maturityLevels: [r.level],
-        useSystemScope: false,
-        description: r.description,
-      })),
+      items: rel.requirements.map((r) => {
+        if (r.frameworkType === 'ASD_ESSENTIALS') {
+          return {
+            id: r.id,
+            label: r.id,
+            title: r.title,
+            revision: 2,
+            updated: rel.metadata.release,
+            guideline: r.domainName,
+            section: `${r.chapter} • ${r.phase}`,
+            topic: `${r.function} — ${r.principle}`,
+            applicability: [r.chapter],
+            maturityLevels: [r.phase],
+            useSystemScope: false,
+            description: r.description,
+          };
+        }
+        return {
+          id: r.id,
+          label: r.id,
+          title: r.title,
+          revision: 1,
+          updated: rel.metadata.release,
+          guideline: r.strategyName,
+          section: r.level,
+          topic: null,
+          applicability: ['NC', 'OS', 'P', 'S', 'TS'],
+          maturityLevels: [r.level],
+          useSystemScope: false,
+          description: r.description,
+        };
+      }),
     };
   }
 
@@ -174,9 +192,12 @@ function findFrameworkControl(framework, releaseQuery, rawId, store, pspfStore, 
 
   if (framework === 'E8') {
     const rel = e8Store && (e8Store.getRelease ? e8Store.getRelease(releaseQuery) : e8Store);
-    if (!rel) return { error: 'Essential Eight release not found' };
-    const item = rel.findById ? rel.findById(rawId) : rel.byId.get(String(rawId || '').trim().toUpperCase());
-    return item ? { control: Object.assign({ revision: 1 }, item) } : { error: `Essential Eight control ${rawId} not found` };
+    let item = rel && (rel.findById ? rel.findById(rawId) : rel.byId.get(String(rawId || '').trim().toUpperCase()));
+    if (!item && e8Store && e8Store.findById) {
+      item = e8Store.findById(rawId);
+    }
+    if (!rel && !item) return { error: 'E8 / ASD Essentials release not found' };
+    return item ? { control: Object.assign({ revision: item.frameworkType === 'ASD_ESSENTIALS' ? 2 : 1 }, item) } : { error: `E8 / ASD Essentials control ${rawId} not found` };
   }
 
   if (framework === 'DISP') {

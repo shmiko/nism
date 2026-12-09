@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link rel="stylesheet" href="/nism/ui-assets/styles2.css?v=43" />
+  <link rel="stylesheet" href="/nism/ui-assets/styles2.css?v=47" />
   <script>
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
   </script>
@@ -27,12 +27,24 @@
       <img id="brandLogo" src="/nism/ui-assets/grccommand.svg" alt="Logo" style="width:28px;height:28px;">
       <span>GRC Command Center</span>
     </a>
-    <div class="nav-tabs tabs">
+    <button type="button" id="navMenuToggle" class="nav-menu-toggle" aria-expanded="false" aria-controls="primaryNavMenu" aria-label="Toggle navigation menu">
+      <span class="nav-toggle-label" id="navActiveLabel">Overview</span>
+      <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div id="primaryNavMenu" class="nav-tabs tabs">
       <button class="tab-btn active" data-tab="home">Overview</button>
       <button class="tab-btn" data-tab="explorer">ISM</button>
       <button class="tab-btn" data-tab="pspf">PSPF</button>
       <button class="tab-btn" data-tab="nist">NIST 800-53</button>
-      <button class="tab-btn" data-tab="e8">Essential 8</button>
+      <button class="tab-btn" data-tab="e8">E8/ASD Essentials</button>
       <button class="tab-btn" data-tab="disp">DISP</button>
       <button class="tab-btn" data-tab="fips">FIPS</button>
       <button class="tab-btn" data-tab="aescsf">AESCSF</button>
@@ -57,6 +69,7 @@
           <div class="hero-actions">
             <button type="button" class="hero-btn-primary" data-go-tab="soa">Open GRC Workspace (SoA) &rarr;</button>
             <button type="button" class="hero-btn-ghost" data-go-tab="explorer">Explore ISM Controls</button>
+            <button type="button" class="hero-btn-ghost" data-go-tab="e8">Explore E8 / ASD Essentials</button>
             <button type="button" class="hero-btn-ghost" data-go-tab="fips">Browse FIPS Suite</button>
             <button type="button" class="hero-btn-ghost" data-go-tab="aescsf">Browse AESCSF</button>
             <a id="introHeroDroneBtn" class="hero-btn-ghost" href="#">Drone Fleet</a>
@@ -65,7 +78,7 @@
           <div class="hero-metrics">
             <div>
               <div class="hero-metric-val">7 Frameworks</div>
-              <div class="hero-metric-lbl">ISM, PSPF, NIST 800-53, E8, DISP, FIPS &amp; AESCSF</div>
+              <div class="hero-metric-lbl">ISM, PSPF, NIST, E8/ASD Essentials, DISP, FIPS &amp; AESCSF</div>
             </div>
             <div>
               <div class="hero-metric-val">Release Diffing</div>
@@ -151,20 +164,20 @@
           <article class="intro-card">
             <div>
               <div class="intro-card-top">
-                <span class="intro-tag">ASD Mitigation</span>
-                <span class="meta-line">ML1 &bull; ML2 &bull; ML3</span>
+                <span class="intro-tag">ASD / ACSC</span>
+                <span class="meta-line">Essentials (2026) &amp; E8 (ML1–ML3)</span>
               </div>
-              <h3>Essential Eight</h3>
-              <p>Explore ASD's eight essential mitigation strategies across Maturity Levels 1 to 3 to benchmark endpoint, patching, macro, MFA, and backup controls.</p>
+              <h3>E8 / ASD Essentials</h3>
+              <p>Switch between ASD's new principles-based <b>ASD Essentials</b> framework (Enterprise IT, OT &amp; Cloud across 8 domains) and the legacy <b>Essential Eight</b> Maturity Model.</p>
               <ul class="intro-list">
-                <li>Clickable overview cards for all 8 strategies</li>
-                <li>Toggle <code>ML1</code>, <code>ML2</code> &amp; <code>ML3</code> maturity chips</li>
-                <li>Includes implementation guidance, ISM refs &amp; CSV export</li>
+                <li><b>ASD Essentials (Oct 2026):</b> 8 Domains, 5 Functions &amp; Priority Phases 1–3</li>
+                <li>Chapters for Enterprise IT, Operational Technology (OT) &amp; Cloud</li>
+                <li><b>Essential Eight (2024):</b> 8 mitigation strategies across <code>ML1</code>–<code>ML3</code> &amp; CSV export</li>
               </ul>
             </div>
             <div class="intro-card-foot">
               <span class="meta-line">Public Explorer</span>
-              <button type="button" class="btn primary" data-go-tab="e8">Open Essential 8 &rarr;</button>
+              <button type="button" class="btn primary" data-go-tab="e8">Open E8 / ASD Essentials &rarr;</button>
             </div>
           </article>
 
@@ -326,7 +339,7 @@
             <div class="workflow-num">1</div>
             <div>
               <h4>Discover &amp; Compare</h4>
-              <p>Use <b>ISM</b>, <b>PSPF</b>, <b>NIST 800-53</b>, <b>Essential 8</b>, <b>DISP</b>, <b>FIPS</b>, and <b>AESCSF</b> to inspect control wording, applicability, and release deltas.</p>
+              <p>Use <b>ISM</b>, <b>PSPF</b>, <b>NIST 800-53</b>, <b>E8 / ASD Essentials</b>, <b>DISP</b>, <b>FIPS</b>, and <b>AESCSF</b> to inspect control wording, applicability, and release deltas.</p>
             </div>
           </div>
           <div class="workflow-step">
@@ -354,10 +367,10 @@
             <div>
               <div class="intro-card-top">
                 <span class="intro-tag">ASD / ACSC</span>
-                <span class="meta-line">ISM &amp; Essential Eight</span>
+                <span class="meta-line">ISM &bull; ASD Essentials &bull; E8</span>
               </div>
               <h3>Australian Signals Directorate</h3>
-              <p>Authoritative source for the Information Security Manual (ISM), Essential Eight Maturity Model, and official ISM OSCAL catalogs.</p>
+              <p>Authoritative source for the Information Security Manual (ISM), ASD Essentials (Enterprise IT, OT &amp; Cloud), Essential Eight Maturity Model, and official ISM OSCAL catalogs.</p>
             </div>
             <div class="intro-card-foot">
               <a class="btn" href="https://www.cyber.gov.au" target="_blank" rel="noopener noreferrer">cyber.gov.au &rarr;</a>
@@ -517,7 +530,7 @@
                 <label class="inline" for="soaFramework">Framework:</label>
                 <select id="soaFramework">
                   <option value="ISM">ISM</option>
-                  <option value="E8">ASD Essential Eight</option>
+                  <option value="E8">E8 / ASD Essentials</option>
                   <option value="PSPF">PSPF</option>
                   <option value="NIST">NIST 800-53</option>
                   <option value="FIPS">FIPS</option>
@@ -622,34 +635,40 @@
       </div>
     </div>
 
-    <!-- TAB: ESSENTIAL EIGHT -->
+    <!-- TAB: E8 / ASD ESSENTIALS -->
     <div id="tab-e8" class="tab-panel">
       <div class="grc-grid">
         <aside class="side-panel">
           <div class="dash-card">
-            <div class="dash-card-title">ASD Essential Eight</div>
+            <div class="dash-card-title">E8 / ASD Essentials</div>
             <div class="row"><select id="e8Release"></select></div>
-            <div class="meta-line" id="e8Details">Loading Essential Eight metadata...</div>
+            <div class="meta-line" id="e8Details">Loading ASD framework metadata...</div>
           </div>
           <div class="dash-card">
             <div class="dash-card-title">Filters</div>
-            <input type="text" id="e8Search" placeholder="Search ID, strategy, guidance, ISM ref..." style="margin-bottom:6px;" />
-            <div class="row"><select id="e8StrategyFilter"><option value="">All 8 Strategies</option></select></div>
-            <label class="inline">Maturity Level</label>
+            <input type="text" id="e8Search" placeholder="Search ID, domain, principle, ISM ref..." style="margin-bottom:6px;" />
+            <div class="row" id="e8ChapterRow" style="display:none;"><select id="e8ChapterFilter"><option value="">All Chapters (IT, OT, Cloud)</option></select></div>
+            <div class="row"><select id="e8StrategyFilter"><option value="">All Domains / Strategies</option></select></div>
+            <div id="e8FunctionWrap" style="display:none;margin-bottom:6px;">
+              <label class="inline">Core Function</label>
+              <div class="check-group" id="e8FunctionGroup"></div>
+            </div>
+            <label class="inline" id="e8LevelLabel">Priority Phase</label>
             <div class="check-group" id="e8LevelGroup" style="margin-bottom:6px;"></div>
-            <a id="e8ExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export E8 CSV</a>
+            <a id="e8ExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export CSV</a>
           </div>
         </aside>
         <section class="main-stream">
+          <div id="e8ModeBar" class="row" style="margin-bottom:8px;"></div>
           <div id="e8Overview"></div>
           <div class="dash-card" style="margin-bottom:8px;">
             <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <div id="e8MatchCount">Loading Essential Eight...</div>
+              <div id="e8MatchCount">Loading E8 / ASD Essentials...</div>
               <div id="e8ApiLink"></div>
             </div>
           </div>
           <div id="e8List"></div>
-          <div style="text-align:center;margin:16px 0;"><button id="e8ShowAllBtn" class="btn" style="display:none;">Show all matching Essential Eight controls</button></div>
+          <div style="text-align:center;margin:16px 0;"><button id="e8ShowAllBtn" class="btn" style="display:none;">Show all matching controls</button></div>
         </section>
       </div>
     </div>
@@ -875,6 +894,39 @@
         else if (tabName === 'reports' && window.initReportsTab) window.initReportsTab();
       }
 
+      var topNavEl = document.querySelector('.top-nav');
+      var navMenuToggle = document.getElementById('navMenuToggle');
+      var navActiveLabel = document.getElementById('navActiveLabel');
+
+      function setMobileNavOpen(open) {
+        if (!topNavEl || !navMenuToggle) return;
+        topNavEl.classList.toggle('nav-open', Boolean(open));
+        navMenuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      if (navMenuToggle && topNavEl) {
+        navMenuToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setMobileNavOpen(!topNavEl.classList.contains('nav-open'));
+        });
+        document.addEventListener('click', function (e) {
+          if (topNavEl.classList.contains('nav-open') && !topNavEl.contains(e.target)) {
+            setMobileNavOpen(false);
+          }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && topNavEl.classList.contains('nav-open')) {
+            setMobileNavOpen(false);
+            navMenuToggle.focus();
+          }
+        });
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 1024 && topNavEl.classList.contains('nav-open')) {
+            setMobileNavOpen(false);
+          }
+        });
+      }
+
       window.switchGrcTab = function (tabName) {
         var btn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
         var panel = document.getElementById('tab-' + tabName);
@@ -883,6 +935,8 @@
         document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
         btn.classList.add('active');
         panel.classList.add('active');
+        if (navActiveLabel) navActiveLabel.textContent = btn.textContent.trim();
+        setMobileNavOpen(false);
         initTabContent(tabName);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
@@ -899,7 +953,27 @@
         });
       });
 
-      // 4. Load script files sequentially (always advance idx to avoid infinite loops)
+      // 4. Collapsible sidebar filters on smaller screens (<= 1024px)
+      document.querySelectorAll('.side-panel').forEach(function (panel) {
+        if (panel.querySelector('.mobile-filter-toggle')) return;
+        var firstTitle = panel.querySelector('.dash-card-title');
+        var label = panel.closest('#tab-soa')
+          ? 'System, Scope & Filters'
+          : (firstTitle ? firstTitle.textContent.trim() + ' & Filters' : 'Filters & Options');
+        var toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'mobile-filter-toggle';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.innerHTML = '<span>&#9776; ' + label + '</span><span class="mft-state">Show &#9662;</span>';
+        toggle.addEventListener('click', function () {
+          var isOpen = panel.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          toggle.querySelector('.mft-state').innerHTML = isOpen ? 'Hide &#9652;' : 'Show &#9662;';
+        });
+        panel.insertBefore(toggle, panel.firstChild);
+      });
+
+      // 5. Load script files sequentially (always advance idx to avoid infinite loops)
       var files = [
         'explorer.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
         'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'reports.js'
@@ -914,7 +988,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=44';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=45';
         s.onload = function () {
           idx += 1;
           loadNext();

@@ -25,8 +25,26 @@ function createE8Router(e8Store) {
     if (!rel) return;
     res.json({
       release: rel.metadata.release,
+      frameworkType: rel.metadata.frameworkType,
       strategies: rel.metadata.strategies,
+      domains: rel.metadata.domains || [],
+      chapters: rel.metadata.chapters || [],
+      functions: rel.metadata.functions || [],
+      phases: rel.metadata.phases || [],
       levels: rel.metadata.levels,
+    });
+  });
+
+  router.get('/domains', (req, res) => {
+    const rel = resolve(req, res);
+    if (!rel) return;
+    res.json({
+      release: rel.metadata.release,
+      frameworkType: rel.metadata.frameworkType,
+      domains: rel.metadata.domains || rel.metadata.strategies || [],
+      chapters: rel.metadata.chapters || [],
+      functions: rel.metadata.functions || [],
+      phases: rel.metadata.phases || rel.metadata.levels || [],
     });
   });
 
@@ -40,7 +58,7 @@ function createE8Router(e8Store) {
     const rel = resolve(req, res);
     if (!rel) return;
     const ctrl = rel.findById(req.params.id);
-    if (!ctrl) return res.status(404).json({ error: `Essential Eight control ${req.params.id} not found` });
+    if (!ctrl) return res.status(404).json({ error: `E8 / ASD Essentials control ${req.params.id} not found` });
     res.json(ctrl);
   });
 
@@ -48,9 +66,10 @@ function createE8Router(e8Store) {
     const rel = resolve(req, res);
     if (!rel) return;
     const data = rel.searchControls(Object.assign({}, req.query, { limit: 2000, offset: 0 }), 2000);
-    const csv = e8Store.buildE8Csv(data.results);
+    const csv = e8Store.buildE8Csv(data.results, rel.metadata.frameworkType);
+    const prefix = rel.metadata.frameworkType === 'ASD_ESSENTIALS' ? 'asd-essentials' : 'asd-essential-eight';
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="asd-essential-eight-${rel.metadata.release}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="${prefix}-${rel.metadata.release}.csv"`);
     res.send(csv);
   });
 
