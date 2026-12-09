@@ -1043,7 +1043,7 @@ mark { background: #fef08a; padding: 0 2px; border-radius: 2px; }
   text-decoration: none;
   transition: all 0.15s;
 }
-.mega-quick-chip:hover, .mega-quick-chip.active {
+.mega-quick-chip:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
@@ -1080,6 +1080,7 @@ mark { background: #fef08a; padding: 0 2px; border-radius: 2px; }
   color: var(--muted);
   margin-bottom: 4px;
 }
+
 .mega-item-list { display: flex; flex-direction: column; gap: 3px; }
 .mega-item {
   width: 100%;
@@ -1105,11 +1106,7 @@ mark { background: #fef08a; padding: 0 2px; border-radius: 2px; }
   background: #eff6ff;
   color: #1d4ed8;
 }
-.mega-item.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
+
 .mega-item-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mega-item-badges {
   display: inline-flex;
