@@ -128,7 +128,7 @@ api.get('/ui', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index2
 api.get('/ui-classic', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index_classic.html')));
 api.get('/drone', (req, res) => res.sendFile(path.join(__dirname, 'public', 'drone.html')));
 api.get('/api', (req, res) => res.sendFile(path.join(__dirname, 'public', 'api.html')));
-api.use('/ui-assets', express.static(path.join(__dirname, 'public'), { maxAge: '1d' }));
+api.use('/ui-assets', express.static(path.join(__dirname, 'public'), { maxAge: 0 }));
 
 // Final Mount
 app.use('/nism', api);
