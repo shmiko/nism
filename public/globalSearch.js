@@ -262,6 +262,7 @@
             ${badges}
             <div class="gs-result-actions">
               <button type="button" class="btn gs-copy-btn" data-gs-copy="${escapeHtml(r.id)}">Copy ID</button>
+              <button type="button" class="btn gs-soa-btn" data-gs-soa="${idx}" title="Open directly in GRC Workspace (SoA)">Assess in SoA</button>
               <button type="button" class="btn primary gs-open-btn" data-gs-open="${idx}">Open &rarr;</button>
             </div>
           </div>
@@ -276,6 +277,22 @@
       btn.addEventListener('click', () => {
         const item = results[parseInt(btn.dataset.gsOpen, 10)];
         if (item) jumpToControl(item);
+      });
+    });
+
+    modalResults.querySelectorAll('[data-gs-soa]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = results[parseInt(btn.dataset.gsSoa, 10)];
+        if (!item) return;
+        closeSearchModal();
+        const soaFw = item.framework === 'ASD_ESSENTIALS' ? 'E8' : item.framework;
+        if (window.openControlInSoa) {
+          window.openControlInSoa({
+            framework: soaFw,
+            release: item.release || null,
+            controlId: item.id,
+          });
+        }
       });
     });
 

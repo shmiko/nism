@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=49" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=49';" />
+  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=51" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=51';" />
   <script>
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
   </script>
@@ -52,7 +52,7 @@
       <button class="tab-btn" data-tab="explorer">ISM</button>
       <button class="tab-btn" data-tab="pspf">PSPF</button>
       <button class="tab-btn" data-tab="nist">NIST 800-53</button>
-      <button class="tab-btn" data-tab="e8">E8/ASD Essentials</button>
+      <button class="tab-btn" data-tab="e8">ASD Essentials/E8</button>
       <button class="tab-btn" data-tab="disp">DISP</button>
       <button class="tab-btn" data-tab="fips">FIPS</button>
       <button class="tab-btn" data-tab="aescsf">AESCSF</button>
@@ -1043,7 +1043,7 @@
 
       // 5. Load script files sequentially (always advance idx to avoid infinite loops)
       var files = [
-        'explorer.js', 'globalSearch.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
+        'explorer.js', 'globalSearch.js', 'filterReset.js', 'cardActions.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
         'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'reports.js'
       ];
       var idx = 0;
@@ -1056,7 +1056,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=49';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=51';
         s.onload = function () {
           idx += 1;
           loadNext();

@@ -8,7 +8,7 @@
     window.API_BASE = window.location.pathname.replace(/\/drone\/?$/, '');
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = window.API_BASE + '/ui-assets/styles2.css?v=48';
+    l.href = window.API_BASE + '/ui-assets/styles2.css?v=51';
     document.head.appendChild(l);
   </script>
 </head>
@@ -182,12 +182,12 @@
       panel.insertBefore(toggle, panel.firstChild);
     });
 
-    var files = ['droneAuth.js', 'droneImport.js', 'drone.js'];
+    var files = ['droneAuth.js', 'droneImport.js', 'drone.js', 'filterReset.js', 'cardActions.js'];
     var idx = 0;
     function loadNext() {
       if (idx >= files.length) return;
       var s = document.createElement('script');
-      s.src = (window.API_BASE || '') + '/ui-assets/' + files[idx] + '?v=41';
+      s.src = (window.API_BASE || '') + '/ui-assets/' + files[idx] + '?v=51';
       s.onload = function () { idx++; loadNext(); };
       s.onerror = function () { idx++; loadNext(); };
       document.body.appendChild(s);

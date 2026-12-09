@@ -282,11 +282,80 @@
     renderSoaList();
   };
 
+  async function applyPendingSoaTarget() {
+    const target = window.pendingSoaTarget;
+    if (!target || !soa.systemId) return;
+    window.pendingSoaTarget = null;
+
+    const targetFw = String(target.framework || 'ISM').toUpperCase();
+    const fwSel = document.getElementById('soaFramework');
+    const relSel = document.getElementById('soaRelease');
+
+    let needReload = false;
+    if (fwSel && soa.framework !== targetFw) {
+      soa.framework = targetFw;
+      fwSel.value = targetFw;
+      soa.maturityFilter = '';
+      await loadReleasesForFramework();
+      needReload = true;
+    }
+
+    if (target.release && relSel && Array.from(relSel.options).some((o) => o.value === target.release)) {
+      if (soa.release !== target.release) {
+        soa.release = target.release;
+        relSel.value = target.release;
+        needReload = true;
+      }
+    }
+
+    // Clear checklist filters so the targeted control isn't hidden
+    document.getElementById('soaStatusFilter').value = '';
+    document.getElementById('soaGuidelineFilter').value = '';
+    document.getElementById('soaNeedsReview').checked = false;
+    soa.maturityFilter = '';
+
+    if (needReload) {
+      await loadSoa();
+    }
+
+    if (target.controlId) {
+      const want = String(target.controlId).trim().toUpperCase();
+      const existsInCurrent = soa.items.some((it) =>
+        String(it.id || '').toUpperCase() === want || String(it.label || '').toUpperCase() === want
+      );
+      const scopeCb = document.getElementById('soaScopeOnly');
+      if (!existsInCurrent && scopeCb && scopeCb.checked) {
+        scopeCb.checked = false;
+        await loadSoa();
+      }
+      const searchEl = document.getElementById('soaSearch');
+      if (searchEl) {
+        searchEl.value = target.controlId;
+        soa.renderLimit = 100;
+        renderSoaList();
+      }
+      const firstCard = document.querySelector('#soaList .control-card');
+      if (firstCard) {
+        firstCard.classList.add('soa-highlight-pulse');
+        firstCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => firstCard.classList.remove('soa-highlight-pulse'), 2200);
+      }
+    }
+  }
+
+  window.openControlInSoa = function (target) {
+    window.pendingSoaTarget = target || null;
+    if (window.switchGrcTab) {
+      window.switchGrcTab('soa');
+    }
+  };
+
   window.loadSoaWorkspace = async function () {
     bindListenersOnce();
     await loadSystems();
     await loadReleasesForFramework();
     await loadSoa();
+    await applyPendingSoaTarget();
   };
 
   window.resetSoaWorkspace = function () {
