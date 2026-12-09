@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=56" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=56';" />
+  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=57" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=57';" />
   <script>
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
   </script>
@@ -80,7 +80,7 @@
               <div class="hero-pill">&#9670; Multi-Framework Security &amp; Compliance Platform</div>
               <h1 class="hero-title">GRC Command Center</h1>
               <p class="hero-sub">
-                Explore security standards side by side, track publication changes across releases, manage Statements of Applicability (SoA), link cross-framework controls, and govern system risks and drone fleets from one unified workspace.
+                Search live frameworks, standards, and policies, track release changes, monitor system readiness, and manage Statements of Applicability (SoA), control crosswalks, RAID risks, and UAS fleets from one unified workspace.
               </p>
               <div class="hero-search-wrap">
                 <form id="heroGlobalSearchForm" class="hero-search-form">
@@ -1087,7 +1087,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=56';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=57';
         s.onload = function () {
           idx += 1;
           loadNext();

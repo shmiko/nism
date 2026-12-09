@@ -59,7 +59,8 @@
     if (!meta || !meta.catalogs || !meta.catalogs.length) {
       return 'Search across all live frameworks, standards & policies simultaneously';
     }
-    return `Searching ${meta.totalCatalogs} LIVE catalogs (${meta.totalControls.toLocaleString()} controls): ${meta.catalogs.map((c) => c.label).join(', ')}`;
+    const countSuffix = Number(meta.totalControls) > 0 ? ` (${Number(meta.totalControls).toLocaleString()} controls)` : '';
+    return `Searching ${meta.totalCatalogs} LIVE catalogs${countSuffix}: ${meta.catalogs.map((c) => c.label).join(', ')}`;
   }
 
   function ensureModal() {
@@ -448,10 +449,26 @@
     });
   }
 
+  const FALLBACK_CATALOG_META = {
+    totalCatalogs: 8,
+    totalControls: null,
+    catalogs: [
+      { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, count: null },
+      { key: 'PSPF', label: 'PSPF', kind: 'Policy', tab: 'pspf', release: null, count: null },
+      { key: 'NIST', label: 'NIST 800-53', kind: 'Standard', tab: 'nist', release: null, count: null },
+      { key: 'ASD_ESSENTIALS', label: 'ASD Essentials (2026)', kind: 'Framework', tab: 'e8', release: '2026-essentials', count: null },
+      { key: 'E8', label: 'Essential Eight (2024)', kind: 'Framework', tab: 'e8', release: '2024', count: null },
+      { key: 'DISP', label: 'DISP', kind: 'Policy', tab: 'disp', release: null, count: null },
+      { key: 'FIPS', label: 'FIPS', kind: 'Standard', tab: 'fips', release: null, count: null },
+      { key: 'AESCSF', label: 'AESCSF v2', kind: 'Framework', tab: 'aescsf', release: null, count: null },
+    ],
+  };
+
   function renderHeroLiveScope(meta) {
     if (!meta || !Array.isArray(meta.catalogs)) return;
     const count = meta.totalCatalogs || meta.catalogs.length;
-    const totalCtrls = (meta.totalControls || 0).toLocaleString();
+    const hasTotals = Number(meta.totalControls) > 0;
+    const totalCtrls = hasTotals ? Number(meta.totalControls).toLocaleString() : '';
 
     const kindCounts = { Framework: 0, Standard: 0, Policy: 0 };
     meta.catalogs.forEach((c) => {
@@ -466,7 +483,9 @@
 
     const inputEl = document.getElementById('heroGlobalSearchInput');
     if (inputEl) {
-      inputEl.placeholder = `Search ${count} LIVE catalogs (${totalCtrls} controls) — e.g. "MFA", "ISM-1507", "AC-2"...`;
+      inputEl.placeholder = hasTotals
+        ? `Search ${count} LIVE catalogs (${totalCtrls} controls) — e.g. "MFA", "ISM-1507", "AC-2"...`
+        : `Search ${count} LIVE catalogs — e.g. "MFA", "ISM-1507", "AC-2"...`;
     }
     const submitBtn = document.getElementById('heroGlobalSearchBtn');
     if (submitBtn) {
@@ -475,7 +494,9 @@
 
     const navTrigger = document.getElementById('globalSearchTrigger');
     if (navTrigger) {
-      const tip = `Search across ${count} LIVE catalogs (${totalCtrls} controls) — Ctrl+K or /`;
+      const tip = hasTotals
+        ? `Search across ${count} LIVE catalogs (${totalCtrls} controls) — Ctrl+K or /`
+        : `Search across ${count} LIVE catalogs — Ctrl+K or /`;
       navTrigger.title = tip;
       navTrigger.setAttribute('aria-label', tip);
     }
@@ -484,7 +505,9 @@
     const metricLbl = document.getElementById('heroMetricLiveList');
     if (metricVal) metricVal.textContent = `${count} LIVE Catalogs`;
     if (metricLbl) {
-      metricLbl.textContent = `${totalCtrls} indexed controls across ${breakdown}`;
+      metricLbl.textContent = hasTotals
+        ? `${totalCtrls} indexed controls across ${breakdown}`
+        : `${breakdown} — auto-synced search scope`;
     }
 
     const modalSub = document.getElementById('gsModalSub');
@@ -497,20 +520,21 @@
           <div>
             <div class="hero-live-title-row">
               <span class="hero-live-badge"><span class="live-dot" aria-hidden="true"></span> ${count} LIVE Searchable Catalogs</span>
-              <span class="hero-live-total">${totalCtrls} controls</span>
+              ${hasTotals ? `<span class="hero-live-total">${totalCtrls} controls</span>` : ''}
             </div>
-            <div class="hero-live-sub">${escapeHtml(breakdown)} &bull; auto-synced from active search index</div>
+            <div class="hero-live-sub">${escapeHtml(breakdown)} &bull; ${hasTotals ? 'auto-synced from active search index' : 'active cross-framework search scope'}</div>
           </div>
         </div>
         <div class="hero-catalog-grid">
           ${meta.catalogs.map((c) => {
             const kind = c.kind || 'Framework';
+            const tileCount = c.count != null ? Number(c.count).toLocaleString() : 'Live';
             return `
               <button type="button" class="hero-cat-tile" data-live-fw="${escapeHtml(c.key)}" data-live-tab="${escapeHtml(c.tab)}" title="Click to browse ${escapeHtml(c.label)} or filter hero query within it">
                 <div class="hero-cat-name">${escapeHtml(c.label)}</div>
                 <div class="hero-cat-meta">
                   <span class="hero-live-kind kind-${escapeHtml(kind.toLowerCase())}">${escapeHtml(kind)}</span>
-                  <span class="hero-cat-count">${Number(c.count || 0).toLocaleString()}</span>
+                  <span class="hero-cat-count">${escapeHtml(tileCount)}</span>
                 </div>
               </button>
             `;
@@ -543,11 +567,14 @@
 
   async function loadSearchCatalogs() {
     try {
-      const meta = await fetchJson('/v1/search/catalogs');
+      const res = await fetch((window.API_BASE || '') + '/v1/search/catalogs');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const meta = await res.json();
       state.catalogMeta = meta;
       renderHeroLiveScope(meta);
     } catch (_e) {
-      // Fallback safely if endpoint unavailable
+      state.catalogMeta = FALLBACK_CATALOG_META;
+      renderHeroLiveScope(FALLBACK_CATALOG_META);
     }
   }
 
