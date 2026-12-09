@@ -561,6 +561,7 @@
           <button type="button" class="mega-quick-chip" data-quick-tab="fips">FIPS</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="aescsf">AESCSF v2</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="nato">NATO Standards</button>
+          <button type="button" class="mega-quick-chip" data-quick-tab="mitre">MITRE ATT&CK</button>
           <a id="megaDroneQuickLink" class="mega-quick-chip ext" href="${escapeHtml(apiBase() + '/drone')}">Drone Fleet &rarr;</a>
         </div>
 

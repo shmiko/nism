@@ -882,6 +882,39 @@
       </div>
     </div>
 
+    <!-- TAB 8: MITRE ATT&CK -->
+    <div id="tab-mitre" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">MITRE ATT&CK Publication</div>
+            <div class="row"><select id="mitreRelease"></select></div>
+            <div class="meta-line" id="mitreDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="mitreSearch" placeholder="Search technique, tactic, ID, guidance..." style="margin-bottom:6px;" />
+            <div class="row"><select id="mitreStandardFilter"><option value="">All MITRE Tactics</option></select></div>
+            <div class="row"><select id="mitreCategoryFilter"><option value="">All Categories</option></select></div>
+            <label class="inline">Tactical Domains</label>
+            <div class="check-group" id="mitreLevelGroup" style="margin-bottom:6px;"></div>
+            <a id="mitreExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export MITRE CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="mitreOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="mitreMatchCount">Loading MITRE ATT&CK...</div>
+              <div id="mitreApiLink"></div>
+            </div>
+          </div>
+          <div id="mitreList"></div>
+          <div style="text-align:center;margin:16px 0;"><button id="mitreShowAllBtn" class="btn" style="display:none;">Show all matching MITRE techniques</button></div>
+        </section>
+      </div>
+    </div>
+
     <div id="tab-reports" class="tab-panel">
       <div class="app-container" id="reportContent"></div>
     </div>
@@ -1001,6 +1034,7 @@
         else if (tabName === 'fips' && window.initFipsTab) window.initFipsTab();
         else if (tabName === 'aescsf' && window.initAescsfTab) window.initAescsfTab();
         else if (tabName === 'nato' && window.initNatoTab) window.initNatoTab();
+        else if (tabName === 'mitre' && window.initMitreTab) window.initMitreTab();
         else if (tabName === 'reports' && window.initReportsTab) window.initReportsTab();
       }
 
@@ -1048,6 +1082,7 @@
         fips: 'FIPS',
         aescsf: 'AESCSF',
         nato: 'NATO Standards',
+        mitre: 'MITRE ATT&CK',
         soa: 'GRC Workspace',
         reports: 'Reports'
       };
@@ -1147,7 +1182,7 @@
       // 5. Load script files sequentially (always advance idx to avoid infinite loops)
       var files = [
         'explorer.js', 'megaMenu.js', 'globalSearch.js', 'filterReset.js', 'cardActions.js', 'homeReadiness.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
-        'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'reports.js'
+        'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'reports.js'
       ];
       var idx = 0;
 
@@ -1158,7 +1193,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=58';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=59';
         s.onload = function () {
           idx += 1;
           loadNext();
