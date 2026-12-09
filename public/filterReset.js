@@ -63,6 +63,12 @@
       ],
     },
     {
+      panelSelector: '#tab-nato .side-panel',
+      textIds: ['natoSearch'],
+      selectIds: ['natoStandardFilter', 'natoCategoryFilter'],
+      checkboxGroups: [{ containerId: 'natoLevelGroup', defaultChecked: false }],
+    },
+    {
       panelSelector: '#droneWorkspace .side-panel',
       textIds: ['dSearch'],
       selectIds: ['dSourceFilter', 'dCatFilter', 'dStatusFilter'],

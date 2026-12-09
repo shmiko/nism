@@ -34,6 +34,9 @@
             { id: 'iso-31000', name: 'ISO 31000 (Risk)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/iso-31000-risk-management.html', desc: 'Principles, framework, and process for enterprise risk management.', relatedTabs: ['soa'], searchHint: 'risk' },
             { id: 'iso-22301', name: 'ISO 22301 (BCM)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/75106.html', desc: 'Business Continuity Management Systems (BCMS) requirements for operational resilience and recovery.', relatedTabs: ['explorer', 'nist'], searchHint: 'backup' },
             { id: 'aicpa-soc', name: 'AICPA SOC 1 / 2 / 3', kind: 'Standard', status: 'planned', region: 'US / Global', authUrl: 'https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2', desc: 'Trust Services Criteria (Security, Availability, Processing Integrity, Confidentiality, Privacy) attestation reports.', relatedTabs: ['nist', 'explorer'] },
+            { id: 'nato-cm49', name: 'NATO C-M(2002)49 & AC/322 (CIS Security)', kind: 'Policy', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
+            { id: 'nato-cdc', name: 'NATO CDC & Cyber Defence Policy', kind: 'Policy', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
+            { id: 'nato-dcra', name: 'NATO Data Strategy & DCRA', kind: 'Framework', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
           ],
         },
       ],
@@ -52,6 +55,8 @@
             { id: 'fips-suite', name: 'FIPS Suite (140-3 / 199 / 200 / 201-3)', kind: 'Standard', status: 'live', tab: 'fips', region: 'US / Global', badge: 'Live' },
             { id: 'csa-ccm', name: 'CSA CCM (Cloud)', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://cloudsecurityalliance.org/research/cloud-controls-matrix', desc: 'Cloud Security Alliance Cloud Controls Matrix spanning 17 cloud security domains.', relatedTabs: ['e8', 'nist'], searchHint: 'cloud' },
             { id: 'owasp-asvs', name: 'OWASP ASVS / SAMM', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://owasp.org/www-project-application-security-verification-standard/', desc: 'Application Security Verification Standard (ASVS) and Software Assurance Maturity Model (SAMM).', relatedTabs: ['explorer'], searchHint: 'application' },
+            { id: 'nato-dcs', name: 'NATO DCS (STANAG 4774 / 4778 / 5678)', kind: 'Standard', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
+            { id: 'nato-nisp', name: 'NATO NISP & FMN (STANAG 5524 / ADatP-34)', kind: 'Standard', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
           ],
         },
         {
@@ -93,6 +98,7 @@
           items: [
             { id: 'nist-privacy', name: 'NIST Privacy Framework', kind: 'Framework', status: 'planned', region: 'US / Global', authUrl: 'https://www.nist.gov/privacy-framework', desc: 'Voluntary tool for improving privacy engineering and managing privacy risk across data lifecycles.', relatedTabs: ['nist'] },
             { id: 'iso-29100', name: 'ISO/IEC 29100', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/85938.html', desc: 'Privacy framework providing common terminology, actors, and safeguarding principles for PII.', relatedTabs: ['nist'] },
+            { id: 'nato-5636', name: 'NATO NCMS Metadata (STANAG 5636)', kind: 'Standard', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
           ],
         },
       ],
@@ -111,6 +117,7 @@
             { id: 'disp', name: 'DISP (Defence Industry, AU)', kind: 'Policy', status: 'live', tab: 'disp', region: 'AU', badge: 'Live' },
             { id: 'pspf', name: 'PSPF (Gov Security, AU)', kind: 'Policy', status: 'live', tab: 'pspf', region: 'AU', badge: 'Live' },
             { id: 'irap', name: 'IRAP (Australia)', kind: 'Framework', status: 'planned', region: 'AU', authUrl: 'https://www.cyber.gov.au/resources-business-and-government/assessment-and-evaluation-programs/information-security-registered-assessors-program-irap', desc: 'ASD Information Security Registered Assessors Program assessing system compliance against the Australian ISM.', relatedTabs: ['explorer', 'e8', 'pspf'], searchHint: 'PROTECTED' },
+            { id: 'nato-ajp320', name: 'NATO Cyberspace Ops (STANAG 6514 / AJP-3.20)', kind: 'Standard', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
           ],
         },
         {
@@ -148,13 +155,14 @@
             { id: 'unece-r155', name: 'UNECE WP.29 R155', kind: 'Policy', status: 'planned', region: 'Global', authUrl: 'https://unece.org/', desc: 'UN Regulation No. 155 mandating a certified Cyber Security Management System (CSMS) for vehicle type approval.', relatedTabs: ['nist'] },
             { id: 'do-326a', name: 'DO-326A / ED-202A (Aviation)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.rtca.org/', desc: 'Airworthiness Security Process Specification for commercial aircraft systems and avionics certification.', relatedTabs: ['nist'] },
             { id: 'drone-iso', name: 'Drone / UAS (ISO 21384-3)', kind: 'Standard', status: 'live', href: '/drone', region: 'AU / Global', badge: 'Live' },
+            { id: 'nato-4586', name: 'NATO UAS Interfaces (STANAG 4586)', kind: 'Standard', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
           ],
         },
       ],
     },
   ];
 
-  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf']);
+  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato']);
   const AU_CORE_TABS = new Set(['explorer', 'e8', 'pspf', 'disp', 'aescsf']);
   const AU_CORE_CONFIG = {
     live: [
@@ -179,6 +187,7 @@
     disp: 'DISP',
     fips: 'FIPS',
     aescsf: 'AESCSF v2',
+    nato: 'NATO Standards',
     soa: 'GRC Workspace',
     reports: 'Reports',
   };
@@ -550,6 +559,7 @@
           <button type="button" class="mega-quick-chip" data-quick-tab="disp">DISP</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="fips">FIPS</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="aescsf">AESCSF v2</button>
+          <button type="button" class="mega-quick-chip" data-quick-tab="nato">NATO Standards</button>
           <a id="megaDroneQuickLink" class="mega-quick-chip ext" href="${escapeHtml(apiBase() + '/drone')}">Drone Fleet &rarr;</a>
         </div>
 

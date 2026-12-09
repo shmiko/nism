@@ -9,6 +9,7 @@
     { key: 'DISP', label: 'DISP' },
     { key: 'FIPS', label: 'FIPS' },
     { key: 'AESCSF', label: 'AESCSF v2' },
+    { key: 'NATO', label: 'NATO' },
   ];
 
   let selectedSystemId = '';

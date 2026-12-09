@@ -111,6 +111,16 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/aescsf/export.csv</code></td><td><code>?release=&amp;domain=&amp;mil=&amp;profile=&amp;type=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/aescsf/export.csv" target="_blank">AESCSF CSV</a></td></tr>
     </table>
 
+    <h2>NATO Standards, DCS, CDC &amp; STANAG Suite</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/nato/releases</code></td><td>List loaded NATO standards datasets.</td><td><a data-href="/v1/nato/releases" target="_blank">NATO Releases</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/nato/standards</code></td><td><code>?release=</code> NATO standard pillars, categories, and classification/DCS tags.</td><td><a data-href="/v1/nato/standards" target="_blank">NATO Pillars</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/nato/controls</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=&amp;limit=</code></td><td><a data-href="/v1/nato/controls?q=4774" target="_blank">STANAG 4774 DCS</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/nato/controls/:id</code></td><td>Lookup single requirement (e.g. <code>NATO-4774-01</code>).</td><td><a data-href="/v1/nato/controls/NATO-4774-01" target="_blank">NATO-4774-01</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/nato/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/nato/export.csv" target="_blank">NATO CSV</a></td></tr>
+    </table>
+
     <h2>Authentication &amp; GRC Statement of Applicability (Auth Required)</h2>
     <table class="api-table">
       <tr><th style="width:75px;">Method</th><th style="width:290px;">Path</th><th>Body / Headers / Notes</th><th style="width:110px;">Access</th></tr>

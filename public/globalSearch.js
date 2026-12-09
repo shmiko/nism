@@ -34,6 +34,10 @@
       searchId: 'aescsfSearch',
       selectIds: ['aescsfDomainFilter', 'aescsfTypeFilter'],
     },
+    nato: {
+      searchId: 'natoSearch',
+      selectIds: ['natoStandardFilter', 'natoCategoryFilter'],
+    },
   };
 
   const state = {
@@ -450,7 +454,7 @@
   }
 
   const FALLBACK_CATALOG_META = {
-    totalCatalogs: 8,
+    totalCatalogs: 9,
     totalControls: null,
     catalogs: [
       { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, count: null },
@@ -461,6 +465,7 @@
       { key: 'DISP', label: 'DISP', kind: 'Policy', tab: 'disp', release: null, count: null },
       { key: 'FIPS', label: 'FIPS', kind: 'Standard', tab: 'fips', release: null, count: null },
       { key: 'AESCSF', label: 'AESCSF v2', kind: 'Framework', tab: 'aescsf', release: null, count: null },
+      { key: 'NATO', label: 'NATO Standards', kind: 'Standard', tab: 'nato', release: null, count: null },
     ],
   };
 

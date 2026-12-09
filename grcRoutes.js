@@ -7,7 +7,7 @@ const { parseFramework, loadFrameworkItems, findFrameworkControl } = require('./
 const VALID_STATUSES = ['Not Assessed', 'Compliant', 'Partially Compliant', 'Non-Compliant', 'Not Applicable'];
 const VALID_RATINGS = ['Low', 'Medium', 'High', 'Extreme'];
 
-function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore) {
+function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore) {
   const router = express.Router();
 
   router.get('/db-health', async (req, res) => {
@@ -68,7 +68,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
       const system = sysRows[0];
 
       const framework = parseFramework(req.query.framework);
-      const loaded = loadFrameworkItems(framework, req.query.release, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore);
+      const loaded = loadFrameworkItems(framework, req.query.release, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore);
       if (loaded.error) return res.status(404).json({ error: loaded.error });
 
       const assessRows = await db.query(
@@ -146,7 +146,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
 
       const body = req.body || {};
       const framework = parseFramework(body.framework || req.query.framework);
-      const found = findFrameworkControl(framework, body.release || req.query.release, req.params.controlId, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore);
+      const found = findFrameworkControl(framework, body.release || req.query.release, req.params.controlId, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore);
       if (found.error) return res.status(404).json({ error: found.error });
       const control = found.control;
 

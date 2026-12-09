@@ -11,13 +11,14 @@
 
     try {
       const sys = encodeURIComponent(window.currentSoaSystemId);
-      const [ism, e8, pspf, nist, fips, aescsf] = await Promise.all([
+      const [ism, e8, pspf, nist, fips, aescsf, nato] = await Promise.all([
         fetchJson(`/v1/systems/${sys}/soa?framework=ISM`),
         fetchJson(`/v1/systems/${sys}/soa?framework=E8`),
         fetchJson(`/v1/systems/${sys}/soa?framework=PSPF`),
         fetchJson(`/v1/systems/${sys}/soa?framework=NIST`),
         fetchJson(`/v1/systems/${sys}/soa?framework=FIPS`),
         fetchJson(`/v1/systems/${sys}/soa?framework=AESCSF`),
+        fetchJson(`/v1/systems/${sys}/soa?framework=NATO`),
       ]);
 
       el.innerHTML = `
@@ -32,6 +33,7 @@
               ${renderRow('NIST 800-53', nist.summary)}
               ${renderRow('FIPS', fips.summary)}
               ${renderRow('AESCSF (Energy)', aescsf.summary)}
+              ${renderRow('NATO Standards', nato.summary)}
             </tbody>
           </table>
           <button class="btn primary" onclick="window.print()" style="margin-top:15px;">Print / Save as PDF Report</button>

@@ -49,6 +49,7 @@
         'DISP': '/v1/disp/releases',
         'FIPS': '/v1/fips/releases',
         'AESCSF': '/v1/aescsf/releases',
+        'NATO': '/v1/nato/releases',
         'ISM': '/v1/releases'
       };
       const endpoint = endpoints[soa.framework] || '/v1/releases';
@@ -88,6 +89,7 @@
       NIST: 'All Families',
       E8: 'All Strategies',
       FIPS: 'All Standards',
+      NATO: 'All NATO Standards',
       DISP: 'All Pillars',
     };
     const label = labelMap[soa.framework] || 'All Guidelines';
