@@ -1,0 +1,339 @@
+{
+  "release": "v14.1",
+  "title": "MITRE ATT&CK Enterprise Framework (Tactics & Techniques)",
+  "standards": [
+    {
+      "code": "TA0001",
+      "name": "Initial Access",
+      "summary": "Techniques that adversaries use to gain an initial foothold within a network (e.g. Phishing, Exploit Public-Facing Application, Valid Accounts).",
+      "requirements": [
+        {
+          "id": "T1566",
+          "category": "Initial Access",
+          "section": "T1566 — Phishing",
+          "title": "Phishing (Spearphishing Link, Attachment & Service)",
+          "levels": ["Enterprise", "Cloud", "ICS"],
+          "description": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing (email, links, attachments, collaboration services) rely on social engineering to lure users into executing malicious code or disclosing credentials.",
+          "guidance": "Deploy robust email authentication (SPF, DKIM, DMARC), link rewriting/sandbox inspection, user awareness training, and endpoint script execution blocking (AMSI).",
+          "references": "MITRE ATT&CK T1566; NIST SP 800-53 SC-7, SI-8"
+        },
+        {
+          "id": "T1190",
+          "category": "Initial Access",
+          "section": "T1190 — Exploit Public-Facing Application",
+          "title": "Exploit Public-Facing Application",
+          "levels": ["Enterprise", "Cloud"],
+          "description": "Adversaries may attempt to exploit a weakness in an Internet-facing computer or program (e.g., software vulnerabilities, improper access control) to gain initial access.",
+          "guidance": "Implement Web Application Firewalls (WAF), automated vulnerability scanning, secure CI/CD patch management pipelines, and strict input validation.",
+          "references": "MITRE ATT&CK T1190; CIS Control 7"
+        },
+        {
+          "id": "T1078",
+          "category": "Initial Access",
+          "section": "T1078 — Valid Accounts",
+          "title": "Valid Accounts (Default, Local & Domain Accounts)",
+          "levels": ["Enterprise", "Cloud"],
+          "description": "Adversaries may steal or abuse credentials of existing accounts (local, domain, cloud service accounts) to bypass access controls and blend in with normal administrative activity.",
+          "guidance": "Enforce mandatory Phishing-Resistant MFA, disable default/dormant accounts, monitor anomalous login locations/times, and implement PAM (Privileged Access Management).",
+          "references": "MITRE ATT&CK T1078; Essential Eight MFA"
+        }
+      ]
+    },
+    {
+      "code": "TA0002",
+      "name": "Execution",
+      "summary": "Techniques that result in running adversary-controlled code on a local or remote system (e.g. Command and Scripting Interpreter, Native API).",
+      "requirements": [
+        {
+          "id": "T1059",
+          "category": "Execution",
+          "section": "T1059 — Command and Scripting Interpreter",
+          "title": "Command and Scripting Interpreter (PowerShell, Python, Bash, Cmd)",
+          "levels": ["Enterprise", "Cloud"],
+          "description": "Adversaries may abuse command and script interpreters (PowerShell, Bash, Python, AppleScript, Windows Command Shell) to execute commands, scripts, or binaries.",
+          "guidance": "Enable Constrained Language Mode for PowerShell, log script block invocations (Event ID 4104), and deploy Application Control (e.g. AppLocker / WDAC).",
+          "references": "MITRE ATT&CK T1059; Essential Eight Application Control"
+        },
+        {
+          "id": "T1204",
+          "category": "Execution",
+          "section": "T1204 — User Execution",
+          "title": "User Execution (Malicious File / Link)",
+          "levels": ["Enterprise"],
+          "description": "An adversary may rely upon a user opening a malicious file or clicking a link in order to gain execution. This is often paired with spearphishing or drive-by downloads.",
+          "guidance": "Block execution of high-risk file types from email/web downloads, enable Office macro security (block untrusted macros), and train users.",
+          "references": "MITRE ATT&CK T1204; Essential Eight User Training"
+        }
+      ]
+    },
+    {
+      "code": "TA0003",
+      "name": "Persistence",
+      "summary": "Techniques that adversaries use to keep access to systems across restarts, credential changes, or other interruptions (e.g. Scheduled Task/Job, Boot or Logon Autostart Execution).",
+      "requirements": [
+        {
+          "id": "T1547",
+          "category": "Persistence",
+          "section": "T1547 — Boot or Logon Autostart Execution",
+          "title": "Boot or Logon Autostart Execution (Registry Run Keys, Startup Folder)",
+          "levels": ["Enterprise"],
+          "description": "Adversaries may configure system settings to automatically execute programs during system boot or user login to maintain persistence.",
+          "guidance": "Monitor Windows Registry Run keys (`HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run`), startup folder changes, and service creation via EDR tooling.",
+          "references": "MITRE ATT&CK T1547; NIST SI-4"
+        },
+        {
+          "id": "T1053",
+          "category": "Persistence",
+          "section": "T1053 — Scheduled Task/Job",
+          "title": "Scheduled Task or Job (cron, at, schtasks)",
+          "levels": ["Enterprise", "Cloud"],
+          "description": "Adversaries may abuse task scheduling facilities (e.g., Windows Task Scheduler, cron) to repetitively execute malicious payloads at specified dates or times.",
+          "guidance": "Audit scheduled task creation events (Windows Security Event ID 4698), restrict task creation permissions to administrators, and inspect suspicious task actions.",
+          "references": "MITRE ATT&CK T1053; CIS Control 8"
+        }
+      ]
+    },
+    {
+      "code": "TA0004",
+      "name": "Privilege Escalation",
+      "summary": "Techniques that adversaries use to gain higher-level permissions on a system or network (e.g. Process Injection, Access Token Manipulation).",
+      "requirements": [
+        {
+          "id": "T1548",
+          "category": "Privilege Escalation",
+          "section": "T1548 — Abuse Elevation Control Mechanism",
+          "title": "Abuse Elevation Control Mechanism (sudo, UAC Bypass, SUID/SGID)",
+          "levels": ["Enterprise"],
+          "description": "Adversaries may circumvent mechanisms designed to control elevate privileges (e.g., Windows User Account Control [UAC], Linux sudo/suid) to run tasks with administrative rights.",
+          "guidance": "Configure UAC to prompt for credentials on elevation, restrict sudoers file access, and monitor process creation spawned by low-integrity processes.",
+          "references": "MITRE ATT&CK T1548; NIST AC-6"
+        },
+        {
+          "id": "T1055",
+          "category": "Privilege Escalation",
+          "section": "T1055 — Process Injection",
+          "title": "Process Injection (DLL Injection, Thread Execution, Hollow Process)",
+          "levels": ["Enterprise"],
+          "description": "Adversaries may inject code into processes in order to evade defensive mechanisms and gain elevated privileges or access memory space of other tasks.",
+          "guidance": "Deploy advanced EDR with behavioral memory scanning, enable Exploit Protection (ASLR/DEP/CFG), and monitor cross-process API calls (`CreateRemoteThread`, `VirtualAllocEx`).",
+          "references": "MITRE ATT&CK T1055; NIST SI-4"
+        }
+      ]
+    },
+    {
+      "code": "TA0005",
+      "name": "Defense Evasion",
+      "summary": "Techniques that adversaries use to avoid detection throughout their compromise (e.g. Masquerading, Obfuscated Files or Information, Indicator Removal).",
+      "requirements": [
+        {
+          "id": "T1036",
+          "category": "Defense Evasion",
+          "section": "T1036 — Masquerading",
+          "title": "Masquerading (Renamed System Utilities, Similar Filenames)",
+          "levels": ["Enterprise"],
+          "description": "Adversaries may manipulate features of their artifacts to make them appear legitimate or to blend in with normal system files (e.g. renaming `mimikatz.exe` to `svchost.exe`).",
+          "guidance": "Inspect PE header metadata, file hashes, digital signatures, and execution paths (e.g. binaries running out of `C:\\Users\\Public\\` instead of `System32`).",
+          "references": "MITRE ATT&CK T1036; NIST SI-7"
+        },
+        {
+          "id": "T1070",
+          "category": "Defense Evasion",
+          "section": "T1070 — Indicator Removal on Host",
+          "title": "Indicator Removal on Host (Clear Event Logs, Timestomping)",
+          "levels": ["Enterprise"],
+          "description": "Adversaries may delete or alter generated artifacts on a host system (such as clearing Windows Event Logs, syslog, or altering file modification timestamps [timestomping]).",
+          "guidance": "Forward logs instantly to a centralized SIEM/immutable log repository using Windows Event Forwarding (WEF) or syslog agents so local clearing cannot destroy forensic evidence.",
+          "references": "MITRE ATT&CK T1070; NIST AU-9"
+        }
+      ]
+    },
+    {
+      "code": "TA0006",
+      "name": "Credential Access",
+      "summary": "Techniques for stealing credentials like account names and passwords (e.g. Brute Force, OS Credential Dumping, Adversary-in-the-Middle).",
+      "requirements": [
+        {
+          "id": "T1003",
+          "category": "Credential Access",
+          "section": "T1003 — OS Credential Dumping",
+          "title": "OS Credential Dumping (LSASS Memory, SAM Database, DCSync)",
+          "levels": ["Enterprise"],
+          "description": "Adversaries may attempt to dump credentials from the operating system and software (e.g. reading LSASS process memory, accessing SAM/SYSTEM hives, or performing DCSync attacks against Active Directory).",
+          "guidance": "Enable Windows Defender Credential Guard, enforce LSASS Protected Process Light (PPL), and monitor Directory Service replication requests.",
+          "references": "MITRE ATT&CK T1003; Essential Eight MFA & Hardening"
+        },
+        {
+          "id": "T1110",
+          "category": "Credential Access",
+          "section": "T1110 — Brute Force",
+          "title": "Brute Force (Password Guessing, Password Spraying, Credential Stuffing)",
+          "levels": ["Enterprise", "Cloud"],
+          "description": "Adversaries may use brute force techniques to attempt guessing passwords for accounts across services like RDP, SSH, SMB, or cloud login Portals.",
+          "guidance": "Implement account lockout thresholds, adaptive MFA challenges for suspicious IP/device geolocations, and rate-limiting on authentication gateways.",
+          "references": "MITRE ATT&CK T1110; NIST AC-7"
+        }
+      ]
+    },
+    {
+      "code": "TA0007",
+      "name": "Discovery",
+      "summary": "Techniques that adversaries use to gain knowledge about the internal network and system configuration (e.g. Account Discovery, System Information Discovery).",
+      "requirements": [
+        {
+          "id": "T1082",
+          "category": "Discovery",
+          "section": "T1082 — System Information Discovery",
+          "title": "System Information Discovery (OS Version, Architecture, Domain)",
+          "levels": ["Enterprise"],
+          "description": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, and architecture, to tailor subsequent exploits.",
+          "guidance": "Monitor execution of enumeration commands (`systeminfo`, `uname -a`, `wmic`), and maintain strict patch and configuration management.",
+          "references": "MITRE ATT&CK T1082; NIST CM-8"
+        },
+        {
+          "id": "T1087",
+          "category": "Discovery",
+          "section": "T1087 — Account Discovery",
+          "title": "Account Discovery (Local / Domain Accounts, Groups, Administrators)",
+          "levels": ["Enterprise", "Cloud"],
+          "description": "Adversaries may attempt to get a listing of local accounts, domain accounts, admin groups, and permission structures to identify high-value targets.",
+          "guidance": "Audit Active Directory LDAP queries, restrict unauthenticated user enumeration, and monitor bulk account queries.",
+          "references": "MITRE ATT&CK T1087; NIST AC-2"
+        }
+      ]
+    },
+    {
+      "code": "TA0008",
+      "name": "Lateral Movement",
+      "summary": "Techniques that adversaries use to enter and control remote systems across a network (e.g. Remote Services, Lateral Tool Transfer).",
+      "requirements": [
+        {
+          "id": "T1021",
+          "category": "Lateral Movement",
+          "section": "T1021 — Remote Services",
+          "title": "Remote Services (RDP, SSH, SMB/Windows Admin Shares, WinRM)",
+          "levels": ["Enterprise"],
+          "description": "Adversaries may use valid accounts to log into remote services like RDP, SSH, SMB, or WinRM to move laterally through an environment.",
+          "guidance": "Restrict internal network segmentation, enforce Network Level Authentication (NLA) for RDP, disable unnecessary administrative shares, and monitor remote logons (Event ID 4624 / 4648).",
+          "references": "MITRE ATT&CK T1021; NIST SC-7"
+        },
+        {
+          "id": "T1570",
+          "category": "Lateral Movement",
+          "section": "T1570 — Lateral Tool Transfer",
+          "title": "Lateral Tool Transfer (SCP, SMB, PsExec, Impacket)",
+          "levels": ["Enterprise"],
+          "description": "Adversaries may transfer tools or other files between systems in a compromised environment using administrative protocols or custom scripts.",
+          "guidance": "Monitor file creation in administrative shares (`C$\\`, `ADMIN$\\`), inspect anomalous SMB traffic, and restrict administrative utility execution.",
+          "references": "MITRE ATT&CK T1570; CIS Control 10"
+        }
+      ]
+    },
+    {
+      "code": "TA0009",
+      "name": "Collection",
+      "summary": "Techniques adversaries use to gather information relevant to their objective (e.g. Data from Local System, Screen Capture, Email Collection).",
+      "requirements": [
+        {
+          "id": "T1114",
+          "category": "Collection",
+          "section": "T1114 — Email Collection",
+          "title": "Email Collection (Local Mailbox, IMAP/POP3, Cloud Mailbox Export)",
+          "levels": ["Enterprise", "Cloud"],
+          "description": "Adversaries may target user email to gather information or conduct business email compromise (BEC). In cloud environments, they may use APIs or mailbox rules to forward messages.",
+          "guidance": "Audit mailbox forwarding rules, monitor unusual IMAP/MAPI sync activity, and restrict unauthorized OAuth application grants.",
+          "references": "MITRE ATT&CK T1114; NIST SC-28"
+        },
+        {
+          "id": "T1113",
+          "category": "Collection",
+          "section": "T1113 — Screen Capture",
+          "title": "Screen Capture (Desktop Screenshots, Video Recording)",
+          "levels": ["Enterprise"],
+          "description": "Adversaries may attempt to take screen captures of the victim's desktop to gather information over the course of an operation.",
+          "guidance": "Monitor API calls related to drawing/capturing desktop surfaces (`BitBlt`, `GetDC`) and restrict unauthorized screen recording tools.",
+          "references": "MITRE ATT&CK T1113; NIST SI-4"
+        }
+      ]
+    },
+    {
+      "code": "TA0011",
+      "name": "Command and Control",
+      "summary": "Techniques adversaries use to communicate with systems under their control within a victim network (e.g. Application Layer Protocol, Web Protocols).",
+      "requirements": [
+        {
+          "id": "T1071",
+          "category": "Command and Control",
+          "section": "T1071 — Application Layer Protocol",
+          "title": "Application Layer Protocol (HTTPS, DNS, Mail, WebSockets C2)",
+          "levels": ["Enterprise", "Cloud"],
+          "description": "Adversaries may communicate using application layer protocols (e.g. HTTP, HTTPS, DNS, SMTP) to blend in with existing traffic and avoid firewall restrictions.",
+          "guidance": "Deploy Next-Gen Firewalls with TLS decryption/inspection, analyze DNS query entropy and tunneling patterns, and block connections to unclassified external domains.",
+          "references": "MITRE ATT&CK T1071; NIST SC-7"
+        },
+        {
+          "id": "T1573",
+          "category": "Command and Control",
+          "section": "T1573 — Encrypted Channel",
+          "title": "Encrypted Channel (Symmetric/Asymmetric C2 Encryption)",
+          "description": "Adversaries may employ a known encryption algorithm to encrypt command and control traffic before flowing across the network to conceal content from network inspection.",
+          "guidance": "Inspect certificate authorities, monitor anomalous outbound encrypted flows to unknown ASNs, and deploy behavioral anomaly detection.",
+          "references": "MITRE ATT&CK T1573; NIST SC-13"
+        }
+      ]
+    },
+    {
+      "code": "TA0010",
+      "name": "Exfiltration",
+      "summary": "Techniques that adversaries use to steal data from your network (e.g. Exfiltration Over C2 Channel, Transfer to Cloud Storage).",
+      "requirements": [
+        {
+          "id": "T1041",
+          "category": "Exfiltration",
+          "section": "T1041 — Exfiltration Over C2 Channel",
+          "title": "Exfiltration Over C2 Channel (HTTPS/DNS Data Staging)",
+          "levels": ["Enterprise", "Cloud"],
+          "description": "Adversaries may exfiltrate data by tunneling stolen files through their existing command and control channel.",
+          "guidance": "Deploy Data Loss Prevention (DLP) agents on endpoints and proxies, monitor large outbound data volume anomalies, and restrict unmanaged USB/cloud storage sync.",
+          "references": "MITRE ATT&CK T1041; NIST SC-7"
+        },
+        {
+          "id": "T1567",
+          "category": "Exfiltration",
+          "section": "T1567 — Exfiltration Over Web Service",
+          "title": "Exfiltration Over Web Service (Cloud Storage, Git, Pastebin)",
+          "levels": ["Enterprise", "Cloud"],
+          "description": "Adversaries may use legitimate web-based services (e.g., OneDrive, Dropbox, AWS S3, GitHub) to stage and exfiltrate stolen data.",
+          "guidance": "Implement Cloud Access Security Broker (CASB) controls, restrict unsanctioned shadow IT cloud storage apps, and monitor external data transfers.",
+          "references": "MITRE ATT&CK T1567; NIST AC-20"
+        }
+      ]
+    },
+    {
+      "code": "TA0040",
+      "name": "Impact",
+      "summary": "Techniques that adversaries use to manipulate, interrupt, or destroy systems and data (e.g. Data Encrypted for Impact, Disk Wipe, Endpoint Denial of Service).",
+      "requirements": [
+        {
+          "id": "T1486",
+          "category": "Impact",
+          "section": "T1486 — Data Encrypted for Impact",
+          "title": "Data Encrypted for Impact (Ransomware & Extortion)",
+          "levels": ["Enterprise"],
+          "description": "Adversaries may encrypt data on target systems or cloud repositories to interrupt availability and coerce victims into paying a ransom (ransomware).",
+          "guidance": "Maintain immutable, offline, geographically separated backups (3-2-1 backup rule), test restoration drills regularly, and deploy anti-ransomware behavioral sensors.",
+          "references": "MITRE ATT&CK T1486; Essential Eight Backup & Recovery"
+        },
+        {
+          "id": "T1485",
+          "category": "Impact",
+          "section": "T1485 — Data Destruction",
+          "title": "Data Destruction (Wiping Master Boot Record or Storage Volumes)",
+          "levels": ["Enterprise", "ICS"],
+          "description": "Adversaries may destroy data and files on specific systems or across networks to disrupt operations, cover tracks, or cause maximum damage (wiper malware).",
+          "guidance": "Enforce strict least-privilege disk management rights, monitor raw disk access (`\\Device\\Harddisk0`), and implement rapid incident response containment playbooks.",
+          "references": "MITRE ATT&CK T1485; NIST CP-9"
+        }
+      ]
+    }
+  ]
+}

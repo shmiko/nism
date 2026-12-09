@@ -38,6 +38,10 @@
       searchId: 'natoSearch',
       selectIds: ['natoStandardFilter', 'natoCategoryFilter'],
     },
+    mitre: {
+      searchId: 'mitreSearch',
+      selectIds: ['mitreStandardFilter', 'mitreCategoryFilter'],
+    },
   };
 
   const state = {
@@ -454,7 +458,7 @@
   }
 
   const FALLBACK_CATALOG_META = {
-    totalCatalogs: 9,
+    totalCatalogs: 10,
     totalControls: null,
     catalogs: [
       { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, count: null },
@@ -466,6 +470,7 @@
       { key: 'FIPS', label: 'FIPS', kind: 'Standard', tab: 'fips', release: null, count: null },
       { key: 'AESCSF', label: 'AESCSF v2', kind: 'Framework', tab: 'aescsf', release: null, count: null },
       { key: 'NATO', label: 'NATO Standards', kind: 'Standard', tab: 'nato', release: null, count: null },
+      { key: 'MITRE', label: 'MITRE ATT&CK', kind: 'Framework', tab: 'mitre', release: null, count: null },
     ],
   };
 

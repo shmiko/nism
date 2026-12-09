@@ -11,9 +11,10 @@ const FRAMEWORK_DEFS = [
   { key: 'FIPS', label: 'FIPS', kind: 'Standard', tab: 'fips', release: null, sourceFramework: 'FIPS' },
   { key: 'AESCSF', label: 'AESCSF v2', kind: 'Framework', tab: 'aescsf', release: null, sourceFramework: 'AESCSF' },
   { key: 'NATO', label: 'NATO Standards', kind: 'Standard', tab: 'nato', release: null, sourceFramework: 'NATO' },
+  { key: 'MITRE', label: 'MITRE ATT&CK', kind: 'Framework', tab: 'mitre', release: null, sourceFramework: 'MITRE' },
 ];
 
-function buildGlobalIndex(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore) {
+function buildGlobalIndex(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore) {
   const entries = [];
 
   for (const def of FRAMEWORK_DEFS) {
@@ -27,7 +28,8 @@ function buildGlobalIndex(store, pspfStore, nistStore, e8Store, dispStore, fipsS
       dispStore,
       fipsStore,
       aescsfStore,
-      natoStore
+      natoStore,
+      mitreStore
     );
     if (!loaded || loaded.error || !Array.isArray(loaded.items)) continue;
 
@@ -44,6 +46,9 @@ function buildGlobalIndex(store, pspfStore, nistStore, e8Store, dispStore, fipsS
       if (rel && rel.byId) rawMap = rel.byId;
     } else if (def.sourceFramework === 'NATO' && natoStore && natoStore.getRelease) {
       const rel = natoStore.getRelease(def.release);
+      if (rel && rel.byId) rawMap = rel.byId;
+    } else if (def.sourceFramework === 'MITRE' && mitreStore && mitreStore.getRelease) {
+      const rel = mitreStore.getRelease(def.release);
       if (rel && rel.byId) rawMap = rel.byId;
     }
 
@@ -86,13 +91,13 @@ function buildGlobalIndex(store, pspfStore, nistStore, e8Store, dispStore, fipsS
   return entries;
 }
 
-function createSearchRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore) {
+function createSearchRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore) {
   const router = express.Router();
   let cachedIndex = null;
 
   function getIndex() {
     if (!cachedIndex) {
-      cachedIndex = buildGlobalIndex(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore);
+      cachedIndex = buildGlobalIndex(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore);
     }
     return cachedIndex;
   }

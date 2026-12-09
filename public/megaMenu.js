@@ -62,7 +62,7 @@
         {
           name: 'Threat & Architecture',
           items: [
-            { id: 'mitre-attack', name: 'MITRE ATT&CK', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://attack.mitre.org/', desc: 'Globally accessible knowledge base of adversary tactics, techniques, and procedures (TTPs).', relatedTabs: ['e8', 'explorer'] },
+            { id: 'mitre-attack', name: 'MITRE ATT&CK', kind: 'Framework', status: 'live', tab: 'mitre', region: 'Global', badge: 'Live' },
             { id: 'mitre-d3fend', name: 'MITRE D3FEND', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://d3fend.mitre.org/', desc: 'Knowledge graph of defensive cybersecurity countermeasures mapped to ATT&CK techniques.', relatedTabs: ['explorer', 'nist'] },
             { id: 'sabsa', name: 'SABSA', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://sabsa.org/', desc: 'Business-driven enterprise security architecture methodology connecting business attributes to technical controls.', relatedTabs: ['soa'] },
             { id: 'togaf', name: 'TOGAF', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://www.opengroup.org/togaf', desc: 'The Open Group Architecture Framework for enterprise architecture design and governance.', relatedTabs: ['soa'] },
@@ -162,7 +162,7 @@
     },
   ];
 
-  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato']);
+  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre']);
   const AU_CORE_TABS = new Set(['explorer', 'e8', 'pspf', 'disp', 'aescsf']);
   const AU_CORE_CONFIG = {
     live: [
@@ -188,6 +188,7 @@
     fips: 'FIPS',
     aescsf: 'AESCSF v2',
     nato: 'NATO Standards',
+    mitre: 'MITRE ATT&CK',
     soa: 'GRC Workspace',
     reports: 'Reports',
   };
