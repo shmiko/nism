@@ -155,6 +155,21 @@
   ];
 
   const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf']);
+  const AU_CORE_TABS = new Set(['explorer', 'e8', 'pspf', 'disp', 'aescsf']);
+  const AU_CORE_CONFIG = {
+    live: [
+      { id: 'asd-ism', title: 'ASD ISM', sub: 'Information Security Manual' },
+      { id: 'asd-e8', title: 'ASD Essentials / E8', sub: 'IT, OT, Cloud & ML1–ML3' },
+      { id: 'pspf', title: 'PSPF', sub: 'Protective Security Policy Framework' },
+      { id: 'disp', title: 'DISP', sub: 'Defence Industry Security Program' },
+      { id: 'aescsf', title: 'SOCI / AESCSF v2', sub: 'Energy Sector Cyber Security' },
+    ],
+    ref: [
+      { id: 'irap', title: 'IRAP (Australia)', sub: 'ASD Assessment Program' },
+      { id: 'apra-cps234', title: 'APRA CPS 234', sub: 'Prudential InfoSec Standard' },
+      { id: 'au-privacy', title: 'Privacy Act (APPs)', sub: 'OAIC & Notifiable Breaches' },
+    ],
+  };
   const TAB_LABELS = {
     home: 'Snapshot',
     explorer: 'ISM',
@@ -170,12 +185,16 @@
 
   let state = {
     isOpen: false,
+    auOpen: false,
     filterQuery: '',
     scopeFilter: 'all', // all | live | au | planned
     activeTab: 'home',
   };
 
   let triggerBtn = null;
+  let auTriggerBtn = null;
+  let auWrapEl = null;
+  let auPanelEl = null;
   let megaPanelEl = null;
   let stdModalEl = null;
   let filterInputEl = null;
@@ -224,7 +243,68 @@
     if (topNav) topNav.classList.remove('mega-open');
   }
 
+  function closeAuMenu() {
+    if (!state.auOpen) return;
+    state.auOpen = false;
+    if (auPanelEl) {
+      auPanelEl.classList.remove('is-open');
+      auPanelEl.setAttribute('aria-hidden', 'true');
+    }
+    if (auTriggerBtn) auTriggerBtn.setAttribute('aria-expanded', 'false');
+    if (auWrapEl) auWrapEl.classList.remove('is-open');
+  }
+
+  function renderAuMenu() {
+    if (!auPanelEl) return;
+    auPanelEl.innerHTML = `
+      <div class="au-menu-sec">
+        <div class="au-menu-sec-title">Australian Core Frameworks (Live)</div>
+        ${AU_CORE_CONFIG.live.map((cfg) => {
+          const found = findItemById(cfg.id);
+          const tab = found && found.item ? found.item.tab : '';
+          const isActive = Boolean(tab && tab === state.activeTab);
+          return `
+            <button type="button" class="au-menu-item ${isActive ? 'is-active' : ''}" data-au-id="${escapeHtml(cfg.id)}">
+              <div class="au-menu-main">
+                <span class="au-menu-name">${escapeHtml(cfg.title)}</span>
+                <span class="au-menu-sub">${escapeHtml(cfg.sub)}</span>
+              </div>
+              <span class="mega-item-tag live">Live</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+      <div class="au-menu-sec au-menu-sec-ref">
+        <div class="au-menu-sec-title">Australian Regulatory &amp; Assurance</div>
+        ${AU_CORE_CONFIG.ref.map((cfg) => `
+          <button type="button" class="au-menu-item is-planned" data-au-id="${escapeHtml(cfg.id)}">
+            <div class="au-menu-main">
+              <span class="au-menu-name">${escapeHtml(cfg.title)}</span>
+              <span class="au-menu-sub">${escapeHtml(cfg.sub)}</span>
+            </div>
+            <span class="mega-item-tag planned">Ref</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    auPanelEl.querySelectorAll('[data-au-id]').forEach((btn) => {
+      btn.addEventListener('click', () => handleItemSelect(btn.dataset.auId));
+    });
+  }
+
+  function openAuMenu() {
+    if (!auPanelEl) return;
+    closeMegaMenu();
+    state.auOpen = true;
+    renderAuMenu();
+    auPanelEl.classList.add('is-open');
+    auPanelEl.setAttribute('aria-hidden', 'false');
+    if (auTriggerBtn) auTriggerBtn.setAttribute('aria-expanded', 'true');
+    if (auWrapEl) auWrapEl.classList.add('is-open');
+  }
+
   function openMegaMenu() {
+    closeAuMenu();
     ensureMegaPanel();
     state.isOpen = true;
     megaPanelEl.classList.add('is-open');
@@ -254,6 +334,7 @@
     if (!found) return;
     const { item, pillar, group } = found;
     closeMegaMenu();
+    closeAuMenu();
     if (item.tab && window.switchGrcTab) {
       window.switchGrcTab(item.tab);
       return;
@@ -468,7 +549,18 @@
     if (!host) return;
     const stats = countStats();
     host.innerHTML = `
-      <div class="mob-tax-title">Frameworks &amp; Standards (${stats.total})</div>
+      <div class="mob-au-quick">
+        <div class="mob-tax-title">AU Core Quick Access</div>
+        <div class="mob-au-chips">
+          ${AU_CORE_CONFIG.live.map((cfg) => {
+            const found = findItemById(cfg.id);
+            const tab = found && found.item ? found.item.tab : '';
+            const isActive = Boolean(tab && tab === state.activeTab);
+            return `<button type="button" class="mob-au-chip ${isActive ? 'is-active' : ''}" data-mob-id="${escapeHtml(cfg.id)}">${escapeHtml(cfg.title)}</button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="mob-tax-title">All Frameworks &amp; Standards (${stats.total})</div>
       ${PILLARS.map((pillar, pIdx) => {
         const hasLiveTab = pillar.groups.some((g) => g.items.some((i) => i.tab === state.activeTab));
         const openByDefault = hasLiveTab || (pIdx === 1 && state.activeTab === 'home');
@@ -506,15 +598,25 @@
 
   window.syncMegaMenuActive = function (tabName) {
     state.activeTab = tabName || 'home';
-    const isExplorer = EXPLORER_TABS.has(state.activeTab);
-    if (triggerBtn) {
-      triggerBtn.classList.toggle('active', isExplorer);
-      const badgeEl = triggerBtn.querySelector('#fwMegaActiveTag');
-      if (badgeEl) {
-        badgeEl.textContent = isExplorer ? (TAB_LABELS[state.activeTab] || '') : '';
-        badgeEl.style.display = isExplorer ? 'inline-flex' : 'none';
+    const isAuCore = AU_CORE_TABS.has(state.activeTab);
+    const isOtherExplorer = !isAuCore && EXPLORER_TABS.has(state.activeTab);
+    if (auTriggerBtn) {
+      auTriggerBtn.classList.toggle('active', isAuCore);
+      const auTag = auTriggerBtn.querySelector('#auCoreActiveTag');
+      if (auTag) {
+        auTag.textContent = isAuCore ? (TAB_LABELS[state.activeTab] || '') : '';
+        auTag.style.display = isAuCore ? 'inline-flex' : 'none';
       }
     }
+    if (triggerBtn) {
+      triggerBtn.classList.toggle('active', isOtherExplorer);
+      const badgeEl = triggerBtn.querySelector('#fwMegaActiveTag');
+      if (badgeEl) {
+        badgeEl.textContent = isOtherExplorer ? (TAB_LABELS[state.activeTab] || '') : '';
+        badgeEl.style.display = isOtherExplorer ? 'inline-flex' : 'none';
+      }
+    }
+    if (auPanelEl && state.auOpen) renderAuMenu();
     if (megaPanelEl && state.isOpen) renderMegaGrid();
     renderMobileTaxonomy();
   };
@@ -523,6 +625,18 @@
 
   function initMegaMenu() {
     triggerBtn = document.getElementById('fwMegaBtn');
+    auTriggerBtn = document.getElementById('auCoreBtn');
+    auWrapEl = document.getElementById('auCoreWrap');
+    auPanelEl = document.getElementById('auMenuPanel');
+
+    if (auTriggerBtn) {
+      auTriggerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.auOpen) closeAuMenu();
+        else openAuMenu();
+      });
+    }
+
     if (triggerBtn) {
       triggerBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -534,16 +648,25 @@
     renderMobileTaxonomy();
 
     document.addEventListener('click', (e) => {
-      if (!state.isOpen) return;
-      if (megaPanelEl && megaPanelEl.contains(e.target)) return;
-      if (triggerBtn && triggerBtn.contains(e.target)) return;
-      closeMegaMenu();
+      if (state.auOpen) {
+        const insideAu = (auWrapEl && auWrapEl.contains(e.target));
+        if (!insideAu) closeAuMenu();
+      }
+      if (state.isOpen) {
+        const insideMega = (megaPanelEl && megaPanelEl.contains(e.target)) || (triggerBtn && triggerBtn.contains(e.target));
+        if (!insideMega) closeMegaMenu();
+      }
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (stdModalEl && stdModalEl.classList.contains('is-open')) {
           closeStandardBriefModal();
+          return;
+        }
+        if (state.auOpen) {
+          closeAuMenu();
+          if (auTriggerBtn) auTriggerBtn.focus();
           return;
         }
         if (state.isOpen) {
@@ -554,7 +677,10 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth <= 1024 && state.isOpen) closeMegaMenu();
+      if (window.innerWidth <= 1024) {
+        if (state.isOpen) closeMegaMenu();
+        if (state.auOpen) closeAuMenu();
+      }
     });
   }
 

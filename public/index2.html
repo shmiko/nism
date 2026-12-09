@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=53" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=53';" />
+  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=54" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=54';" />
   <script>
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
   </script>
@@ -29,6 +29,14 @@
     </a>
     <div id="primaryNavMenu" class="nav-tabs tabs">
       <button class="tab-btn active" data-tab="home">Snapshot</button>
+      <div id="auCoreWrap" class="nav-dd-wrap">
+        <button type="button" id="auCoreBtn" class="tab-btn fw-mega-trigger" title="Quick access to Australian Core Frameworks (ISM, Essentials/E8, PSPF, DISP, AESCSF)" aria-expanded="false" aria-controls="auMenuPanel">
+          <span>AU Core</span>
+          <span id="auCoreActiveTag" class="fw-mega-active-tag"></span>
+          <span class="fw-mega-caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <div id="auMenuPanel" class="au-menu-panel" aria-hidden="true"></div>
+      </div>
       <button type="button" id="fwMegaBtn" class="tab-btn fw-mega-trigger" aria-expanded="false" aria-controls="fwMegaPanel">
         <span>Frameworks</span>
         <span id="fwMegaActiveTag" class="fw-mega-active-tag"></span>
@@ -1070,7 +1078,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=53';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=54';
         s.onload = function () {
           idx += 1;
           loadNext();
