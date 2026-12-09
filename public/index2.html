@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=52" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=52';" />
+  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=53" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=53';" />
   <script>
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
   </script>
@@ -22,11 +22,24 @@
 </head>
 <body>
   <!-- Top Navigation Header -->
-  <header class="top-nav top-nav-two-row">
+  <header class="top-nav">
     <a id="brandHomeLink" href="#" class="brand" style="text-decoration:none; color:inherit;">
       <img id="brandLogo" src="/nism/ui-assets/grccommand.svg" alt="Logo" style="width:28px;height:28px;">
       <span>GRC Command Center</span>
     </a>
+    <div id="primaryNavMenu" class="nav-tabs tabs">
+      <button class="tab-btn active" data-tab="home">Snapshot</button>
+      <button type="button" id="fwMegaBtn" class="tab-btn fw-mega-trigger" aria-expanded="false" aria-controls="fwMegaPanel">
+        <span>Frameworks</span>
+        <span id="fwMegaActiveTag" class="fw-mega-active-tag"></span>
+        <span class="fw-mega-caret" aria-hidden="true">&#9662;</span>
+      </button>
+      <button class="tab-btn" data-tab="soa">GRC Workspace</button>
+      <button class="tab-btn" data-tab="reports">Reports</button>
+      <a id="navDroneLink" class="tab-btn ext-link" href="#">Drone</a>
+      <a id="navApiLink" class="tab-btn ext-link" href="#">API Docs</a>
+      <div id="mobileFrameworksTaxonomy" class="mob-tax-wrap"></div>
+    </div>
     <button type="button" id="globalSearchTrigger" class="nav-search-btn" title="Search across all 7 frameworks (Ctrl+K or /)" aria-label="Search across all frameworks">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="8"></circle>
@@ -47,21 +60,6 @@
         <line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
     </button>
-    <div id="primaryNavMenu" class="nav-tabs tabs">
-      <button class="tab-btn active" data-tab="home">Snapshot</button>
-      <button class="tab-btn" data-tab="explorer">ISM</button>
-      <button class="tab-btn" data-tab="pspf">PSPF</button>
-      <button class="tab-btn" data-tab="nist">NIST 800-53</button>
-      <button class="tab-btn" data-tab="e8">ASD Essentials/E8</button>
-      <button class="tab-btn" data-tab="disp">DISP</button>
-      <button class="tab-btn" data-tab="fips">FIPS</button>
-      <button class="tab-btn" data-tab="aescsf">AESCSF</button>
-      <button class="tab-btn" data-tab="soa">GRC Workspace</button>
-      <button class="tab-btn" data-tab="reports">Reports</button>
-      <a id="navDroneLink" class="tab-btn ext-link" href="#">Drone</a>
-      <a id="navApiLink" class="tab-btn ext-link" href="#">API Docs</a>
-      <!-- <a id="v1UiLink" class="tab-btn ext-link" href="#" title="Classic View">&#8644;</a> -->
-    </div>
   </header>
 
   <main class="app-container">
@@ -953,28 +951,43 @@
       }
 
       var TAB_ALIASES = { ism: 'explorer', posture: 'home', snapshot: 'home', overview: 'home' };
+      var TAB_LABELS = {
+        home: 'Snapshot',
+        explorer: 'ISM',
+        pspf: 'PSPF',
+        nist: 'NIST 800-53',
+        e8: 'ASD Essentials/E8',
+        disp: 'DISP',
+        fips: 'FIPS',
+        aescsf: 'AESCSF',
+        soa: 'GRC Workspace',
+        reports: 'Reports'
+      };
       var BASE_TITLE = 'GRC Command Center';
+      var currentActiveTab = 'home';
 
       function resolveTabFromHash(rawHash) {
         var clean = String(rawHash || '').replace(/^#\/?/, '').trim().toLowerCase();
         if (!clean) return 'home';
         clean = TAB_ALIASES[clean] || clean;
-        return document.querySelector('.tab-btn[data-tab="' + clean + '"]') ? clean : null;
+        return TAB_LABELS[clean] ? clean : null;
       }
 
       function applyTabState(tabName, opts) {
         opts = opts || {};
-        var btn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
         var panel = document.getElementById('tab-' + tabName);
-        if (!btn || !panel) return false;
+        if (!panel || !TAB_LABELS[tabName]) return false;
+        currentActiveTab = tabName;
+        var btn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
         document.querySelectorAll('.tab-btn[data-tab]').forEach(function (b) { b.classList.remove('active'); });
         document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
-        btn.classList.add('active');
+        if (btn) btn.classList.add('active');
         panel.classList.add('active');
-        var labelText = btn.textContent.trim();
+        var labelText = TAB_LABELS[tabName];
         if (navActiveLabel) navActiveLabel.textContent = labelText;
         document.title = tabName === 'home' ? BASE_TITLE : (labelText + ' — ' + BASE_TITLE);
         setMobileNavOpen(false);
+        if (window.syncMegaMenuActive) window.syncMegaMenuActive(tabName);
         if (opts.updateHash !== false) {
           var targetHash = '#' + tabName;
           if (window.location.hash !== targetHash) {
@@ -998,8 +1011,7 @@
 
       function handleHistoryNav() {
         var target = resolveTabFromHash(window.location.hash) || 'home';
-        var currentActive = document.querySelector('.tab-btn.active[data-tab]');
-        if (currentActive && currentActive.dataset.tab === target) return;
+        if (currentActiveTab === target) return;
         window.switchGrcTab(target, { updateHash: false, scroll: false });
       }
 
@@ -1046,20 +1058,19 @@
 
       // 5. Load script files sequentially (always advance idx to avoid infinite loops)
       var files = [
-        'explorer.js', 'globalSearch.js', 'filterReset.js', 'cardActions.js', 'homeReadiness.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
+        'explorer.js', 'megaMenu.js', 'globalSearch.js', 'filterReset.js', 'cardActions.js', 'homeReadiness.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
         'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'reports.js'
       ];
       var idx = 0;
 
       function loadNext() {
         if (idx >= files.length) {
-          var activeBtn = document.querySelector('.tab-btn.active[data-tab]');
-          var activeTab = activeBtn ? activeBtn.dataset.tab : 'home';
-          initTabContent(activeTab);
+          if (window.syncMegaMenuActive) window.syncMegaMenuActive(currentActiveTab);
+          initTabContent(currentActiveTab);
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=52';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=53';
         s.onload = function () {
           idx += 1;
           loadNext();

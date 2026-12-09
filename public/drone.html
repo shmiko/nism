@@ -8,7 +8,7 @@
     window.API_BASE = window.location.pathname.replace(/\/drone\/?$/, '');
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = window.API_BASE + '/ui-assets/styles2.css?v=52';
+    l.href = window.API_BASE + '/ui-assets/styles2.css?v=53';
     document.head.appendChild(l);
   </script>
 </head>
@@ -187,7 +187,7 @@
     function loadNext() {
       if (idx >= files.length) return;
       var s = document.createElement('script');
-      s.src = (window.API_BASE || '') + '/ui-assets/' + files[idx] + '?v=52';
+      s.src = (window.API_BASE || '') + '/ui-assets/' + files[idx] + '?v=53';
       s.onload = function () { idx++; loadNext(); };
       s.onerror = function () { idx++; loadNext(); };
       document.body.appendChild(s);
