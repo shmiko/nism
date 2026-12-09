@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link rel="stylesheet" href="/nism/ui-assets/styles2.css?v=47" />
+  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=48" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=48';" />
   <script>
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
   </script>
@@ -28,7 +28,7 @@
       <span>GRC Command Center</span>
     </a>
     <button type="button" id="navMenuToggle" class="nav-menu-toggle" aria-expanded="false" aria-controls="primaryNavMenu" aria-label="Toggle navigation menu">
-      <span class="nav-toggle-label" id="navActiveLabel">Overview</span>
+      <span class="nav-toggle-label" id="navActiveLabel">Posture</span>
       <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
         <line x1="3" y1="6" x2="21" y2="6"></line>
         <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -40,7 +40,7 @@
       </svg>
     </button>
     <div id="primaryNavMenu" class="nav-tabs tabs">
-      <button class="tab-btn active" data-tab="home">Overview</button>
+      <button class="tab-btn active" data-tab="home">Posture</button>
       <button class="tab-btn" data-tab="explorer">ISM</button>
       <button class="tab-btn" data-tab="pspf">PSPF</button>
       <button class="tab-btn" data-tab="nist">NIST 800-53</button>

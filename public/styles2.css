@@ -169,10 +169,10 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); outline
 .row:last-child { margin-bottom: 0; }
 label.inline { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
 
-.btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; justify-content: center; transition: all 0.15s; }
-.btn:hover { background: #f8fafc; border-color: var(--border-dark); }
+.btn { padding: 6px 12px; border: 1px solid var(--border-dark); border-radius: 6px; background: #fff; color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; justify-content: center; transition: all 0.15s; }
+.btn:hover { background: #f8fafc; border-color: #93c5fd; }
 .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-.btn.primary:hover { background: var(--accent-hover); }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn.disabled { pointer-events: none; opacity: 0.45; }
 
 /* Compact Badges & Filter Chips */
@@ -297,18 +297,18 @@ mark { background: #fef08a; padding: 0 2px; border-radius: 2px; }
 .intro-section-head h2 { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--text); }
 .intro-section-head span { font-size: 0.82rem; color: var(--muted); }
 
-<<<<<<< HEAD
-.intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-.intro-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
-=======
-.intro-grid, .intro-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 14px; }
->>>>>>> 99ee9c97c3a811c6b33205c4340c1c693f0c9642
+.intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px; }
+.intro-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 14px; }
 .intro-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  background: var(--card); border: 1px solid #dbe4f0; border-radius: 12px;
   padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
-.intro-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); border-color: #93c5fd; }
+.intro-card:hover {
+  transform: translateY(-3px);
+  border-color: #60a5fa;
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.14), 0 0 0 3px rgba(147, 197, 253, 0.45);
+}
 .intro-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
 .intro-tag {
   font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
@@ -320,7 +320,8 @@ mark { background: #fef08a; padding: 0 2px; border-radius: 2px; }
 .intro-card h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 700; color: var(--text); }
 .intro-card p { margin: 0; font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
 .intro-list { margin: 10px 0 0; padding-left: 16px; font-size: 0.8rem; color: #334155; display: flex; flex-direction: column; gap: 4px; }
-.intro-card-foot { padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+.intro-card-foot { padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.intro-card-foot .btn { white-space: nowrap; }
 
 .workflow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .workflow-step {
