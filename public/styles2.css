@@ -207,7 +207,8 @@ mark { background: #fef08a; padding: 0 2px; border-radius: 2px; }
 .intro-section-head h2 { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--text); }
 .intro-section-head span { font-size: 0.82rem; color: var(--muted); }
 
-.intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 14px; }
+.intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.intro-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
 .intro-card {
   background: var(--card); border: 1px solid var(--border); border-radius: 12px;
   padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
