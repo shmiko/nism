@@ -28,7 +28,7 @@
       <span>GRC Command Center</span>
     </a>
     <button type="button" id="navMenuToggle" class="nav-menu-toggle" aria-expanded="false" aria-controls="primaryNavMenu" aria-label="Toggle navigation menu">
-      <span class="nav-toggle-label" id="navActiveLabel">Posture</span>
+      <span class="nav-toggle-label" id="navActiveLabel">Snapshot</span>
       <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
         <line x1="3" y1="6" x2="21" y2="6"></line>
         <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -40,7 +40,7 @@
       </svg>
     </button>
     <div id="primaryNavMenu" class="nav-tabs tabs">
-      <button class="tab-btn active" data-tab="home">Posture</button>
+      <button class="tab-btn active" data-tab="home">Snapshot</button>
       <button class="tab-btn" data-tab="explorer">ISM</button>
       <button class="tab-btn" data-tab="pspf">PSPF</button>
       <button class="tab-btn" data-tab="nist">NIST 800-53</button>
@@ -927,19 +927,65 @@
         });
       }
 
-      window.switchGrcTab = function (tabName) {
+      var TAB_ALIASES = { ism: 'explorer', posture: 'home', snapshot: 'home', overview: 'home' };
+      var BASE_TITLE = 'GRC Command Center';
+
+      function resolveTabFromHash(rawHash) {
+        var clean = String(rawHash || '').replace(/^#\/?/, '').trim().toLowerCase();
+        if (!clean) return 'home';
+        clean = TAB_ALIASES[clean] || clean;
+        return document.querySelector('.tab-btn[data-tab="' + clean + '"]') ? clean : null;
+      }
+
+      function applyTabState(tabName, opts) {
+        opts = opts || {};
         var btn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
         var panel = document.getElementById('tab-' + tabName);
-        if (!btn || !panel) return;
+        if (!btn || !panel) return false;
         document.querySelectorAll('.tab-btn[data-tab]').forEach(function (b) { b.classList.remove('active'); });
         document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
         btn.classList.add('active');
         panel.classList.add('active');
-        if (navActiveLabel) navActiveLabel.textContent = btn.textContent.trim();
+        var labelText = btn.textContent.trim();
+        if (navActiveLabel) navActiveLabel.textContent = labelText;
+        document.title = tabName === 'home' ? BASE_TITLE : (labelText + ' — ' + BASE_TITLE);
         setMobileNavOpen(false);
+        if (opts.updateHash !== false) {
+          var targetHash = '#' + tabName;
+          if (window.location.hash !== targetHash) {
+            if (window.history && window.history.pushState) {
+              window.history.pushState({ tab: tabName }, '', targetHash);
+            } else {
+              window.location.hash = targetHash;
+            }
+          }
+        }
+        return true;
+      }
+
+      window.switchGrcTab = function (tabName, opts) {
+        if (!applyTabState(tabName, opts)) return;
         initTabContent(tabName);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!opts || opts.scroll !== false) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       };
+
+      function handleHistoryNav() {
+        var target = resolveTabFromHash(window.location.hash) || 'home';
+        var currentActive = document.querySelector('.tab-btn.active[data-tab]');
+        if (currentActive && currentActive.dataset.tab === target) return;
+        window.switchGrcTab(target, { updateHash: false, scroll: false });
+      }
+
+      window.addEventListener('popstate', handleHistoryNav);
+      window.addEventListener('hashchange', handleHistoryNav);
+
+      // Apply initial URL hash immediately (e.g. /ui#e8 or /ui#soa) before scripts finish loading
+      var initialHashTab = resolveTabFromHash(window.location.hash);
+      if (initialHashTab && initialHashTab !== 'home') {
+        applyTabState(initialHashTab, { updateHash: false });
+      }
 
       document.querySelectorAll('.tab-btn[data-tab]').forEach(function (btn) {
         btn.addEventListener('click', function () {
