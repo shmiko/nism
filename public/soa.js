@@ -34,7 +34,8 @@
     sel.innerHTML = soa.systems.map((sys) =>
       `<option value="${sys.id}">${escapeHtml(sys.name)} (${escapeHtml(sys.classification)})</option>`
     ).join('');
-    soa.systemId = soa.systems.length ? String(soa.systems[0].id) : '';
+    const preferred = window.currentSoaSystemId && soa.systems.find((sys) => String(sys.id) === String(window.currentSoaSystemId));
+    soa.systemId = preferred ? String(preferred.id) : (soa.systems.length ? String(soa.systems[0].id) : '');
     sel.value = soa.systemId;
     window.currentSoaSystemId = soa.systemId;
   }
