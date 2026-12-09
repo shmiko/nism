@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=54" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=54';" />
+  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=56" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=56';" />
   <script>
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
   </script>
@@ -75,38 +75,47 @@
     <div id="tab-home" class="tab-panel active">
       <div class="intro-shell">
         <section class="hero-banner">
-          <div class="hero-pill">&#9670; Multi-Framework Security &amp; Compliance Platform</div>
-          <h1 class="hero-title">GRC Command Center</h1>
-          <p class="hero-sub">
-            Explore security standards side by side, track publication changes across releases, manage Statements of Applicability (SoA), link cross-framework controls, and govern system risks and drone fleets from one unified workspace.
-          </p>
-          <div class="hero-search-wrap">
-            <form id="heroGlobalSearchForm" class="hero-search-form">
-              <input type="text" id="heroGlobalSearchInput" class="hero-search-input" placeholder='Search all 7 frameworks (e.g. "MFA", "ISM-1507", "AC-2", "encryption", "OT")...' aria-label="Search across all frameworks" />
-              <button type="submit" class="btn primary">Search All Frameworks</button>
-            </form>
-            <div class="hero-search-chips">
-              <span>Quick topics:</span>
-              <button type="button" class="hero-search-chip" data-hero-search="MFA">MFA</button>
-              <button type="button" class="hero-search-chip" data-hero-search="encryption">Encryption</button>
-              <button type="button" class="hero-search-chip" data-hero-search="logging">Logging</button>
-              <button type="button" class="hero-search-chip" data-hero-search="patching">Patching</button>
-              <button type="button" class="hero-search-chip" data-hero-search="OT">OT / ICS</button>
+          <div class="hero-split">
+            <div class="hero-main">
+              <div class="hero-pill">&#9670; Multi-Framework Security &amp; Compliance Platform</div>
+              <h1 class="hero-title">GRC Command Center</h1>
+              <p class="hero-sub">
+                Explore security standards side by side, track publication changes across releases, manage Statements of Applicability (SoA), link cross-framework controls, and govern system risks and drone fleets from one unified workspace.
+              </p>
+              <div class="hero-search-wrap">
+                <form id="heroGlobalSearchForm" class="hero-search-form">
+                  <input type="text" id="heroGlobalSearchInput" class="hero-search-input" placeholder='Search live frameworks, standards &amp; policies (e.g. "MFA", "ISM-1507", "AC-2")...' aria-label="Search across all live frameworks" />
+                  <button type="submit" id="heroGlobalSearchBtn" class="btn primary">Search Live</button>
+                </form>
+                <div class="hero-search-chips">
+                  <span>Quick topics:</span>
+                  <button type="button" class="hero-search-chip" data-hero-search="MFA">MFA</button>
+                  <button type="button" class="hero-search-chip" data-hero-search="encryption">Encryption</button>
+                  <button type="button" class="hero-search-chip" data-hero-search="logging">Logging</button>
+                  <button type="button" class="hero-search-chip" data-hero-search="patching">Patching</button>
+                  <button type="button" class="hero-search-chip" data-hero-search="OT">OT / ICS</button>
+                </div>
+              </div>
+              <div class="hero-actions">
+                <button type="button" class="hero-btn-primary" data-go-tab="soa">Open GRC Workspace (SoA) &rarr;</button>
+                <button type="button" class="hero-btn-ghost" data-go-tab="explorer">Explore ISM</button>
+                <button type="button" class="hero-btn-ghost" data-go-tab="e8">E8 / Essentials</button>
+                <a id="introHeroDroneBtn" class="hero-btn-ghost" href="#">Drone Fleet</a>
+                <a id="introApiBtn" class="hero-btn-ghost" href="#">REST API Docs</a>
+              </div>
             </div>
-          </div>
-          <div class="hero-actions">
-            <button type="button" class="hero-btn-primary" data-go-tab="soa">Open GRC Workspace (SoA) &rarr;</button>
-            <button type="button" class="hero-btn-ghost" data-go-tab="explorer">Explore ISM Controls</button>
-            <button type="button" class="hero-btn-ghost" data-go-tab="e8">Explore E8 / ASD Essentials</button>
-            <button type="button" class="hero-btn-ghost" data-go-tab="fips">Browse FIPS Suite</button>
-            <button type="button" class="hero-btn-ghost" data-go-tab="aescsf">Browse AESCSF</button>
-            <a id="introHeroDroneBtn" class="hero-btn-ghost" href="#">Drone Fleet</a>
-            <a id="introApiBtn" class="hero-btn-ghost" href="#">REST API Docs</a>
+            <aside id="heroLiveSearchScope" class="hero-live-panel" aria-label="Live Searchable Catalogs">
+              <div class="hero-live-panel-head">
+                <div class="hero-live-title-row">
+                  <span class="hero-live-badge"><span class="live-dot" aria-hidden="true"></span> Loading Live Index...</span>
+                </div>
+              </div>
+            </aside>
           </div>
           <div class="hero-metrics">
             <div>
-              <div class="hero-metric-val">7 Frameworks</div>
-              <div class="hero-metric-lbl">ISM, PSPF, NIST, E8/ASD Essentials, DISP, FIPS &amp; AESCSF</div>
+              <div class="hero-metric-val" id="heroMetricLiveCount">Live Catalogs</div>
+              <div class="hero-metric-lbl" id="heroMetricLiveList">Auto-synced live controls index</div>
             </div>
             <div>
               <div class="hero-metric-val">Release Diffing</div>
@@ -1078,7 +1087,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=54';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=56';
         s.onload = function () {
           idx += 1;
           loadNext();

@@ -10,30 +10,30 @@
         {
           name: 'ISO/IEC 27000 Series',
           items: [
-            { id: 'iso-27001', name: 'ISO 27001 (ISMS)', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/27001', desc: 'International standard specifying requirements for establishing, implementing, maintaining, and continually improving an Information Security Management System (ISMS).', relatedTabs: ['explorer', 'nist'], searchHint: 'ISMS' },
-            { id: 'iso-27002', name: 'ISO 27002 (Controls)', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/75652.html', desc: 'Reference set of generic information security controls and implementation guidance organized across Organisational, People, Physical, and Technological themes.', relatedTabs: ['explorer', 'nist'], searchHint: 'access control' },
-            { id: 'iso-27005', name: 'ISO 27005 (InfoSec Risk)', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/80585.html', desc: 'Guidance for managing information security risks supporting ISO 27001 requirements.', relatedTabs: ['soa'], searchHint: 'risk' },
-            { id: 'iso-27017', name: 'ISO 27017 / 27018 (Cloud)', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/43757.html', desc: 'Cloud service security controls (27017) and protection of Personally Identifiable Information (PII) in public clouds (27018).', relatedTabs: ['e8', 'explorer'], searchHint: 'cloud' },
-            { id: 'iso-27701', name: 'ISO 27701 (Privacy/PIMS)', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/71670.html', desc: 'Privacy Information Management System (PIMS) extension to ISO 27001 and ISO 27002 for PII controllers and processors.', relatedTabs: ['nist'] },
+            { id: 'iso-27001', name: 'ISO 27001 (ISMS)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/27001', desc: 'International standard specifying requirements for establishing, implementing, maintaining, and continually improving an Information Security Management System (ISMS).', relatedTabs: ['explorer', 'nist'], searchHint: 'ISMS' },
+            { id: 'iso-27002', name: 'ISO 27002 (Controls)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/75652.html', desc: 'Reference set of generic information security controls and implementation guidance organized across Organisational, People, Physical, and Technological themes.', relatedTabs: ['explorer', 'nist'], searchHint: 'access control' },
+            { id: 'iso-27005', name: 'ISO 27005 (InfoSec Risk)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/80585.html', desc: 'Guidance for managing information security risks supporting ISO 27001 requirements.', relatedTabs: ['soa'], searchHint: 'risk' },
+            { id: 'iso-27017', name: 'ISO 27017 / 27018 (Cloud)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/43757.html', desc: 'Cloud service security controls (27017) and protection of Personally Identifiable Information (PII) in public clouds (27018).', relatedTabs: ['e8', 'explorer'], searchHint: 'cloud' },
+            { id: 'iso-27701', name: 'ISO 27701 (Privacy/PIMS)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/71670.html', desc: 'Privacy Information Management System (PIMS) extension to ISO 27001 and ISO 27002 for PII controllers and processors.', relatedTabs: ['nist'] },
           ],
         },
         {
           name: 'NIST Ecosystem',
           items: [
-            { id: 'nist-csf', name: 'NIST CSF 2.0', status: 'planned', region: 'US / Global', authUrl: 'https://www.nist.gov/cyberframework', desc: 'Govern, Identify, Protect, Detect, Respond, Recover cybersecurity outcomes framework.', relatedTabs: ['nist', 'e8'], searchHint: 'Govern' },
-            { id: 'nist-800-53', name: 'NIST SP 800-53 (Catalog)', status: 'live', tab: 'nist', region: 'US / Global', badge: 'Live' },
-            { id: 'nist-800-171', name: 'NIST SP 800-171 (CUI)', status: 'planned', region: 'US', authUrl: 'https://csrc.nist.gov/pubs/sp/800/171/r3/final', desc: 'Protecting Controlled Unclassified Information (CUI) in non-federal systems and organizations.', relatedTabs: ['nist', 'fips'], searchHint: 'CUI' },
-            { id: 'nist-ai-rmf', name: 'NIST AI RMF 1.0', status: 'planned', region: 'US / Global', authUrl: 'https://www.nist.gov/itl/ai-risk-management-framework', desc: 'Artificial Intelligence Risk Management Framework for trustworthy AI design, deployment, and governance.', relatedTabs: ['nist'] },
+            { id: 'nist-csf', name: 'NIST CSF 2.0', kind: 'Framework', status: 'planned', region: 'US / Global', authUrl: 'https://www.nist.gov/cyberframework', desc: 'Govern, Identify, Protect, Detect, Respond, Recover cybersecurity outcomes framework.', relatedTabs: ['nist', 'e8'], searchHint: 'Govern' },
+            { id: 'nist-800-53', name: 'NIST SP 800-53 (Catalog)', kind: 'Standard', status: 'live', tab: 'nist', region: 'US / Global', badge: 'Live' },
+            { id: 'nist-800-171', name: 'NIST SP 800-171 (CUI)', kind: 'Standard', status: 'planned', region: 'US', authUrl: 'https://csrc.nist.gov/pubs/sp/800/171/r3/final', desc: 'Protecting Controlled Unclassified Information (CUI) in non-federal systems and organizations.', relatedTabs: ['nist', 'fips'], searchHint: 'CUI' },
+            { id: 'nist-ai-rmf', name: 'NIST AI RMF 1.0', kind: 'Framework', status: 'planned', region: 'US / Global', authUrl: 'https://www.nist.gov/itl/ai-risk-management-framework', desc: 'Artificial Intelligence Risk Management Framework for trustworthy AI design, deployment, and governance.', relatedTabs: ['nist'] },
           ],
         },
         {
           name: 'Enterprise GRC & Audit',
           items: [
-            { id: 'cobit-2019', name: 'COBIT 2019', status: 'planned', region: 'Global', authUrl: 'https://www.isaca.org/resources/cobit', desc: 'ISACA framework for governance and management of enterprise information and technology.', relatedTabs: ['soa'] },
-            { id: 'coso-erm', name: 'COSO ERM', status: 'planned', region: 'Global', authUrl: 'https://www.coso.org/erm', desc: 'Enterprise Risk Management integrating strategy and performance.', relatedTabs: ['soa'] },
-            { id: 'iso-31000', name: 'ISO 31000 (Risk)', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/iso-31000-risk-management.html', desc: 'Principles, framework, and process for enterprise risk management.', relatedTabs: ['soa'], searchHint: 'risk' },
-            { id: 'iso-22301', name: 'ISO 22301 (BCM)', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/75106.html', desc: 'Business Continuity Management Systems (BCMS) requirements for operational resilience and recovery.', relatedTabs: ['explorer', 'nist'], searchHint: 'backup' },
-            { id: 'aicpa-soc', name: 'AICPA SOC 1 / 2 / 3', status: 'planned', region: 'US / Global', authUrl: 'https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2', desc: 'Trust Services Criteria (Security, Availability, Processing Integrity, Confidentiality, Privacy) attestation reports.', relatedTabs: ['nist', 'explorer'] },
+            { id: 'cobit-2019', name: 'COBIT 2019', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://www.isaca.org/resources/cobit', desc: 'ISACA framework for governance and management of enterprise information and technology.', relatedTabs: ['soa'] },
+            { id: 'coso-erm', name: 'COSO ERM', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://www.coso.org/erm', desc: 'Enterprise Risk Management integrating strategy and performance.', relatedTabs: ['soa'] },
+            { id: 'iso-31000', name: 'ISO 31000 (Risk)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/iso-31000-risk-management.html', desc: 'Principles, framework, and process for enterprise risk management.', relatedTabs: ['soa'], searchHint: 'risk' },
+            { id: 'iso-22301', name: 'ISO 22301 (BCM)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/75106.html', desc: 'Business Continuity Management Systems (BCMS) requirements for operational resilience and recovery.', relatedTabs: ['explorer', 'nist'], searchHint: 'backup' },
+            { id: 'aicpa-soc', name: 'AICPA SOC 1 / 2 / 3', kind: 'Standard', status: 'planned', region: 'US / Global', authUrl: 'https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2', desc: 'Trust Services Criteria (Security, Availability, Processing Integrity, Confidentiality, Privacy) attestation reports.', relatedTabs: ['nist', 'explorer'] },
           ],
         },
       ],
@@ -46,29 +46,29 @@
         {
           name: 'Control Baselines',
           items: [
-            { id: 'cis-v8', name: 'CIS Controls v8', status: 'planned', region: 'Global', authUrl: 'https://www.cisecurity.org/controls/v8', desc: 'Prioritized 18-control technical safeguard baseline across Implementation Groups IG1–IG3.', relatedTabs: ['e8', 'explorer'], searchHint: 'MFA' },
-            { id: 'asd-e8', name: 'ASD Essential Eight / Essentials', status: 'live', tab: 'e8', region: 'AU', badge: 'Live' },
-            { id: 'asd-ism', name: 'ASD ISM', status: 'live', tab: 'explorer', region: 'AU', badge: 'Live' },
-            { id: 'fips-suite', name: 'FIPS Suite (140-3 / 199 / 200 / 201-3)', status: 'live', tab: 'fips', region: 'US / Global', badge: 'Live' },
-            { id: 'csa-ccm', name: 'CSA CCM (Cloud)', status: 'planned', region: 'Global', authUrl: 'https://cloudsecurityalliance.org/research/cloud-controls-matrix', desc: 'Cloud Security Alliance Cloud Controls Matrix spanning 17 cloud security domains.', relatedTabs: ['e8', 'nist'], searchHint: 'cloud' },
-            { id: 'owasp-asvs', name: 'OWASP ASVS / SAMM', status: 'planned', region: 'Global', authUrl: 'https://owasp.org/www-project-application-security-verification-standard/', desc: 'Application Security Verification Standard (ASVS) and Software Assurance Maturity Model (SAMM).', relatedTabs: ['explorer'], searchHint: 'application' },
+            { id: 'cis-v8', name: 'CIS Controls v8', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://www.cisecurity.org/controls/v8', desc: 'Prioritized 18-control technical safeguard baseline across Implementation Groups IG1–IG3.', relatedTabs: ['e8', 'explorer'], searchHint: 'MFA' },
+            { id: 'asd-e8', name: 'ASD Essential Eight / Essentials', kind: 'Framework', status: 'live', tab: 'e8', region: 'AU', badge: 'Live' },
+            { id: 'asd-ism', name: 'ASD ISM', kind: 'Framework', status: 'live', tab: 'explorer', region: 'AU', badge: 'Live' },
+            { id: 'fips-suite', name: 'FIPS Suite (140-3 / 199 / 200 / 201-3)', kind: 'Standard', status: 'live', tab: 'fips', region: 'US / Global', badge: 'Live' },
+            { id: 'csa-ccm', name: 'CSA CCM (Cloud)', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://cloudsecurityalliance.org/research/cloud-controls-matrix', desc: 'Cloud Security Alliance Cloud Controls Matrix spanning 17 cloud security domains.', relatedTabs: ['e8', 'nist'], searchHint: 'cloud' },
+            { id: 'owasp-asvs', name: 'OWASP ASVS / SAMM', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://owasp.org/www-project-application-security-verification-standard/', desc: 'Application Security Verification Standard (ASVS) and Software Assurance Maturity Model (SAMM).', relatedTabs: ['explorer'], searchHint: 'application' },
           ],
         },
         {
           name: 'Threat & Architecture',
           items: [
-            { id: 'mitre-attack', name: 'MITRE ATT&CK', status: 'planned', region: 'Global', authUrl: 'https://attack.mitre.org/', desc: 'Globally accessible knowledge base of adversary tactics, techniques, and procedures (TTPs).', relatedTabs: ['e8', 'explorer'] },
-            { id: 'mitre-d3fend', name: 'MITRE D3FEND', status: 'planned', region: 'Global', authUrl: 'https://d3fend.mitre.org/', desc: 'Knowledge graph of defensive cybersecurity countermeasures mapped to ATT&CK techniques.', relatedTabs: ['explorer', 'nist'] },
-            { id: 'sabsa', name: 'SABSA', status: 'planned', region: 'Global', authUrl: 'https://sabsa.org/', desc: 'Business-driven enterprise security architecture methodology connecting business attributes to technical controls.', relatedTabs: ['soa'] },
-            { id: 'togaf', name: 'TOGAF', status: 'planned', region: 'Global', authUrl: 'https://www.opengroup.org/togaf', desc: 'The Open Group Architecture Framework for enterprise architecture design and governance.', relatedTabs: ['soa'] },
-            { id: 'zero-trust', name: 'Zero Trust (NIST 800-207)', status: 'planned', region: 'US / Global', authUrl: 'https://csrc.nist.gov/pubs/sp/800/207/final', desc: 'Zero Trust Architecture principles eliminating implicit trust based on network location.', relatedTabs: ['nist', 'explorer', 'e8'], searchHint: 'authentication' },
+            { id: 'mitre-attack', name: 'MITRE ATT&CK', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://attack.mitre.org/', desc: 'Globally accessible knowledge base of adversary tactics, techniques, and procedures (TTPs).', relatedTabs: ['e8', 'explorer'] },
+            { id: 'mitre-d3fend', name: 'MITRE D3FEND', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://d3fend.mitre.org/', desc: 'Knowledge graph of defensive cybersecurity countermeasures mapped to ATT&CK techniques.', relatedTabs: ['explorer', 'nist'] },
+            { id: 'sabsa', name: 'SABSA', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://sabsa.org/', desc: 'Business-driven enterprise security architecture methodology connecting business attributes to technical controls.', relatedTabs: ['soa'] },
+            { id: 'togaf', name: 'TOGAF', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://www.opengroup.org/togaf', desc: 'The Open Group Architecture Framework for enterprise architecture design and governance.', relatedTabs: ['soa'] },
+            { id: 'zero-trust', name: 'Zero Trust (NIST 800-207)', kind: 'Standard', status: 'planned', region: 'US / Global', authUrl: 'https://csrc.nist.gov/pubs/sp/800/207/final', desc: 'Zero Trust Architecture principles eliminating implicit trust based on network location.', relatedTabs: ['nist', 'explorer', 'e8'], searchHint: 'authentication' },
           ],
         },
         {
           name: 'Quantitative Risk',
           items: [
-            { id: 'fair', name: 'FAIR (Factor Analysis)', status: 'planned', region: 'Global', authUrl: 'https://www.fairinstitute.org/', desc: 'Factor Analysis of Information Risk model for quantifying cyber and operational risk in financial terms.', relatedTabs: ['soa'] },
-            { id: 'octave', name: 'OCTAVE', status: 'planned', region: 'Global', authUrl: 'https://www.sei.cmu.edu/our-work/security-risk-management/', desc: 'Operationally Critical Threat, Asset, and Vulnerability Evaluation methodology by CMU SEI.', relatedTabs: ['soa'] },
+            { id: 'fair', name: 'FAIR (Factor Analysis)', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://www.fairinstitute.org/', desc: 'Factor Analysis of Information Risk model for quantifying cyber and operational risk in financial terms.', relatedTabs: ['soa'] },
+            { id: 'octave', name: 'OCTAVE', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://www.sei.cmu.edu/our-work/security-risk-management/', desc: 'Operationally Critical Threat, Asset, and Vulnerability Evaluation methodology by CMU SEI.', relatedTabs: ['soa'] },
           ],
         },
       ],
@@ -81,18 +81,18 @@
         {
           name: 'Global Regulations',
           items: [
-            { id: 'gdpr', name: 'GDPR (EU)', status: 'planned', region: 'EU', authUrl: 'https://gdpr.eu/', desc: 'European Union General Data Protection Regulation governing personal data processing, rights, and breach notification.', relatedTabs: ['explorer', 'nist'], searchHint: 'encryption' },
-            { id: 'au-privacy', name: 'Australian Privacy Act (APPs)', status: 'planned', region: 'AU', authUrl: 'https://www.oaic.gov.au/privacy/australian-privacy-principles', desc: '13 Australian Privacy Principles (APPs) and Notifiable Data Breaches (NDB) scheme regulated by the OAIC.', relatedTabs: ['pspf', 'explorer'], searchHint: 'privacy' },
-            { id: 'ccpa', name: 'CCPA / CPRA (California)', status: 'planned', region: 'US', authUrl: 'https://cppa.ca.gov/', desc: 'California Consumer Privacy Act and California Privacy Rights Act.', relatedTabs: ['nist'] },
-            { id: 'pipeda', name: 'PIPEDA (Canada)', status: 'planned', region: 'CA', authUrl: 'https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/', desc: 'Canada Personal Information Protection and Electronic Documents Act.', relatedTabs: ['nist'] },
-            { id: 'pdpa', name: 'PDPA (Singapore/Asia)', status: 'planned', region: 'APAC', authUrl: 'https://www.pdpc.gov.sg/overview-of-pdpa/the-legislation/personal-data-protection-act', desc: 'Singapore Personal Data Protection Act regulating collection, use, and disclosure of personal data.', relatedTabs: ['explorer'] },
+            { id: 'gdpr', name: 'GDPR (EU)', kind: 'Policy', status: 'planned', region: 'EU', authUrl: 'https://gdpr.eu/', desc: 'European Union General Data Protection Regulation governing personal data processing, rights, and breach notification.', relatedTabs: ['explorer', 'nist'], searchHint: 'encryption' },
+            { id: 'au-privacy', name: 'Australian Privacy Act (APPs)', kind: 'Policy', status: 'planned', region: 'AU', authUrl: 'https://www.oaic.gov.au/privacy/australian-privacy-principles', desc: '13 Australian Privacy Principles (APPs) and Notifiable Data Breaches (NDB) scheme regulated by the OAIC.', relatedTabs: ['pspf', 'explorer'], searchHint: 'privacy' },
+            { id: 'ccpa', name: 'CCPA / CPRA (California)', kind: 'Policy', status: 'planned', region: 'US', authUrl: 'https://cppa.ca.gov/', desc: 'California Consumer Privacy Act and California Privacy Rights Act.', relatedTabs: ['nist'] },
+            { id: 'pipeda', name: 'PIPEDA (Canada)', kind: 'Policy', status: 'planned', region: 'CA', authUrl: 'https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/', desc: 'Canada Personal Information Protection and Electronic Documents Act.', relatedTabs: ['nist'] },
+            { id: 'pdpa', name: 'PDPA (Singapore/Asia)', kind: 'Policy', status: 'planned', region: 'APAC', authUrl: 'https://www.pdpc.gov.sg/overview-of-pdpa/the-legislation/personal-data-protection-act', desc: 'Singapore Personal Data Protection Act regulating collection, use, and disclosure of personal data.', relatedTabs: ['explorer'] },
           ],
         },
         {
           name: 'Privacy Standards',
           items: [
-            { id: 'nist-privacy', name: 'NIST Privacy Framework', status: 'planned', region: 'US / Global', authUrl: 'https://www.nist.gov/privacy-framework', desc: 'Voluntary tool for improving privacy engineering and managing privacy risk across data lifecycles.', relatedTabs: ['nist'] },
-            { id: 'iso-29100', name: 'ISO/IEC 29100', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/85938.html', desc: 'Privacy framework providing common terminology, actors, and safeguarding principles for PII.', relatedTabs: ['nist'] },
+            { id: 'nist-privacy', name: 'NIST Privacy Framework', kind: 'Framework', status: 'planned', region: 'US / Global', authUrl: 'https://www.nist.gov/privacy-framework', desc: 'Voluntary tool for improving privacy engineering and managing privacy risk across data lifecycles.', relatedTabs: ['nist'] },
+            { id: 'iso-29100', name: 'ISO/IEC 29100', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/85938.html', desc: 'Privacy framework providing common terminology, actors, and safeguarding principles for PII.', relatedTabs: ['nist'] },
           ],
         },
       ],
@@ -105,49 +105,49 @@
         {
           name: 'Government & Defense',
           items: [
-            { id: 'fedramp', name: 'FedRAMP / StateRAMP', status: 'planned', region: 'US', authUrl: 'https://www.fedramp.gov/', desc: 'Standardized US federal and state cloud security authorization program built on NIST SP 800-53.', relatedTabs: ['nist', 'fips'], searchHint: 'cloud' },
-            { id: 'cmmc', name: 'CMMC 2.0 (US DoD)', status: 'planned', region: 'US', authUrl: 'https://dodcio.defense.gov/CMMC/', desc: 'Cybersecurity Maturity Model Certification protecting FCI and CUI across the US Defense Industrial Base.', relatedTabs: ['nist', 'fips'] },
-            { id: 'fisma', name: 'FISMA / NIST RMF', status: 'planned', region: 'US', authUrl: 'https://csrc.nist.gov/projects/risk-management/about-rmf', desc: 'Federal Information Security Modernization Act and NIST Risk Management Framework lifecycle.', relatedTabs: ['nist', 'fips'] },
-            { id: 'disp', name: 'DISP (Defence Industry, AU)', status: 'live', tab: 'disp', region: 'AU', badge: 'Live' },
-            { id: 'pspf', name: 'PSPF (Gov Security, AU)', status: 'live', tab: 'pspf', region: 'AU', badge: 'Live' },
-            { id: 'irap', name: 'IRAP (Australia)', status: 'planned', region: 'AU', authUrl: 'https://www.cyber.gov.au/resources-business-and-government/assessment-and-evaluation-programs/information-security-registered-assessors-program-irap', desc: 'ASD Information Security Registered Assessors Program assessing system compliance against the Australian ISM.', relatedTabs: ['explorer', 'e8', 'pspf'], searchHint: 'PROTECTED' },
+            { id: 'fedramp', name: 'FedRAMP / StateRAMP', kind: 'Policy', status: 'planned', region: 'US', authUrl: 'https://www.fedramp.gov/', desc: 'Standardized US federal and state cloud security authorization program built on NIST SP 800-53.', relatedTabs: ['nist', 'fips'], searchHint: 'cloud' },
+            { id: 'cmmc', name: 'CMMC 2.0 (US DoD)', kind: 'Framework', status: 'planned', region: 'US', authUrl: 'https://dodcio.defense.gov/CMMC/', desc: 'Cybersecurity Maturity Model Certification protecting FCI and CUI across the US Defense Industrial Base.', relatedTabs: ['nist', 'fips'] },
+            { id: 'fisma', name: 'FISMA / NIST RMF', kind: 'Policy', status: 'planned', region: 'US', authUrl: 'https://csrc.nist.gov/projects/risk-management/about-rmf', desc: 'Federal Information Security Modernization Act and NIST Risk Management Framework lifecycle.', relatedTabs: ['nist', 'fips'] },
+            { id: 'disp', name: 'DISP (Defence Industry, AU)', kind: 'Policy', status: 'live', tab: 'disp', region: 'AU', badge: 'Live' },
+            { id: 'pspf', name: 'PSPF (Gov Security, AU)', kind: 'Policy', status: 'live', tab: 'pspf', region: 'AU', badge: 'Live' },
+            { id: 'irap', name: 'IRAP (Australia)', kind: 'Framework', status: 'planned', region: 'AU', authUrl: 'https://www.cyber.gov.au/resources-business-and-government/assessment-and-evaluation-programs/information-security-registered-assessors-program-irap', desc: 'ASD Information Security Registered Assessors Program assessing system compliance against the Australian ISM.', relatedTabs: ['explorer', 'e8', 'pspf'], searchHint: 'PROTECTED' },
           ],
         },
         {
           name: 'Financial & Payments',
           items: [
-            { id: 'pci-dss', name: 'PCI DSS v4.0', status: 'planned', region: 'Global', authUrl: 'https://www.pcisecuritystandards.org/', desc: 'Payment Card Industry Data Security Standard governing cardholder data environments (12 requirements).', relatedTabs: ['explorer', 'fips'], searchHint: 'cryptographic' },
-            { id: 'apra-cps234', name: 'APRA CPS 234 (Australia)', status: 'planned', region: 'AU', authUrl: 'https://www.apra.gov.au/industries/1/standards', desc: 'Australian Prudential Regulation Authority standard requiring APRA-regulated entities to maintain information security capability commensurate with threats.', relatedTabs: ['explorer', 'e8'], searchHint: 'incident' },
-            { id: 'dora', name: 'DORA (EU Digital Resilience)', status: 'planned', region: 'EU', authUrl: 'https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en', desc: 'EU Digital Operational Resilience Act harmonizing ICT risk, incident reporting, resilience testing, and third-party risk for financial entities.', relatedTabs: ['nist', 'explorer'] },
-            { id: 'swift-csp', name: 'SWIFT CSP', status: 'planned', region: 'Global', authUrl: 'https://www.swift.com/myswift/customer-security-programme-csp', desc: 'SWIFT Customer Security Controls Framework mandatory for financial institutions on the SWIFT network.', relatedTabs: ['e8', 'explorer'] },
-            { id: 'ffiec', name: 'FFIEC / GLBA / SOX', status: 'planned', region: 'US', authUrl: 'https://www.ffiec.gov/', desc: 'US financial examination handbooks (FFIEC), Gramm-Leach-Bliley Safeguards Rule, and Sarbanes-Oxley IT general controls.', relatedTabs: ['nist'] },
+            { id: 'pci-dss', name: 'PCI DSS v4.0', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.pcisecuritystandards.org/', desc: 'Payment Card Industry Data Security Standard governing cardholder data environments (12 requirements).', relatedTabs: ['explorer', 'fips'], searchHint: 'cryptographic' },
+            { id: 'apra-cps234', name: 'APRA CPS 234 (Australia)', kind: 'Standard', status: 'planned', region: 'AU', authUrl: 'https://www.apra.gov.au/industries/1/standards', desc: 'Australian Prudential Regulation Authority standard requiring APRA-regulated entities to maintain information security capability commensurate with threats.', relatedTabs: ['explorer', 'e8'], searchHint: 'incident' },
+            { id: 'dora', name: 'DORA (EU Digital Resilience)', kind: 'Policy', status: 'planned', region: 'EU', authUrl: 'https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en', desc: 'EU Digital Operational Resilience Act harmonizing ICT risk, incident reporting, resilience testing, and third-party risk for financial entities.', relatedTabs: ['nist', 'explorer'] },
+            { id: 'swift-csp', name: 'SWIFT CSP', kind: 'Policy', status: 'planned', region: 'Global', authUrl: 'https://www.swift.com/myswift/customer-security-programme-csp', desc: 'SWIFT Customer Security Controls Framework mandatory for financial institutions on the SWIFT network.', relatedTabs: ['e8', 'explorer'] },
+            { id: 'ffiec', name: 'FFIEC / GLBA / SOX', kind: 'Policy', status: 'planned', region: 'US', authUrl: 'https://www.ffiec.gov/', desc: 'US financial examination handbooks (FFIEC), Gramm-Leach-Bliley Safeguards Rule, and Sarbanes-Oxley IT general controls.', relatedTabs: ['nist'] },
           ],
         },
         {
           name: 'Healthcare & Life Sciences',
           items: [
-            { id: 'hipaa', name: 'HIPAA / HITECH (US)', status: 'planned', region: 'US', authUrl: 'https://www.hhs.gov/hipaa/index.html', desc: 'Administrative, physical, and technical safeguards protecting electronic Protected Health Information (ePHI).', relatedTabs: ['nist', 'fips'] },
-            { id: 'hitrust', name: 'HITRUST CSF', status: 'planned', region: 'US / Global', authUrl: 'https://hitrustalliance.net/hitrust-csf/', desc: 'Certifiable framework harmonizing HIPAA, NIST, ISO, and PCI controls for healthcare and regulated industries.', relatedTabs: ['nist'] },
-            { id: 'iso-27799', name: 'ISO 27799 (Health InfoSec)', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/62777.html', desc: 'Health informatics guidelines for organizational and technical security based on ISO 27002.', relatedTabs: ['explorer'] },
-            { id: 'fda-cyber', name: 'FDA Medical Device Cyber', status: 'planned', region: 'US', authUrl: 'https://www.fda.gov/medical-devices/digital-health-center-excellence/cybersecurity', desc: 'FDA premarket and postmarket cybersecurity guidance for connected medical devices and SBOMs.', relatedTabs: ['nist'] },
+            { id: 'hipaa', name: 'HIPAA / HITECH (US)', kind: 'Policy', status: 'planned', region: 'US', authUrl: 'https://www.hhs.gov/hipaa/index.html', desc: 'Administrative, physical, and technical safeguards protecting electronic Protected Health Information (ePHI).', relatedTabs: ['nist', 'fips'] },
+            { id: 'hitrust', name: 'HITRUST CSF', kind: 'Framework', status: 'planned', region: 'US / Global', authUrl: 'https://hitrustalliance.net/hitrust-csf/', desc: 'Certifiable framework harmonizing HIPAA, NIST, ISO, and PCI controls for healthcare and regulated industries.', relatedTabs: ['nist'] },
+            { id: 'iso-27799', name: 'ISO 27799 (Health InfoSec)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/62777.html', desc: 'Health informatics guidelines for organizational and technical security based on ISO 27002.', relatedTabs: ['explorer'] },
+            { id: 'fda-cyber', name: 'FDA Medical Device Cyber', kind: 'Policy', status: 'planned', region: 'US', authUrl: 'https://www.fda.gov/medical-devices/digital-health-center-excellence/cybersecurity', desc: 'FDA premarket and postmarket cybersecurity guidance for connected medical devices and SBOMs.', relatedTabs: ['nist'] },
           ],
         },
         {
           name: 'Critical Infrastructure & OT',
           items: [
-            { id: 'iec-62443', name: 'IEC 62443 (ICS/SCADA)', status: 'planned', region: 'Global', authUrl: 'https://www.iec.ch/', desc: 'International series of standards for Industrial Automation and Control Systems (IACS) zones, conduits, and Security Levels SL-1 to SL-4.', relatedTabs: ['aescsf', 'e8'], searchHint: 'OT' },
-            { id: 'nerc-cip', name: 'NERC CIP (Energy)', status: 'planned', region: 'US / NA', authUrl: 'https://www.nerc.com/pa/Stand/Pages/CIPStandards.aspx', desc: 'Critical Infrastructure Protection reliability standards for the North American bulk electric system.', relatedTabs: ['aescsf', 'nist'], searchHint: 'OT' },
-            { id: 'aescsf', name: 'SOCI Act / AESCSF (Australia)', status: 'live', tab: 'aescsf', region: 'AU', badge: 'Live' },
-            { id: 'nist-800-82', name: 'NIST SP 800-82 (OT Security)', status: 'planned', region: 'US / Global', authUrl: 'https://csrc.nist.gov/pubs/sp/800/82/r3/final', desc: 'Guide to Operational Technology (OT) Security providing SP 800-53 overlays for ICS, SCADA, and DCS environments.', relatedTabs: ['aescsf', 'nist', 'e8'], searchHint: 'OT' },
+            { id: 'iec-62443', name: 'IEC 62443 (ICS/SCADA)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iec.ch/', desc: 'International series of standards for Industrial Automation and Control Systems (IACS) zones, conduits, and Security Levels SL-1 to SL-4.', relatedTabs: ['aescsf', 'e8'], searchHint: 'OT' },
+            { id: 'nerc-cip', name: 'NERC CIP (Energy)', kind: 'Standard', status: 'planned', region: 'US / NA', authUrl: 'https://www.nerc.com/pa/Stand/Pages/CIPStandards.aspx', desc: 'Critical Infrastructure Protection reliability standards for the North American bulk electric system.', relatedTabs: ['aescsf', 'nist'], searchHint: 'OT' },
+            { id: 'aescsf', name: 'SOCI Act / AESCSF (Australia)', kind: 'Framework', status: 'live', tab: 'aescsf', region: 'AU', badge: 'Live' },
+            { id: 'nist-800-82', name: 'NIST SP 800-82 (OT Security)', kind: 'Standard', status: 'planned', region: 'US / Global', authUrl: 'https://csrc.nist.gov/pubs/sp/800/82/r3/final', desc: 'Guide to Operational Technology (OT) Security providing SP 800-53 overlays for ICS, SCADA, and DCS environments.', relatedTabs: ['aescsf', 'nist', 'e8'], searchHint: 'OT' },
           ],
         },
         {
           name: 'Automotive & Aviation',
           items: [
-            { id: 'iso-21434', name: 'ISO/SAE 21434 (Automotive)', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/70918.html', desc: 'Road vehicles cybersecurity engineering covering TARA, concept, product development, and post-development phases.', relatedTabs: ['nist'] },
-            { id: 'unece-r155', name: 'UNECE WP.29 R155', status: 'planned', region: 'Global', authUrl: 'https://unece.org/', desc: 'UN Regulation No. 155 mandating a certified Cyber Security Management System (CSMS) for vehicle type approval.', relatedTabs: ['nist'] },
-            { id: 'do-326a', name: 'DO-326A / ED-202A (Aviation)', status: 'planned', region: 'Global', authUrl: 'https://www.rtca.org/', desc: 'Airworthiness Security Process Specification for commercial aircraft systems and avionics certification.', relatedTabs: ['nist'] },
-            { id: 'drone-iso', name: 'Drone / UAS (ISO 21384-3)', status: 'live', href: '/drone', region: 'AU / Global', badge: 'Live' },
+            { id: 'iso-21434', name: 'ISO/SAE 21434 (Automotive)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/70918.html', desc: 'Road vehicles cybersecurity engineering covering TARA, concept, product development, and post-development phases.', relatedTabs: ['nist'] },
+            { id: 'unece-r155', name: 'UNECE WP.29 R155', kind: 'Policy', status: 'planned', region: 'Global', authUrl: 'https://unece.org/', desc: 'UN Regulation No. 155 mandating a certified Cyber Security Management System (CSMS) for vehicle type approval.', relatedTabs: ['nist'] },
+            { id: 'do-326a', name: 'DO-326A / ED-202A (Aviation)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.rtca.org/', desc: 'Airworthiness Security Process Specification for commercial aircraft systems and avionics certification.', relatedTabs: ['nist'] },
+            { id: 'drone-iso', name: 'Drone / UAS (ISO 21384-3)', kind: 'Standard', status: 'live', href: '/drone', region: 'AU / Global', badge: 'Live' },
           ],
         },
       ],
@@ -188,6 +188,7 @@
     auOpen: false,
     filterQuery: '',
     scopeFilter: 'all', // all | live | au | planned
+    kindFilter: 'all',  // all | Framework | Standard | Policy
     activeTab: 'home',
   };
 
@@ -207,9 +208,10 @@
     if (state.scopeFilter === 'live' && item.status !== 'live') return false;
     if (state.scopeFilter === 'planned' && item.status !== 'planned') return false;
     if (state.scopeFilter === 'au' && !(item.region || '').includes('AU')) return false;
+    if (state.kindFilter !== 'all' && item.kind !== state.kindFilter) return false;
     const q = state.filterQuery.trim().toLowerCase();
     if (!q) return true;
-    const hay = [item.name, item.region, item.desc].filter(Boolean).join(' ').toLowerCase();
+    const hay = [item.name, item.kind, item.region, item.desc].filter(Boolean).join(' ').toLowerCase();
     return q.split(/\s+/).every((t) => hay.includes(t));
   }
 
@@ -218,6 +220,9 @@
     let live = 0;
     let au = 0;
     let planned = 0;
+    let frameworks = 0;
+    let standards = 0;
+    let policies = 0;
     for (const p of PILLARS) {
       for (const g of p.groups) {
         for (const it of g.items) {
@@ -225,10 +230,13 @@
           if (it.status === 'live') live++;
           else planned++;
           if ((it.region || '').includes('AU')) au++;
+          if (it.kind === 'Policy') policies++;
+          else if (it.kind === 'Standard') standards++;
+          else frameworks++;
         }
       }
     }
-    return { total, live, au, planned };
+    return { total, live, au, planned, frameworks, standards, policies };
   }
 
   function closeMegaMenu() {
@@ -261,30 +269,42 @@
         <div class="au-menu-sec-title">Australian Core Frameworks (Live)</div>
         ${AU_CORE_CONFIG.live.map((cfg) => {
           const found = findItemById(cfg.id);
-          const tab = found && found.item ? found.item.tab : '';
+          const item = found && found.item ? found.item : {};
+          const tab = item.tab || '';
           const isActive = Boolean(tab && tab === state.activeTab);
+          const kind = item.kind || 'Framework';
           return `
             <button type="button" class="au-menu-item ${isActive ? 'is-active' : ''}" data-au-id="${escapeHtml(cfg.id)}">
               <div class="au-menu-main">
                 <span class="au-menu-name">${escapeHtml(cfg.title)}</span>
                 <span class="au-menu-sub">${escapeHtml(cfg.sub)}</span>
               </div>
-              <span class="mega-item-tag live">Live</span>
+              <span class="mega-item-badges">
+                <span class="mega-kind-tag kind-${escapeHtml(kind.toLowerCase())}">${escapeHtml(kind)}</span>
+                <span class="mega-item-tag live">Live</span>
+              </span>
             </button>
           `;
         }).join('')}
       </div>
       <div class="au-menu-sec au-menu-sec-ref">
         <div class="au-menu-sec-title">Australian Regulatory &amp; Assurance</div>
-        ${AU_CORE_CONFIG.ref.map((cfg) => `
-          <button type="button" class="au-menu-item is-planned" data-au-id="${escapeHtml(cfg.id)}">
-            <div class="au-menu-main">
-              <span class="au-menu-name">${escapeHtml(cfg.title)}</span>
-              <span class="au-menu-sub">${escapeHtml(cfg.sub)}</span>
-            </div>
-            <span class="mega-item-tag planned">Ref</span>
-          </button>
-        `).join('')}
+        ${AU_CORE_CONFIG.ref.map((cfg) => {
+          const found = findItemById(cfg.id);
+          const kind = found && found.item && found.item.kind ? found.item.kind : 'Standard';
+          return `
+            <button type="button" class="au-menu-item is-planned" data-au-id="${escapeHtml(cfg.id)}">
+              <div class="au-menu-main">
+                <span class="au-menu-name">${escapeHtml(cfg.title)}</span>
+                <span class="au-menu-sub">${escapeHtml(cfg.sub)}</span>
+              </div>
+              <span class="mega-item-badges">
+                <span class="mega-kind-tag kind-${escapeHtml(kind.toLowerCase())}">${escapeHtml(kind)}</span>
+                <span class="mega-item-tag planned">Ref</span>
+              </span>
+            </button>
+          `;
+        }).join('')}
       </div>
     `;
     auPanelEl.querySelectorAll('[data-au-id]').forEach((btn) => {
@@ -376,6 +396,7 @@
         </div>
         <div class="std-brief-body">
           <div class="std-brief-badges">
+            <span class="mega-kind-tag kind-${escapeHtml((item.kind || 'Framework').toLowerCase())}">${escapeHtml(item.kind || 'Framework')}</span>
             <span class="badge original">${escapeHtml(item.region || 'Global')}</span>
             <span class="badge nochange">Catalog Roadmap / Reference</span>
           </div>
@@ -425,6 +446,9 @@
     megaPanelEl.querySelectorAll('.mega-scope-pill').forEach((pill) => {
       pill.classList.toggle('active', pill.dataset.scope === state.scopeFilter);
     });
+    megaPanelEl.querySelectorAll('.mega-kind-pill').forEach((pill) => {
+      pill.classList.toggle('active', pill.dataset.kind === state.kindFilter);
+    });
     megaPanelEl.querySelectorAll('.mega-quick-chip').forEach((chip) => {
       chip.classList.toggle('active', chip.dataset.quickTab === state.activeTab);
     });
@@ -440,10 +464,14 @@
               ${visible.map((it) => {
                 const isLive = it.status === 'live';
                 const isActive = isLive && it.tab === state.activeTab;
+                const kind = it.kind || 'Framework';
                 return `
-                  <button type="button" class="mega-item ${isLive ? 'is-live' : 'is-planned'} ${isActive ? 'is-active' : ''}" data-mega-id="${escapeHtml(it.id)}">
+                  <button type="button" class="mega-item ${isLive ? 'is-live' : 'is-planned'} ${isActive ? 'is-active' : ''}" data-mega-id="${escapeHtml(it.id)}" title="${escapeHtml(it.name)} — ${escapeHtml(kind)} (${escapeHtml(it.region || 'Global')})">
                     <span class="mega-item-name">${escapeHtml(it.name)}</span>
-                    <span class="mega-item-tag ${isLive ? 'live' : 'planned'}">${isLive ? 'Live' : 'Ref'}</span>
+                    <span class="mega-item-badges">
+                      <span class="mega-kind-tag kind-${escapeHtml(kind.toLowerCase())}">${escapeHtml(kind)}</span>
+                      <span class="mega-item-tag ${isLive ? 'live' : 'planned'}">${isLive ? 'Live' : 'Ref'}</span>
+                    </span>
                   </button>
                 `;
               }).join('')}
@@ -462,12 +490,13 @@
     }).filter(Boolean).join('');
 
     if (!colsHtml) {
-      gridEl.innerHTML = `<div class="mega-empty">No standards match "<b>${escapeHtml(state.filterQuery)}</b>" in this filter. <button type="button" class="btn" id="megaResetFilterBtn" style="margin-left:8px;">Show All (${stats.total})</button></div>`;
+      gridEl.innerHTML = `<div class="mega-empty">No items match your current filter. <button type="button" class="btn" id="megaResetFilterBtn" style="margin-left:8px;">Show All (${stats.total})</button></div>`;
       const resetBtn = gridEl.querySelector('#megaResetFilterBtn');
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
           state.filterQuery = '';
           state.scopeFilter = 'all';
+          state.kindFilter = 'all';
           if (filterInputEl) filterInputEl.value = '';
           renderMegaGrid();
         });
@@ -495,13 +524,19 @@
       <div class="mega-panel-inner">
         <div class="mega-toolbar">
           <div class="mega-filter-wrap">
-            <input type="text" id="megaFilterInput" class="mega-filter-input" placeholder="Filter ${stats.total} standards across all 4 pillars (e.g. ISO 27001, ISM, OT, PCI, APRA)..." autocomplete="off" />
+            <input type="text" id="megaFilterInput" class="mega-filter-input" placeholder="Filter ${stats.total} items by name or type (e.g. ISO 27001, Policy, Standard, OT, APRA)..." autocomplete="off" />
           </div>
           <div class="mega-scope-pills">
             <button type="button" class="mega-scope-pill active" data-scope="all">All (${stats.total})</button>
             <button type="button" class="mega-scope-pill" data-scope="live">Live Explorers (${stats.live})</button>
             <button type="button" class="mega-scope-pill" data-scope="au">Australia (${stats.au})</button>
-            <button type="button" class="mega-scope-pill" data-scope="planned">Reference / Roadmap (${stats.planned})</button>
+            <button type="button" class="mega-scope-pill" data-scope="planned">Roadmap (${stats.planned})</button>
+          </div>
+          <div class="mega-kind-pills">
+            <button type="button" class="mega-kind-pill active" data-kind="all">All Types</button>
+            <button type="button" class="mega-kind-pill" data-kind="Framework">Framework (${stats.frameworks})</button>
+            <button type="button" class="mega-kind-pill" data-kind="Standard">Standard (${stats.standards})</button>
+            <button type="button" class="mega-kind-pill" data-kind="Policy">Policy (${stats.policies})</button>
           </div>
           <button type="button" id="megaCloseBtn" class="btn" aria-label="Close Frameworks Menu">&times;</button>
         </div>
@@ -536,6 +571,12 @@
         renderMegaGrid();
       });
     });
+    megaPanelEl.querySelectorAll('.mega-kind-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        state.kindFilter = pill.dataset.kind;
+        renderMegaGrid();
+      });
+    });
     megaPanelEl.querySelectorAll('.mega-quick-chip[data-quick-tab]').forEach((chip) => {
       chip.addEventListener('click', () => {
         closeMegaMenu();
@@ -560,7 +601,7 @@
           }).join('')}
         </div>
       </div>
-      <div class="mob-tax-title">All Frameworks &amp; Standards (${stats.total})</div>
+      <div class="mob-tax-title">All Frameworks, Standards &amp; Policies (${stats.total})</div>
       ${PILLARS.map((pillar, pIdx) => {
         const hasLiveTab = pillar.groups.some((g) => g.items.some((i) => i.tab === state.activeTab));
         const openByDefault = hasLiveTab || (pIdx === 1 && state.activeTab === 'home');
@@ -575,10 +616,14 @@
                     ${grp.items.map((it) => {
                       const isLive = it.status === 'live';
                       const isActive = isLive && it.tab === state.activeTab;
+                      const kind = it.kind || 'Framework';
                       return `
                         <button type="button" class="mega-item ${isLive ? 'is-live' : 'is-planned'} ${isActive ? 'is-active' : ''}" data-mob-id="${escapeHtml(it.id)}">
                           <span class="mega-item-name">${escapeHtml(it.name)}</span>
-                          <span class="mega-item-tag ${isLive ? 'live' : 'planned'}">${isLive ? 'Live' : 'Ref'}</span>
+                          <span class="mega-item-badges">
+                            <span class="mega-kind-tag kind-${escapeHtml(kind.toLowerCase())}">${escapeHtml(kind)}</span>
+                            <span class="mega-item-tag ${isLive ? 'live' : 'planned'}">${isLive ? 'Live' : 'Ref'}</span>
+                          </span>
                         </button>
                       `;
                     }).join('')}
@@ -683,6 +728,21 @@
       }
     });
   }
+
+  window.openFrameworksMegaMenu = function () {
+    if (window.innerWidth <= 1024) {
+      const topNav = document.querySelector('.top-nav');
+      const toggle = document.getElementById('navMenuToggle');
+      if (topNav && !topNav.classList.contains('nav-open') && toggle) {
+        setTimeout(() => toggle.click(), 0);
+      }
+      return;
+    }
+    setTimeout(() => {
+      openMegaMenu();
+      if (megaPanelEl) megaPanelEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 0);
+  };
 
   initMegaMenu();
 })();

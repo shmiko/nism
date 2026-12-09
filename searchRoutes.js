@@ -2,14 +2,14 @@ const express = require('express');
 const { loadFrameworkItems } = require('./soaFrameworkHelper');
 
 const FRAMEWORK_DEFS = [
-  { key: 'ISM', label: 'ISM', tab: 'explorer', release: null, sourceFramework: 'ISM' },
-  { key: 'PSPF', label: 'PSPF', tab: 'pspf', release: null, sourceFramework: 'PSPF' },
-  { key: 'NIST', label: 'NIST 800-53', tab: 'nist', release: null, sourceFramework: 'NIST' },
-  { key: 'ASD_ESSENTIALS', label: 'ASD Essentials (2026)', tab: 'e8', release: '2026-essentials', sourceFramework: 'E8' },
-  { key: 'E8', label: 'Essential Eight (2024)', tab: 'e8', release: '2024', sourceFramework: 'E8' },
-  { key: 'DISP', label: 'DISP', tab: 'disp', release: null, sourceFramework: 'DISP' },
-  { key: 'FIPS', label: 'FIPS', tab: 'fips', release: null, sourceFramework: 'FIPS' },
-  { key: 'AESCSF', label: 'AESCSF v2', tab: 'aescsf', release: null, sourceFramework: 'AESCSF' },
+  { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, sourceFramework: 'ISM' },
+  { key: 'PSPF', label: 'PSPF', kind: 'Policy', tab: 'pspf', release: null, sourceFramework: 'PSPF' },
+  { key: 'NIST', label: 'NIST 800-53', kind: 'Standard', tab: 'nist', release: null, sourceFramework: 'NIST' },
+  { key: 'ASD_ESSENTIALS', label: 'ASD Essentials (2026)', kind: 'Framework', tab: 'e8', release: '2026-essentials', sourceFramework: 'E8' },
+  { key: 'E8', label: 'Essential Eight (2024)', kind: 'Framework', tab: 'e8', release: '2024', sourceFramework: 'E8' },
+  { key: 'DISP', label: 'DISP', kind: 'Policy', tab: 'disp', release: null, sourceFramework: 'DISP' },
+  { key: 'FIPS', label: 'FIPS', kind: 'Standard', tab: 'fips', release: null, sourceFramework: 'FIPS' },
+  { key: 'AESCSF', label: 'AESCSF v2', kind: 'Framework', tab: 'aescsf', release: null, sourceFramework: 'AESCSF' },
 ];
 
 function buildGlobalIndex(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore) {
@@ -91,6 +91,30 @@ function createSearchRouter(store, pspfStore, nistStore, e8Store, dispStore, fip
     }
     return cachedIndex;
   }
+
+  router.get('/search/catalogs', (_req, res) => {
+    const index = getIndex();
+    const counts = {};
+    for (const def of FRAMEWORK_DEFS) counts[def.key] = 0;
+    for (const entry of index) {
+      counts[entry.framework] = (counts[entry.framework] || 0) + 1;
+    }
+    const catalogs = FRAMEWORK_DEFS
+      .filter((def) => (counts[def.key] || 0) > 0)
+      .map((def) => ({
+        key: def.key,
+        label: def.label,
+        kind: def.kind || 'Framework',
+        tab: def.tab,
+        release: def.release,
+        count: counts[def.key] || 0,
+      }));
+    return res.json({
+      totalCatalogs: catalogs.length,
+      totalControls: index.length,
+      catalogs,
+    });
+  });
 
   router.get('/search', (req, res) => {
     const rawQ = String(req.query.q || '').trim();

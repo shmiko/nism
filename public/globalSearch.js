@@ -45,6 +45,7 @@
     error: '',
     timer: null,
     reqSeq: 0,
+    catalogMeta: null,
   };
 
   let modalEl = null;
@@ -52,6 +53,14 @@
   let modalSummary = null;
   let modalFilters = null;
   let modalResults = null;
+
+  function catalogSummaryText() {
+    const meta = state.catalogMeta;
+    if (!meta || !meta.catalogs || !meta.catalogs.length) {
+      return 'Search across all live frameworks, standards & policies simultaneously';
+    }
+    return `Searching ${meta.totalCatalogs} LIVE catalogs (${meta.totalControls.toLocaleString()} controls): ${meta.catalogs.map((c) => c.label).join(', ')}`;
+  }
 
   function ensureModal() {
     if (modalEl) return;
@@ -65,7 +74,7 @@
           <div class="gs-title-row">
             <div>
               <h2 id="gsTitle" class="gs-title">Cross-Framework Search</h2>
-              <div class="gs-sub">Search controls, requirements &amp; guidance across all 7 frameworks simultaneously</div>
+              <div id="gsModalSub" class="gs-sub">${escapeHtml(catalogSummaryText())}</div>
             </div>
             <button type="button" id="gsCloseBtn" class="btn" aria-label="Close search">&times; Close <kbd class="gs-kbd">Esc</kbd></button>
           </div>
@@ -79,7 +88,7 @@
           </div>
           <div id="gsFilters" class="gs-filters"></div>
         </div>
-        <div id="gsSummary" class="gs-summary">Type a keyword or control ID to search across ISM, PSPF, NIST 800-53, ASD Essentials, Essential Eight, DISP, FIPS &amp; AESCSF.</div>
+        <div id="gsSummary" class="gs-summary">Type a keyword or control ID to search across all LIVE frameworks, standards &amp; policies.</div>
         <div id="gsResults" class="gs-results"></div>
       </div>
     `;
@@ -210,7 +219,7 @@
 
     const q = state.query.trim();
     if (!q) {
-      modalSummary.textContent = 'Searching ISM, PSPF, NIST 800-53, ASD Essentials, Essential Eight, DISP, FIPS & AESCSF.';
+      modalSummary.textContent = catalogSummaryText() + '.';
       modalResults.innerHTML = renderQuickSuggestions();
       modalResults.querySelectorAll('[data-gssug]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -367,18 +376,19 @@
     setTimeout(() => applyTargetFilter(item, 0), 80);
   }
 
-  function openSearchModal(initialQuery) {
+  function openSearchModal(initialQuery, initialFramework) {
     ensureModal();
     state.isOpen = true;
     modalEl.classList.add('is-open');
     modalEl.setAttribute('aria-hidden', 'false');
     if (typeof initialQuery === 'string' && initialQuery.trim()) {
       state.query = initialQuery.trim();
-      state.framework = 'ALL';
+      state.framework = initialFramework || 'ALL';
       modalInput.value = state.query;
       document.getElementById('gsClearBtn').style.display = 'inline-flex';
       runSearch();
     } else {
+      state.framework = initialFramework || 'ALL';
       renderSearchBody();
     }
     setTimeout(() => {
@@ -438,6 +448,110 @@
     });
   }
 
+  function renderHeroLiveScope(meta) {
+    if (!meta || !Array.isArray(meta.catalogs)) return;
+    const count = meta.totalCatalogs || meta.catalogs.length;
+    const totalCtrls = (meta.totalControls || 0).toLocaleString();
+
+    const kindCounts = { Framework: 0, Standard: 0, Policy: 0 };
+    meta.catalogs.forEach((c) => {
+      const k = c.kind || 'Framework';
+      kindCounts[k] = (kindCounts[k] || 0) + 1;
+    });
+    const breakdown = [
+      kindCounts.Framework ? `${kindCounts.Framework} Frameworks` : '',
+      kindCounts.Standard ? `${kindCounts.Standard} Standards` : '',
+      kindCounts.Policy ? `${kindCounts.Policy} Policies` : '',
+    ].filter(Boolean).join(' · ');
+
+    const inputEl = document.getElementById('heroGlobalSearchInput');
+    if (inputEl) {
+      inputEl.placeholder = `Search ${count} LIVE catalogs (${totalCtrls} controls) — e.g. "MFA", "ISM-1507", "AC-2"...`;
+    }
+    const submitBtn = document.getElementById('heroGlobalSearchBtn');
+    if (submitBtn) {
+      submitBtn.textContent = `Search ${count} Live`;
+    }
+
+    const navTrigger = document.getElementById('globalSearchTrigger');
+    if (navTrigger) {
+      const tip = `Search across ${count} LIVE catalogs (${totalCtrls} controls) — Ctrl+K or /`;
+      navTrigger.title = tip;
+      navTrigger.setAttribute('aria-label', tip);
+    }
+
+    const metricVal = document.getElementById('heroMetricLiveCount');
+    const metricLbl = document.getElementById('heroMetricLiveList');
+    if (metricVal) metricVal.textContent = `${count} LIVE Catalogs`;
+    if (metricLbl) {
+      metricLbl.textContent = `${totalCtrls} indexed controls across ${breakdown}`;
+    }
+
+    const modalSub = document.getElementById('gsModalSub');
+    if (modalSub) modalSub.textContent = catalogSummaryText();
+
+    const scopeHost = document.getElementById('heroLiveSearchScope');
+    if (scopeHost) {
+      scopeHost.innerHTML = `
+        <div class="hero-live-panel-head">
+          <div>
+            <div class="hero-live-title-row">
+              <span class="hero-live-badge"><span class="live-dot" aria-hidden="true"></span> ${count} LIVE Searchable Catalogs</span>
+              <span class="hero-live-total">${totalCtrls} controls</span>
+            </div>
+            <div class="hero-live-sub">${escapeHtml(breakdown)} &bull; auto-synced from active search index</div>
+          </div>
+        </div>
+        <div class="hero-catalog-grid">
+          ${meta.catalogs.map((c) => {
+            const kind = c.kind || 'Framework';
+            return `
+              <button type="button" class="hero-cat-tile" data-live-fw="${escapeHtml(c.key)}" data-live-tab="${escapeHtml(c.tab)}" title="Click to browse ${escapeHtml(c.label)} or filter hero query within it">
+                <div class="hero-cat-name">${escapeHtml(c.label)}</div>
+                <div class="hero-cat-meta">
+                  <span class="hero-live-kind kind-${escapeHtml(kind.toLowerCase())}">${escapeHtml(kind)}</span>
+                  <span class="hero-cat-count">${Number(c.count || 0).toLocaleString()}</span>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <div class="hero-live-panel-foot">
+          <span>Tip: Press <kbd class="hero-kbd">Ctrl+K</kbd> anytime, or click a tile to browse</span>
+          <button type="button" class="hero-tax-link" id="heroOpenTaxBtn">Full Taxonomy &rarr;</button>
+        </div>
+      `;
+      scopeHost.querySelectorAll('[data-live-fw]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const heroVal = (document.getElementById('heroGlobalSearchInput') || {}).value || '';
+          if (heroVal.trim()) {
+            openSearchModal(heroVal, btn.dataset.liveFw);
+          } else if (window.switchGrcTab && btn.dataset.liveTab) {
+            window.switchGrcTab(btn.dataset.liveTab);
+          }
+        });
+      });
+      const taxBtn = document.getElementById('heroOpenTaxBtn');
+      if (taxBtn) {
+        taxBtn.addEventListener('click', () => {
+          if (window.openFrameworksMegaMenu) window.openFrameworksMegaMenu();
+          else openSearchModal();
+        });
+      }
+    }
+  }
+
+  async function loadSearchCatalogs() {
+    try {
+      const meta = await fetchJson('/v1/search/catalogs');
+      state.catalogMeta = meta;
+      renderHeroLiveScope(meta);
+    } catch (_e) {
+      // Fallback safely if endpoint unavailable
+    }
+  }
+
   window.openGlobalSearch = openSearchModal;
   bindTriggers();
+  loadSearchCatalogs();
 })();
