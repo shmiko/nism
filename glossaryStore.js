@@ -1,6 +1,14 @@
 const fs = require('fs');
 const path = require('path');
-const { GoogleGenAI } = require('@google/genai');
+
+let GoogleGenAI = null;
+try {
+  const genaiPkg = require('@google/genai');
+  GoogleGenAI = genaiPkg.GoogleGenAI || genaiPkg;
+} catch (_) {
+  // @google/genai is optional; fallback to native fetch or heuristic dictionary if uninstalled on host
+  GoogleGenAI = null;
+}
 
 const DATA_DIR = path.resolve(__dirname, 'data');
 const GLOSSARY_FILE = path.join(DATA_DIR, 'glossary.json');
@@ -562,6 +570,7 @@ class GlossaryStore {
 
   getAiClient() {
     if (this.aiClient) return this.aiClient;
+    if (!GoogleGenAI || !process.env.GEMINI_API_KEY) return null;
     try {
       this.aiClient = new GoogleGenAI({
         apiKey: process.env.GEMINI_API_KEY,
@@ -576,6 +585,46 @@ class GlossaryStore {
       console.warn('[glossaryStore] Could not instantiate GoogleGenAI:', err.message);
       return null;
     }
+  }
+
+  async generateJsonWithAi(prompt) {
+    const ai = this.getAiClient();
+    if (ai) {
+      const response = await ai.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: prompt,
+        config: {
+          responseMimeType: 'application/json',
+        },
+      });
+      return response.text || '';
+    }
+
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (apiKey && typeof fetch === 'function') {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': 'aistudio-build',
+        },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+          },
+        }),
+      });
+      if (!resp.ok) {
+        const errText = await resp.text();
+        throw new Error(`Gemini REST error (${resp.status}): ${errText}`);
+      }
+      const data = await resp.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    }
+
+    throw new Error('Gemini API key not configured or AI client unavailable');
   }
 
   getTerms(filters = {}) {
@@ -731,15 +780,7 @@ Text to analyze:
 ${corpusSnippet}`;
 
     try {
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-        },
-      });
-
-      const rawText = response.text || '';
+      const rawText = await this.generateJsonWithAi(prompt);
       const parsed = JSON.parse(rawText);
       const detected = Array.isArray(parsed.detectedTerms) ? parsed.detectedTerms : [];
 
@@ -785,15 +826,7 @@ Respond ONLY with valid JSON in this exact structure:
 }`;
 
     try {
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-        },
-      });
-
-      const rawText = response.text || '';
+      const rawText = await this.generateJsonWithAi(prompt);
       const parsed = JSON.parse(rawText);
       return {
         id: cleanTerm.toUpperCase().replace(/[^A-Z0-9_-]/g, ''),
