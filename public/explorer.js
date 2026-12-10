@@ -40,16 +40,24 @@
     }
     options.headers = headers;
     const method = String(options.method || 'GET').toUpperCase();
-    const maxAttempts = method === 'GET' ? 3 : 1;
+    const maxAttempts = method === 'GET' ? 2 : 1;
+    const timeoutMs = Number(options.timeoutMs) || 12000;
     let res;
     let lastErr;
     for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      const controller = !options.signal && typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      const reqOpts = controller ? Object.assign({}, options, { signal: controller.signal }) : options;
       try {
-        res = await fetch(API_BASE + path, options);
+        res = await fetch(API_BASE + path, reqOpts);
+        if (timer) clearTimeout(timer);
         break;
       } catch (err) {
-        lastErr = err;
-        if (attempt + 1 >= maxAttempts) throw err;
+        if (timer) clearTimeout(timer);
+        lastErr = err && err.name === 'AbortError'
+          ? new Error('Request timed out after ' + Math.round(timeoutMs / 1000) + 's')
+          : err;
+        if (attempt + 1 >= maxAttempts) throw lastErr;
         await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
       }
     }

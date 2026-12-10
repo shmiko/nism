@@ -177,40 +177,48 @@
     const apiLink = document.getElementById('aescsfApiLink');
     if (apiLink) apiLink.innerHTML = `<a href="${API_BASE}/v1/aescsf/controls" target="_blank">AESCSF JSON API</a>`;
 
-    const relData = await fetchJson('/v1/aescsf/releases');
-    aescsf.releases = relData.releases || [];
-    if (!aescsf.releases.length) {
-      document.getElementById('aescsfList').innerHTML = '<div class="empty">No AESCSF dataset JSON files found in data/aescsf/.</div>';
-      return;
+    try {
+      const relData = await fetchJson('/v1/aescsf/releases');
+      aescsf.releases = relData.releases || [];
+      if (!aescsf.releases.length) {
+        document.getElementById('aescsfList').innerHTML = '<div class="empty">No AESCSF dataset JSON files found in data/aescsf/.</div>';
+        return;
+      }
+
+      const rSel = document.getElementById('aescsfRelease');
+      rSel.innerHTML = aescsf.releases.map((r) =>
+        `<option value="${escapeHtml(r.release)}">${escapeHtml(r.title)} (${escapeHtml(r.release)})</option>`
+      ).join('');
+      aescsf.release = relData.latest || aescsf.releases[0].release;
+      rSel.value = aescsf.release;
+
+      rSel.addEventListener('change', (e) => { aescsf.release = e.target.value; loadAescsfData(); });
+      document.getElementById('aescsfDomainFilter').addEventListener('change', (e) => {
+        aescsf.domain = e.target.value;
+        renderDomainCards();
+        renderAescsfList();
+      });
+      document.getElementById('aescsfTypeFilter').addEventListener('change', (e) => {
+        aescsf.type = e.target.value;
+        renderAescsfList();
+      });
+      document.getElementById('aescsfSearch').addEventListener('input', (e) => {
+        aescsf.search = e.target.value;
+        aescsf.renderLimit = 200;
+        renderAescsfList();
+      });
+      document.getElementById('aescsfShowAllBtn').addEventListener('click', () => {
+        aescsf.renderLimit = 5000;
+        renderAescsfList();
+      });
+
+      await loadAescsfData();
+    } catch (err) {
+      aescsf.initialized = false;
+      const listEl = document.getElementById('aescsfList');
+      if (listEl) {
+        listEl.innerHTML = `<div class="empty">Failed to load AESCSF (${escapeHtml(err.message)}). Click the tab again to retry.</div>`;
+      }
     }
-
-    const rSel = document.getElementById('aescsfRelease');
-    rSel.innerHTML = aescsf.releases.map((r) =>
-      `<option value="${escapeHtml(r.release)}">${escapeHtml(r.title)} (${escapeHtml(r.release)})</option>`
-    ).join('');
-    aescsf.release = relData.latest || aescsf.releases[0].release;
-    rSel.value = aescsf.release;
-
-    rSel.addEventListener('change', (e) => { aescsf.release = e.target.value; loadAescsfData(); });
-    document.getElementById('aescsfDomainFilter').addEventListener('change', (e) => {
-      aescsf.domain = e.target.value;
-      renderDomainCards();
-      renderAescsfList();
-    });
-    document.getElementById('aescsfTypeFilter').addEventListener('change', (e) => {
-      aescsf.type = e.target.value;
-      renderAescsfList();
-    });
-    document.getElementById('aescsfSearch').addEventListener('input', (e) => {
-      aescsf.search = e.target.value;
-      aescsf.renderLimit = 200;
-      renderAescsfList();
-    });
-    document.getElementById('aescsfShowAllBtn').addEventListener('click', () => {
-      aescsf.renderLimit = 5000;
-      renderAescsfList();
-    });
-
-    await loadAescsfData();
   };
 })();

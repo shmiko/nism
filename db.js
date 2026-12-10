@@ -257,6 +257,11 @@ async function executeMock(sql, params = []) {
     return tables.grc_assessments.filter((a) => a.system_id === Number(sysId) && a.framework === fw);
   }
 
+  if (ql.startsWith('select * from grc_assessments where system_id = ?')) {
+    const [sysId] = params;
+    return tables.grc_assessments.filter((a) => a.system_id === Number(sysId));
+  }
+
   if (ql.startsWith('insert into grc_assessments')) {
     const [system_id, framework, control_id, status, assessed_revision, owner, risk_rating, notes, evidence_ref] = params;
     const existing = tables.grc_assessments.find(

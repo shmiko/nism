@@ -114,26 +114,34 @@
     if (nist.initialized) return;
     nist.initialized = true;
 
-    const relData = await fetchJson('/v1/nist/releases');
-    nist.releases = relData.releases || [];
-    if (!nist.releases.length) {
-      document.getElementById('nistList').innerHTML = '<div class="empty">No NIST catalog JSON files found in data/nist/.</div>';
-      return;
+    try {
+      const relData = await fetchJson('/v1/nist/releases');
+      nist.releases = relData.releases || [];
+      if (!nist.releases.length) {
+        document.getElementById('nistList').innerHTML = '<div class="empty">No NIST catalog JSON files found in data/nist/.</div>';
+        return;
+      }
+
+      const rSel = document.getElementById('nistRelease');
+      rSel.innerHTML = nist.releases.map((r) =>
+        `<option value="${escapeHtml(r.release)}">${escapeHtml(r.title)} (${escapeHtml(r.release)})</option>`
+      ).join('');
+      nist.release = relData.latest || nist.releases[0].release;
+      rSel.value = nist.release;
+
+      rSel.addEventListener('change', (e) => { nist.release = e.target.value; loadNistData(); });
+      document.getElementById('nistFamilyFilter').addEventListener('change', (e) => { nist.family = e.target.value; renderNistList(); });
+      document.getElementById('nistEnhCheck').addEventListener('change', (e) => { nist.includeEnhancements = e.target.checked; renderNistList(); });
+      document.getElementById('nistSearch').addEventListener('input', (e) => { nist.search = e.target.value; nist.renderLimit = 200; renderNistList(); });
+      document.getElementById('nistShowAllBtn').addEventListener('click', () => { nist.renderLimit = 5000; renderNistList(); });
+
+      await loadNistData();
+    } catch (err) {
+      nist.initialized = false;
+      const listEl = document.getElementById('nistList');
+      if (listEl) {
+        listEl.innerHTML = `<div class="empty">Failed to load NIST 800-53 (${escapeHtml(err.message)}). Click the tab again to retry.</div>`;
+      }
     }
-
-    const rSel = document.getElementById('nistRelease');
-    rSel.innerHTML = nist.releases.map((r) =>
-      `<option value="${escapeHtml(r.release)}">${escapeHtml(r.title)} (${escapeHtml(r.release)})</option>`
-    ).join('');
-    nist.release = relData.latest || nist.releases[0].release;
-    rSel.value = nist.release;
-
-    rSel.addEventListener('change', (e) => { nist.release = e.target.value; loadNistData(); });
-    document.getElementById('nistFamilyFilter').addEventListener('change', (e) => { nist.family = e.target.value; renderNistList(); });
-    document.getElementById('nistEnhCheck').addEventListener('change', (e) => { nist.includeEnhancements = e.target.checked; renderNistList(); });
-    document.getElementById('nistSearch').addEventListener('input', (e) => { nist.search = e.target.value; nist.renderLimit = 200; renderNistList(); });
-    document.getElementById('nistShowAllBtn').addEventListener('click', () => { nist.renderLimit = 5000; renderNistList(); });
-
-    await loadNistData();
   };
 })();

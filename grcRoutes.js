@@ -58,6 +58,73 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     }
   });
 
+  router.get('/systems/:systemId/readiness-summary', requireAuth, async (req, res) => {
+    try {
+      const systemId = parseInt(req.params.systemId, 10);
+      if (isNaN(systemId)) return res.status(400).json({ error: 'Invalid systemId' });
+
+      const sysRows = await db.query('SELECT * FROM grc_systems WHERE id = ? AND user_id = ?', [systemId, req.user.id]);
+      if (!sysRows.length) return res.status(404).json({ error: 'System not found' });
+      const system = sysRows[0];
+      const sysClass = normalizeClassification(system.classification);
+
+      const [assessRows, raidRows] = await Promise.all([
+        db.query('SELECT * FROM grc_assessments WHERE system_id = ?', [systemId]),
+        db.query('SELECT * FROM grc_raid_items WHERE system_id = ?', [systemId]),
+      ]);
+
+      const assessByFw = new Map();
+      for (const a of assessRows) {
+        const fwKey = String(a.framework || '').toUpperCase();
+        if (!assessByFw.has(fwKey)) assessByFw.set(fwKey, new Map());
+        assessByFw.get(fwKey).set(String(a.control_id || '').toUpperCase(), a);
+      }
+
+      const READINESS_FRAMEWORKS = ['ISM', 'E8', 'PSPF', 'NIST', 'DISP', 'FIPS', 'AESCSF', 'NATO'];
+      const frameworks = {};
+      for (const fwKey of READINESS_FRAMEWORKS) {
+        const loaded = loadFrameworkItems(fwKey, null, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore);
+        if (loaded.error) {
+          frameworks[fwKey] = { release: null, summary: null };
+          continue;
+        }
+        const fwAssess = assessByFw.get(fwKey) || new Map();
+        const summary = { totalControls: 0, compliant: 0, partiallyCompliant: 0, nonCompliant: 0, notApplicable: 0, notAssessed: 0, needsReview: 0 };
+        for (const c of loaded.items) {
+          const applicableToSystem = !c.useSystemScope || !sysClass || c.applicability.some((a) => a.toUpperCase() === sysClass);
+          if (!applicableToSystem) continue;
+          const a = fwAssess.get(c.id);
+          const status = a ? a.status : 'Not Assessed';
+          const needsReview = Boolean(a && a.assessed_revision !== null && c.revision !== null && Number(c.revision) > Number(a.assessed_revision));
+          summary.totalControls += 1;
+          if (status === 'Compliant') summary.compliant += 1;
+          else if (status === 'Partially Compliant') summary.partiallyCompliant += 1;
+          else if (status === 'Non-Compliant') summary.nonCompliant += 1;
+          else if (status === 'Not Applicable') summary.notApplicable += 1;
+          else summary.notAssessed += 1;
+          if (needsReview) summary.needsReview += 1;
+        }
+        frameworks[fwKey] = { release: loaded.release, summary };
+      }
+
+      const raidSummary = { total: raidRows.length, risks: 0, assumptions: 0, issues: 0, dependencies: 0, openCount: 0, highOrExtreme: 0 };
+      for (const r of raidRows) {
+        if (r.raid_type === 'Risk') raidSummary.risks += 1;
+        else if (r.raid_type === 'Assumption') raidSummary.assumptions += 1;
+        else if (r.raid_type === 'Issue') raidSummary.issues += 1;
+        else if (r.raid_type === 'Dependency') raidSummary.dependencies += 1;
+        if (r.status === 'Open' || r.status === 'In Progress') raidSummary.openCount += 1;
+        if ((r.severity === 'High' || r.severity === 'Extreme') && r.status !== 'Closed' && r.status !== 'Mitigated') {
+          raidSummary.highOrExtreme += 1;
+        }
+      }
+
+      res.json({ system, frameworks, raidSummary });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
   router.get('/systems/:systemId/soa', requireAuth, async (req, res) => {
     try {
       const systemId = parseInt(req.params.systemId, 10);

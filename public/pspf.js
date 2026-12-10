@@ -174,30 +174,38 @@
     if (pspf.initialized) return;
     pspf.initialized = true;
 
-    const relData = await fetchJson('/v1/pspf/releases');
-    pspf.releases = relData.releases || [];
-    if (!pspf.releases.length) {
-      document.getElementById('pspfList').innerHTML = '<div class="empty">No PSPF files found in data/pspf/.</div>';
-      return;
-    }
+    try {
+      const relData = await fetchJson('/v1/pspf/releases');
+      pspf.releases = relData.releases || [];
+      if (!pspf.releases.length) {
+        document.getElementById('pspfList').innerHTML = '<div class="empty">No PSPF files found in data/pspf/.</div>';
+        return;
+      }
 
-    pspf.toRelease = relData.latest || pspf.releases[0].release;
-    pspf.fromRelease = pspf.releases.length > 1 ? pspf.releases[1].release : '';
-    populateReleaseDropdowns();
-
-    document.getElementById('pspfToRelease').addEventListener('change', async (e) => {
-      pspf.toRelease = e.target.value;
-      if (pspf.fromRelease === pspf.toRelease) pspf.fromRelease = '';
+      pspf.toRelease = relData.latest || pspf.releases[0].release;
+      pspf.fromRelease = pspf.releases.length > 1 ? pspf.releases[1].release : '';
       populateReleaseDropdowns();
-      await loadPspfData();
-    });
-    document.getElementById('pspfFromRelease').addEventListener('change', async (e) => {
-      pspf.fromRelease = e.target.value;
-      await loadPspfData();
-    });
-    document.getElementById('pspfSectionFilter').addEventListener('change', (e) => { pspf.section = e.target.value; renderPspfList(); });
-    document.getElementById('pspfSearch').addEventListener('input', (e) => { pspf.search = e.target.value; renderPspfList(); });
 
-    await loadPspfData();
+      document.getElementById('pspfToRelease').addEventListener('change', async (e) => {
+        pspf.toRelease = e.target.value;
+        if (pspf.fromRelease === pspf.toRelease) pspf.fromRelease = '';
+        populateReleaseDropdowns();
+        await loadPspfData();
+      });
+      document.getElementById('pspfFromRelease').addEventListener('change', async (e) => {
+        pspf.fromRelease = e.target.value;
+        await loadPspfData();
+      });
+      document.getElementById('pspfSectionFilter').addEventListener('change', (e) => { pspf.section = e.target.value; renderPspfList(); });
+      document.getElementById('pspfSearch').addEventListener('input', (e) => { pspf.search = e.target.value; renderPspfList(); });
+
+      await loadPspfData();
+    } catch (err) {
+      pspf.initialized = false;
+      const listEl = document.getElementById('pspfList');
+      if (listEl) {
+        listEl.innerHTML = `<div class="empty">Failed to load PSPF (${escapeHtml(err.message)}). Click the tab again to retry.</div>`;
+      }
+    }
   };
 })();

@@ -103,19 +103,17 @@
       }
 
       const sysIdEnc = encodeURIComponent(selectedSystemId);
-      const fwResponses = [];
-      for (let i = 0; i < FRAMEWORKS.length; i += 2) {
-        const batch = FRAMEWORKS.slice(i, i + 2);
-        const batchRes = await Promise.all(
-          batch.map((fw) =>
-            fetchJson(`/v1/systems/${sysIdEnc}/soa?framework=${encodeURIComponent(fw.key)}&scope=system&limit=1`)
-              .then((d) => ({ fw, summary: d.summary, release: d.release }))
-              .catch(() => ({ fw, summary: null, release: null }))
-          )
-        );
-        fwResponses.push(...batchRes);
-      }
-      const raidRes = await fetchJson(`/v1/systems/${sysIdEnc}/raid`).catch(() => ({ summary: null }));
+      const readinessData = await fetchJson(`/v1/systems/${sysIdEnc}/readiness-summary`);
+      const fwMap = (readinessData && readinessData.frameworks) || {};
+      const fwResponses = FRAMEWORKS.map((fw) => {
+        const entry = fwMap[fw.key];
+        return {
+          fw,
+          summary: entry ? entry.summary : null,
+          release: entry ? entry.release : null,
+        };
+      });
+      const raidRes = { summary: (readinessData && readinessData.raidSummary) || null };
 
       const totals = {
         totalControls: 0,
