@@ -46,6 +46,7 @@ let tables = {
   drone_controls: [],
   drone_assessments: [],
   grc_catalog_stats: [],
+  grc_glossary_terms: [],
 };
 
 let nextIds = {
@@ -562,8 +563,92 @@ async function executeMock(sql, params = []) {
   }
 
   // ---- CATALOG STATS ----
-  if (ql.startsWith('create table if not exists grc_catalog_stats')) {
+  if (ql.startsWith('create table if not exists grc_catalog_stats') || ql.startsWith('create table if not exists grc_glossary_terms')) {
     return { affectedRows: 0 };
+  }
+
+  if (ql.includes('from grc_glossary_terms where category is not NULL') || ql.includes('select distinct category from grc_glossary_terms')) {
+    const set = new Set(tables.grc_glossary_terms.map((t) => t.category).filter(Boolean));
+    return Array.from(set).sort().map((c) => ({ category: c }));
+  }
+
+  if (ql.startsWith('select count(*) as cnt from grc_glossary_terms')) {
+    return [{ cnt: tables.grc_glossary_terms.length }];
+  }
+
+  if (ql.startsWith('select frameworks from grc_glossary_terms')) {
+    return tables.grc_glossary_terms.map((t) => ({ frameworks: t.frameworks }));
+  }
+
+  if (ql.startsWith('select * from grc_glossary_terms where upper(id) = ? or upper(term) = ?')) {
+    const [id1, id2] = params;
+    const clean = String(id1 || '').trim().toUpperCase();
+    return tables.grc_glossary_terms.filter((t) => t.id.toUpperCase() === clean || t.term.toUpperCase() === clean).map((t) => Object.assign({}, t));
+  }
+
+  if (ql.startsWith('select * from grc_glossary_terms')) {
+    let rows = tables.grc_glossary_terms.slice();
+    if (ql.includes('where lower(category) = ?')) {
+      const cat = String(params[0] || '').trim().toLowerCase();
+      rows = rows.filter((t) => String(t.category || '').toLowerCase() === cat);
+    }
+    if (ql.includes('and term like ?')) {
+      const pat = String(params[params.length - 1] || '').trim().replace(/%/g, '').toUpperCase();
+      rows = rows.filter((t) => t.term.toUpperCase().startsWith(pat));
+    }
+    rows.sort((a, b) => a.term.localeCompare(b.term));
+    return rows.map((t) => Object.assign({}, t));
+  }
+
+  if (ql.startsWith('insert ignore into grc_glossary_terms')) {
+    const [id, term, expansion, category, definition, frameworks, sample_context, source] = params;
+    const cleanId = String(id || term).toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    const existing = tables.grc_glossary_terms.find((t) => t.id.toUpperCase() === cleanId);
+    if (!existing) {
+      tables.grc_glossary_terms.push({
+        id: cleanId,
+        term,
+        expansion,
+        category,
+        definition,
+        frameworks,
+        sample_context,
+        source,
+        updated_at: nowIso(),
+      });
+      return { affectedRows: 1 };
+    }
+    return { affectedRows: 0 };
+  }
+
+  if (ql.startsWith('insert into grc_glossary_terms')) {
+    const [id, term, expansion, category, definition, frameworks, sample_context, source] = params;
+    const cleanId = String(id || term).toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    const existing = tables.grc_glossary_terms.find((t) => t.id.toUpperCase() === cleanId || t.term.toUpperCase() === term.toUpperCase());
+    if (existing) {
+      Object.assign(existing, { term, expansion, category, definition, frameworks, sample_context, source, updated_at: nowIso() });
+      return { affectedRows: 1 };
+    }
+    tables.grc_glossary_terms.push({
+      id: cleanId,
+      term,
+      expansion,
+      category,
+      definition,
+      frameworks,
+      sample_context,
+      source,
+      updated_at: nowIso(),
+    });
+    return { affectedRows: 1 };
+  }
+
+  if (ql.startsWith('delete from grc_glossary_terms where upper(id) = ? or upper(term) = ?')) {
+    const [id1] = params;
+    const clean = String(id1 || '').trim().toUpperCase();
+    const before = tables.grc_glossary_terms.length;
+    tables.grc_glossary_terms = tables.grc_glossary_terms.filter((t) => t.id.toUpperCase() !== clean && t.term.toUpperCase() !== clean);
+    return { affectedRows: before - tables.grc_glossary_terms.length };
   }
 
   if (ql.startsWith('select catalog_key, added_order, added_at, view_count, last_viewed_at from grc_catalog_stats where catalog_key = ?')) {

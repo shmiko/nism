@@ -3,13 +3,15 @@ const express = require('express');
 function createGlossaryRouter(glossaryStore, frameworkStores = {}) {
   const router = express.Router();
 
-  router.get('/terms', (req, res) => {
+  router.get('/terms', async (req, res) => {
     try {
-      const terms = glossaryStore.getTerms(req.query);
+      const terms = await glossaryStore.getTerms(req.query);
+      const categories = await glossaryStore.getCategories();
+      const frameworks = await glossaryStore.getFrameworks();
       res.json({
         total: terms.length,
-        categories: glossaryStore.getCategories(),
-        frameworks: glossaryStore.getFrameworks(),
+        categories,
+        frameworks,
         terms,
       });
     } catch (err) {
@@ -17,34 +19,46 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}) {
     }
   });
 
-  router.get('/categories', (req, res) => {
-    res.json({ categories: glossaryStore.getCategories() });
-  });
-
-  router.get('/frameworks', (req, res) => {
-    res.json({ frameworks: glossaryStore.getFrameworks() });
-  });
-
-  router.get('/terms/:id', (req, res) => {
-    glossaryStore.ensureLoaded();
-    const cleanId = String(req.params.id || '').trim().toUpperCase();
-    const item = glossaryStore.byId.get(cleanId);
-    if (!item) return res.status(404).json({ error: `Term '${req.params.id}' not found` });
-    res.json(item);
-  });
-
-  router.post('/terms', (req, res) => {
+  router.get('/categories', async (req, res) => {
     try {
-      const saved = glossaryStore.addTerm(req.body);
+      const categories = await glossaryStore.getCategories();
+      res.json({ categories });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  router.get('/frameworks', async (req, res) => {
+    try {
+      const frameworks = await glossaryStore.getFrameworks();
+      res.json({ frameworks });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  router.get('/terms/:id', async (req, res) => {
+    try {
+      const item = await glossaryStore.byIdLookup(req.params.id);
+      if (!item) return res.status(404).json({ error: `Term '${req.params.id}' not found` });
+      res.json(item);
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  router.post('/terms', async (req, res) => {
+    try {
+      const saved = await glossaryStore.addTerm(req.body);
       res.status(201).json(saved);
     } catch (err) {
       res.status(400).json({ error: err.message });
     }
   });
 
-  router.delete('/terms/:id', (req, res) => {
+  router.delete('/terms/:id', async (req, res) => {
     try {
-      const deleted = glossaryStore.deleteTerm(req.params.id);
+      const deleted = await glossaryStore.deleteTerm(req.params.id);
       if (!deleted) return res.status(404).json({ error: 'Term not found' });
       res.json({ success: true, deleted: req.params.id });
     } catch (err) {
@@ -52,10 +66,10 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}) {
     }
   });
 
-  router.get('/export.csv', (req, res) => {
+  router.get('/export.csv', async (req, res) => {
     try {
-      const terms = glossaryStore.getTerms(req.query);
-      const csv = glossaryStore.buildCsv(terms);
+      const terms = await glossaryStore.getTerms(req.query);
+      const csv = await glossaryStore.buildCsv(terms);
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
       res.setHeader('Content-Disposition', 'attachment; filename="cybersecurity-grc-glossary.csv"');
       res.send(csv);

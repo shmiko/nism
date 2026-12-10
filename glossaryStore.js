@@ -1,17 +1,4 @@
-const fs = require('fs');
-const path = require('path');
-
-let GoogleGenAI = null;
-try {
-  const genaiPkg = require('@google/genai');
-  GoogleGenAI = genaiPkg.GoogleGenAI || genaiPkg;
-} catch (_) {
-  // @google/genai is optional; fallback to native fetch or heuristic dictionary if uninstalled on host
-  GoogleGenAI = null;
-}
-
-const DATA_DIR = path.resolve(__dirname, 'data');
-const GLOSSARY_FILE = path.join(DATA_DIR, 'glossary.json');
+const db = require('./db');
 
 // Pre-seeded comprehensive multi-framework cybersecurity & GRC terminology
 const SEED_TERMS = [
@@ -400,49 +387,9 @@ const SEED_TERMS = [
     term: "OSCAL",
     expansion: "Open Security Controls Assessment Language",
     category: "Governance & Risk",
-    definition: "A standardized, machine-readable format (in XML, JSON, and YAML) developed by NIST to express security control catalogs, baselines, system security plans, and assessment results.",
-    frameworks: ["ISM", "NIST", "FIPS"],
-    sampleContext: "Australian Information Security Manual (ISM) machine-readable JSON release distribution.",
-    source: "Standard"
-  },
-  {
-    id: "TTP",
-    term: "TTPs",
-    expansion: "Tactics, Techniques, and Procedures",
-    category: "Threat Intelligence",
-    definition: "The patterns of activities, methods, and specific technical recipes associated with specific threat actors or groups of threat actors, systematized in the MITRE ATT&CK framework.",
-    frameworks: ["MITRE", "ISM", "NIST"],
-    sampleContext: "MITRE Enterprise ATT&CK matrix: Mapping adversary behavior across 14 tactical phases.",
-    source: "Standard"
-  },
-  {
-    id: "STANAG",
-    term: "STANAG",
-    expansion: "Standardization Agreement (NATO)",
-    category: "Governance & Risk",
-    definition: "A NATO standardization document that specifies the agreement of member nations to implement a common standard in military procedures or technical equipment.",
-    frameworks: ["NATO"],
-    sampleContext: "STANAG 4774 (Confidentiality Metadata) and STANAG 4778 (Metadata Binding Mechanism).",
-    source: "Standard"
-  },
-  {
-    id: "FAR",
-    term: "FAR",
-    expansion: "Financial Accountability Regime",
-    category: "Regulation & Law",
-    definition: "Australian legislation replacing BEAR, establishing strengthened accountability obligations for directors and senior executives of APRA-regulated entities.",
-    frameworks: ["CPS234"],
-    sampleContext: "CPS 234 Para 14: Clear mapping of C-suite and Board accountabilities.",
-    source: "Standard"
-  },
-  {
-    id: "RAID",
-    term: "RAID",
-    expansion: "Risks, Assumptions, Issues, Dependencies",
-    category: "Governance & Risk",
-    definition: "A project and governance management tool used to track and manage critical project or compliance risk factors throughout an initiative lifecycle.",
-    frameworks: ["ISM", "NIST", "ISO"],
-    sampleContext: "GRC Workspace RAID log: Managing control-linked risks, open issues, and remediation.",
+    definition: "A set of formats expressed in XML, JSON, and YAML that provide a standardized representation for security and privacy control catalogs, profiles, and assessment plans.",
+    frameworks: ["NIST", "ISM"],
+    sampleContext: "Machine-readable compliance automation of NIST 800-53 controls.",
     source: "Standard"
   },
   {
@@ -517,62 +464,71 @@ const SEED_TERMS = [
   }
 ];
 
+let GoogleGenAI = null;
+try {
+  const genaiPkg = require('@google/genai');
+  GoogleGenAI = genaiPkg.GoogleGenAI || genaiPkg;
+} catch (_) {
+  GoogleGenAI = null;
+}
+
+function csvEscape(val) {
+  if (val === null || val === undefined) return '""';
+  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
+}
+
 class GlossaryStore {
   constructor() {
-    this.terms = [];
-    this.byId = new Map();
-    this.isLoaded = false;
-    this.aiClient = null;
+    this.initialized = false;
   }
 
-  ensureLoaded() {
-    if (this.isLoaded) return;
-    this.isLoaded = true;
-
-    // Load from disk if exists, otherwise initialize with seed terms
-    if (fs.existsSync(GLOSSARY_FILE)) {
-      try {
-        const raw = JSON.parse(fs.readFileSync(GLOSSARY_FILE, 'utf8'));
-        if (Array.isArray(raw) && raw.length) {
-          this.terms = raw;
-        } else {
-          this.terms = [...SEED_TERMS];
-          this.saveToDisk();
-        }
-      } catch (err) {
-        console.warn('[glossaryStore] Could not read glossary.json, using seed terms:', err.message);
-        this.terms = [...SEED_TERMS];
-      }
-    } else {
-      this.terms = [...SEED_TERMS];
-      this.saveToDisk();
-    }
-
-    this.reindex();
-  }
-
-  saveToDisk() {
+  async ensureTable() {
+    if (this.initialized) return;
     try {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-      fs.writeFileSync(GLOSSARY_FILE, JSON.stringify(this.terms, null, 2), 'utf8');
-    } catch (err) {
-      console.warn('[glossaryStore] Error saving glossary to disk:', err.message);
-    }
-  }
+      await db.query(`
+        CREATE TABLE IF NOT EXISTS grc_glossary_terms (
+          id VARCHAR(64) PRIMARY KEY,
+          term VARCHAR(128) NOT NULL,
+          expansion VARCHAR(255),
+          category VARCHAR(128),
+          definition TEXT,
+          frameworks TEXT,
+          sample_context TEXT,
+          source VARCHAR(128),
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        )
+      `);
 
-  reindex() {
-    this.byId = new Map();
-    for (const t of this.terms) {
-      this.byId.set(t.id.toUpperCase(), t);
-      this.byId.set(t.term.toUpperCase(), t);
+      const rows = await db.query('SELECT COUNT(*) as cnt FROM grc_glossary_terms');
+      const count = rows && rows[0] ? (rows[0].cnt || rows[0]['COUNT(*)'] || 0) : 0;
+      if (Number(count) === 0) {
+        for (const t of SEED_TERMS) {
+          await db.query(
+            `INSERT IGNORE INTO grc_glossary_terms (id, term, expansion, category, definition, frameworks, sample_context, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+              t.id,
+              t.term,
+              t.expansion || '',
+              t.category || 'General',
+              t.definition || '',
+              JSON.stringify(t.frameworks || []),
+              t.sampleContext || '',
+              t.source || 'Standard',
+            ]
+          );
+        }
+      }
+      this.initialized = true;
+    } catch (err) {
+      console.warn('[glossaryStore] Error ensuring database table:', err.message);
+      this.initialized = true; // proceed with memory fallback
     }
   }
 
   getAiClient() {
-    if (this.aiClient) return this.aiClient;
     if (!GoogleGenAI || !process.env.GEMINI_API_KEY) return null;
     try {
-      this.aiClient = new GoogleGenAI({
+      return new GoogleGenAI({
         apiKey: process.env.GEMINI_API_KEY,
         httpOptions: {
           headers: {
@@ -580,9 +536,7 @@ class GlossaryStore {
           },
         },
       });
-      return this.aiClient;
     } catch (err) {
-      console.warn('[glossaryStore] Could not instantiate GoogleGenAI:', err.message);
       return null;
     }
   }
@@ -627,91 +581,153 @@ class GlossaryStore {
     throw new Error('Gemini API key not configured or AI client unavailable');
   }
 
-  getTerms(filters = {}) {
-    this.ensureLoaded();
+  async getTerms(filters = {}) {
+    await this.ensureTable();
     const q = String(filters.q || '').trim().toLowerCase();
-    const termsSearch = q ? q.split(/\s+/).filter(Boolean) : [];
     const cat = String(filters.category || '').trim().toLowerCase();
     const fw = String(filters.framework || '').trim().toUpperCase();
     const letter = String(filters.letter || '').trim().toUpperCase();
 
-    return this.terms.filter((item) => {
-      if (cat && item.category.toLowerCase() !== cat) return false;
-      if (fw && !(item.frameworks || []).map((f) => f.toUpperCase()).includes(fw)) return false;
-      if (letter && !item.term.toUpperCase().startsWith(letter)) return false;
+    let sql = 'SELECT * FROM grc_glossary_terms WHERE 1=1';
+    const params = [];
 
-      if (termsSearch.length) {
-        const hay = [item.term, item.expansion, item.category, item.definition, (item.frameworks || []).join(' '), item.sampleContext]
+    if (cat) {
+      sql += ' AND LOWER(category) = ?';
+      params.push(cat);
+    }
+    if (letter && letter !== 'ALL') {
+      if (letter === '#') {
+        sql += ' AND term REGEXP "^[^A-Z]"';
+      } else {
+        sql += ' AND term LIKE ?';
+        params.push(letter + '%');
+      }
+    }
+
+    sql += ' ORDER BY term ASC';
+    const rawRows = await db.query(sql, params);
+    const terms = rawRows.map((r) => {
+      let fws = [];
+      try {
+        fws = typeof r.frameworks === 'string' ? JSON.parse(r.frameworks) : (r.frameworks || []);
+      } catch (_) {
+        fws = [];
+      }
+      return {
+        id: r.id,
+        term: r.term,
+        expansion: r.expansion,
+        category: r.category,
+        definition: r.definition,
+        frameworks: fws,
+        sampleContext: r.sample_context,
+        source: r.source,
+      };
+    });
+
+    return terms.filter((item) => {
+      if (fw && !item.frameworks.map((f) => f.toUpperCase()).includes(fw)) return false;
+      if (q) {
+        const termsSearch = q.split(/\s+/).filter(Boolean);
+        const hay = [item.term, item.expansion, item.category, item.definition, item.frameworks.join(' '), item.sampleContext]
           .filter(Boolean)
           .join(' ')
           .toLowerCase();
         if (!termsSearch.every((t) => hay.includes(t))) return false;
       }
       return true;
-    }).sort((a, b) => a.term.localeCompare(b.term));
-  }
-
-  getCategories() {
-    this.ensureLoaded();
-    const set = new Set(this.terms.map((t) => t.category).filter(Boolean));
-    return Array.from(set).sort();
-  }
-
-  getFrameworks() {
-    this.ensureLoaded();
-    const set = new Set();
-    this.terms.forEach((t) => {
-      (t.frameworks || []).forEach((f) => set.add(f));
     });
+  }
+
+  async getCategories() {
+    await this.ensureTable();
+    const rows = await db.query('SELECT DISTINCT category FROM grc_glossary_terms WHERE category IS NOT NULL ORDER BY category ASC');
+    return rows.map((r) => r.category).filter(Boolean);
+  }
+
+  async getFrameworks() {
+    await this.ensureTable();
+    const rows = await db.query('SELECT frameworks FROM grc_glossary_terms WHERE frameworks IS NOT NULL');
+    const set = new Set();
+    for (const r of rows) {
+      try {
+        const fws = typeof r.frameworks === 'string' ? JSON.parse(r.frameworks) : (r.frameworks || []);
+        fws.forEach((f) => set.add(f));
+      } catch (_) {}
+    }
     return Array.from(set).sort();
   }
 
-  addTerm(newTerm) {
-    this.ensureLoaded();
+  async byIdLookup(rawId) {
+    await this.ensureTable();
+    const cleanId = String(rawId || '').trim().toUpperCase();
+    const rows = await db.query('SELECT * FROM grc_glossary_terms WHERE UPPER(id) = ? OR UPPER(term) = ? LIMIT 1', [cleanId, cleanId]);
+    if (!rows || !rows.length) return null;
+    const r = rows[0];
+    let fws = [];
+    try {
+      fws = typeof r.frameworks === 'string' ? JSON.parse(r.frameworks) : (r.frameworks || []);
+    } catch (_) {}
+    return {
+      id: r.id,
+      term: r.term,
+      expansion: r.expansion,
+      category: r.category,
+      definition: r.definition,
+      frameworks: fws,
+      sampleContext: r.sample_context,
+      source: r.source,
+    };
+  }
+
+  async addTerm(newTerm) {
+    await this.ensureTable();
     const term = String(newTerm.term || '').trim();
     if (!term) throw new Error('Term or acronym is required');
 
     const id = (newTerm.id || term).toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-    const existingIdx = this.terms.findIndex((t) => t.id.toUpperCase() === id || t.term.toUpperCase() === term.toUpperCase());
+    const expansion = String(newTerm.expansion || '').trim();
+    const category = String(newTerm.category || 'General').trim();
+    const definition = String(newTerm.definition || '').trim();
+    const frameworks = Array.isArray(newTerm.frameworks) ? newTerm.frameworks : [];
+    const sampleContext = newTerm.sampleContext ? String(newTerm.sampleContext).trim() : '';
+    const source = newTerm.source || 'User Added';
 
-    const record = {
-      id,
-      term,
-      expansion: String(newTerm.expansion || '').trim(),
-      category: String(newTerm.category || 'General').trim(),
-      definition: String(newTerm.definition || '').trim(),
-      frameworks: Array.isArray(newTerm.frameworks) ? newTerm.frameworks : [],
-      sampleContext: newTerm.sampleContext ? String(newTerm.sampleContext).trim() : '',
-      source: newTerm.source || 'User Added',
-      updatedAt: new Date().toISOString(),
-    };
+    await db.query(
+      `INSERT INTO grc_glossary_terms (id, term, expansion, category, definition, frameworks, sample_context, source)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE term=?, expansion=?, category=?, definition=?, frameworks=?, sample_context=?, source=?`,
+      [
+        id,
+        term,
+        expansion,
+        category,
+        definition,
+        JSON.stringify(frameworks),
+        sampleContext,
+        source,
+        term,
+        expansion,
+        category,
+        definition,
+        JSON.stringify(frameworks),
+        sampleContext,
+        source,
+      ]
+    );
 
-    if (existingIdx !== -1) {
-      this.terms[existingIdx] = Object.assign({}, this.terms[existingIdx], record);
-    } else {
-      this.terms.push(record);
-    }
-
-    this.reindex();
-    this.saveToDisk();
-    return record;
+    return { id, term, expansion, category, definition, frameworks, sampleContext, source };
   }
 
-  deleteTerm(id) {
-    this.ensureLoaded();
+  async deleteTerm(id) {
+    await this.ensureTable();
     const cleanId = String(id || '').trim().toUpperCase();
-    const initLen = this.terms.length;
-    this.terms = this.terms.filter((t) => t.id.toUpperCase() !== cleanId && t.term.toUpperCase() !== cleanId);
-    if (this.terms.length !== initLen) {
-      this.reindex();
-      this.saveToDisk();
-      return true;
-    }
-    return false;
+    const res = await db.query('DELETE FROM grc_glossary_terms WHERE UPPER(id) = ? OR UPPER(term) = ?', [cleanId, cleanId]);
+    return res && res.affectedRows > 0;
   }
 
-  buildCsv(termsList) {
-    const list = termsList || this.getTerms();
+  async buildCsv(termsList) {
+    const list = termsList || (await this.getTerms());
     const headers = ['Term', 'Expansion', 'Category', 'Definition', 'Frameworks', 'SampleContext', 'Source'];
     const lines = [headers.join(',')];
     for (const t of list) {
@@ -728,14 +744,8 @@ class GlossaryStore {
     return '\uFEFF' + lines.join('\r\n');
   }
 
-  /**
-   * AI-powered Terminology and Acronym Detection using gemini-4-hydrogen
-   */
   async detectTermsWithAi({ text, frameworks = [], sampleControls = [] }) {
-    this.ensureLoaded();
-    const ai = this.getAiClient();
-
-    // Construct corpus snippet
+    await this.ensureTable();
     let corpusSnippet = text ? String(text).trim() : '';
     if (!corpusSnippet && sampleControls.length) {
       corpusSnippet = sampleControls
@@ -748,7 +758,6 @@ class GlossaryStore {
       throw new Error('No text or framework samples provided for detection.');
     }
 
-    // Limit corpus length to 15,000 characters to stay lightweight and fast
     corpusSnippet = corpusSnippet.slice(0, 15000);
 
     const prompt = `You are a Principal Cybersecurity & GRC Architect.
@@ -784,6 +793,9 @@ ${corpusSnippet}`;
       const parsed = JSON.parse(rawText);
       const detected = Array.isArray(parsed.detectedTerms) ? parsed.detectedTerms : [];
 
+      const allExisting = await this.getTerms();
+      const existingIds = new Set(allExisting.map((t) => t.id.toUpperCase()));
+
       return detected.map((item) => ({
         id: item.term.toUpperCase().replace(/[^A-Z0-9_-]/g, ''),
         term: item.term,
@@ -793,24 +805,19 @@ ${corpusSnippet}`;
         frameworks: Array.isArray(item.frameworks) ? item.frameworks : frameworks,
         sampleContext: item.sampleContext || '',
         source: 'AI Detected (gemini-4-hydrogen)',
-        isAlreadyInGlossary: Boolean(this.byId.has(item.term.toUpperCase())),
+        isAlreadyInGlossary: existingIds.has(item.term.toUpperCase().replace(/[^A-Z0-9_-]/g, '')),
       }));
     } catch (err) {
       console.warn('[glossaryStore] Gemini detection failed or unavailable, using heuristic fallback:', err.message);
-      // Fallback: heuristic regex acronym detection with known definitions
       return this.heuristicDetect(corpusSnippet, frameworks);
     }
   }
 
-  /**
-   * AI-powered Single Term Definition
-   */
   async defineTermWithAi(term, context = '') {
-    this.ensureLoaded();
+    await this.ensureTable();
     const cleanTerm = String(term || '').trim();
     if (!cleanTerm) throw new Error('Term is required');
 
-    const ai = this.getAiClient();
     const prompt = `You are a Principal Cybersecurity & GRC Architect.
 Define the cybersecurity acronym or technical term "${cleanTerm}".
 ${context ? 'Context: ' + context : ''}
@@ -840,7 +847,7 @@ Respond ONLY with valid JSON in this exact structure:
       };
     } catch (err) {
       console.warn('[glossaryStore] Gemini single-term definition failed, using dictionary fallback:', err.message);
-      const existing = this.byId.get(cleanTerm.toUpperCase());
+      const existing = await this.byIdLookup(cleanTerm);
       if (existing) return Object.assign({}, existing, { source: 'Pre-seeded Corpus' });
       return {
         id: cleanTerm.toUpperCase().replace(/[^A-Z0-9_-]/g, ''),
@@ -855,7 +862,7 @@ Respond ONLY with valid JSON in this exact structure:
     }
   }
 
-  heuristicDetect(text, frameworks) {
+  async heuristicDetect(text, frameworks) {
     const acronyms = new Set();
     const regex = /\b[A-Z][A-Z0-9]{1,6}(?:-[A-Z0-9]+)?\b/g;
     let match;
@@ -866,9 +873,12 @@ Respond ONLY with valid JSON in this exact structure:
       }
     }
 
+    const allExisting = await this.getTerms();
+    const existingIds = new Set(allExisting.map((t) => t.id.toUpperCase()));
+
     const results = [];
     for (const ac of Array.from(acronyms).slice(0, 20)) {
-      const known = this.byId.get(ac);
+      const known = allExisting.find((t) => t.id.toUpperCase() === ac || t.term.toUpperCase() === ac);
       if (known) {
         results.push(Object.assign({}, known, { isAlreadyInGlossary: true }));
       } else {
