@@ -134,6 +134,17 @@ api.use('/ui-assets', express.static(path.join(__dirname, 'public'), { maxAge: 0
 app.use('/nism', api);
 app.use('/', api);
 
+app.use((err, _req, res, _next) => {
+  console.error('[server] Unhandled route error:', err && err.message ? err.message : err);
+  if (!res.headersSent) {
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+process.on('unhandledRejection', (reason) => {
+  console.error('[server] Unhandled rejection:', reason && reason.message ? reason.message : reason);
+});
+
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`GRC Command Center listening on http://0.0.0.0:${PORT}`);
 });

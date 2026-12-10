@@ -628,6 +628,9 @@ async function resolveMode() {
 
     const cfg = getConfig();
     realPool = mysql.createPool(cfg);
+    realPool.on('error', (err) => {
+      console.error('[db] MySQL pool error:', err && (err.code || err.message));
+    });
 
     if (mockEnv === 'false' || mockEnv === '0') {
       mode = 'mysql';
@@ -660,7 +663,10 @@ const poolProxy = {
   execute: async (sql, params) => {
     const active = await resolveMode();
     if (active === 'mysql') {
-      return realPool.execute(sql, params || []);
+      if (!params || params.length === 0) {
+        return realPool.query(sql);
+      }
+      return realPool.execute(sql, params);
     }
     const res = await executeMock(sql, params || []);
     return [res];
