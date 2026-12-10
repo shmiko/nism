@@ -11,6 +11,7 @@
     { listId: 'irapList', framework: 'IRAP', releaseId: 'irapRelease', allowSoa: true },
     { listId: 'soc2List', framework: 'SOC2', releaseId: 'soc2Release', allowSoa: true },
     { listId: 'cps234List', framework: 'CPS234', releaseId: 'cps234Release', allowSoa: true },
+    { listId: 'isoList', framework: 'ISO', releaseId: 'isoRelease', allowSoa: true },
     { listId: 'soaList', framework: null, releaseId: null, allowSoa: false },
     { listId: 'droneList', framework: null, releaseId: null, allowSoa: false },
   ];

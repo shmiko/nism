@@ -111,6 +111,7 @@
       IRAP: 'Stage',
       SOC2: 'TSC Series',
       CPS234: 'CPS 234 Part',
+      ISO: 'Theme / Clause',
     };
     const groupTitle = groupTitleMap[soaState.framework] || 'Guideline';
     const famRows = breakdown.map((g) => {

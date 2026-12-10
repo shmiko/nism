@@ -10,8 +10,8 @@
         {
           name: 'ISO/IEC 27000 Series',
           items: [
-            { id: 'iso-27001', name: 'ISO 27001 (ISMS)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/27001', desc: 'International standard specifying requirements for establishing, implementing, maintaining, and continually improving an Information Security Management System (ISMS).', relatedTabs: ['explorer', 'nist'], searchHint: 'ISMS' },
-            { id: 'iso-27002', name: 'ISO 27002 (Controls)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/75652.html', desc: 'Reference set of generic information security controls and implementation guidance organized across Organisational, People, Physical, and Technological themes.', relatedTabs: ['explorer', 'nist'], searchHint: 'access control' },
+            { id: 'iso-27001', name: 'ISO 27001 (ISMS)', kind: 'Standard', status: 'live', tab: 'iso', badge: 'Live', region: 'Global', authUrl: 'https://www.iso.org/standard/27001', desc: 'International standard specifying requirements for establishing, implementing, maintaining, and continually improving an Information Security Management System (ISMS).', relatedTabs: ['explorer', 'nist'], searchHint: 'ISMS' },
+            { id: 'iso-27002', name: 'ISO 27002 (Controls)', kind: 'Standard', status: 'live', tab: 'iso', badge: 'Live', region: 'Global', authUrl: 'https://www.iso.org/standard/75652.html', desc: 'Reference set of generic information security controls and implementation guidance organized across Organisational, People, Physical, and Technological themes.', relatedTabs: ['explorer', 'nist'], searchHint: 'access control' },
             { id: 'iso-27005', name: 'ISO 27005 (InfoSec Risk)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/80585.html', desc: 'Guidance for managing information security risks supporting ISO 27001 requirements.', relatedTabs: ['soa'], searchHint: 'risk' },
             { id: 'iso-27017', name: 'ISO 27017 / 27018 (Cloud)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/43757.html', desc: 'Cloud service security controls (27017) and protection of Personally Identifiable Information (PII) in public clouds (27018).', relatedTabs: ['e8', 'explorer'], searchHint: 'cloud' },
             { id: 'iso-27701', name: 'ISO 27701 (Privacy/PIMS)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/71670.html', desc: 'Privacy Information Management System (PIMS) extension to ISO 27001 and ISO 27002 for PII controllers and processors.', relatedTabs: ['nist'] },
@@ -162,7 +162,7 @@
     },
   ];
 
-  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre', 'irap', 'soc2', 'cps234']);
+  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre', 'irap', 'soc2', 'cps234', 'iso', 'glossary']);
   const AU_CORE_TABS = new Set(['explorer', 'e8', 'pspf', 'disp', 'aescsf', 'irap', 'cps234']);
   const AU_CORE_CONFIG = {
     live: [
@@ -192,6 +192,8 @@
     irap: 'IRAP',
     soc2: 'SOC 2',
     cps234: 'APRA CPS 234',
+    iso: 'ISO 27001 / 27002',
+    glossary: 'Glossary',
     soa: 'GRC Workspace',
     reports: 'Reports',
   };
@@ -568,6 +570,8 @@
           <button type="button" class="mega-quick-chip" data-quick-tab="irap">IRAP</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="soc2">SOC 2</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="cps234">APRA CPS 234</button>
+          <button type="button" class="mega-quick-chip" data-quick-tab="iso">ISO 27001 / 27002</button>
+          <button type="button" class="mega-quick-chip" data-quick-tab="glossary">AI Glossary</button>
           <a id="megaDroneQuickLink" class="mega-quick-chip ext" href="${escapeHtml(apiBase() + '/drone')}">Drone Fleet &rarr;</a>
         </div>
 

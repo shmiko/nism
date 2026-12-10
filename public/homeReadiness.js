@@ -13,6 +13,7 @@
     { key: 'IRAP', label: 'IRAP' },
     { key: 'SOC2', label: 'SOC 2' },
     { key: 'CPS234', label: 'APRA CPS 234' },
+    { key: 'ISO', label: 'ISO 27001 / 27002' },
   ];
 
   let selectedSystemId = '';

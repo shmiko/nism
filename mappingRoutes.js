@@ -5,11 +5,11 @@ const { parseFramework, findFrameworkControl } = require('./soaFrameworkHelper')
 
 const VALID_RELS = ['Equivalent', 'Supports', 'Partial', 'Related'];
 
-function createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store) {
+function createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore) {
   const router = express.Router();
 
   function lookupSummary(fw, id) {
-    const found = findFrameworkControl(fw, null, id, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store);
+    const found = findFrameworkControl(fw, null, id, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore);
     if (!found || !found.control) return null;
     const c = found.control;
     return {
@@ -29,7 +29,7 @@ function createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fi
 
       let rows;
       if (fw && rawId) {
-        const resolved = findFrameworkControl(fw, null, rawId, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store);
+        const resolved = findFrameworkControl(fw, null, rawId, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore);
         const canonId = resolved && resolved.control ? resolved.control.id : rawId;
         rows = await db.query(`
           SELECT * FROM grc_mappings
@@ -71,10 +71,10 @@ function createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fi
       const b = req.body || {};
       const srcFw = parseFramework(b.source_framework);
       const tgtFw = parseFramework(b.target_framework);
-      const srcFound = findFrameworkControl(srcFw, null, b.source_id, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store);
+      const srcFound = findFrameworkControl(srcFw, null, b.source_id, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore);
       if (srcFound.error) return res.status(404).json({ error: srcFound.error });
 
-      const tgtFound = findFrameworkControl(tgtFw, null, b.target_id, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store);
+      const tgtFound = findFrameworkControl(tgtFw, null, b.target_id, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore);
       if (tgtFound.error) return res.status(404).json({ error: tgtFound.error });
 
       if (srcFw === tgtFw && srcFound.control.id === tgtFound.control.id) {

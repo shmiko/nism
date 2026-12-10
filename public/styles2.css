@@ -835,6 +835,32 @@ mark { background: #fef08a; padding: 0 2px; border-radius: 2px; }
 .gs-fw-irap { background: #cffafe; color: #0e7490; }
 .gs-fw-soc2 { background: #fae8ff; color: #86198f; }
 .gs-fw-cps234 { background: #fef3c7; color: #92400e; }
+.gs-fw-iso { background: #e0f2fe; color: #0284c7; }
+
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-dialog-custom {
+  background: var(--bg, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+}
+
 
 .gs-empty-state { text-align: center; padding: 28px 14px; }
 .gs-empty-title { font-weight: 800; font-size: 0.98rem; color: var(--text); margin-bottom: 4px; }

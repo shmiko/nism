@@ -107,6 +107,7 @@
         'IRAP': '/v1/irap/releases',
         'SOC2': '/v1/soc2/releases',
         'CPS234': '/v1/cps234/releases',
+        'ISO': '/v1/iso/releases',
         'ISM': '/v1/releases'
       };
       const endpoint = endpoints[soa.framework] || '/v1/releases';
@@ -169,6 +170,7 @@
       IRAP: 'All IRAP Stages',
       SOC2: 'All TSC Series',
       CPS234: 'All CPS 234 Parts',
+      ISO: 'All Themes / Clauses',
       DISP: 'All Pillars',
     };
     const label = labelMap[soa.framework] || 'All Guidelines';

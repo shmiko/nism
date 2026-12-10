@@ -54,6 +54,10 @@
       searchId: 'cps234Search',
       selectIds: ['cps234StandardFilter', 'cps234CategoryFilter'],
     },
+    iso: {
+      searchId: 'isoSearch',
+      selectIds: ['isoStandardFilter', 'isoCategoryFilter'],
+    },
   };
 
   const state = {
@@ -478,7 +482,7 @@
   }
 
   const FALLBACK_CATALOG_META = {
-    totalCatalogs: 13,
+    totalCatalogs: 14,
     totalControls: null,
     catalogs: [
       { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, count: null, addedOrder: 1, viewCount: 0 },
@@ -494,6 +498,7 @@
       { key: 'IRAP', label: 'IRAP', kind: 'Framework', tab: 'irap', release: null, count: null, addedOrder: 11, viewCount: 0 },
       { key: 'SOC2', label: 'SOC 2', kind: 'Standard', tab: 'soc2', release: null, count: null, addedOrder: 12, viewCount: 0 },
       { key: 'CPS234', label: 'APRA CPS 234', kind: 'Standard', tab: 'cps234', release: null, count: null, addedOrder: 13, viewCount: 0 },
+      { key: 'ISO', label: 'ISO 27001 / 27002', kind: 'Standard', tab: 'iso', release: null, count: null, addedOrder: 14, viewCount: 0 },
     ],
   };
 
@@ -514,6 +519,7 @@
       irap: 'IRAP',
       soc2: 'SOC2',
       cps234: 'CPS234',
+      iso: 'ISO',
     };
     if (tab === 'e8') {
       return rel === '2024' ? 'E8' : 'ASD_ESSENTIALS';

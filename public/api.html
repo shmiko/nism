@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ISM, PSPF &amp; NIST GRC API Reference</title>
+  <title>GRC Command Center API Reference</title>
+  <meta name="description" content="REST API Reference for GRC Command Center: ISM, PSPF, NIST, E8, DISP, FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, APRA CPS 234, and ISO 27001/27002 with AI-powered terminology glossary." />
   <script>
     window.API_BASE = window.location.pathname.replace(/\/api\/?$/, '');
     var l = document.createElement('link');
@@ -151,6 +152,29 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/cps234/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/cps234/export.csv" target="_blank">CPS 234 CSV</a></td></tr>
     </table>
 
+    <h2>ISO/IEC 27001 &amp; ISO/IEC 27002:2022 (ISMS &amp; Annex A Controls)</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/iso/releases</code></td><td>List loaded ISO/IEC datasets from <code>data/iso/</code>.</td><td><a data-href="/v1/iso/releases" target="_blank">ISO Releases</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/iso/standards</code></td><td>List ISO 27001 Clauses 4–10 &amp; ISO 27002 Themes (Organisational, People, Physical, Technological).</td><td><a data-href="/v1/iso/standards" target="_blank">ISO Themes</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/iso/controls</code></td><td><code>?standard=&amp;category=&amp;level=&amp;q=&amp;limit=200</code> Search 118 items.</td><td><a data-href="/v1/iso/controls?standard=A.5" target="_blank">Organisational Controls</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/iso/controls/:id</code></td><td>Lookup single control (e.g. <code>A.5.1</code>, <code>A.8.20</code>, <code>ISO-5.1</code>).</td><td><a data-href="/v1/iso/controls/A.5.1" target="_blank">A.5.1</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/iso/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/iso/export.csv" target="_blank">ISO CSV</a></td></tr>
+    </table>
+
+    <h2>Cybersecurity &amp; GRC Glossary (AI Powered)</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/glossary/terms</code></td><td><code>?q=&amp;category=&amp;framework=&amp;letter=</code> List all verified terms &amp; acronyms.</td><td><a data-href="/v1/glossary/terms?q=MFA" target="_blank">Glossary MFA</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/glossary/categories</code></td><td>List all domain categories (Governance, Cryptography, Access Control, etc.).</td><td><a data-href="/v1/glossary/categories" target="_blank">Categories</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/glossary/frameworks</code></td><td>List all referenced frameworks.</td><td><a data-href="/v1/glossary/frameworks" target="_blank">Frameworks</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/glossary/terms/:id</code></td><td>Lookup single acronym or term (e.g. <code>/v1/glossary/terms/ISMS</code>).</td><td><a data-href="/v1/glossary/terms/ISMS" target="_blank">Term ISMS</a></td></tr>
+      <tr><td><span class="m m-post">POST</span></td><td><code>/v1/glossary/terms</code></td><td>Body: <code>{"term":"...","fullName":"...","definition":"...","category":"...","frameworks":[...]}</code> Save term.</td><td>JSON</td></tr>
+      <tr><td><span class="m m-post">POST</span></td><td><code>/v1/glossary/detect</code></td><td>Body: <code>{"text":"...","frameworks":["ISO","CPS234"]}</code> Detect terms with Gemini AI.</td><td>JSON</td></tr>
+      <tr><td><span class="m m-post">POST</span></td><td><code>/v1/glossary/define</code></td><td>Body: <code>{"term":"SASE","context":"cloud network security"}</code> Generate GRC definition with Gemini AI.</td><td>JSON</td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/glossary/export.csv</code></td><td><code>?category=&amp;framework=&amp;q=</code> Download full glossary CSV.</td><td><a data-href="/v1/glossary/export.csv" target="_blank">Glossary CSV</a></td></tr>
+    </table>
+
     <h2>Cross-Framework Search &amp; Catalog Stats</h2>
     <table class="api-table">
       <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
@@ -167,7 +191,7 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/auth/users</code></td><td>List users. Also <code>POST /v1/auth/users</code> &amp; <code>PATCH /v1/auth/users/:id</code>.</td><td>Admin</td></tr>
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems</code></td><td>List your isolated GRC systems &amp; compliance counts.</td><td>User / Key</td></tr>
       <tr><td><span class="m m-post">POST</span></td><td><code>/v1/systems</code></td><td>Body: <code>{"name":"...","classification":"P","description":"..."}</code>.</td><td>User / Key</td></tr>
-      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems/:id/soa</code></td><td><code>?framework=ISM|E8|PSPF|NIST|FIPS|AESCSF|NATO|IRAP|SOC2|CPS234|DISP&amp;release=&amp;scope=system|all&amp;status=&amp;needsReview=true&amp;q=</code></td><td>User / Key</td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems/:id/soa</code></td><td><code>?framework=ISM|E8|PSPF|NIST|FIPS|AESCSF|NATO|IRAP|SOC2|CPS234|ISO|DISP&amp;release=&amp;scope=system|all&amp;status=&amp;needsReview=true&amp;q=</code></td><td>User / Key</td></tr>
       <tr><td><span class="m m-put">PUT</span></td><td><code>/v1/systems/:id/assessments/:controlId</code></td><td>Body: <code>{"framework":"ISM|E8|PSPF|NIST|FIPS|AESCSF|NATO|IRAP|SOC2|CPS234|DISP","status":"Compliant","risk_rating":"Low","owner":"...","notes":"...","evidence_ref":"..."}</code></td><td>User / Key</td></tr>
     </table>
 

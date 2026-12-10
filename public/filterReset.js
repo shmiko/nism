@@ -87,6 +87,12 @@
       checkboxGroups: [{ containerId: 'cps234LevelGroup', defaultChecked: false }],
     },
     {
+      panelSelector: '#tab-iso .side-panel',
+      textIds: ['isoSearch'],
+      selectIds: ['isoStandardFilter', 'isoCategoryFilter'],
+      checkboxGroups: [{ containerId: 'isoLevelGroup', defaultChecked: false }],
+    },
+    {
       panelSelector: '#droneWorkspace .side-panel',
       textIds: ['dSearch'],
       selectIds: ['dSourceFilter', 'dCatFilter', 'dStatusFilter'],

@@ -1,0 +1,7 @@
+{
+  "name": "GRC Command Center",
+  "description": "Multi-framework cybersecurity compliance and Statement of Applicability platform supporting ISM, PSPF, NIST, E8, DISP, FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, APRA CPS 234, and ISO 27001/27002 with AI-powered terminology glossary.",
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

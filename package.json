@@ -10,6 +10,7 @@
     "build-index": "node searchIndexBuilder.js --force"
   },
   "dependencies": {
+    "@google/genai": "^3.9.0",
     "express": "^4.19.0",
     "mysql2": "^2.3.3"
   }

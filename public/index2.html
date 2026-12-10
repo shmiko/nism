@@ -4,8 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
+  <meta name="description" content="Multi-framework cybersecurity compliance and Statement of Applicability platform supporting ISM, PSPF, NIST, E8, DISP, FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, APRA CPS 234, and ISO 27001/27002 with AI-powered terminology glossary." />
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=69" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=69';" />
+  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=70" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=70';" />
   <script>
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
   </script>
@@ -44,6 +45,7 @@
       </button>
       <button class="tab-btn" data-tab="soa">GRC Workspace</button>
       <button class="tab-btn" data-tab="reports">Reports</button>
+      <button class="tab-btn" data-tab="glossary">Glossary</button>
       <a id="navDroneLink" class="tab-btn ext-link" href="#">Drone</a>
       <a id="navApiLink" class="tab-btn ext-link" href="#">API Docs</a>
       <div id="mobileFrameworksTaxonomy" class="mob-tax-wrap"></div>
@@ -357,6 +359,46 @@
             <div class="intro-card-foot">
               <span class="meta-line">Public Explorer</span>
               <button type="button" class="btn primary" data-go-tab="cps234">Open CPS 234 &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-card-body">
+              <div class="intro-card-top">
+                <span class="intro-tag">International Standard</span>
+                <span class="meta-line">118 Controls &bull; 2022</span>
+              </div>
+              <h3>ISO/IEC 27001 &amp; 27002</h3>
+              <p>Explore ISO/IEC 27001:2022 Clauses 4&ndash;10 ISMS requirements alongside all 93 Annex A controls across Organisational, People, Physical, and Technological themes.</p>
+              <ul class="intro-list">
+                <li>Clauses 4&ndash;10 (Context, Leadership, Risk, Operations, Improvement)</li>
+                <li>ISO 27002 Annex A 5.1&ndash;8.34 controls &amp; 5 attribute types</li>
+                <li>Statement of Applicability (SoA) tracking &amp; crosswalks</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="iso">Open ISO &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-card-body">
+              <div class="intro-card-top">
+                <span class="intro-tag" style="background:#fdf4ff;color:#a21caf;">AI Powered</span>
+                <span class="meta-line">120+ Terms &bull; Gemini</span>
+              </div>
+              <h3>Cybersecurity &amp; GRC Glossary</h3>
+              <p>Interactive dictionary of industry acronyms, terms, and definitions across ISM, ISO, NIST, APRA CPS 234, SOC 2, and E8 with AI-driven extraction and definition.</p>
+              <ul class="intro-list">
+                <li>A&ndash;Z alphabetical &amp; framework category filtering</li>
+                <li>Direct cross-catalog control search per term</li>
+                <li>AI term extraction from policy text via Gemini</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Interactive Tool</span>
+              <button type="button" class="btn primary" data-go-tab="glossary">Open Glossary &rarr;</button>
             </div>
           </article>
         </section>
@@ -673,6 +715,7 @@
                   <option value="IRAP">IRAP (Australia)</option>
                   <option value="SOC2">SOC 2 (Trust Services)</option>
                   <option value="CPS234">APRA CPS 234 (InfoSec)</option>
+                  <option value="ISO">ISO 27001 &amp; 27002 (ISMS)</option>
                   <option value="DISP">DISP</option>
                 </select>
               </div>
@@ -1077,6 +1120,175 @@
       </div>
     </div>
 
+    <!-- TAB 12: ISO/IEC 27001 & ISO/IEC 27002 -->
+    <div id="tab-iso" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">ISO/IEC Publication</div>
+            <div class="row"><select id="isoRelease"></select></div>
+            <div class="meta-line" id="isoDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="isoSearch" placeholder="Search A.5.1, MFA, cryptography, supplier..." style="margin-bottom:6px;" />
+            <div class="row"><select id="isoStandardFilter"><option value="">All Standards / Themes</option></select></div>
+            <div class="row"><select id="isoCategoryFilter"><option value="">All Categories / Clauses</option></select></div>
+            <label class="inline">Control Attributes</label>
+            <div class="check-group" id="isoLevelGroup" style="margin-bottom:6px;"></div>
+            <a id="isoExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export ISO CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="isoOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="isoMatchCount">Loading ISO 27001 &amp; 27002...</div>
+              <div id="isoApiLink"></div>
+            </div>
+          </div>
+          <div id="isoList"></div>
+          <div id="isoPager" class="pager-host" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 13: CYBERSECURITY & GRC GLOSSARY (AI POWERED) -->
+    <div id="tab-glossary" class="tab-panel">
+      <div style="max-width:1200px;margin:0 auto;padding:0 8px;">
+        <!-- Top Title & Action Bar -->
+        <div class="dash-box" style="margin-bottom:14px;background:linear-gradient(135deg, rgba(240,249,255,0.8), rgba(253,244,255,0.7));border:1px solid var(--border);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <h2 style="margin:0;font-size:1.35rem;font-weight:800;color:var(--text);letter-spacing:-0.02em;">Cybersecurity &amp; GRC Glossary</h2>
+                <span style="background:#fdf4ff;color:#a21caf;border:1px solid #f0abfc;font-size:0.75rem;font-weight:700;padding:2px 8px;border-radius:4px;">Gemini AI</span>
+              </div>
+              <p class="meta-line" style="margin-top:4px;font-size:0.86rem;max-width:760px;line-height:1.4;">
+                Centralized multi-framework reference for acronyms, technical definitions, and control terminology across ISM, ISO 27001/27002, NIST SP 800-53, APRA CPS 234, SOC 2, E8, and PSPF.
+              </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="glossaryOpenAiDefineBtn" style="display:flex;align-items:center;gap:6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                Define Term with AI
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="glossaryOpenAiDetectBtn" style="display:flex;align-items:center;gap:6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                Detect Terms with AI
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div id="glossaryStatsBar" class="dash-grid" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;margin-bottom:14px;"></div>
+
+        <!-- Filter Bar -->
+        <div class="dash-box" style="margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <div style="flex:1;min-width:240px;position:relative;">
+              <input type="text" id="glossarySearchInput" placeholder="Search acronyms (MFA, ISMS, SOC, SIEM) or definitions..." style="width:100%;padding:7px 10px;" />
+            </div>
+            <div style="min-width:180px;">
+              <select id="glossaryCategoryFilter" style="width:100%;padding:7px 10px;">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+            <div style="min-width:170px;">
+              <select id="glossaryFrameworkFilter" style="width:100%;padding:7px 10px;">
+                <option value="">All Frameworks</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-ghost btn-sm" id="glossaryClearSearchBtn" title="Clear filters">Clear</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="glossaryExportCsvBtn" title="Download CSV">CSV</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="glossaryExportJsonBtn" title="Download JSON">JSON</button>
+            </div>
+          </div>
+
+          <!-- A-Z Alphabet Bar -->
+          <div id="glossaryAlphabetBar" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);"></div>
+        </div>
+
+        <!-- Summary & Card Grid -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 4px;">
+          <div id="glossaryCount" class="meta-line" style="font-weight:600;">Loading terms...</div>
+          <div class="meta-line">Click "Search Controls" on any term to find live requirements</div>
+        </div>
+
+        <div id="glossaryList"></div>
+        <div id="glossaryPagination" class="pager-host" style="margin-top:16px;"></div>
+      </div>
+    </div>
+
+    <!-- AI DETECT MODAL -->
+    <div id="glossaryAiDetectModal" class="modal-backdrop-custom" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="aiDetectModalTitle">
+      <div class="modal-dialog-custom">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border);background:var(--bg-subtle);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h3 id="aiDetectModalTitle" style="margin:0;font-size:1.1rem;font-weight:700;">Detect Acronyms &amp; Terms with AI</h3>
+            <span class="meta-line">Analyzes regulatory policy or audit text with Gemini AI to identify terms &amp; definitions</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="glossaryCloseAiDetectBtn" style="font-size:1.2rem;line-height:1;padding:4px 8px;">&times;</button>
+        </div>
+        <div style="padding:16px 20px;overflow-y:auto;flex:1;">
+          <div style="margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <label for="aiDetectTextInput" style="font-weight:600;font-size:0.85rem;margin:0;">Policy Excerpt or Control Text:</label>
+              <button type="button" class="btn btn-ghost btn-sm" id="aiDetectInsertSampleBtn" style="font-size:0.75rem;padding:2px 6px;">Insert Sample Text</button>
+            </div>
+            <textarea id="aiDetectTextInput" rows="5" placeholder="Paste security policy text, control requirement, or audit finding here... (or leave empty to analyze standard controls)" style="width:100%;padding:8px 10px;font-family:inherit;font-size:0.85rem;resize:vertical;"></textarea>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="font-weight:600;font-size:0.85rem;display:block;margin-bottom:4px;">Target Frameworks Context:</label>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <label style="font-size:0.82rem;display:flex;align-items:center;gap:4px;"><input type="checkbox" class="ai-detect-fw-cb" value="ISO" checked /> ISO 27001/27002</label>
+              <label style="font-size:0.82rem;display:flex;align-items:center;gap:4px;"><input type="checkbox" class="ai-detect-fw-cb" value="CPS234" checked /> APRA CPS 234</label>
+              <label style="font-size:0.82rem;display:flex;align-items:center;gap:4px;"><input type="checkbox" class="ai-detect-fw-cb" value="SOC2" checked /> SOC 2</label>
+              <label style="font-size:0.82rem;display:flex;align-items:center;gap:4px;"><input type="checkbox" class="ai-detect-fw-cb" value="ISM" checked /> ASD ISM</label>
+              <label style="font-size:0.82rem;display:flex;align-items:center;gap:4px;"><input type="checkbox" class="ai-detect-fw-cb" value="NIST" checked /> NIST 800-53</label>
+            </div>
+          </div>
+          <div id="aiDetectStatusText" class="meta-line" style="margin-bottom:10px;font-weight:600;"></div>
+          <div id="aiDetectResultsBox"></div>
+        </div>
+        <div style="padding:12px 20px;border-top:1px solid var(--border);background:var(--bg-subtle);display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('glossaryAiDetectModal').style.display='none'">Close</button>
+          <button type="button" class="btn btn-primary btn-sm" id="aiDetectSubmitBtn">Analyze &amp; Detect Terms</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI DEFINE TERM MODAL -->
+    <div id="glossaryAiDefineModal" class="modal-backdrop-custom" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="aiDefineModalTitle">
+      <div class="modal-dialog-custom" style="max-width:540px;">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border);background:var(--bg-subtle);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h3 id="aiDefineModalTitle" style="margin:0;font-size:1.1rem;font-weight:700;">Define Term with AI</h3>
+            <span class="meta-line">Generate authoritative expansion and GRC application guidance</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="glossaryCloseAiDefineBtn" style="font-size:1.2rem;line-height:1;padding:4px 8px;">&times;</button>
+        </div>
+        <div style="padding:16px 20px;overflow-y:auto;flex:1;">
+          <div style="margin-bottom:12px;">
+            <label for="aiDefineTermInput" style="font-weight:600;font-size:0.85rem;display:block;margin-bottom:4px;">Term or Acronym:</label>
+            <input type="text" id="aiDefineTermInput" placeholder="e.g. SASE, ZTNA, CSAM, BCP, DRP, TPM..." style="width:100%;padding:8px 10px;" />
+          </div>
+          <div style="margin-bottom:12px;">
+            <label for="aiDefineContextInput" style="font-weight:600;font-size:0.85rem;display:block;margin-bottom:4px;">Optional Context or Domain Focus:</label>
+            <input type="text" id="aiDefineContextInput" placeholder="e.g. cloud architecture, identity, cryptography, banking..." style="width:100%;padding:8px 10px;" />
+          </div>
+          <div id="aiDefineStatusText" class="meta-line" style="margin-bottom:10px;font-weight:600;"></div>
+          <div id="aiDefineResultBox"></div>
+        </div>
+        <div style="padding:12px 20px;border-top:1px solid var(--border);background:var(--bg-subtle);display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('glossaryAiDefineModal').style.display='none'">Close</button>
+          <button type="button" class="btn btn-primary btn-sm" id="aiDefineSubmitBtn">Generate Definition</button>
+        </div>
+      </div>
+    </div>
+
     <div id="tab-reports" class="tab-panel">
       <div class="app-container" id="reportContent"></div>
     </div>
@@ -1204,6 +1416,8 @@
         else if (tabName === 'irap' && window.initIrapTab) window.initIrapTab();
         else if (tabName === 'soc2' && window.initSoc2Tab) window.initSoc2Tab();
         else if (tabName === 'cps234' && window.initCps234Tab) window.initCps234Tab();
+        else if (tabName === 'iso' && window.initIsoTab) window.initIsoTab();
+        else if (tabName === 'glossary' && window.initGlossaryTab) window.initGlossaryTab();
         else if (tabName === 'reports' && window.initReportsTab) window.initReportsTab();
 
         if (window.trackCatalogView && tabName !== 'e8' && tabName !== 'soa' && tabName !== 'reports') {
@@ -1259,6 +1473,8 @@
         irap: 'IRAP',
         soc2: 'SOC 2',
         cps234: 'APRA CPS 234',
+        iso: 'ISO 27001 / 27002',
+        glossary: 'Glossary',
         soa: 'GRC Workspace',
         reports: 'Reports'
       };
@@ -1358,7 +1574,7 @@
       // 5. Load script files sequentially (always advance idx to avoid infinite loops)
       var files = [
         'explorer.js', 'megaMenu.js', 'globalSearch.js', 'filterReset.js', 'cardActions.js', 'homeReadiness.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
-        'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'cps234.js', 'reports.js'
+        'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'cps234.js', 'iso.js', 'glossary.js', 'reports.js'
       ];
       var idx = 0;
 
@@ -1369,7 +1585,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=69';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=70';
         s.onload = function () {
           idx += 1;
           loadNext();

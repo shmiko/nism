@@ -12,6 +12,8 @@ const { loadMitreStore } = require('./mitreStore');
 const { loadIrapStore } = require('./irapStore');
 const { loadSoc2Store } = require('./soc2Store');
 const { loadCps234Store } = require('./cps234Store');
+const { loadIsoStore } = require('./isoStore');
+const { glossaryStore } = require('./glossaryStore');
 const { createGrcRouter } = require('./grcRoutes');
 const { createAuthRouter } = require('./authRoutes');
 const { createPspfRouter } = require('./pspfRoutes');
@@ -24,6 +26,8 @@ const { createMitreRouter } = require('./mitreRoutes');
 const { createIrapRouter } = require('./irapRoutes');
 const { createSoc2Router } = require('./soc2Routes');
 const { createCps234Router } = require('./cps234Routes');
+const { createIsoRouter } = require('./isoRoutes');
+const { createGlossaryRouter } = require('./glossaryRoutes');
 const { createMappingRouter } = require('./mappingRoutes');
 const { createRaidRouter } = require('./raidRoutes');
 const { createDroneRouter } = require('./droneRoutes');
@@ -47,6 +51,7 @@ const mitreStore = loadMitreStore();
 const irapStore = loadIrapStore();
 const soc2Store = loadSoc2Store();
 const cps234Store = loadCps234Store();
+const isoStore = loadIsoStore();
 
 app.use(express.json());
 app.use(securityHeaders);
@@ -57,7 +62,7 @@ app.set('trust proxy', 1);
 api.use('/v1/auth', createAuthRouter());
 
 // GRC Assessment Routes
-api.use('/v1', createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store));
+api.use('/v1', createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore));
 
 // RAID ROUTES
 api.use('/v1', createRaidRouter());
@@ -80,12 +85,15 @@ api.use('/v1/mitre', createMitreRouter(mitreStore));
 api.use('/v1/irap', createIrapRouter(irapStore));
 api.use('/v1/soc2', createSoc2Router(soc2Store));
 api.use('/v1/cps234', createCps234Router(cps234Store));
+api.use('/v1/iso', createIsoRouter(isoStore));
+api.use('/v1/glossary', createGlossaryRouter(glossaryStore, { store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore }));
+api.use('/api/glossary', createGlossaryRouter(glossaryStore, { store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore }));
 api.get('/v1/disp/releases', (req, res) => res.json({ latest: dispStore.metadata.release, count: 1, releases: [dispStore.metadata] }));
 api.get('/v1/disp/requirements', (req, res) => {
   const results = dispStore.search(req.query);
   res.json({ release: dispStore.metadata.release, count: results.length, results });
 });
-api.use('/v1/mappings', createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store));
+api.use('/v1/mappings', createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore));
 api.use('/v1', createSearchRouter());
 
 // ISM Generic Routes
