@@ -568,7 +568,18 @@
         body: JSON.stringify({ catalog: key }),
       });
       if (res.ok) {
-        await loadSearchCatalogs(true);
+        const updated = await res.json().catch(() => null);
+        if (updated && state.catalogMeta && Array.isArray(state.catalogMeta.catalogs)) {
+          const item = state.catalogMeta.catalogs.find((c) => c.key === key);
+          if (item) {
+            item.viewCount = Number(updated.viewCount) || ((Number(item.viewCount) || 0) + 1);
+            item.lastViewedAt = updated.lastViewedAt || item.lastViewedAt;
+          }
+          const { recent, popular } = getHighlights(Object.assign({}, state.catalogMeta, { recent: null, popular: null }));
+          state.catalogMeta.recent = recent;
+          state.catalogMeta.popular = popular;
+          renderHeroLiveScope(state.catalogMeta);
+        }
       }
     } catch (_err) {
       // Ignore view-tracking network failures silently

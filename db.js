@@ -561,6 +561,11 @@ async function executeMock(sql, params = []) {
     return { affectedRows: 0 };
   }
 
+  if (ql.startsWith('select catalog_key, added_order, added_at, view_count, last_viewed_at from grc_catalog_stats where catalog_key = ?')) {
+    const key = String((params && params[0]) || '').trim().toUpperCase();
+    return tables.grc_catalog_stats.filter((r) => r.catalog_key === key).map((r) => Object.assign({}, r));
+  }
+
   if (ql.startsWith('select catalog_key, added_order, added_at, view_count, last_viewed_at from grc_catalog_stats')) {
     return tables.grc_catalog_stats.map((r) => Object.assign({}, r));
   }
@@ -588,7 +593,7 @@ async function executeMock(sql, params = []) {
   }
 
   if (ql.startsWith('insert into grc_catalog_stats') && ql.includes('on duplicate key update')) {
-    const [catalog_key, added_order] = params;
+    const [catalog_key, added_order, added_at] = params;
     const key = String(catalog_key || '').trim().toUpperCase();
     const existing = tables.grc_catalog_stats.find((r) => r.catalog_key === key);
     const ts = nowIso();
@@ -601,7 +606,7 @@ async function executeMock(sql, params = []) {
       tables.grc_catalog_stats.push({
         catalog_key: key,
         added_order: Number(added_order) || 0,
-        added_at: ts,
+        added_at: added_at || ts,
         view_count: 1,
         last_viewed_at: ts,
       });

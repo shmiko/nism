@@ -259,21 +259,19 @@ function createSearchRouter(store, pspfStore, nistStore, e8Store, dispStore, fip
 
     try {
       await ensureCatalogStatsTable();
-      const index = getIndex();
-      const activeDefs = FRAMEWORK_DEFS.filter((d) => index.some((e) => e.framework === d.key));
-      await syncAndFetchCatalogStats(activeDefs.length ? activeDefs : FRAMEWORK_DEFS);
-
+      const addedAt = def.defaultAddedAt || nowSqlString();
       await db.query(
         `INSERT INTO grc_catalog_stats (catalog_key, added_order, added_at, view_count, last_viewed_at)
-         VALUES (?, ?, NOW(), 1, NOW())
+         VALUES (?, ?, ?, 1, NOW())
          ON DUPLICATE KEY UPDATE view_count = view_count + 1, last_viewed_at = NOW()`,
-        [def.key, def.addedOrder || 0]
+        [def.key, def.addedOrder || 0, addedAt]
       );
 
       const rows = await db.query(
-        'SELECT catalog_key, added_order, added_at, view_count, last_viewed_at FROM grc_catalog_stats'
+        'SELECT catalog_key, added_order, added_at, view_count, last_viewed_at FROM grc_catalog_stats WHERE catalog_key = ?',
+        [def.key]
       );
-      const row = rows.find((r) => String(r.catalog_key || '').toUpperCase() === def.key);
+      const row = rows && rows[0];
       return res.json({
         ok: true,
         catalog: def.key,
