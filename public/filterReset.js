@@ -81,6 +81,12 @@
       checkboxGroups: [{ containerId: 'soc2LevelGroup', defaultChecked: false }],
     },
     {
+      panelSelector: '#tab-cps234 .side-panel',
+      textIds: ['cps234Search'],
+      selectIds: ['cps234StandardFilter', 'cps234CategoryFilter'],
+      checkboxGroups: [{ containerId: 'cps234LevelGroup', defaultChecked: false }],
+    },
+    {
       panelSelector: '#droneWorkspace .side-panel',
       textIds: ['dSearch'],
       selectIds: ['dSourceFilter', 'dCatFilter', 'dStatusFilter'],

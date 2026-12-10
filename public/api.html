@@ -141,6 +141,16 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/soc2/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/soc2/export.csv" target="_blank">SOC 2 CSV</a></td></tr>
     </table>
 
+    <h2>APRA CPS 234 (Information Security)</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/cps234/releases</code></td><td>List loaded APRA CPS 234 datasets from <code>data/cps234/</code>.</td><td><a data-href="/v1/cps234/releases" target="_blank">CPS 234 Releases</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/cps234/standards</code></td><td>List CPS 234 Parts 1–10, focus areas &amp; obligation scopes.</td><td><a data-href="/v1/cps234/standards" target="_blank">CPS 234 Parts</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/cps234/controls</code></td><td><code>?standard=&amp;category=&amp;level=&amp;q=&amp;limit=200</code> Search obligations.</td><td><a data-href="/v1/cps234/controls?standard=NOTIFY" target="_blank">Notification Paras</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/cps234/controls/:id</code></td><td>Lookup single paragraph (e.g. <code>CPS234-13</code>, <code>CPS234-36</code>).</td><td><a data-href="/v1/cps234/controls/CPS234-36" target="_blank">CPS234-36</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/cps234/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/cps234/export.csv" target="_blank">CPS 234 CSV</a></td></tr>
+    </table>
+
     <h2>Cross-Framework Search &amp; Catalog Stats</h2>
     <table class="api-table">
       <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
@@ -157,8 +167,8 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/auth/users</code></td><td>List users. Also <code>POST /v1/auth/users</code> &amp; <code>PATCH /v1/auth/users/:id</code>.</td><td>Admin</td></tr>
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems</code></td><td>List your isolated GRC systems &amp; compliance counts.</td><td>User / Key</td></tr>
       <tr><td><span class="m m-post">POST</span></td><td><code>/v1/systems</code></td><td>Body: <code>{"name":"...","classification":"P","description":"..."}</code>.</td><td>User / Key</td></tr>
-      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems/:id/soa</code></td><td><code>?framework=ISM|E8|PSPF|NIST|FIPS|AESCSF|NATO|IRAP|SOC2|DISP&amp;release=&amp;scope=system|all&amp;status=&amp;needsReview=true&amp;q=</code></td><td>User / Key</td></tr>
-      <tr><td><span class="m m-put">PUT</span></td><td><code>/v1/systems/:id/assessments/:controlId</code></td><td>Body: <code>{"framework":"ISM|E8|PSPF|NIST|FIPS|AESCSF|NATO|IRAP|SOC2|DISP","status":"Compliant","risk_rating":"Low","owner":"...","notes":"...","evidence_ref":"..."}</code></td><td>User / Key</td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems/:id/soa</code></td><td><code>?framework=ISM|E8|PSPF|NIST|FIPS|AESCSF|NATO|IRAP|SOC2|CPS234|DISP&amp;release=&amp;scope=system|all&amp;status=&amp;needsReview=true&amp;q=</code></td><td>User / Key</td></tr>
+      <tr><td><span class="m m-put">PUT</span></td><td><code>/v1/systems/:id/assessments/:controlId</code></td><td>Body: <code>{"framework":"ISM|E8|PSPF|NIST|FIPS|AESCSF|NATO|IRAP|SOC2|CPS234|DISP","status":"Compliant","risk_rating":"Low","owner":"...","notes":"...","evidence_ref":"..."}</code></td><td>User / Key</td></tr>
     </table>
 
     <h2>API Key Example (<code>curl</code>)</h2>

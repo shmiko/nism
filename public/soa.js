@@ -106,6 +106,7 @@
         'NATO': '/v1/nato/releases',
         'IRAP': '/v1/irap/releases',
         'SOC2': '/v1/soc2/releases',
+        'CPS234': '/v1/cps234/releases',
         'ISM': '/v1/releases'
       };
       const endpoint = endpoints[soa.framework] || '/v1/releases';
@@ -167,6 +168,7 @@
       NATO: 'All NATO Standards',
       IRAP: 'All IRAP Stages',
       SOC2: 'All TSC Series',
+      CPS234: 'All CPS 234 Parts',
       DISP: 'All Pillars',
     };
     const label = labelMap[soa.framework] || 'All Guidelines';

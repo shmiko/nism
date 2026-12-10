@@ -110,6 +110,7 @@
       DISP: 'Pillar',
       IRAP: 'Stage',
       SOC2: 'TSC Series',
+      CPS234: 'CPS 234 Part',
     };
     const groupTitle = groupTitleMap[soaState.framework] || 'Guideline';
     const famRows = breakdown.map((g) => {

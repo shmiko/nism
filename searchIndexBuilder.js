@@ -11,6 +11,7 @@ const { loadNatoStore } = require('./natoStore');
 const { loadMitreStore } = require('./mitreStore');
 const { loadIrapStore } = require('./irapStore');
 const { loadSoc2Store } = require('./soc2Store');
+const { loadCps234Store } = require('./cps234Store');
 const { loadFrameworkItems } = require('./soaFrameworkHelper');
 
 const DATA_DIR = path.resolve(__dirname, 'data');
@@ -31,6 +32,7 @@ const FRAMEWORK_DEFS = [
   { key: 'MITRE', label: 'MITRE ATT&CK', kind: 'Framework', tab: 'mitre', release: null, sourceFramework: 'MITRE', addedOrder: 10, defaultAddedAt: '2026-12-09 00:00:00' },
   { key: 'IRAP', label: 'IRAP', kind: 'Framework', tab: 'irap', release: null, sourceFramework: 'IRAP', addedOrder: 11, defaultAddedAt: '2026-12-10 00:00:00' },
   { key: 'SOC2', label: 'SOC 2', kind: 'Standard', tab: 'soc2', release: null, sourceFramework: 'SOC2', addedOrder: 12, defaultAddedAt: '2026-12-10 01:00:00' },
+  { key: 'CPS234', label: 'APRA CPS 234', kind: 'Standard', tab: 'cps234', release: null, sourceFramework: 'CPS234', addedOrder: 13, defaultAddedAt: '2026-12-10 02:30:00' },
 ];
 
 function computeDataFingerprint() {
@@ -81,6 +83,7 @@ function loadStoreForFramework(fw) {
   if (fw === 'MITRE') return { mitreStore: loadMitreStore() };
   if (fw === 'IRAP') return { irapStore: loadIrapStore() };
   if (fw === 'SOC2') return { soc2Store: loadSoc2Store() };
+  if (fw === 'CPS234') return { cps234Store: loadCps234Store() };
   return {};
 }
 
@@ -124,7 +127,8 @@ function buildCompactSearchIndex(fingerprint) {
       s.natoStore,
       s.mitreStore,
       s.irapStore,
-      s.soc2Store
+      s.soc2Store,
+      s.cps234Store
     );
     if (!loaded || loaded.error || !Array.isArray(loaded.items)) continue;
 
@@ -149,6 +153,9 @@ function buildCompactSearchIndex(fingerprint) {
       if (rel && rel.byId) rawMap = rel.byId;
     } else if (fw === 'SOC2' && s.soc2Store && s.soc2Store.getRelease) {
       const rel = s.soc2Store.getRelease(def.release);
+      if (rel && rel.byId) rawMap = rel.byId;
+    } else if (fw === 'CPS234' && s.cps234Store && s.cps234Store.getRelease) {
+      const rel = s.cps234Store.getRelease(def.release);
       if (rel && rel.byId) rawMap = rel.byId;
     }
 

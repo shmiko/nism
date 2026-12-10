@@ -12,6 +12,7 @@
     { key: 'NATO', label: 'NATO' },
     { key: 'IRAP', label: 'IRAP' },
     { key: 'SOC2', label: 'SOC 2' },
+    { key: 'CPS234', label: 'APRA CPS 234' },
   ];
 
   let selectedSystemId = '';

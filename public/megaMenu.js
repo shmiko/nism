@@ -124,7 +124,7 @@
           name: 'Financial & Payments',
           items: [
             { id: 'pci-dss', name: 'PCI DSS v4.0', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.pcisecuritystandards.org/', desc: 'Payment Card Industry Data Security Standard governing cardholder data environments (12 requirements).', relatedTabs: ['explorer', 'fips'], searchHint: 'cryptographic' },
-            { id: 'apra-cps234', name: 'APRA CPS 234 (Australia)', kind: 'Standard', status: 'planned', region: 'AU', authUrl: 'https://www.apra.gov.au/industries/1/standards', desc: 'Australian Prudential Regulation Authority standard requiring APRA-regulated entities to maintain information security capability commensurate with threats.', relatedTabs: ['explorer', 'e8'], searchHint: 'incident' },
+            { id: 'apra-cps234', name: 'APRA CPS 234 (Australia)', kind: 'Standard', status: 'live', tab: 'cps234', region: 'AU', badge: 'Live' },
             { id: 'dora', name: 'DORA (EU Digital Resilience)', kind: 'Policy', status: 'planned', region: 'EU', authUrl: 'https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en', desc: 'EU Digital Operational Resilience Act harmonizing ICT risk, incident reporting, resilience testing, and third-party risk for financial entities.', relatedTabs: ['nist', 'explorer'] },
             { id: 'swift-csp', name: 'SWIFT CSP', kind: 'Policy', status: 'planned', region: 'Global', authUrl: 'https://www.swift.com/myswift/customer-security-programme-csp', desc: 'SWIFT Customer Security Controls Framework mandatory for financial institutions on the SWIFT network.', relatedTabs: ['e8', 'explorer'] },
             { id: 'ffiec', name: 'FFIEC / GLBA / SOX', kind: 'Policy', status: 'planned', region: 'US', authUrl: 'https://www.ffiec.gov/', desc: 'US financial examination handbooks (FFIEC), Gramm-Leach-Bliley Safeguards Rule, and Sarbanes-Oxley IT general controls.', relatedTabs: ['nist'] },
@@ -162,19 +162,19 @@
     },
   ];
 
-  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre', 'irap', 'soc2']);
-  const AU_CORE_TABS = new Set(['explorer', 'e8', 'pspf', 'disp', 'aescsf', 'irap']);
+  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre', 'irap', 'soc2', 'cps234']);
+  const AU_CORE_TABS = new Set(['explorer', 'e8', 'pspf', 'disp', 'aescsf', 'irap', 'cps234']);
   const AU_CORE_CONFIG = {
     live: [
       { id: 'asd-ism', title: 'ASD ISM', sub: 'Information Security Manual' },
       { id: 'irap', title: 'IRAP (Australia)', sub: 'ASD Assessment Program' },
+      { id: 'apra-cps234', title: 'APRA CPS 234', sub: 'Prudential InfoSec Standard' },
       { id: 'asd-e8', title: 'ASD Essentials / E8', sub: 'IT, OT, Cloud & ML1–ML3' },
       { id: 'pspf', title: 'PSPF', sub: 'Protective Security Policy Framework' },
       { id: 'disp', title: 'DISP', sub: 'Defence Industry Security Program' },
       { id: 'aescsf', title: 'SOCI / AESCSF v2', sub: 'Energy Sector Cyber Security' },
     ],
     ref: [
-      { id: 'apra-cps234', title: 'APRA CPS 234', sub: 'Prudential InfoSec Standard' },
       { id: 'au-privacy', title: 'Privacy Act (APPs)', sub: 'OAIC & Notifiable Breaches' },
     ],
   };
@@ -191,6 +191,7 @@
     mitre: 'MITRE ATT&CK',
     irap: 'IRAP',
     soc2: 'SOC 2',
+    cps234: 'APRA CPS 234',
     soa: 'GRC Workspace',
     reports: 'Reports',
   };
@@ -566,6 +567,7 @@
           <button type="button" class="mega-quick-chip" data-quick-tab="mitre">MITRE ATT&CK</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="irap">IRAP</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="soc2">SOC 2</button>
+          <button type="button" class="mega-quick-chip" data-quick-tab="cps234">APRA CPS 234</button>
           <a id="megaDroneQuickLink" class="mega-quick-chip ext" href="${escapeHtml(apiBase() + '/drone')}">Drone Fleet &rarr;</a>
         </div>
 

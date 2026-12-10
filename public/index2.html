@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=68" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=68';" />
+  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=69" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=69';" />
   <script>
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
   </script>
@@ -339,6 +339,26 @@
               <button type="button" class="btn primary" data-go-tab="soc2">Open SOC 2 &rarr;</button>
             </div>
           </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">Australian Finance</span>
+                <span class="meta-line">Paras 1&ndash;37 &bull; CPG 234</span>
+              </div>
+              <h3>APRA CPS 234 (InfoSec)</h3>
+              <p>Inspect Australian Prudential Regulation Authority CPS 234 obligations across Board governance, asset classification, third-party controls, testing &amp; notifications.</p>
+              <ul class="intro-list">
+                <li>72-hour incident &amp; 10-day weakness notifications</li>
+                <li>CPG 234 guidance &amp; tripartite audit evidence</li>
+                <li>One-click SoA assessment &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="cps234">Open CPS 234 &rarr;</button>
+            </div>
+          </article>
         </section>
 
         <div class="intro-section-head">
@@ -354,7 +374,7 @@
                 <span class="meta-line">Auth Protected</span>
               </div>
               <h3>GRC Workspace (SoA)</h3>
-              <p>Manage system profiles, assess controls across ISM, PSPF, NIST, E8, DISP, FIPS, AESCSF, NATO, IRAP &amp; SOC 2, link crosswalk mappings, and maintain a live RAID log.</p>
+              <p>Manage system profiles, assess controls across ISM, PSPF, NIST, E8, DISP, FIPS, AESCSF, NATO, IRAP, SOC 2 &amp; APRA CPS 234, link crosswalk mappings, and maintain a live RAID log.</p>
               <ul class="intro-list">
                 <li>Re-review alerts on updated revisions</li>
                 <li>Readiness bar &amp; E8 ML1–ML3 cards</li>
@@ -374,7 +394,7 @@
                 <span class="meta-line">Print / PDF</span>
               </div>
               <h3>Compliance Reports</h3>
-              <p>Generate a cross-framework compliance summary table for your active system across ISM, E8, PSPF, NIST, FIPS, AESCSF, NATO, IRAP &amp; SOC 2 with print/PDF output.</p>
+              <p>Generate a cross-framework compliance summary table for your active system across ISM, E8, PSPF, NIST, FIPS, AESCSF, NATO, IRAP, SOC 2 &amp; APRA CPS 234 with print/PDF output.</p>
               <ul class="intro-list">
                 <li>Aggregates Compliant, Partial &amp; Non-Compliant</li>
                 <li>Highlights N/A and unassessed controls</li>
@@ -414,7 +434,7 @@
                 <span class="meta-line">JSON &amp; CSV</span>
               </div>
               <h3>API Documentation</h3>
-              <p>Explore public catalog endpoints for ISM, PSPF, NIST, FIPS, AESCSF, NATO, IRAP &amp; SOC 2, plus authenticated SoA endpoints using Bearer tokens or <code>X-API-Key</code>.</p>
+              <p>Explore public catalog endpoints for ISM, PSPF, NIST, FIPS, AESCSF, NATO, IRAP, SOC 2 &amp; APRA CPS 234, plus authenticated SoA endpoints using Bearer tokens or <code>X-API-Key</code>.</p>
               <ul class="intro-list">
                 <li>Live clickable example URLs</li>
                 <li>Copy-ready <code>curl</code> snippets</li>
@@ -438,7 +458,7 @@
             <div class="workflow-num">1</div>
             <div>
               <h4>Discover &amp; Compare</h4>
-              <p>Use <b>ISM</b>, <b>IRAP</b>, <b>SOC 2</b>, <b>PSPF</b>, <b>NIST 800-53</b>, <b>E8 / ASD Essentials</b>, <b>DISP</b>, <b>FIPS</b>, <b>AESCSF</b>, and <b>NATO</b> to inspect control wording, applicability, and release deltas.</p>
+              <p>Use <b>ISM</b>, <b>IRAP</b>, <b>APRA CPS 234</b>, <b>SOC 2</b>, <b>PSPF</b>, <b>NIST 800-53</b>, <b>E8 / ASD Essentials</b>, <b>DISP</b>, <b>FIPS</b>, <b>AESCSF</b>, and <b>NATO</b> to inspect control wording, applicability, and release deltas.</p>
             </div>
           </div>
           <div class="workflow-step">
@@ -652,6 +672,7 @@
                   <option value="NATO">NATO Standards</option>
                   <option value="IRAP">IRAP (Australia)</option>
                   <option value="SOC2">SOC 2 (Trust Services)</option>
+                  <option value="CPS234">APRA CPS 234 (InfoSec)</option>
                   <option value="DISP">DISP</option>
                 </select>
               </div>
@@ -1023,6 +1044,39 @@
       </div>
     </div>
 
+    <!-- TAB 11: APRA CPS 234 (INFORMATION SECURITY) -->
+    <div id="tab-cps234" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">APRA CPS 234 Publication</div>
+            <div class="row"><select id="cps234Release"></select></div>
+            <div class="meta-line" id="cps234Details"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="cps234Search" placeholder="Search CPS234-36, 72 hours, Board, third-party..." style="margin-bottom:6px;" />
+            <div class="row"><select id="cps234StandardFilter"><option value="">All CPS 234 Parts</option></select></div>
+            <div class="row"><select id="cps234CategoryFilter"><option value="">All Focus Areas</option></select></div>
+            <label class="inline">Obligation Scope</label>
+            <div class="check-group" id="cps234LevelGroup" style="margin-bottom:6px;"></div>
+            <a id="cps234ExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export CPS 234 CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="cps234Overview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="cps234MatchCount">Loading APRA CPS 234...</div>
+              <div id="cps234ApiLink"></div>
+            </div>
+          </div>
+          <div id="cps234List"></div>
+          <div id="cps234Pager" class="pager-host" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+
     <div id="tab-reports" class="tab-panel">
       <div class="app-container" id="reportContent"></div>
     </div>
@@ -1149,6 +1203,7 @@
         else if (tabName === 'mitre' && window.initMitreTab) window.initMitreTab();
         else if (tabName === 'irap' && window.initIrapTab) window.initIrapTab();
         else if (tabName === 'soc2' && window.initSoc2Tab) window.initSoc2Tab();
+        else if (tabName === 'cps234' && window.initCps234Tab) window.initCps234Tab();
         else if (tabName === 'reports' && window.initReportsTab) window.initReportsTab();
 
         if (window.trackCatalogView && tabName !== 'e8' && tabName !== 'soa' && tabName !== 'reports') {
@@ -1203,6 +1258,7 @@
         mitre: 'MITRE ATT&CK',
         irap: 'IRAP',
         soc2: 'SOC 2',
+        cps234: 'APRA CPS 234',
         soa: 'GRC Workspace',
         reports: 'Reports'
       };
@@ -1302,7 +1358,7 @@
       // 5. Load script files sequentially (always advance idx to avoid infinite loops)
       var files = [
         'explorer.js', 'megaMenu.js', 'globalSearch.js', 'filterReset.js', 'cardActions.js', 'homeReadiness.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
-        'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'reports.js'
+        'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'cps234.js', 'reports.js'
       ];
       var idx = 0;
 
@@ -1313,7 +1369,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=68';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=69';
         s.onload = function () {
           idx += 1;
           loadNext();

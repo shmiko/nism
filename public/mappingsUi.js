@@ -125,6 +125,7 @@
           <option value="NATO">NATO Standards</option>
           <option value="IRAP">IRAP (Australia)</option>
           <option value="SOC2">SOC 2 (Trust Services)</option>
+          <option value="CPS234">APRA CPS 234 (InfoSec)</option>
         </select>
         <input type="text" class="mf-id" placeholder="Control ID (e.g. ISM-1402 or IA-2(1))" style="width:200px;" />
         <select class="mf-rel">${RELS.map((r) => `<option value="${r}">${r}</option>`).join('')}</select>

@@ -12,6 +12,7 @@
     { key: 'NATO', label: 'NATO Standards' },
     { key: 'IRAP', label: 'IRAP (Australia)' },
     { key: 'SOC2', label: 'SOC 2 (Trust Services)' },
+    { key: 'CPS234', label: 'APRA CPS 234 (InfoSec)' },
   ];
 
   window.initReportsTab = async function () {

@@ -1,0 +1,356 @@
+{
+  "release": "2019-2025",
+  "title": "APRA CPS 234 — Information Security (Prudential Standard & CPG 234)",
+  "standards": [
+    {
+      "code": "SCOPE",
+      "name": "Part 1: Application, Materiality & Core Scope (Paras 1–12)",
+      "summary": "Statutory authority, regulated entity applicability across ADIs, insurers, and RSE licensees, materiality thresholds, and third-party boundary definitions.",
+      "requirements": [
+        {
+          "id": "CPS234-01",
+          "category": "Statutory Authority & Scope",
+          "section": "Paragraphs 1–4 — Authority & Commencement",
+          "title": "Prudential Authority, Commencement & Regulated Entity Scope",
+          "levels": ["Board & Executive", "InfoSec & Technology"],
+          "description": "Applies to all APRA-regulated entities (ADIs, general insurers, life companies, private health insurers, and RSE licensees) under Banking, Insurance, Life Insurance, Private Health Insurance, and SIS Acts to strengthen resilience against information security incidents.",
+          "guidance": "CPG 234 / Audit Evidence: Legal applicability register mapping all licensed APRA entities, subsidiaries, and material business activities within the CPS 234 compliance boundary.",
+          "references": "APRA CPS 234 Paras 1–4; CPG 234 Paras 1–6"
+        },
+        {
+          "id": "CPS234-05",
+          "category": "Statutory Authority & Scope",
+          "section": "Paragraphs 5–8 — Head of Group & Foreign Entities",
+          "title": "Group Applicability & Foreign Entity Requirements",
+          "levels": ["Board & Executive"],
+          "description": "Where an entity is the head of a group, CPS 234 applies across the consolidated group; foreign ADIs and Category C insurers must apply obligations to Australian operations and locally held/managed information assets.",
+          "guidance": "CPG 234 / Audit Evidence: Group governance charter clarifying parent-subsidiary delegations, local Australian branch asset boundaries, and group-wide CISO oversight.",
+          "references": "APRA CPS 234 Paras 5–8; CPG 234 Paras 7–11"
+        },
+        {
+          "id": "CPS234-09",
+          "category": "Materiality & Third-Party Scope",
+          "section": "Paragraphs 9–12 — Definitions & Materiality",
+          "title": "Material Information Assets, Incidents & Third-Party Boundaries",
+          "levels": ["Board & Executive", "InfoSec & Technology", "Third-Party & Supply Chain"],
+          "description": "Defines information assets (software, hardware, data, both digital and non-digital), information security capability, information security incidents, and third-party/related-party management boundaries across the entire lifecycle.",
+          "guidance": "CPG 234 / Audit Evidence: Formal CPS 234 materiality definition approved by Risk Committee establishing quantitative and qualitative thresholds for material assets, incidents, and control weaknesses.",
+          "references": "APRA CPS 234 Paras 9–12; CPG 234 Paras 12–18; CPS 230"
+        }
+      ]
+    },
+    {
+      "code": "ROLES",
+      "name": "Part 2: Roles & Responsibilities (Paras 13–15)",
+      "summary": "Ultimate Board accountability for information security, senior management ownership, and clear delineation of responsibilities including outsourced and related parties.",
+      "requirements": [
+        {
+          "id": "CPS234-13",
+          "category": "Board Accountability",
+          "section": "Paragraph 13 — Board Responsibility",
+          "title": "Ultimate Board Responsibility for Information Security",
+          "levels": ["Board & Executive"],
+          "description": "The Board of an APRA-regulated entity is ultimately responsible for the information security of the entity and must ensure that the entity maintains information security in a manner commensurate with the size and extent of threats to its information assets.",
+          "guidance": "CPG 234 / Audit Evidence: Board and Board Risk Committee charters, quarterly cyber posture packs (KRI/KPI trends, residual risk, incident summaries), Board skills matrix covering cyber literacy, and signed annual attestation.",
+          "references": "APRA CPS 234 Para 13; CPG 234 Paras 19–25"
+        },
+        {
+          "id": "CPS234-14",
+          "category": "Governance & Ownership",
+          "section": "Paragraph 14 — Clarity of Roles & Responsibilities",
+          "title": "Clearly Defined Roles for Board, Senior Management & Asset Owners",
+          "levels": ["Board & Executive", "InfoSec & Technology"],
+          "description": "An APRA-regulated entity must clearly define the information security-related roles and responsibilities of the Board, senior management, governing bodies, and individuals with responsibility for decision-making, approval, oversight, operations, and other information security functions.",
+          "guidance": "CPG 234 / Audit Evidence: Three-Lines-of-Defence RACI matrix, BEAR/FAR accountability statements, executive committee Terms of Reference, and designated Information Asset Owner registers.",
+          "references": "APRA CPS 234 Para 14; CPG 234 Paras 26–30; FAR / CPS 220"
+        },
+        {
+          "id": "CPS234-15",
+          "category": "Third-Party Governance",
+          "section": "Paragraph 15 — Third-Party & Related-Party Accountability",
+          "title": "Delegation Limits & Accountability for External Providers",
+          "levels": ["Board & Executive", "Third-Party & Supply Chain"],
+          "description": "Where information assets are managed by a third party or related party, the entity retains full responsibility for ensuring compliance with CPS 234 and must clearly define security responsibilities across contractual agreements and SLAs.",
+          "guidance": "CPG 234 / Audit Evidence: Master Services Agreements, Security Schedules, shared-responsibility matrices (SaaS/PaaS/IaaS), and documented right-to-audit / notification clauses.",
+          "references": "APRA CPS 234 Para 15; CPG 234 Paras 31–36; CPS 230 / CPS 231"
+        }
+      ]
+    },
+    {
+      "code": "CAP",
+      "name": "Part 3: Information Security Capability (Paras 16–18)",
+      "summary": "Maintaining technical, people, and process capability commensurate with evolving threats, assessing third-party capability, and re-evaluating capability upon material change.",
+      "requirements": [
+        {
+          "id": "CPS234-16",
+          "category": "Capability Management",
+          "section": "Paragraph 16 — Threat-Commensurate Capability",
+          "title": "Maintain Information Security Capability Commensurate with Threats",
+          "levels": ["InfoSec & Technology", "Board & Executive"],
+          "description": "An APRA-regulated entity must maintain an information security capability (skills, resourcing, tooling, threat intelligence, and operational maturity) that is commensurate with the size and extent of threats to its information assets and enables continued sound operation.",
+          "guidance": "CPG 234 / Audit Evidence: Annual cyber capability & maturity assessment (NIST CSF / ISM / E8), cyber workforce headcount/budget reviews, threat intelligence feeds (CTI), and capability roadmap.",
+          "references": "APRA CPS 234 Para 16; CPG 234 Paras 37–44"
+        },
+        {
+          "id": "CPS234-17",
+          "category": "Third-Party Capability",
+          "section": "Paragraph 17 — Third-Party Capability Evaluation",
+          "title": "Assess Third-Party & Related-Party Security Capability",
+          "levels": ["Third-Party & Supply Chain", "InfoSec & Technology"],
+          "description": "Where information assets are managed by a third party or related party, the entity must assess the information security capability of that party, commensurate with the potential consequences of an information security incident affecting those assets.",
+          "guidance": "CPG 234 / Audit Evidence: Pre-onboarding and annual vendor security due diligence, SOC 2 Type II / ISO 27001 / IRAP report reviews, complementary user entity control (CUEC) mappings, and fourth-party supply chain checks.",
+          "references": "APRA CPS 234 Para 17; CPG 234 Paras 45–52"
+        },
+        {
+          "id": "CPS234-18",
+          "category": "Change & Threat Adaptation",
+          "section": "Paragraph 18 — Maintaining Capability Under Change",
+          "title": "Re-Evaluate Security Capability on Organisational or Threat Change",
+          "levels": ["InfoSec & Technology", "Board & Executive"],
+          "description": "An APRA-regulated entity must actively maintain its information security capability with respect to changes in vulnerabilities and threats, including those resulting from significant changes to the entity, its information assets, or its external operating environment.",
+          "guidance": "CPG 234 / Audit Evidence: Mergers & acquisitions security integration gates, major cloud/core-banking transformation risk reviews, and post-threat-advisory rapid capability gap assessments.",
+          "references": "APRA CPS 234 Para 18; CPG 234 Paras 53–57"
+        }
+      ]
+    },
+    {
+      "code": "POL",
+      "name": "Part 4: Policy Framework (Paras 19–20)",
+      "summary": "Maintaining a documented, Board/executive-endorsed information security policy framework calibrated to business risks, vulnerabilities, and threats.",
+      "requirements": [
+        {
+          "id": "CPS234-19",
+          "category": "Policy Governance",
+          "section": "Paragraph 19 — Information Security Policy Framework",
+          "title": "Maintain an Endorsed Information Security Policy Framework",
+          "levels": ["Board & Executive", "InfoSec & Technology"],
+          "description": "An APRA-regulated entity must maintain an information security policy framework commensurate with its exposures to vulnerabilities and threats, providing direction on the protection of all information assets.",
+          "guidance": "CPG 234 / Audit Evidence: Hierarchy of Board-approved Information Security Policy, enterprise standards, procedures, and exception/dispensation register with expiry dates and compensating controls.",
+          "references": "APRA CPS 234 Para 19; CPG 234 Paras 58–63"
+        },
+        {
+          "id": "CPS234-20",
+          "category": "Policy Alignment",
+          "section": "Paragraph 20 — Alignment to Asset Lifecycle & Risk",
+          "title": "Update Policy Framework for Vulnerabilities, Threats & Lifecycle Coverage",
+          "levels": ["InfoSec & Technology"],
+          "description": "The information security policy framework must provide direction on information security responsibilities across all phases of the information asset lifecycle, and be regularly reviewed and updated when threats, systems, or business lines change.",
+          "guidance": "CPG 234 / Audit Evidence: Annual policy review log, version history, mapped policy-to-control traceability, and employee policy acknowledgement & security awareness completion records.",
+          "references": "APRA CPS 234 Para 20; CPG 234 Paras 64–68"
+        }
+      ]
+    },
+    {
+      "code": "ASSET",
+      "name": "Part 5: Information Asset Identification & Classification (Paras 21–22)",
+      "summary": "Identifying and classifying all internal and third-party information assets by criticality and sensitivity to determine proportional security controls.",
+      "requirements": [
+        {
+          "id": "CPS234-21",
+          "category": "Asset Inventory & Classification",
+          "section": "Paragraph 21 — Identify & Classify Information Assets",
+          "title": "Maintain Asset Inventory Classified by Criticality & Sensitivity",
+          "levels": ["InfoSec & Technology"],
+          "description": "An APRA-regulated entity must classify its information assets, including those managed by related parties and third parties, by criticality and sensitivity, reflecting the degree to which an information security incident affecting an asset has the potential to affect, financially or non-financially, the entity or the interests of depositors, policyholders, beneficiaries or other customers.",
+          "guidance": "CPG 234 / Audit Evidence: Live CMDB / Information Asset Register (crown jewels, core systems, APIs, endpoints, unstructured data stores, backups) tagged with BIA Criticality, Data Sensitivity (CIA), and named Asset Owners.",
+          "references": "APRA CPS 234 Para 21; CPG 234 Paras 69–76"
+        },
+        {
+          "id": "CPS234-22",
+          "category": "Third-Party Asset Classification",
+          "section": "Paragraph 22 — Consistency of Third-Party Classification",
+          "title": "Include Third-Party & Related-Party Assets in Classification Scope",
+          "levels": ["Third-Party & Supply Chain", "InfoSec & Technology"],
+          "description": "Information asset identification and classification must encompass all assets hosted, processed, transmitted, or managed by third parties and related parties, ensuring classification ratings drive downstream control selection and vendor tiering.",
+          "guidance": "CPG 234 / Audit Evidence: Third-party data flow diagrams, SaaS/cloud asset inventory reconciliation, vendor criticality tiering mapped directly to asset classification levels.",
+          "references": "APRA CPS 234 Para 22; CPG 234 Paras 77–80"
+        }
+      ]
+    },
+    {
+      "code": "CTRL",
+      "name": "Part 6: Implementation of Controls (Paras 23–25)",
+      "summary": "Deploying preventive, detective, and corrective controls commensurate with asset criticality/sensitivity, and evaluating third-party and related-party control execution.",
+      "requirements": [
+        {
+          "id": "CPS234-23",
+          "category": "Control Implementation",
+          "section": "Paragraph 23 — Implement Controls Commensurate with Risk",
+          "title": "Implement Controls Across the Information Asset Lifecycle",
+          "levels": ["InfoSec & Technology"],
+          "description": "An APRA-regulated entity must have information security controls to protect its information assets, including those managed by related parties and third parties, that are implemented in a timely manner and commensurate with: (a) vulnerabilities and threats; (b) criticality and sensitivity; (c) stage of asset lifecycle; and (d) potential consequences of an incident.",
+          "guidance": "CPG 234 / Audit Evidence: Minimum Control Baselines mapped to asset tiers (MFA, PAM, EDR, vulnerability patching SLAs, AES-256/TLS 1.3 encryption, network segmentation, immutable backups, SDLC SAST/DAST, secure disposal).",
+          "references": "APRA CPS 234 Para 23; CPG 234 Paras 81–94; ASD Essential Eight / ISM"
+        },
+        {
+          "id": "CPS234-24",
+          "category": "Third-Party Control Evaluation",
+          "section": "Paragraph 24 — Evaluate Third-Party Security Controls",
+          "title": "Evaluate Design & Operating Effectiveness of Third-Party Controls",
+          "levels": ["Third-Party & Supply Chain", "InfoSec & Technology"],
+          "description": "Where information assets are managed by a third party, the APRA-regulated entity must evaluate the design of that party's information security controls that protect the information assets of the entity.",
+          "guidance": "CPG 234 / Audit Evidence: Independent assurance evaluations (SOC 2 Type II, ISO 27001 SoA, CSA STAR, or entity-led vendor technical reviews), exception tracking for CUEC gaps, and remediation SLAs.",
+          "references": "APRA CPS 234 Para 24; CPG 234 Paras 95–102"
+        },
+        {
+          "id": "CPS234-25",
+          "category": "Related-Party Controls",
+          "section": "Paragraph 25 — Related-Party Control Assurance",
+          "title": "Assess & Align Related-Party Information Security Controls",
+          "levels": ["Third-Party & Supply Chain", "InfoSec & Technology"],
+          "description": "Where information assets are managed by a related party (e.g. parent group IT, shared services), the entity must ensure controls meet CPS 234 standards equivalent to internally managed assets and verify control design and operation.",
+          "guidance": "CPG 234 / Audit Evidence: Inter-company shared-services security SLAs, group SOC telemetry integration evidence, and local entity sign-off that group controls satisfy Australian prudential baselines.",
+          "references": "APRA CPS 234 Para 25; CPG 234 Paras 103–106"
+        }
+      ]
+    },
+    {
+      "code": "INC",
+      "name": "Part 7: Incident Management (Paras 26–29)",
+      "summary": "Detecting, triaging, responding to, and recovering from security incidents rapidly, supported by tested response plans reviewed at least annually.",
+      "requirements": [
+        {
+          "id": "CPS234-26",
+          "category": "Detection & Response Mechanisms",
+          "section": "Paragraph 26 — Mechanisms to Detect & Respond",
+          "title": "Maintain Mechanisms to Detect & Respond to Security Incidents",
+          "levels": ["InfoSec & Technology"],
+          "description": "An APRA-regulated entity must have robust mechanisms in place to detect and respond to information security incidents in a timely manner.",
+          "guidance": "CPG 234 / Audit Evidence: 24/7 SIEM/SOAR & SOC monitoring coverage, EDR/XDR telemetry across critical assets, documented triage playbooks, and Mean Time to Detect (MTTD) / Respond (MTTR) metrics.",
+          "references": "APRA CPS 234 Para 26; CPG 234 Paras 107–113"
+        },
+        {
+          "id": "CPS234-27",
+          "category": "Incident Assessment & Escalation",
+          "section": "Paragraph 27 — Timely Assessment & Containment",
+          "title": "Assess Severity, Impact & Containment Across Internal and Third-Party Assets",
+          "levels": ["InfoSec & Technology", "Third-Party & Supply Chain", "Board & Executive"],
+          "description": "The entity must maintain processes to assess the nature, severity, and potential customer or financial impact of suspected incidents—including incidents at third-party providers—and escalate promptly to executives and crisis teams.",
+          "guidance": "CPG 234 / Audit Evidence: Incident severity classification matrix, automated escalation trees (CISO, CRO, Legal, PR, Regulator Liaison), and vendor breach notification tracking logs.",
+          "references": "APRA CPS 234 Para 27; CPG 234 Paras 114–119"
+        },
+        {
+          "id": "CPS234-28",
+          "category": "Incident Response Plans",
+          "section": "Paragraph 28 — Maintain Information Security Response Plans",
+          "title": "Maintain Response Plans Covering Plausible Cyber Scenarios",
+          "levels": ["InfoSec & Technology", "Board & Executive"],
+          "description": "An APRA-regulated entity must maintain plans to respond to information security incidents that it considers could plausibly occur (information security response plans), integrating technical containment, business continuity, forensic preservation, and communications.",
+          "guidance": "CPG 234 / Audit Evidence: Current Cyber Incident Response Plan (CIRP), scenario-specific playbooks (ransomware, DDoS, BEC, third-party compromise, insider threat), and out-of-band crisis communication channels.",
+          "references": "APRA CPS 234 Para 28; CPG 234 Paras 120–125; CPS 230"
+        },
+        {
+          "id": "CPS234-29",
+          "category": "Response Plan Testing",
+          "section": "Paragraph 29 — Annual Review & Testing of Response Plans",
+          "title": "Review & Test Incident Response Plans at Least Annually",
+          "levels": ["InfoSec & Technology", "Board & Executive"],
+          "description": "The entity's information security response plans must include the mechanisms in place for managing all relevant stages of an incident, be reviewed at least annually, and be tested at least annually.",
+          "guidance": "CPG 234 / Audit Evidence: Annual tabletop & technical cyber crisis exercise reports (with Board/executive participation), post-exercise lessons-learned registers, and evidence of remediation closure.",
+          "references": "APRA CPS 234 Para 29; CPG 234 Paras 126–131"
+        }
+      ]
+    },
+    {
+      "code": "TEST",
+      "name": "Part 8: Testing Control Effectiveness (Paras 30–33)",
+      "summary": "Systematic, independent, and appropriately frequent technical testing (VA, pentesting, red teaming, control validation) with executive/Board escalation.",
+      "requirements": [
+        {
+          "id": "CPS234-30",
+          "category": "Systematic Testing Program",
+          "section": "Paragraph 30 — Test Effectiveness of Controls",
+          "title": "Conduct Systematic Testing of Information Security Controls",
+          "levels": ["InfoSec & Technology"],
+          "description": "An APRA-regulated entity must test the effectiveness of its information security controls through a systematic testing program.",
+          "guidance": "CPG 234 / Audit Evidence: Risk-based annual Assurance & Technical Testing Schedule covering vulnerability scanning, penetration testing, red/purple teaming, phishing simulations, and control operating effectiveness sampling.",
+          "references": "APRA CPS 234 Para 30; CPG 234 Paras 132–138"
+        },
+        {
+          "id": "CPS234-31",
+          "category": "Testing Frequency & Triggers",
+          "section": "Paragraph 31 — Nature & Frequency of Testing",
+          "title": "Align Testing Scope & Frequency to Criticality, Change & Threats",
+          "levels": ["InfoSec & Technology"],
+          "description": "The nature and frequency of the systematic testing must be commensurate with: (a) the rate at which vulnerabilities and threats change; (b) the criticality and sensitivity of the asset; (c) consequences of an incident; and (d) risks associated with exposure to environments where the entity lacks direct control, plus testing after any material change.",
+          "guidance": "CPG 234 / Audit Evidence: Policy mandating pre-release penetration tests for material system/API changes, quarterly/annual crown-jewel pentests, and continuous automated attack surface validation.",
+          "references": "APRA CPS 234 Para 31; CPG 234 Paras 139–144"
+        },
+        {
+          "id": "CPS234-32",
+          "category": "Tester Independence & Competence",
+          "section": "Paragraph 32 — Independence & Appropriateness of Testers",
+          "title": "Ensure Testing Specialists Have Appropriate Independence & Skills",
+          "levels": ["InfoSec & Technology", "Internal Audit"],
+          "description": "An APRA-regulated entity must ensure that testing is conducted by appropriately skilled and functionally independent specialists (internal independent teams or accredited external firms).",
+          "guidance": "CPG 234 / Audit Evidence: External tester CREST/OSCP/IRAP credentials, Rules of Engagement (RoE), conflict-of-interest declarations ensuring testers did not build/operate the target controls.",
+          "references": "APRA CPS 234 Para 32; CPG 234 Paras 145–148"
+        },
+        {
+          "id": "CPS234-33",
+          "category": "Testing Escalation & Remediation",
+          "section": "Paragraph 33 — Escalation of Testing Results",
+          "title": "Review Testing Outcomes & Escalate Findings for Remediation",
+          "levels": ["Board & Executive", "InfoSec & Technology"],
+          "description": "An APRA-regulated entity must review the sufficiency of the testing program at least annually or when there is a material change to assets or environment, and must escalate and report material testing findings to the Board or senior management.",
+          "guidance": "CPG 234 / Audit Evidence: Penetration test remediation tracker with risk-accepted SLAs, executive risk committee sign-off on overdue high/critical findings, and annual testing program sufficiency review.",
+          "references": "APRA CPS 234 Para 33; CPG 234 Paras 149–152"
+        }
+      ]
+    },
+    {
+      "code": "AUDIT",
+      "name": "Part 9: Internal Audit (Paras 34–35)",
+      "summary": "Independent Third-Line Internal Audit assurance over control effectiveness and assurance mechanisms across internal and third-party managed assets.",
+      "requirements": [
+        {
+          "id": "CPS234-34",
+          "category": "Internal Audit Assurance",
+          "section": "Paragraph 34 — Internal Audit Review",
+          "title": "Internal Audit Review of Information Security Control Assurance",
+          "levels": ["Internal Audit", "Board & Executive"],
+          "description": "An APRA-regulated entity's internal audit activities must include a review of the design and operating effectiveness of information security controls, including those of related parties and third parties (control assurance).",
+          "guidance": "CPG 234 / Audit Evidence: Multi-year Internal Audit Cyber Charter & Audit Plan, independent CPS 234 Tripartite Assessment reports (APRA-mandated independent reviews), and Audit Committee issue-closure verification.",
+          "references": "APRA CPS 234 Para 34; CPG 234 Paras 153–158"
+        },
+        {
+          "id": "CPS234-35",
+          "category": "Third-Party Audit Reliance",
+          "section": "Paragraph 35 — Reliance on Third-Party Control Assurance",
+          "title": "Assess Independence, Scope & Competence of Third-Party Audits",
+          "levels": ["Internal Audit", "Third-Party & Supply Chain"],
+          "description": "Internal audit must ensure that the information security control assurance for assets managed by third parties or related parties is provided by personnel with the necessary skills, competence, and independence, where internal audit places reliance on external audit reports.",
+          "guidance": "CPG 234 / Audit Evidence: Internal Audit reliance assessment memo evaluating scope, period coverage, sampling, qualifications, and carve-outs in vendor SOC 2 Type II / ASAE 3402 / ISO 27001 audit reports.",
+          "references": "APRA CPS 234 Para 35; CPG 234 Paras 159–162"
+        }
+      ]
+    },
+    {
+      "code": "NOTIFY",
+      "name": "Part 10: APRA Notification (Paras 36–37)",
+      "summary": "Mandatory statutory notifications to APRA within 72 hours for material information security incidents and within 10 business days for material control weaknesses.",
+      "requirements": [
+        {
+          "id": "CPS234-36",
+          "category": "72-Hour Incident Notification",
+          "section": "Paragraph 36 — Notify APRA of Security Incidents",
+          "title": "Notify APRA Within 72 Hours of Material Information Security Incidents",
+          "levels": ["APRA Reporting", "Board & Executive", "InfoSec & Technology"],
+          "description": "An APRA-regulated entity must notify APRA as soon as possible and, in any case, no later than 72 hours after becoming aware of an information security incident that: (a) materially affected, or had the potential to materially affect, financially or non-financially, the entity or the interests of depositors, policyholders, beneficiaries or other customers; or (b) has been notified to other regulators, either in Australia or other jurisdictions.",
+          "guidance": "CPG 234 / Audit Evidence: APRA Connect submission playbook, 72-hour clock trigger procedure (covering suspected/confirmed materiality & OAIC/ASIC/overseas regulator notifications), pre-approved incident notification templates, and historical APRA notification log.",
+          "references": "APRA CPS 234 Para 36; CPG 234 Paras 163–168; OAIC NDB"
+        },
+        {
+          "id": "CPS234-37",
+          "category": "10-Day Control Weakness Notification",
+          "section": "Paragraph 37 — Notify APRA of Material Control Weaknesses",
+          "title": "Notify APRA Within 10 Business Days of Material Control Weaknesses",
+          "levels": ["APRA Reporting", "Board & Executive", "InfoSec & Technology"],
+          "description": "An APRA-regulated entity must notify APRA as soon as possible and, in any case, no later than 10 business days after it becomes aware of a material information security control weakness which the entity expects it will not be able to remediate in a timely manner.",
+          "guidance": "CPG 234 / Audit Evidence: Formal materiality criteria for 'control weakness' and 'timely manner' remediation window, APRA Connect Para 37 notification workflow, interim compensating control attestations, and Board Risk Committee oversight minutes.",
+          "references": "APRA CPS 234 Para 37; CPG 234 Paras 169–175"
+        }
+      ]
+    }
+  ]
+}
