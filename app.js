@@ -145,6 +145,8 @@ process.on('unhandledRejection', (reason) => {
   console.error('[server] Unhandled rejection:', reason && reason.message ? reason.message : reason);
 });
 
-app.listen(PORT, '0.0.0.0', () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`GRC Command Center listening on http://0.0.0.0:${PORT}`);
 });
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 66000;

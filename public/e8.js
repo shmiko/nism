@@ -277,57 +277,65 @@
     if (e8.initialized) return;
     e8.initialized = true;
 
-    const relData = await fetchJson('/v1/e8/releases');
-    e8.releases = relData.releases || [];
-    if (!e8.releases.length) {
-      document.getElementById('e8List').innerHTML = '<div class="empty">No E8 / ASD Essentials dataset JSON found in data/e8/.</div>';
-      return;
-    }
+    try {
+      const relData = await fetchJson('/v1/e8/releases');
+      e8.releases = relData.releases || [];
+      if (!e8.releases.length) {
+        document.getElementById('e8List').innerHTML = '<div class="empty">No E8 / ASD Essentials dataset JSON found in data/e8/.</div>';
+        return;
+      }
 
-    const rSel = document.getElementById('e8Release');
-    rSel.innerHTML = e8.releases.map((r) =>
-      `<option value="${escapeHtml(r.release)}">${escapeHtml(r.title)}</option>`
-    ).join('');
-    const defaultRel = relData.latest || e8.releases[0].release;
-    if (e8.pendingRelease && e8.releases.some((r) => r.release === e8.pendingRelease)) {
-      e8.release = e8.pendingRelease;
-    } else {
-      e8.release = defaultRel;
-    }
-    e8.pendingRelease = '';
-    rSel.value = e8.release;
+      const rSel = document.getElementById('e8Release');
+      rSel.innerHTML = e8.releases.map((r) =>
+        `<option value="${escapeHtml(r.release)}">${escapeHtml(r.title)}</option>`
+      ).join('');
+      const defaultRel = relData.latest || e8.releases[0].release;
+      if (e8.pendingRelease && e8.releases.some((r) => r.release === e8.pendingRelease)) {
+        e8.release = e8.pendingRelease;
+      } else {
+        e8.release = defaultRel;
+      }
+      e8.pendingRelease = '';
+      rSel.value = e8.release;
 
-    rSel.addEventListener('change', (e) => {
-      e8.release = e.target.value;
-      e8.strategy = '';
-      e8.chapter = '';
-      e8.functions = {};
-      e8.levels = {};
-      loadE8Data();
-    });
-    const chapSel = document.getElementById('e8ChapterFilter');
-    if (chapSel) {
-      chapSel.addEventListener('change', (e) => {
-        e8.chapter = e.target.value;
+      rSel.addEventListener('change', (e) => {
+        e8.release = e.target.value;
+        e8.strategy = '';
+        e8.chapter = '';
+        e8.functions = {};
+        e8.levels = {};
+        loadE8Data();
+      });
+      const chapSel = document.getElementById('e8ChapterFilter');
+      if (chapSel) {
+        chapSel.addEventListener('change', (e) => {
+          e8.chapter = e.target.value;
+          renderE8List();
+        });
+      }
+      document.getElementById('e8StrategyFilter').addEventListener('change', (e) => {
+        e8.strategy = e.target.value;
+        renderOverviewCards();
         renderE8List();
       });
-    }
-    document.getElementById('e8StrategyFilter').addEventListener('change', (e) => {
-      e8.strategy = e.target.value;
-      renderOverviewCards();
-      renderE8List();
-    });
-    document.getElementById('e8Search').addEventListener('input', (e) => {
-      e8.search = e.target.value;
-      e8.renderLimit = 200;
-      renderE8List();
-    });
-    document.getElementById('e8ShowAllBtn').addEventListener('click', () => {
-      e8.renderLimit = 5000;
-      renderE8List();
-    });
+      document.getElementById('e8Search').addEventListener('input', (e) => {
+        e8.search = e.target.value;
+        e8.renderLimit = 200;
+        renderE8List();
+      });
+      document.getElementById('e8ShowAllBtn').addEventListener('click', () => {
+        e8.renderLimit = 5000;
+        renderE8List();
+      });
 
-    await loadE8Data();
+      await loadE8Data();
+    } catch (err) {
+      e8.initialized = false;
+      const listEl = document.getElementById('e8List');
+      if (listEl) {
+        listEl.innerHTML = `<div class="empty">Failed to load ASD Essentials / Essential Eight (${escapeHtml(err.message)}). Click the tab again to retry.</div>`;
+      }
+    }
   };
 
   window.setE8Release = function (targetRelease) {

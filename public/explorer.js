@@ -39,7 +39,21 @@
       headers['Authorization'] = 'Bearer ' + token;
     }
     options.headers = headers;
-    const res = await fetch(API_BASE + path, options);
+    const method = String(options.method || 'GET').toUpperCase();
+    const maxAttempts = method === 'GET' ? 3 : 1;
+    let res;
+    let lastErr;
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      try {
+        res = await fetch(API_BASE + path, options);
+        break;
+      } catch (err) {
+        lastErr = err;
+        if (attempt + 1 >= maxAttempts) throw err;
+        await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+      }
+    }
+    if (!res) throw lastErr || new Error('Network request failed');
     const data = await res.json();
     if (res.status === 401 && token && path.indexOf('/v1/auth/login') !== 0) {
       localStorage.removeItem('nism_auth_token');
