@@ -33,7 +33,7 @@
             { id: 'coso-erm', name: 'COSO ERM', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://www.coso.org/erm', desc: 'Enterprise Risk Management integrating strategy and performance.', relatedTabs: ['soa'] },
             { id: 'iso-31000', name: 'ISO 31000 (Risk)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/iso-31000-risk-management.html', desc: 'Principles, framework, and process for enterprise risk management.', relatedTabs: ['soa'], searchHint: 'risk' },
             { id: 'iso-22301', name: 'ISO 22301 (BCM)', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://www.iso.org/standard/75106.html', desc: 'Business Continuity Management Systems (BCMS) requirements for operational resilience and recovery.', relatedTabs: ['explorer', 'nist'], searchHint: 'backup' },
-            { id: 'aicpa-soc', name: 'AICPA SOC 1 / 2 / 3', kind: 'Standard', status: 'planned', region: 'US / Global', authUrl: 'https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2', desc: 'Trust Services Criteria (Security, Availability, Processing Integrity, Confidentiality, Privacy) attestation reports.', relatedTabs: ['nist', 'explorer'] },
+            { id: 'aicpa-soc', name: 'AICPA SOC 2 (Trust Services)', kind: 'Standard', status: 'live', tab: 'soc2', region: 'US / Global', badge: 'Live' },
             { id: 'nato-cm49', name: 'NATO C-M(2002)49 & AC/322 (CIS Security)', kind: 'Policy', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
             { id: 'nato-cdc', name: 'NATO CDC & Cyber Defence Policy', kind: 'Policy', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
             { id: 'nato-dcra', name: 'NATO Data Strategy & DCRA', kind: 'Framework', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
@@ -162,7 +162,7 @@
     },
   ];
 
-  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre', 'irap']);
+  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre', 'irap', 'soc2']);
   const AU_CORE_TABS = new Set(['explorer', 'e8', 'pspf', 'disp', 'aescsf', 'irap']);
   const AU_CORE_CONFIG = {
     live: [
@@ -190,6 +190,7 @@
     nato: 'NATO Standards',
     mitre: 'MITRE ATT&CK',
     irap: 'IRAP',
+    soc2: 'SOC 2',
     soa: 'GRC Workspace',
     reports: 'Reports',
   };
@@ -564,6 +565,7 @@
           <button type="button" class="mega-quick-chip" data-quick-tab="nato">NATO Standards</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="mitre">MITRE ATT&CK</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="irap">IRAP</button>
+          <button type="button" class="mega-quick-chip" data-quick-tab="soc2">SOC 2</button>
           <a id="megaDroneQuickLink" class="mega-quick-chip ext" href="${escapeHtml(apiBase() + '/drone')}">Drone Fleet &rarr;</a>
         </div>
 

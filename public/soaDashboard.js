@@ -109,6 +109,7 @@
       FIPS: 'Standard',
       DISP: 'Pillar',
       IRAP: 'Stage',
+      SOC2: 'TSC Series',
     };
     const groupTitle = groupTitleMap[soaState.framework] || 'Guideline';
     const famRows = breakdown.map((g) => {

@@ -75,6 +75,12 @@
       checkboxGroups: [{ containerId: 'irapLevelGroup', defaultChecked: false }],
     },
     {
+      panelSelector: '#tab-soc2 .side-panel',
+      textIds: ['soc2Search'],
+      selectIds: ['soc2StandardFilter', 'soc2CategoryFilter'],
+      checkboxGroups: [{ containerId: 'soc2LevelGroup', defaultChecked: false }],
+    },
+    {
       panelSelector: '#droneWorkspace .side-panel',
       textIds: ['dSearch'],
       selectIds: ['dSourceFilter', 'dCatFilter', 'dStatusFilter'],

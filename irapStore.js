@@ -159,7 +159,7 @@ function loadIrapStore() {
   let state = null;
 
   function ensureLoaded() {
-    if (!state) {
+    if (!state || !state.releases.length) {
       state = readIrapDisk();
     }
     return state;

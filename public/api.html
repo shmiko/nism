@@ -131,6 +131,16 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/irap/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/irap/export.csv" target="_blank">IRAP CSV</a></td></tr>
     </table>
 
+    <h2>SOC 2 (AICPA Trust Services Criteria)</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/soc2/releases</code></td><td>List loaded SOC 2 Trust Services Criteria datasets.</td><td><a data-href="/v1/soc2/releases" target="_blank">SOC 2 Releases</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/soc2/standards</code></td><td><code>?release=</code> TSC series (<code>CC1</code>&ndash;<code>CC9</code>, <code>A1</code>, <code>PI1</code>, <code>C1</code>, <code>P-SERIES</code>), focus areas &amp; categories.</td><td><a data-href="/v1/soc2/standards" target="_blank">SOC 2 Series</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/soc2/controls</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=&amp;limit=</code></td><td><a data-href="/v1/soc2/controls?standard=CC6" target="_blank">SOC 2 CC6</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/soc2/controls/:id</code></td><td>Lookup single criterion (e.g. <code>CC6.1</code>, <code>A1.2</code>, <code>P6.1</code>).</td><td><a data-href="/v1/soc2/controls/CC6.1" target="_blank">CC6.1</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/soc2/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/soc2/export.csv" target="_blank">SOC 2 CSV</a></td></tr>
+    </table>
+
     <h2>Cross-Framework Search &amp; Catalog Stats</h2>
     <table class="api-table">
       <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
@@ -147,8 +157,8 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/auth/users</code></td><td>List users. Also <code>POST /v1/auth/users</code> &amp; <code>PATCH /v1/auth/users/:id</code>.</td><td>Admin</td></tr>
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems</code></td><td>List your isolated GRC systems &amp; compliance counts.</td><td>User / Key</td></tr>
       <tr><td><span class="m m-post">POST</span></td><td><code>/v1/systems</code></td><td>Body: <code>{"name":"...","classification":"P","description":"..."}</code>.</td><td>User / Key</td></tr>
-      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems/:id/soa</code></td><td><code>?framework=ISM|E8|PSPF|NIST|FIPS|AESCSF|NATO|IRAP|DISP&amp;release=&amp;scope=system|all&amp;status=&amp;needsReview=true&amp;q=</code></td><td>User / Key</td></tr>
-      <tr><td><span class="m m-put">PUT</span></td><td><code>/v1/systems/:id/assessments/:controlId</code></td><td>Body: <code>{"framework":"ISM|E8|PSPF|NIST|FIPS|AESCSF|NATO|IRAP|DISP","status":"Compliant","risk_rating":"Low","owner":"...","notes":"...","evidence_ref":"..."}</code></td><td>User / Key</td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems/:id/soa</code></td><td><code>?framework=ISM|E8|PSPF|NIST|FIPS|AESCSF|NATO|IRAP|SOC2|DISP&amp;release=&amp;scope=system|all&amp;status=&amp;needsReview=true&amp;q=</code></td><td>User / Key</td></tr>
+      <tr><td><span class="m m-put">PUT</span></td><td><code>/v1/systems/:id/assessments/:controlId</code></td><td>Body: <code>{"framework":"ISM|E8|PSPF|NIST|FIPS|AESCSF|NATO|IRAP|SOC2|DISP","status":"Compliant","risk_rating":"Low","owner":"...","notes":"...","evidence_ref":"..."}</code></td><td>User / Key</td></tr>
     </table>
 
     <h2>API Key Example (<code>curl</code>)</h2>

@@ -833,6 +833,7 @@ mark { background: #fef08a; padding: 0 2px; border-radius: 2px; }
 .gs-fw-disp, .gs-fw-aescsf { background: #dcfce7; color: #15803d; }
 .gs-fw-nato { background: #e0e7ff; color: #3730a3; }
 .gs-fw-irap { background: #cffafe; color: #0e7490; }
+.gs-fw-soc2 { background: #fae8ff; color: #86198f; }
 
 .gs-empty-state { text-align: center; padding: 28px 14px; }
 .gs-empty-title { font-weight: 800; font-size: 0.98rem; color: var(--text); margin-bottom: 4px; }

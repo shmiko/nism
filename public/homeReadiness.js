@@ -11,6 +11,7 @@
     { key: 'AESCSF', label: 'AESCSF v2' },
     { key: 'NATO', label: 'NATO' },
     { key: 'IRAP', label: 'IRAP' },
+    { key: 'SOC2', label: 'SOC 2' },
   ];
 
   let selectedSystemId = '';

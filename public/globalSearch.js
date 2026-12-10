@@ -46,6 +46,10 @@
       searchId: 'irapSearch',
       selectIds: ['irapStandardFilter', 'irapCategoryFilter'],
     },
+    soc2: {
+      searchId: 'soc2Search',
+      selectIds: ['soc2StandardFilter', 'soc2CategoryFilter'],
+    },
   };
 
   const state = {
@@ -470,7 +474,7 @@
   }
 
   const FALLBACK_CATALOG_META = {
-    totalCatalogs: 11,
+    totalCatalogs: 12,
     totalControls: null,
     catalogs: [
       { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, count: null, addedOrder: 1, viewCount: 0 },
@@ -484,6 +488,7 @@
       { key: 'NATO', label: 'NATO Standards', kind: 'Standard', tab: 'nato', release: null, count: null, addedOrder: 9, viewCount: 0 },
       { key: 'MITRE', label: 'MITRE ATT&CK', kind: 'Framework', tab: 'mitre', release: null, count: null, addedOrder: 10, viewCount: 0 },
       { key: 'IRAP', label: 'IRAP', kind: 'Framework', tab: 'irap', release: null, count: null, addedOrder: 11, viewCount: 0 },
+      { key: 'SOC2', label: 'SOC 2', kind: 'Standard', tab: 'soc2', release: null, count: null, addedOrder: 12, viewCount: 0 },
     ],
   };
 
@@ -502,6 +507,7 @@
       nato: 'NATO',
       mitre: 'MITRE',
       irap: 'IRAP',
+      soc2: 'SOC2',
     };
     if (tab === 'e8') {
       return rel === '2024' ? 'E8' : 'ASD_ESSENTIALS';

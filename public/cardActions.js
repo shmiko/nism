@@ -9,6 +9,7 @@
     { listId: 'aescsfList', framework: 'AESCSF', releaseId: 'aescsfRelease', allowSoa: true },
     { listId: 'natoList', framework: 'NATO', releaseId: 'natoRelease', allowSoa: true },
     { listId: 'irapList', framework: 'IRAP', releaseId: 'irapRelease', allowSoa: true },
+    { listId: 'soc2List', framework: 'SOC2', releaseId: 'soc2Release', allowSoa: true },
     { listId: 'soaList', framework: null, releaseId: null, allowSoa: false },
     { listId: 'droneList', framework: null, releaseId: null, allowSoa: false },
   ];

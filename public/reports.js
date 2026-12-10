@@ -11,6 +11,7 @@
     { key: 'AESCSF', label: 'AESCSF (Energy)' },
     { key: 'NATO', label: 'NATO Standards' },
     { key: 'IRAP', label: 'IRAP (Australia)' },
+    { key: 'SOC2', label: 'SOC 2 (Trust Services)' },
   ];
 
   window.initReportsTab = async function () {
