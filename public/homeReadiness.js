@@ -10,6 +10,7 @@
     { key: 'FIPS', label: 'FIPS' },
     { key: 'AESCSF', label: 'AESCSF v2' },
     { key: 'NATO', label: 'NATO' },
+    { key: 'IRAP', label: 'IRAP' },
   ];
 
   let selectedSystemId = '';
@@ -54,7 +55,7 @@
           <div>
             <div class="readiness-eyebrow">&#9670; Live System Readiness &bull; Signed in as ${escapeHtml(user.username)}</div>
             <h3 class="readiness-guest-title">No systems registered yet</h3>
-            <p class="readiness-guest-sub">Create your first system profile in GRC Workspace to start tracking readiness across all 7 frameworks.</p>
+            <p class="readiness-guest-sub">Create your first system profile in GRC Workspace to start tracking readiness across all frameworks.</p>
           </div>
           <div class="readiness-actions">
             <button type="button" class="btn primary" id="snapCreateSysBtn">Create System in SoA &rarr;</button>

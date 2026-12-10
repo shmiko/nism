@@ -116,7 +116,7 @@
             { id: 'fisma', name: 'FISMA / NIST RMF', kind: 'Policy', status: 'planned', region: 'US', authUrl: 'https://csrc.nist.gov/projects/risk-management/about-rmf', desc: 'Federal Information Security Modernization Act and NIST Risk Management Framework lifecycle.', relatedTabs: ['nist', 'fips'] },
             { id: 'disp', name: 'DISP (Defence Industry, AU)', kind: 'Policy', status: 'live', tab: 'disp', region: 'AU', badge: 'Live' },
             { id: 'pspf', name: 'PSPF (Gov Security, AU)', kind: 'Policy', status: 'live', tab: 'pspf', region: 'AU', badge: 'Live' },
-            { id: 'irap', name: 'IRAP (Australia)', kind: 'Framework', status: 'planned', region: 'AU', authUrl: 'https://www.cyber.gov.au/resources-business-and-government/assessment-and-evaluation-programs/information-security-registered-assessors-program-irap', desc: 'ASD Information Security Registered Assessors Program assessing system compliance against the Australian ISM.', relatedTabs: ['explorer', 'e8', 'pspf'], searchHint: 'PROTECTED' },
+            { id: 'irap', name: 'IRAP (Australia)', kind: 'Framework', status: 'live', tab: 'irap', region: 'AU', badge: 'Live' },
             { id: 'nato-ajp320', name: 'NATO Cyberspace Ops (STANAG 6514 / AJP-3.20)', kind: 'Standard', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
           ],
         },
@@ -162,18 +162,18 @@
     },
   ];
 
-  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre']);
-  const AU_CORE_TABS = new Set(['explorer', 'e8', 'pspf', 'disp', 'aescsf']);
+  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre', 'irap']);
+  const AU_CORE_TABS = new Set(['explorer', 'e8', 'pspf', 'disp', 'aescsf', 'irap']);
   const AU_CORE_CONFIG = {
     live: [
       { id: 'asd-ism', title: 'ASD ISM', sub: 'Information Security Manual' },
+      { id: 'irap', title: 'IRAP (Australia)', sub: 'ASD Assessment Program' },
       { id: 'asd-e8', title: 'ASD Essentials / E8', sub: 'IT, OT, Cloud & ML1–ML3' },
       { id: 'pspf', title: 'PSPF', sub: 'Protective Security Policy Framework' },
       { id: 'disp', title: 'DISP', sub: 'Defence Industry Security Program' },
       { id: 'aescsf', title: 'SOCI / AESCSF v2', sub: 'Energy Sector Cyber Security' },
     ],
     ref: [
-      { id: 'irap', title: 'IRAP (Australia)', sub: 'ASD Assessment Program' },
       { id: 'apra-cps234', title: 'APRA CPS 234', sub: 'Prudential InfoSec Standard' },
       { id: 'au-privacy', title: 'Privacy Act (APPs)', sub: 'OAIC & Notifiable Breaches' },
     ],
@@ -189,6 +189,7 @@
     aescsf: 'AESCSF v2',
     nato: 'NATO Standards',
     mitre: 'MITRE ATT&CK',
+    irap: 'IRAP',
     soa: 'GRC Workspace',
     reports: 'Reports',
   };
@@ -562,6 +563,7 @@
           <button type="button" class="mega-quick-chip" data-quick-tab="aescsf">AESCSF v2</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="nato">NATO Standards</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="mitre">MITRE ATT&CK</button>
+          <button type="button" class="mega-quick-chip" data-quick-tab="irap">IRAP</button>
           <a id="megaDroneQuickLink" class="mega-quick-chip ext" href="${escapeHtml(apiBase() + '/drone')}">Drone Fleet &rarr;</a>
         </div>
 

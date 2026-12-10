@@ -1,10 +1,10 @@
 function parseFramework(raw) {
   const f = String(raw || 'ISM').trim().toUpperCase();
-  if (['PSPF', 'NIST', 'E8', 'DISP', 'FIPS', 'AESCSF', 'NATO', 'MITRE'].includes(f)) return f;
+  if (['PSPF', 'NIST', 'E8', 'DISP', 'FIPS', 'AESCSF', 'NATO', 'MITRE', 'IRAP'].includes(f)) return f;
   return 'ISM';
 }
 
-function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore) {
+function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore) {
   if (framework === 'PSPF') {
     const rel = pspfStore && pspfStore.getRelease(releaseQuery);
     if (!rel) return { error: 'PSPF release not found' };
@@ -198,6 +198,28 @@ function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore
     };
   }
 
+  if (framework === 'IRAP') {
+    const rel = irapStore && irapStore.getRelease(releaseQuery);
+    if (!rel) return { error: 'IRAP release not found' };
+    return {
+      release: rel.metadata.release,
+      items: rel.controls.map((c) => ({
+        id: c.id,
+        label: c.id,
+        title: c.title || null,
+        revision: 1,
+        updated: rel.metadata.release,
+        guideline: c.standardName || c.standard,
+        section: c.category,
+        topic: c.section || null,
+        applicability: c.levels && c.levels.length ? c.levels : ['All Classifications'],
+        maturityLevels: [],
+        useSystemScope: false,
+        description: c.description,
+      })),
+    };
+  }
+
   const rel = store.getRelease(releaseQuery);
   if (!rel) return { error: 'ISM release not found' };
   return {
@@ -219,7 +241,7 @@ function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore
   };
 }
 
-function findFrameworkControl(framework, releaseQuery, rawId, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore) {
+function findFrameworkControl(framework, releaseQuery, rawId, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore) {
   if (framework === 'PSPF') {
     const rel = pspfStore && pspfStore.getRelease(releaseQuery);
     if (!rel) return { error: 'PSPF release not found' };
@@ -276,6 +298,13 @@ function findFrameworkControl(framework, releaseQuery, rawId, store, pspfStore, 
     if (!rel) return { error: 'MITRE release not found' };
     const item = rel.findById(rawId);
     return item ? { control: Object.assign({ revision: 1 }, item) } : { error: `MITRE control ${rawId} not found` };
+  }
+
+  if (framework === 'IRAP') {
+    const rel = irapStore && irapStore.getRelease(releaseQuery);
+    if (!rel) return { error: 'IRAP release not found' };
+    const item = rel.findById(rawId);
+    return item ? { control: Object.assign({ revision: 1 }, item) } : { error: `IRAP control ${rawId} not found` };
   }
 
   const rel = store.getRelease(releaseQuery);

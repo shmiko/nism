@@ -1,0 +1,481 @@
+{
+  "release": "2026",
+  "title": "ASD Information Security Registered Assessors Program (IRAP)",
+  "standards": [
+    {
+      "code": "IRAP-GOV",
+      "name": "Program Governance, Ethics & Assessor Obligations",
+      "summary": "ASD IRAP endorsement, assessor independence, conflict-of-interest controls, security clearances, and classified report handling rules.",
+      "requirements": [
+        {
+          "id": "IRAP-GOV-01",
+          "category": "Endorsement & Eligibility",
+          "section": "ASD IRAP Policy — Assessor Qualification",
+          "title": "Verify Active ASD IRAP Endorsement & Currency",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+"],
+          "description": "Confirm the lead assessor holds an active, non-suspended ASD IRAP endorsement listed on cyber.gov.au before commencing an official IRAP security assessment.",
+          "guidance": "Check the assessor's endorsement number, expiration date, and ongoing ASD continuing professional development (CPD) / recertification standing prior to engagement kick-off.",
+          "references": "ASD IRAP Policy; cyber.gov.au IRAP Directory"
+        },
+        {
+          "id": "IRAP-GOV-02",
+          "category": "Independence & Ethics",
+          "section": "IRAP Code of Conduct — Conflict of Interest",
+          "title": "Maintain Independence & Segregate Advisory from Assessment",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Ensure the IRAP assessor (and assessment team) did not design, build, administer, or operate the target system's security controls under review, preserving objective third-party assurance.",
+          "guidance": "Document a formal Conflict of Interest (CoI) declaration in the Engagement Charter. Where an organisation provides advisory support prior to assessment, separate personnel and reporting lines must be enforced and disclosed to the Authorising Officer.",
+          "references": "ASD IRAP Code of Conduct; ISM-0041"
+        },
+        {
+          "id": "IRAP-GOV-03",
+          "category": "Personnel Vetting",
+          "section": "PSPF / AGSVA — Security Clearance Matching",
+          "title": "Validate Assessor Security Clearance Level (AGSVA)",
+          "levels": ["PROTECTED", "SECRET+"],
+          "description": "Verify that every IRAP assessor accessing system documentation, facilities, or classified architecture holds an active AGSVA security clearance commensurate with the highest security classification of the system.",
+          "guidance": "PROTECTED systems typically require at least Baseline or NV1 clearance per agency policy and need-to-know briefing; SECRET and TOP SECRET assessments mandate NV1/NV2 or Positive Vetting respectively.",
+          "references": "PSPF Policy 12; AGSVA Clearance Sponsorship; ISM-0434"
+        },
+        {
+          "id": "IRAP-GOV-04",
+          "category": "Information Handling",
+          "section": "Australian Government Protective Markings",
+          "title": "Handle Assessment Artifacts According to Classification & DLM",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Store, transmit, and process all SSPs, vulnerability scans, network diagrams, and draft IRAP reports strictly within accredited environments matching their protective marking and Dissemination Limiting Markers (DLMs).",
+          "guidance": "Never store PROTECTED or SECRET evidence on unaccredited personal devices or unapproved public SaaS tools. Apply correct headers/footers and encryption in transit and at rest throughout the engagement.",
+          "references": "PSPF Policy 8; ISM-0270; ISM-1080"
+        },
+        {
+          "id": "IRAP-GOV-05",
+          "category": "Quality Assurance",
+          "section": "IRAP Engagement Governance — Peer Review",
+          "title": "Conduct Independent Quality Assurance & Peer Review",
+          "levels": ["PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Subject draft IRAP Assessment Reports, control sampling rationales, and risk ratings to structured technical peer review before formal release to the System Owner and Authorising Officer.",
+          "guidance": "Verify consistency between control test results, evidence references, severity ratings, and executive conclusions so the Authorising Officer receives defensible, decision-ready assurance.",
+          "references": "ASD IRAP Assessment Guide; ISO/IEC 19011"
+        },
+        {
+          "id": "IRAP-GOV-06",
+          "category": "Incident Escalation",
+          "section": "Critical Compromise Discovery Protocol",
+          "title": "Escalate Active Compromise or Critical Exposure Immediately",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "If evidence of an active cyber security incident, unauthorised access, or imminent high-severity exposure is uncovered during testing, immediately notify the System Owner, CISO, and ASD per statutory timelines.",
+          "guidance": "Do not wait for the final IRAP report to disclose active compromises or exposed credentials. Document the immediate escalation notice and preservation of forensic logs.",
+          "references": "ISM-0123; SOCI Act Mandatory Reporting; ASD Incident Reporting"
+        },
+        {
+          "id": "IRAP-GOV-07",
+          "category": "Assessor Records",
+          "section": "Evidence Retention & Audit Traceability",
+          "title": "Maintain Workpapers & Traceable Evidence Logs",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+"],
+          "description": "Retain structured assessment workpapers mapping every tested control ID to interviewed personnel, inspected configurations, and artifact timestamps per contractual retention obligations.",
+          "guidance": "Use secure client-owned repositories where possible for higher-classification artifacts and retain sanitised cross-reference logs only as authorised.",
+          "references": "ASD IRAP Assessor Guidelines; Archives Act 1983"
+        },
+        {
+          "id": "IRAP-GOV-08",
+          "category": "Subcontracting Control",
+          "section": "Specialist Testing Delegation",
+          "title": "Approve & Supervise Specialist Penetration Testers & Subcontractors",
+          "levels": ["PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Ensure any specialist technical testers (e.g., penetration testing or OT engineers) are pre-approved in writing by the System Owner, appropriately cleared, and bound by the same CoI and handling rules.",
+          "guidance": "The endorsed IRAP assessor remains accountable for validating methodology, scope coverage, and integration of specialist findings into the final IRAP report.",
+          "references": "ASD IRAP Policy; CREST / ASD Penetration Testing Guidance"
+        }
+      ]
+    },
+    {
+      "code": "IRAP-PLN",
+      "name": "Phase 1: Assessment Planning & Scoping",
+      "summary": "Defining system boundaries, protective markings, ISM/Essentials applicability, cloud shared responsibility, and reviewing core GRC artifacts.",
+      "requirements": [
+        {
+          "id": "IRAP-PLN-01",
+          "category": "Scoping & Charter",
+          "section": "Stage 1 — Engagement Charter",
+          "title": "Establish Formal Scope, Objectives & System Boundary",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Define the exact system name, version, physical/logical boundaries, interconnected gateways, user populations, and target ISM/ASD Essentials baseline in an agreed Engagement Charter.",
+          "guidance": "Explicitly state any out-of-scope components or upstream inherited services (e.g., corporate IdP, IaaS hypervisor) and verify how boundary protections isolate them.",
+          "references": "ISM-0027; ISM-1567; ASD IRAP Assessment Process"
+        },
+        {
+          "id": "IRAP-PLN-02",
+          "category": "Data Classification",
+          "section": "Stage 1 — Sensitivity & Classification Determination",
+          "title": "Confirm System Security Classification & Regulatory Overlay",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Validate the highest information classification (NC, OFFICIAL: Sensitive, PROTECTED, SECRET, TOP SECRET) plus applicable caveats, Privacy Act PII, SOCI Act, or Defence overlays.",
+          "guidance": "Cross-check Business Impact Levels (BILs) against data flows to confirm the selected ISM control set matches actual confidentiality, integrity, and availability requirements.",
+          "references": "PSPF Policy 8; ISM-0270; Privacy Act 1988"
+        },
+        {
+          "id": "IRAP-PLN-03",
+          "category": "Documentation Review",
+          "section": "Stage 1 — Core Security Artifacts",
+          "title": "Review System Security Plan (SSP) & Architecture Diagrams",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Examine the System Security Plan, network topology diagrams, data-flow diagrams, and asset inventory for completeness, currency, and alignment with the deployed production architecture.",
+          "guidance": "Identify discrepancies between documented architecture and actual build early during Stage 1 documentation review before scheduling Stage 2 site/technical verification.",
+          "references": "ISM-0040; ISM-0041; ISM-1568"
+        },
+        {
+          "id": "IRAP-PLN-04",
+          "category": "Risk Management",
+          "section": "Stage 1 — SRMP Review",
+          "title": "Evaluate Security Risk Management Plan (SRMP) & Threat Model",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Assess whether the SRMP identifies relevant threat actors, system-specific risks, likelihood/consequence criteria, existing controls, and approved risk treatments.",
+          "guidance": "Verify that risk tolerances align with the Authorising Officer's framework (e.g., ISO 31000 / PSPF) and that accepted risks have signed Executive sign-off.",
+          "references": "ISM-0043; ISO 31000; PSPF Policy 1"
+        },
+        {
+          "id": "IRAP-PLN-05",
+          "category": "Incident Readiness",
+          "section": "Stage 1 — IRP & Continuity Plans",
+          "title": "Inspect Cyber Security Incident Response Plan (CSIRP) & DRP",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Review the Incident Response Plan, escalation matrices, backup/recovery objectives (RTO/RPO), and evidence of recent tabletop or recovery testing.",
+          "guidance": "Check that CSIRP contacts include ASD/ACSC, agency ITSA/CISO, and CSP SOC escalation paths where applicable.",
+          "references": "ISM-0123; ISM-1511; ISM-1814"
+        },
+        {
+          "id": "IRAP-PLN-06",
+          "category": "Control Baseline",
+          "section": "Stage 1 — ISM & Essential Eight Profiling",
+          "title": "Tailor Statement of Applicability & Essential Eight Target Maturity",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Verify the candidate ISM control list, Essential Eight maturity target (ML1–ML3), and ASD Essentials principles applicable to the system's classification and deployment model.",
+          "guidance": "Challenge any premature 'Not Applicable' claims in the draft SoA and confirm every ISM revision matches the agreed assessment cut-off publication.",
+          "references": "ISM Guidelines; ASD Essential Eight Maturity Model"
+        },
+        {
+          "id": "IRAP-PLN-07",
+          "category": "Cloud & Sovereign Scoping",
+          "section": "Stage 1 — Hosting Certification Framework (HCF)",
+          "title": "Map Cloud Shared Responsibility & HCF Certification Inheritance",
+          "levels": ["PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "For cloud-hosted systems, verify the Hosting Certification Framework (HCF) tier, data residency regions, CSP IRAP currency, and explicit control ownership split between CSP and Consumer.",
+          "guidance": "Do not assume CSP IRAP status covers consumer-managed IAM, VPC rules, key custody (BYOK/HYOK), logging retention, or application-layer controls.",
+          "references": "HCF Whole-of-Government Policy; ASD Cloud Security Guidance"
+        },
+        {
+          "id": "IRAP-PLN-08",
+          "category": "Continuous Monitoring Plan",
+          "section": "Stage 1 — Ongoing Assurance Strategy",
+          "title": "Review Continuous Monitoring & Change Management Procedures",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Confirm documented processes exist for ongoing vulnerability scanning, security patching, access recertification, configuration drift detection, and re-assessment triggers.",
+          "guidance": "Ensure clear criteria define what constitutes a 'significant change' requiring supplementary IRAP re-assessment.",
+          "references": "ISM-0044; ISM-1495"
+        },
+        {
+          "id": "IRAP-PLN-09",
+          "category": "Sampling Plan",
+          "section": "Stage 1 — Evidence & Environment Sampling",
+          "title": "Design Risk-Based Technical & Site Sampling Methodology",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+"],
+          "description": "Where a system spans multiple homogenous endpoints, branches, or Kubernetes clusters, define a statistically and risk-justified sampling plan for Stage 2 inspection.",
+          "guidance": "Document exact hostnames, regions, environments (prod vs non-prod segregation), and user roles selected for deep-dive walkthroughs.",
+          "references": "ASD IRAP Assessment Guide; NIST SP 800-53A"
+        },
+        {
+          "id": "IRAP-PLN-10",
+          "category": "Stage 1 Gate",
+          "section": "Stage 1 — Readiness Exit Criteria",
+          "title": "Issue Stage 1 Desktop Readiness & Gap Memo",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Provide written Stage 1 feedback identifying missing governance documents, incomplete SoA rationales, or architectural blockers before advancing to Stage 2 technical verification.",
+          "guidance": "Resolving documentation gaps prior to Stage 2 fieldwork saves assessment days and prevents avoidable 'Ineffective' findings.",
+          "references": "ASD IRAP Stage 1 Desktop Review Practice"
+        }
+      ]
+    },
+    {
+      "code": "IRAP-EVA",
+      "name": "Phase 2: Technical Assessment & Evidence Verification",
+      "summary": "Fieldwork execution via Examine, Interview, and Test methods across identity, cryptography, logging, testing, OT, and cloud controls.",
+      "requirements": [
+        {
+          "id": "IRAP-EVA-01",
+          "category": "Verification Rigour",
+          "section": "Stage 2 — Examine, Interview & Test Triangulation",
+          "title": "Triangulate Control Effectiveness Across Evidence Types",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Validate operational control effectiveness using at least two independent corroborating methods—configuration inspection (Examine), operator walkthroughs (Interview), and live functional verification (Test).",
+          "guidance": "Policy existence alone cannot earn a 'Compliant/Effective' rating; assessors must observe live configuration state and historical operational evidence (e.g., 90 days of logs or patch tickets).",
+          "references": "ASD IRAP Methodology; NIST SP 800-53A"
+        },
+        {
+          "id": "IRAP-EVA-02",
+          "category": "Identity & Access",
+          "section": "Stage 2 — Authentication & Privileged Access",
+          "title": "Verify Phishing-Resistant MFA, PAM & Least Privilege",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Inspect live identity provider policies, break-glass accounts, conditional access rules, and Privileged Access Management (PAM) / jump-host enforcement.",
+          "guidance": "Check alignment with Essential Eight MFA (phishing-resistant FIDO2/WebAuthn or certificate-based MFA for admins and external access) and verify orphaned/service accounts are controlled.",
+          "references": "ISM-1173; ISM-1507; ISM-1679; E8 MFA"
+        },
+        {
+          "id": "IRAP-EVA-03",
+          "category": "Cryptography",
+          "section": "Stage 2 — ASD-Approved Cryptography & Keys",
+          "title": "Validate Cryptographic Algorithms, TLS Suites & KMS Controls",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Verify data-at-rest and data-in-transit cryptography uses ASD-Approved Cryptographic Algorithms (AACAs) and validated modules (FIPS 140-3 / High Assurance).",
+          "guidance": "Inspect TLS termination configs (TLS 1.2/1.3 only, strong cipher suites, HSTS), HSM/KMS key rotation policies, and separation of key custodians from data administrators.",
+          "references": "ISM Guidelines for Cryptography; ISM-0457; FIPS 140-3"
+        },
+        {
+          "id": "IRAP-EVA-04",
+          "category": "Telemetry & SIEM",
+          "section": "Stage 2 — Event Logging & Alerting",
+          "title": "Test Centralised Logging, Time Sync & SIEM Alerting",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Confirm security-relevant events (auth, privilege escalation, admin commands, firewall drops, API calls) flow reliably to a central, integrity-protected SIEM with NTP time sync.",
+          "guidance": "Run live log trace queries with SOC operators to confirm log retention meets ISM minimums, alerts trigger on malicious test indicators, and logs cannot be tampered with by system admins.",
+          "references": "ISM-0580; ISM-0585; ISM-1228"
+        },
+        {
+          "id": "IRAP-EVA-05",
+          "category": "Vulnerability & Testing",
+          "section": "Stage 2 — Pen Test & Vulnerability Management",
+          "title": "Audit Penetration Test Coverage, Patch SLAs & Remediation",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Inspect recent independent penetration testing reports, authenticated vulnerability scan outputs, SBOM/dependency alerts, and remediation proof against Essential Eight / ISM timeframes.",
+          "guidance": "Verify high/critical internet-facing findings were patched within 48 hours (ML2/ML3) or risk-accepted, and check that pen-test scope covered the current production codebase and APIs.",
+          "references": "ISM-1690; ISM-1755; E8 Patch Applications & OS"
+        },
+        {
+          "id": "IRAP-EVA-06",
+          "category": "Network & Gateways",
+          "section": "Stage 2 — Segmentation & Cross-Domain Controls",
+          "title": "Inspect Network Segmentation, Firewalls & Gateway Architecture",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Verify micro-segmentation between user tiers, application workloads, management planes, databases, and external/cross-domain gateways.",
+          "guidance": "Review live firewall/security-group rulesets for overly permissive CIDR ranges (`0.0.0.0/0`), unrestricted lateral movement, or unencrypted admin protocols (SSH/RDP exposure).",
+          "references": "ISM-0529; ISM-1181; ASD Gateway Security"
+        },
+        {
+          "id": "IRAP-EVA-07",
+          "category": "Application & Hardening",
+          "section": "Stage 2 — Application Control, Hardening & SDLC",
+          "title": "Verify Application Control, Endpoint Hardening & CI/CD Security",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Test application allowlisting enforcement, macro restrictions, browser/OS hardening baselines, immutable container images, and CI/CD pipeline integrity controls.",
+          "guidance": "Confirm enforcement mode (not audit-only) for application control and review build-pipeline protections (signed commits, artifact signing, SAST/DAST gates).",
+          "references": "ISM-0843; ISM-1490; E8 Application Control"
+        },
+        {
+          "id": "IRAP-EVA-08",
+          "category": "Physical & Media",
+          "section": "Stage 2 — Facility Security & Media Sanitisation",
+          "title": "Verify Physical Security Zones, Rack Controls & Media Destruction",
+          "levels": ["PROTECTED", "SECRET+"],
+          "description": "Inspect data centre / server room physical zones (PSPF Zone 2–5), visitor escort logs, CCTV, rack locks, and ASD-compliant media sanitisation/destruction certificates.",
+          "guidance": "For certified colocation or HCF facilities, validate valid physical certification artifacts and confirm system-specific cage/rack access logs.",
+          "references": "PSPF Policy 15; ISM-0153; ISM-0348"
+        },
+        {
+          "id": "IRAP-EVA-09",
+          "category": "Cloud Controls",
+          "section": "Stage 2 — Tenant Posture & SaaS/IaaS Verification",
+          "title": "Verify Cloud Tenant Hardening, CSPM & Data Residency",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Examine cloud account hierarchy, IAM policies, storage encryption/public-access blocks, CSPM posture findings, and verified Australian region pinning for workloads and backups.",
+          "guidance": "Validate that backup snapshots, telemetry lakes, AI endpoints, and support/diagnostic exports do not silently replicate data outside approved sovereign regions.",
+          "references": "ASD Cloud Assessment & Authorisation; HCF"
+        },
+        {
+          "id": "IRAP-EVA-10",
+          "category": "OT / ICS & AI",
+          "section": "Stage 2 — Operational Technology & Emerging Systems",
+          "title": "Assess OT/ICS Conduits, Engineering Workstations & AI Guardrails",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+"],
+          "description": "Where Operational Technology (ICS/SCADA), UAS, or AI/ML capabilities sit in scope, inspect Purdue-level isolation, unidirectional gateways, and model/prompt/data boundary protections.",
+          "guidance": "Check ASD Essentials OT chapter and ASD Engaging with AI guidance for dual-homed engineering laptops, removable media lockdowns, and training-data classification leakage.",
+          "references": "ASD Essentials OT; ASD Engaging with AI; IEC 62443"
+        }
+      ]
+    },
+    {
+      "code": "IRAP-RPT",
+      "name": "Phase 3: IRAP Report, Findings & Risk Packaging",
+      "summary": "Producing the formal ASD IRAP Assessment Report, compliance matrices, risk ratings, POA&Ms, and Authorising Officer decision brief.",
+      "requirements": [
+        {
+          "id": "IRAP-RPT-01",
+          "category": "Report Structure",
+          "section": "Stage 3 — Official ASD IRAP Report Format",
+          "title": "Conform to Official ASD IRAP Assessment Report Template",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Deliver the assessment report following the official ASD IRAP Assessment Report structure covering System Overview, Scope, Methodology, Findings, Risk Assessment, and SoA Annex.",
+          "guidance": "Include exact ISM publication month/year tested, assessment dates, assessor endorsement details, and version-controlled document classification markings.",
+          "references": "ASD IRAP Assessment Report Template"
+        },
+        {
+          "id": "IRAP-RPT-02",
+          "category": "Executive Brief",
+          "section": "Stage 3 — Authorising Officer Summary",
+          "title": "Provide Clear, Objective Executive Summary & Recommendation Context",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Summarise overall security posture, systemic strengths, key unresolved risks, Essential Eight maturity achieved, and readiness for Authorisation to Operate (ATO) consideration.",
+          "guidance": "Remember the IRAP assessor advises and evidences posture—never grants authorisation; the Authorising Officer retains sole authority to accept residual risk and issue ATO.",
+          "references": "ISM-0027; ISM-1567; PSPF Policy 9"
+        },
+        {
+          "id": "IRAP-RPT-03",
+          "category": "Control Matrix",
+          "section": "Stage 3 — Statement of Applicability Annex",
+          "title": "Record Accurate Control Status & Evidence References for Every ISM Control",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Attach a complete SoA matrix mapping each in-scope control to its verified status (Effective, Partially Effective, Ineffective, Not Applicable, Not Assessed), rationale, and artifact ID.",
+          "guidance": "Every 'Not Applicable' or 'Ineffective' control must have an explicit technical rationale traceable to a finding ID or boundary exclusion.",
+          "references": "ISM SoA Requirements; ASD IRAP Guide"
+        },
+        {
+          "id": "IRAP-RPT-04",
+          "category": "Findings Detail",
+          "section": "Stage 3 — Actionable Non-Compliance Findings",
+          "title": "Document Finding Root Cause, Impact & Remediation Steps",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Write reproducible findings detailing affected assets, non-compliant ISM controls, observed technical gap, risk scenario, and concrete remediation recommendations.",
+          "guidance": "Avoid vague statements; cite exact policy gaps, affected components, and verifiable end-state criteria so engineering teams can remediate cleanly.",
+          "references": "ASD IRAP Reporting Standard"
+        },
+        {
+          "id": "IRAP-RPT-05",
+          "category": "Risk Rating",
+          "section": "Stage 3 — Likelihood, Consequence & Residual Risk",
+          "title": "Score Initial & Residual Risks with Explicit Justification",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Assign consistent risk ratings (Low, Medium, High, Extreme) incorporating compensating controls and environmental context, aligned with the client's risk matrix.",
+          "guidance": "Distinguish between raw technical severity and contextual residual risk when layered defences measurably reduce exploitability or impact.",
+          "references": "ISM-0043; ISO 31000"
+        },
+        {
+          "id": "IRAP-RPT-06",
+          "category": "Remediation Planning",
+          "section": "Stage 3 — Plan of Action & Milestones (POA&M)",
+          "title": "Validate System Owner POA&M Owners & Target Closure Dates",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Ensure every open finding is linked to an agreed Plan of Action and Milestones (POA&M) specifying an accountable owner, milestone actions, and risk-aligned target closure dates.",
+          "guidance": "High and Extreme findings typically require remediation or formal interim mitigation prior to full ATO.",
+          "references": "ISM-1567; GRC RAID & Remediation Practice"
+        },
+        {
+          "id": "IRAP-RPT-07",
+          "category": "Dispensation & Exceptions",
+          "section": "Stage 3 — Compensating Controls & Risk Acceptance",
+          "title": "Verify Formal Risk Acceptance & Compensating Control Evidence",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Where an ISM control cannot be implemented as written, document the business/technical constraint, compensating security controls, and draft dispensation request for Authorising Officer sign-off.",
+          "guidance": "Confirm compensating controls were independently tested in Stage 2 rather than accepted solely on paper.",
+          "references": "ISM-0027; ISM-0043"
+        },
+        {
+          "id": "IRAP-RPT-08",
+          "category": "Cloud Marketplace Brief",
+          "section": "Stage 3 — Cloud Consumer Summary & Artifact Package",
+          "title": "Publish Cloud Consumer Responsibilities Guide (CSP Assessments)",
+          "levels": ["PROTECTED", "Cloud / HCF"],
+          "description": "For commercial Cloud Service Providers seeking Whole-of-Government consumption, verify an accurate Consumer Shared Responsibility Matrix accompanies the IRAP report.",
+          "guidance": "Consumers must clearly see which ISM controls are inherited from the CSP versus which require customer configuration to maintain compliance.",
+          "references": "ASD Cloud Services IRAP Guidance; HCF"
+        }
+      ]
+    },
+    {
+      "code": "IRAP-MON",
+      "name": "Phase 4: Authorisation, Continuous Monitoring & Re-Assessment",
+      "summary": "ATO lifecycle governance, 24-month reassessment cycles, significant-change triggers, ISM delta tracking, and system decommissioning.",
+      "requirements": [
+        {
+          "id": "IRAP-MON-01",
+          "category": "Authorisation Package",
+          "section": "Stage 4 — Authorisation to Operate (ATO)",
+          "title": "Deliver Complete Authorisation Package to Authorising Officer",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Compile the signed SSP, SRMP, IRP, Continuous Monitoring Plan, SoA, POA&M, and final IRAP Assessment Report into a formal Authorisation Package for AO decision.",
+          "guidance": "Verify the ATO notice explicitly defines authorisation duration, conditions/provisos, and approved security classification limits.",
+          "references": "ISM-0027; ISM-1567; PSPF Policy 9"
+        },
+        {
+          "id": "IRAP-MON-02",
+          "category": "Remediation Verification",
+          "section": "Stage 4 — Post-Assessment Closure Check",
+          "title": "Perform Follow-Up Evidence Verification for Remediated Findings",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Re-test and validate closure artifacts for High/Extreme POA&M items fixed post-fieldwork, issuing an updated finding-closure addendum where commissioned.",
+          "guidance": "Collect objective post-fix proof (updated configs, passing pen-test re-check, SIEM screenshots) before marking findings Closed.",
+          "references": "ASD IRAP Re-Verification Practice"
+        },
+        {
+          "id": "IRAP-MON-03",
+          "category": "Periodic Re-Assessment",
+          "section": "Stage 4 — Maximum Authorisation Interval",
+          "title": "Enforce 24-Month / Policy-Mandated Re-Assessment Cycle",
+          "levels": ["PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Schedule formal IRAP re-assessment within maximum agency/ASD cycles (typically at least every 24 months for PROTECTED/CSP platforms or per AO conditions).",
+          "guidance": "Track ATO expiry dates in GRC governance calendars with automated 180-day and 90-day renewal alerts.",
+          "references": "ISM-1567; HCF Ongoing Certification; PSPF"
+        },
+        {
+          "id": "IRAP-MON-04",
+          "category": "Change Triggers",
+          "section": "Stage 4 — Significant Change Evaluation",
+          "title": "Trigger Out-of-Cycle Assessment on Significant System Changes",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Require security impact analysis and targeted IRAP delta assessment before deploying major architectural shifts, new cloud regions, classification upgrades, or external interconnections.",
+          "guidance": "Embed an IRAP trigger gate directly into Change Advisory Board (CAB) and cloud landing-zone promotion workflows.",
+          "references": "ISM-0044; ISM-1567"
+        },
+        {
+          "id": "IRAP-MON-05",
+          "category": "Catalog Delta Review",
+          "section": "Stage 4 — ISM & ASD Essentials Update Tracking",
+          "title": "Track Quarterly ISM Release Changes & Re-Review Flagged Controls",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Continuously compare live system SoAs against newly published ISM quarterly updates and ASD Essentials revisions, scheduling re-reviews for added or materially modified controls.",
+          "guidance": "Use release diff tooling to highlight controls whose wording or applicability changed since the prior IRAP baseline.",
+          "references": "ISM Continuous Improvement; Cyber.gov.au ISM Updates"
+        },
+        {
+          "id": "IRAP-MON-06",
+          "category": "Ongoing Metrics",
+          "section": "Stage 4 — Continuous Monitoring & Audit Cadence",
+          "title": "Audit Ongoing Vulnerability SLAs, Logs & Access Reviews",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Ensure the System Owner operates continuous monitoring metrics—patching compliance, MFA coverage, SIEM health, and periodic privileged access reviews—between formal IRAP cycles.",
+          "guidance": "Monthly executive readiness reporting helps prevent control drift before the next formal re-assessment.",
+          "references": "ISM-1495; ASD Essential Eight"
+        },
+        {
+          "id": "IRAP-MON-07",
+          "category": "Supply Chain & HCF",
+          "section": "Stage 4 — Vendor & Sub-Processor Surveillance",
+          "title": "Monitor Upstream CSP IRAP Expiry & Supply Chain Changes",
+          "levels": ["PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Review annual HCF/IRAP currency, ownership/sovereignty changes, and sub-processor updates for all inherited cloud and SaaS dependencies.",
+          "guidance": "Loss of HCF certification or unapproved offshoring of support tooling must immediately trigger an AO risk review.",
+          "references": "HCF Continuous Assurance; ISM-1569"
+        },
+        {
+          "id": "IRAP-MON-08",
+          "category": "Decommissioning",
+          "section": "Stage 4 — End-of-Life & Sanitisation Sign-off",
+          "title": "Verify Controlled Decommissioning, Key Destruction & ATO Closure",
+          "levels": ["OFFICIAL: Sensitive", "PROTECTED", "SECRET+", "Cloud / HCF"],
+          "description": "Verify cryptographic key zeroisation, media sanitisation, backup disposal, IAM revocation, and formal ATO revocation when retiring a system.",
+          "guidance": "Archive final compliance and sanitisation certificates per government record-keeping schedules.",
+          "references": "ISM-0348; ISM-1567; PSPF Policy 8"
+        }
+      ]
+    }
+  ]
+}

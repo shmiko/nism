@@ -9,6 +9,7 @@ const { loadFipsStore } = require('./fipsStore');
 const { loadAescsfStore } = require('./aescsfStore');
 const { loadNatoStore } = require('./natoStore');
 const { loadMitreStore } = require('./mitreStore');
+const { loadIrapStore } = require('./irapStore');
 const { loadFrameworkItems } = require('./soaFrameworkHelper');
 
 const DATA_DIR = path.resolve(__dirname, 'data');
@@ -27,6 +28,7 @@ const FRAMEWORK_DEFS = [
   { key: 'ASD_ESSENTIALS', label: 'ASD Essentials (2026)', kind: 'Framework', tab: 'e8', release: '2026-essentials', sourceFramework: 'E8', addedOrder: 8, defaultAddedAt: '2026-10-15 00:00:00' },
   { key: 'NATO', label: 'NATO Standards', kind: 'Standard', tab: 'nato', release: null, sourceFramework: 'NATO', addedOrder: 9, defaultAddedAt: '2026-12-01 00:00:00' },
   { key: 'MITRE', label: 'MITRE ATT&CK', kind: 'Framework', tab: 'mitre', release: null, sourceFramework: 'MITRE', addedOrder: 10, defaultAddedAt: '2026-12-09 00:00:00' },
+  { key: 'IRAP', label: 'IRAP', kind: 'Framework', tab: 'irap', release: null, sourceFramework: 'IRAP', addedOrder: 11, defaultAddedAt: '2026-12-10 00:00:00' },
 ];
 
 function computeDataFingerprint() {
@@ -75,6 +77,7 @@ function loadStoreForFramework(fw) {
   if (fw === 'AESCSF') return { aescsfStore: loadAescsfStore() };
   if (fw === 'NATO') return { natoStore: loadNatoStore() };
   if (fw === 'MITRE') return { mitreStore: loadMitreStore() };
+  if (fw === 'IRAP') return { irapStore: loadIrapStore() };
   return {};
 }
 
@@ -116,7 +119,8 @@ function buildCompactSearchIndex(fingerprint) {
       s.fipsStore,
       s.aescsfStore,
       s.natoStore,
-      s.mitreStore
+      s.mitreStore,
+      s.irapStore
     );
     if (!loaded || loaded.error || !Array.isArray(loaded.items)) continue;
 
@@ -135,6 +139,9 @@ function buildCompactSearchIndex(fingerprint) {
       if (rel && rel.byId) rawMap = rel.byId;
     } else if (fw === 'MITRE' && s.mitreStore && s.mitreStore.getRelease) {
       const rel = s.mitreStore.getRelease(def.release);
+      if (rel && rel.byId) rawMap = rel.byId;
+    } else if (fw === 'IRAP' && s.irapStore && s.irapStore.getRelease) {
+      const rel = s.irapStore.getRelease(def.release);
       if (rel && rel.byId) rawMap = rel.byId;
     }
 

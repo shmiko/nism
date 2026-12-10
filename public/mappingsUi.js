@@ -123,6 +123,7 @@
           <option value="FIPS">FIPS</option>
           <option value="DISP">DISP</option>
           <option value="NATO">NATO Standards</option>
+          <option value="IRAP">IRAP (Australia)</option>
         </select>
         <input type="text" class="mf-id" placeholder="Control ID (e.g. ISM-1402 or IA-2(1))" style="width:200px;" />
         <select class="mf-rel">${RELS.map((r) => `<option value="${r}">${r}</option>`).join('')}</select>

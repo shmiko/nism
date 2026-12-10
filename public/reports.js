@@ -10,6 +10,7 @@
     { key: 'FIPS', label: 'FIPS' },
     { key: 'AESCSF', label: 'AESCSF (Energy)' },
     { key: 'NATO', label: 'NATO Standards' },
+    { key: 'IRAP', label: 'IRAP (Australia)' },
   ];
 
   window.initReportsTab = async function () {

@@ -104,6 +104,7 @@
         'FIPS': '/v1/fips/releases',
         'AESCSF': '/v1/aescsf/releases',
         'NATO': '/v1/nato/releases',
+        'IRAP': '/v1/irap/releases',
         'ISM': '/v1/releases'
       };
       const endpoint = endpoints[soa.framework] || '/v1/releases';
@@ -163,6 +164,7 @@
       E8: 'All Strategies',
       FIPS: 'All Standards',
       NATO: 'All NATO Standards',
+      IRAP: 'All IRAP Stages',
       DISP: 'All Pillars',
     };
     const label = labelMap[soa.framework] || 'All Guidelines';

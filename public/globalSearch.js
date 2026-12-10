@@ -42,6 +42,10 @@
       searchId: 'mitreSearch',
       selectIds: ['mitreStandardFilter', 'mitreCategoryFilter'],
     },
+    irap: {
+      searchId: 'irapSearch',
+      selectIds: ['irapStandardFilter', 'irapCategoryFilter'],
+    },
   };
 
   const state = {
@@ -466,7 +470,7 @@
   }
 
   const FALLBACK_CATALOG_META = {
-    totalCatalogs: 10,
+    totalCatalogs: 11,
     totalControls: null,
     catalogs: [
       { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, count: null, addedOrder: 1, viewCount: 0 },
@@ -479,6 +483,7 @@
       { key: 'ASD_ESSENTIALS', label: 'ASD Essentials (2026)', kind: 'Framework', tab: 'e8', release: '2026-essentials', count: null, addedOrder: 8, viewCount: 0 },
       { key: 'NATO', label: 'NATO Standards', kind: 'Standard', tab: 'nato', release: null, count: null, addedOrder: 9, viewCount: 0 },
       { key: 'MITRE', label: 'MITRE ATT&CK', kind: 'Framework', tab: 'mitre', release: null, count: null, addedOrder: 10, viewCount: 0 },
+      { key: 'IRAP', label: 'IRAP', kind: 'Framework', tab: 'irap', release: null, count: null, addedOrder: 11, viewCount: 0 },
     ],
   };
 
@@ -496,6 +501,7 @@
       aescsf: 'AESCSF',
       nato: 'NATO',
       mitre: 'MITRE',
+      irap: 'IRAP',
     };
     if (tab === 'e8') {
       return rel === '2024' ? 'E8' : 'ASD_ESSENTIALS';

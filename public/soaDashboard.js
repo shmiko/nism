@@ -108,6 +108,7 @@
       E8: 'Strategy',
       FIPS: 'Standard',
       DISP: 'Pillar',
+      IRAP: 'Stage',
     };
     const groupTitle = groupTitleMap[soaState.framework] || 'Guideline';
     const famRows = breakdown.map((g) => {

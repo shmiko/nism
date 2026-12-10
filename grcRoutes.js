@@ -7,7 +7,7 @@ const { parseFramework, loadFrameworkItems, findFrameworkControl } = require('./
 const VALID_STATUSES = ['Not Assessed', 'Compliant', 'Partially Compliant', 'Non-Compliant', 'Not Applicable'];
 const VALID_RATINGS = ['Low', 'Medium', 'High', 'Extreme'];
 
-function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore) {
+function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore) {
   const router = express.Router();
 
   router.get('/db-health', async (req, res) => {
@@ -80,10 +80,10 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
         assessByFw.get(fwKey).set(String(a.control_id || '').toUpperCase(), a);
       }
 
-      const READINESS_FRAMEWORKS = ['ISM', 'E8', 'PSPF', 'NIST', 'DISP', 'FIPS', 'AESCSF', 'NATO'];
+      const READINESS_FRAMEWORKS = ['ISM', 'E8', 'PSPF', 'NIST', 'DISP', 'FIPS', 'AESCSF', 'NATO', 'IRAP'];
       const frameworks = {};
       for (const fwKey of READINESS_FRAMEWORKS) {
-        const loaded = loadFrameworkItems(fwKey, null, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore);
+        const loaded = loadFrameworkItems(fwKey, null, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore);
         if (loaded.error) {
           frameworks[fwKey] = { release: null, summary: null };
           continue;
@@ -152,7 +152,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     const system = sysRows[0];
 
     const framework = parseFramework(req.query.framework);
-    const loaded = loadFrameworkItems(framework, req.query.release, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore);
+    const loaded = loadFrameworkItems(framework, req.query.release, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore);
     if (loaded.error) return { error: loaded.error, status: 404 };
 
     const assessRows = await db.query(
@@ -314,7 +314,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
 
       const body = req.body || {};
       const framework = parseFramework(body.framework || req.query.framework);
-      const found = findFrameworkControl(framework, body.release || req.query.release, req.params.controlId, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore);
+      const found = findFrameworkControl(framework, body.release || req.query.release, req.params.controlId, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore);
       if (found.error) return res.status(404).json({ error: found.error });
       const control = found.control;
 

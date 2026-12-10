@@ -69,6 +69,12 @@
       checkboxGroups: [{ containerId: 'natoLevelGroup', defaultChecked: false }],
     },
     {
+      panelSelector: '#tab-irap .side-panel',
+      textIds: ['irapSearch'],
+      selectIds: ['irapStandardFilter', 'irapCategoryFilter'],
+      checkboxGroups: [{ containerId: 'irapLevelGroup', defaultChecked: false }],
+    },
+    {
       panelSelector: '#droneWorkspace .side-panel',
       textIds: ['dSearch'],
       selectIds: ['dSourceFilter', 'dCatFilter', 'dStatusFilter'],
