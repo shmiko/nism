@@ -8,7 +8,11 @@
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
   <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=70" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=70';" />
   <script>
-    window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
+    (function () {
+      var p = window.location.pathname;
+      var idx = p.indexOf('/ui');
+      window.API_BASE = idx !== -1 ? p.substring(0, idx) : '';
+    })();
   </script>
   <!--<link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svg">
   <script>
