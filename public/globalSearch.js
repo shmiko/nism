@@ -54,6 +54,8 @@
     timer: null,
     reqSeq: 0,
     catalogMeta: null,
+    showAllCatalogs: false,
+    lastTrackedAt: {},
   };
 
   let modalEl = null;
@@ -204,6 +206,9 @@
         const nextFw = btn.dataset.gsfw;
         if (nextFw === state.framework) return;
         state.framework = nextFw;
+        if (nextFw && nextFw !== 'ALL') {
+          trackCatalogView({ catalog: nextFw });
+        }
         runSearch();
       });
     });
@@ -379,6 +384,9 @@
 
   function jumpToControl(item) {
     closeSearchModal();
+    if (item && item.framework) {
+      trackCatalogView({ catalog: item.framework, tab: item.tab, release: item.release });
+    }
     if (window.switchGrcTab) {
       window.switchGrcTab(item.tab);
     }
@@ -461,18 +469,112 @@
     totalCatalogs: 10,
     totalControls: null,
     catalogs: [
-      { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, count: null },
-      { key: 'PSPF', label: 'PSPF', kind: 'Policy', tab: 'pspf', release: null, count: null },
-      { key: 'NIST', label: 'NIST 800-53', kind: 'Standard', tab: 'nist', release: null, count: null },
-      { key: 'ASD_ESSENTIALS', label: 'ASD Essentials (2026)', kind: 'Framework', tab: 'e8', release: '2026-essentials', count: null },
-      { key: 'E8', label: 'Essential Eight (2024)', kind: 'Framework', tab: 'e8', release: '2024', count: null },
-      { key: 'DISP', label: 'DISP', kind: 'Policy', tab: 'disp', release: null, count: null },
-      { key: 'FIPS', label: 'FIPS', kind: 'Standard', tab: 'fips', release: null, count: null },
-      { key: 'AESCSF', label: 'AESCSF v2', kind: 'Framework', tab: 'aescsf', release: null, count: null },
-      { key: 'NATO', label: 'NATO Standards', kind: 'Standard', tab: 'nato', release: null, count: null },
-      { key: 'MITRE', label: 'MITRE ATT&CK', kind: 'Framework', tab: 'mitre', release: null, count: null },
+      { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, count: null, addedOrder: 1, viewCount: 0 },
+      { key: 'PSPF', label: 'PSPF', kind: 'Policy', tab: 'pspf', release: null, count: null, addedOrder: 2, viewCount: 0 },
+      { key: 'NIST', label: 'NIST 800-53', kind: 'Standard', tab: 'nist', release: null, count: null, addedOrder: 3, viewCount: 0 },
+      { key: 'E8', label: 'Essential Eight (2024)', kind: 'Framework', tab: 'e8', release: '2024', count: null, addedOrder: 4, viewCount: 0 },
+      { key: 'DISP', label: 'DISP', kind: 'Policy', tab: 'disp', release: null, count: null, addedOrder: 5, viewCount: 0 },
+      { key: 'FIPS', label: 'FIPS', kind: 'Standard', tab: 'fips', release: null, count: null, addedOrder: 6, viewCount: 0 },
+      { key: 'AESCSF', label: 'AESCSF v2', kind: 'Framework', tab: 'aescsf', release: null, count: null, addedOrder: 7, viewCount: 0 },
+      { key: 'ASD_ESSENTIALS', label: 'ASD Essentials (2026)', kind: 'Framework', tab: 'e8', release: '2026-essentials', count: null, addedOrder: 8, viewCount: 0 },
+      { key: 'NATO', label: 'NATO Standards', kind: 'Standard', tab: 'nato', release: null, count: null, addedOrder: 9, viewCount: 0 },
+      { key: 'MITRE', label: 'MITRE ATT&CK', kind: 'Framework', tab: 'mitre', release: null, count: null, addedOrder: 10, viewCount: 0 },
     ],
   };
+
+  function resolveCatalogKey(opts) {
+    if (!opts || typeof opts !== 'object') return '';
+    if (opts.catalog) return String(opts.catalog).trim().toUpperCase();
+    const tab = String(opts.tab || '').trim().toLowerCase();
+    const rel = String(opts.release || '').trim().toLowerCase();
+    const TAB_TO_KEY = {
+      explorer: 'ISM',
+      pspf: 'PSPF',
+      nist: 'NIST',
+      disp: 'DISP',
+      fips: 'FIPS',
+      aescsf: 'AESCSF',
+      nato: 'NATO',
+      mitre: 'MITRE',
+    };
+    if (tab === 'e8') {
+      return rel === '2024' ? 'E8' : 'ASD_ESSENTIALS';
+    }
+    return TAB_TO_KEY[tab] || '';
+  }
+
+  function formatAddedShort(val) {
+    if (!val) return 'Recent';
+    const str = String(val).trim();
+    const ts = Date.parse(str.includes('T') ? str : str.replace(' ', 'T') + 'Z');
+    if (!Number.isFinite(ts)) return 'Recent';
+    const d = new Date(ts);
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `Added ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  }
+
+  function formatViewLabel(n) {
+    const num = Number(n) || 0;
+    return `${num.toLocaleString()} ${num === 1 ? 'view' : 'views'}`;
+  }
+
+  function getHighlights(meta) {
+    const catalogs = Array.isArray(meta && meta.catalogs) ? meta.catalogs : [];
+    const recent = Array.isArray(meta && meta.recent) && meta.recent.length
+      ? meta.recent.slice(0, 3)
+      : catalogs.slice().sort((a, b) => (b.addedOrder || 0) - (a.addedOrder || 0)).slice(0, 3);
+    const recentKeys = new Set(recent.map((c) => c.key));
+    const popularPool = catalogs.filter((c) => !recentKeys.has(c.key));
+    const popular = Array.isArray(meta && meta.popular) && meta.popular.length
+      ? meta.popular.slice(0, 3)
+      : (popularPool.length ? popularPool : catalogs)
+        .slice()
+        .sort((a, b) => ((b.viewCount || 0) - (a.viewCount || 0)) || ((b.count || 0) - (a.count || 0)))
+        .slice(0, 3);
+    return { recent, popular };
+  }
+
+  function renderCatalogTile(c, subLabel) {
+    const kind = c.kind || 'Framework';
+    const tileCount = c.count != null ? Number(c.count).toLocaleString() : 'Live';
+    const relAttr = c.release ? ` data-live-release="${escapeHtml(c.release)}"` : '';
+    return `
+      <button type="button" class="hero-cat-tile" data-live-fw="${escapeHtml(c.key)}" data-live-tab="${escapeHtml(c.tab)}"${relAttr} title="Open ${escapeHtml(c.label)} or filter hero query within it">
+        <div class="hero-cat-top">
+          <span class="hero-cat-name">${escapeHtml(c.label)}</span>
+          <span class="hero-cat-count">${escapeHtml(tileCount)}</span>
+        </div>
+        <div class="hero-cat-meta">
+          <span class="hero-live-kind kind-${escapeHtml(kind.toLowerCase())}">${escapeHtml(kind)}</span>
+          <span class="hero-cat-stat">${escapeHtml(subLabel)}</span>
+        </div>
+      </button>
+    `;
+  }
+
+  async function trackCatalogView(opts) {
+    const key = resolveCatalogKey(opts);
+    if (!key) return;
+    const now = Date.now();
+    if (state.lastTrackedAt[key] && (now - state.lastTrackedAt[key]) < 2500) {
+      return;
+    }
+    state.lastTrackedAt[key] = now;
+
+    try {
+      const res = await fetch((window.API_BASE || '') + '/v1/search/catalogs/view', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ catalog: key }),
+        keepalive: true,
+      });
+      if (res.ok) {
+        await loadSearchCatalogs(true);
+      }
+    } catch (_err) {
+      // Ignore view-tracking network failures silently
+    }
+  }
 
   function renderHeroLiveScope(meta) {
     if (!meta || !Array.isArray(meta.catalogs)) return;
@@ -525,6 +627,41 @@
 
     const scopeHost = document.getElementById('heroLiveSearchScope');
     if (scopeHost) {
+      const { recent, popular } = getHighlights(meta);
+      const showAll = state.showAllCatalogs || meta.catalogs.length <= 6;
+      const bodyHtml = showAll
+        ? `
+          <div class="hero-catalog-grid">
+            ${meta.catalogs.map((c) => renderCatalogTile(c, formatViewLabel(c.viewCount))).join('')}
+          </div>
+        `
+        : `
+          <div class="hero-highlight-split">
+            <div class="hero-highlight-col">
+              <div class="hero-highlight-head">
+                <span class="hero-highlight-title">Recently Added</span>
+                <span class="hero-highlight-note">Latest ${recent.length}</span>
+              </div>
+              <div class="hero-highlight-list">
+                ${recent.map((c) => renderCatalogTile(c, formatAddedShort(c.addedAt))).join('')}
+              </div>
+            </div>
+            <div class="hero-highlight-col">
+              <div class="hero-highlight-head">
+                <span class="hero-highlight-title">Most Popular</span>
+                <span class="hero-highlight-note">Top ${popular.length} views</span>
+              </div>
+              <div class="hero-highlight-list">
+                ${popular.map((c) => renderCatalogTile(c, formatViewLabel(c.viewCount))).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+      const subText = showAll
+        ? `${breakdown} · showing all ${count} active catalogs`
+        : `${breakdown} · highlighting 3 newest & 3 most viewed`;
+
       scopeHost.innerHTML = `
         <div class="hero-live-panel-head">
           <div>
@@ -532,39 +669,42 @@
               <span class="hero-live-badge"><span class="live-dot" aria-hidden="true"></span> ${count} LIVE Searchable Catalogs</span>
               ${hasTotals ? `<span class="hero-live-total">${totalCtrls} controls</span>` : ''}
             </div>
-            <div class="hero-live-sub">${escapeHtml(breakdown)} &bull; ${hasTotals ? 'auto-synced from active search index' : 'active cross-framework search scope'}</div>
+            <div class="hero-live-sub">${escapeHtml(subText)}</div>
           </div>
         </div>
-        <div class="hero-catalog-grid">
-          ${meta.catalogs.map((c) => {
-            const kind = c.kind || 'Framework';
-            const tileCount = c.count != null ? Number(c.count).toLocaleString() : 'Live';
-            return `
-              <button type="button" class="hero-cat-tile" data-live-fw="${escapeHtml(c.key)}" data-live-tab="${escapeHtml(c.tab)}" title="Click to browse ${escapeHtml(c.label)} or filter hero query within it">
-                <div class="hero-cat-name">${escapeHtml(c.label)}</div>
-                <div class="hero-cat-meta">
-                  <span class="hero-live-kind kind-${escapeHtml(kind.toLowerCase())}">${escapeHtml(kind)}</span>
-                  <span class="hero-cat-count">${escapeHtml(tileCount)}</span>
-                </div>
-              </button>
-            `;
-          }).join('')}
-        </div>
+        ${bodyHtml}
         <div class="hero-live-panel-foot">
-          <span>Tip: Press <kbd class="hero-kbd">Ctrl+K</kbd> anytime, or click a tile to browse</span>
-          <button type="button" class="hero-tax-link" id="heroOpenTaxBtn">Full Taxonomy &rarr;</button>
+          <span>Press <kbd class="hero-kbd">Ctrl+K</kbd> anytime, or click a tile</span>
+          <div class="hero-foot-actions">
+            ${meta.catalogs.length > 6 ? `<button type="button" class="hero-tax-link" id="heroToggleAllBtn">${showAll ? 'Show Highlights (6)' : `View All (${count})`}</button><span class="hero-foot-sep" aria-hidden="true">&middot;</span>` : ''}
+            <button type="button" class="hero-tax-link" id="heroOpenTaxBtn">Full Taxonomy &rarr;</button>
+          </div>
         </div>
       `;
       scopeHost.querySelectorAll('[data-live-fw]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          const fwKey = btn.dataset.liveFw;
+          const tab = btn.dataset.liveTab;
+          const rel = btn.dataset.liveRelease || '';
+          trackCatalogView({ catalog: fwKey, tab, release: rel });
           const heroVal = (document.getElementById('heroGlobalSearchInput') || {}).value || '';
           if (heroVal.trim()) {
-            openSearchModal(heroVal, btn.dataset.liveFw);
-          } else if (window.switchGrcTab && btn.dataset.liveTab) {
-            window.switchGrcTab(btn.dataset.liveTab);
+            openSearchModal(heroVal, fwKey);
+          } else if (window.switchGrcTab && tab) {
+            if (tab === 'e8' && rel && window.setE8Release) {
+              window.setE8Release(rel);
+            }
+            window.switchGrcTab(tab);
           }
         });
       });
+      const toggleBtn = document.getElementById('heroToggleAllBtn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          state.showAllCatalogs = !state.showAllCatalogs;
+          renderHeroLiveScope(state.catalogMeta || meta);
+        });
+      }
       const taxBtn = document.getElementById('heroOpenTaxBtn');
       if (taxBtn) {
         taxBtn.addEventListener('click', () => {
@@ -575,7 +715,7 @@
     }
   }
 
-  async function loadSearchCatalogs() {
+  async function loadSearchCatalogs(silent) {
     try {
       const res = await fetch((window.API_BASE || '') + '/v1/search/catalogs');
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -583,12 +723,16 @@
       state.catalogMeta = meta;
       renderHeroLiveScope(meta);
     } catch (_e) {
-      state.catalogMeta = FALLBACK_CATALOG_META;
-      renderHeroLiveScope(FALLBACK_CATALOG_META);
+      if (!silent) {
+        state.catalogMeta = FALLBACK_CATALOG_META;
+        renderHeroLiveScope(FALLBACK_CATALOG_META);
+      }
     }
   }
 
   window.openGlobalSearch = openSearchModal;
+  window.trackCatalogView = trackCatalogView;
+  window.refreshHeroLiveCatalogs = () => loadSearchCatalogs(true);
   bindTriggers();
-  loadSearchCatalogs();
+  loadSearchCatalogs(false);
 })();

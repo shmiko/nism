@@ -45,6 +45,7 @@ let tables = {
   drone_assets: [],
   drone_controls: [],
   drone_assessments: [],
+  grc_catalog_stats: [],
 };
 
 let nextIds = {
@@ -553,6 +554,60 @@ async function executeMock(sql, params = []) {
       updated_at: nowIso(),
     });
     return { insertId: id, affectedRows: 1 };
+  }
+
+  // ---- CATALOG STATS ----
+  if (ql.startsWith('create table if not exists grc_catalog_stats')) {
+    return { affectedRows: 0 };
+  }
+
+  if (ql.startsWith('select catalog_key, added_order, added_at, view_count, last_viewed_at from grc_catalog_stats')) {
+    return tables.grc_catalog_stats.map((r) => Object.assign({}, r));
+  }
+
+  if (ql.startsWith('select coalesce(max(added_order), 0) as max_order from grc_catalog_stats')) {
+    const maxOrder = tables.grc_catalog_stats.reduce((m, r) => Math.max(m, Number(r.added_order) || 0), 0);
+    return [{ max_order: maxOrder }];
+  }
+
+  if (ql.startsWith('insert ignore into grc_catalog_stats')) {
+    const [catalog_key, added_order, added_at, view_count] = params;
+    const key = String(catalog_key || '').trim().toUpperCase();
+    const existing = tables.grc_catalog_stats.find((r) => r.catalog_key === key);
+    if (!existing && key) {
+      tables.grc_catalog_stats.push({
+        catalog_key: key,
+        added_order: Number(added_order) || 0,
+        added_at: added_at || nowIso(),
+        view_count: Number(view_count) || 0,
+        last_viewed_at: null,
+      });
+      return { affectedRows: 1 };
+    }
+    return { affectedRows: 0 };
+  }
+
+  if (ql.startsWith('insert into grc_catalog_stats') && ql.includes('on duplicate key update')) {
+    const [catalog_key, added_order] = params;
+    const key = String(catalog_key || '').trim().toUpperCase();
+    const existing = tables.grc_catalog_stats.find((r) => r.catalog_key === key);
+    const ts = nowIso();
+    if (existing) {
+      existing.view_count = (Number(existing.view_count) || 0) + 1;
+      existing.last_viewed_at = ts;
+      return { affectedRows: 1 };
+    }
+    if (key) {
+      tables.grc_catalog_stats.push({
+        catalog_key: key,
+        added_order: Number(added_order) || 0,
+        added_at: ts,
+        view_count: 1,
+        last_viewed_at: ts,
+      });
+      return { affectedRows: 1 };
+    }
+    return { affectedRows: 0 };
   }
 
   console.warn('[db mock] Unhandled SQL:', q);

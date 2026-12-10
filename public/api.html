@@ -121,6 +121,14 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/nato/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/nato/export.csv" target="_blank">NATO CSV</a></td></tr>
     </table>
 
+    <h2>Cross-Framework Search &amp; Catalog Stats</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/search/catalogs</code></td><td>Returns all live catalogs, control counts, DB <code>recent</code> (3 newest) &amp; <code>popular</code> (top 3 views).</td><td><a data-href="/v1/search/catalogs" target="_blank">Live Catalogs</a></td></tr>
+      <tr><td><span class="m m-post">POST</span></td><td><code>/v1/search/catalogs/view</code></td><td>Body: <code>{"catalog":"ISM"}</code> Increments persistent view count in <code>grc_catalog_stats</code>.</td><td>Public</td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/search</code></td><td><code>?q=&amp;framework=&amp;limit=</code> Full-text cross-framework control search.</td><td><a data-href="/v1/search?q=MFA&amp;limit=10" target="_blank">Search MFA</a></td></tr>
+    </table>
+
     <h2>Authentication &amp; GRC Statement of Applicability (Auth Required)</h2>
     <table class="api-table">
       <tr><th style="width:75px;">Method</th><th style="width:290px;">Path</th><th>Body / Headers / Notes</th><th style="width:110px;">Access</th></tr>

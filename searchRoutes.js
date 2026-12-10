@@ -1,18 +1,102 @@
 const express = require('express');
+const db = require('./db');
 const { loadFrameworkItems } = require('./soaFrameworkHelper');
 
 const FRAMEWORK_DEFS = [
-  { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, sourceFramework: 'ISM' },
-  { key: 'PSPF', label: 'PSPF', kind: 'Policy', tab: 'pspf', release: null, sourceFramework: 'PSPF' },
-  { key: 'NIST', label: 'NIST 800-53', kind: 'Standard', tab: 'nist', release: null, sourceFramework: 'NIST' },
-  { key: 'ASD_ESSENTIALS', label: 'ASD Essentials (2026)', kind: 'Framework', tab: 'e8', release: '2026-essentials', sourceFramework: 'E8' },
-  { key: 'E8', label: 'Essential Eight (2024)', kind: 'Framework', tab: 'e8', release: '2024', sourceFramework: 'E8' },
-  { key: 'DISP', label: 'DISP', kind: 'Policy', tab: 'disp', release: null, sourceFramework: 'DISP' },
-  { key: 'FIPS', label: 'FIPS', kind: 'Standard', tab: 'fips', release: null, sourceFramework: 'FIPS' },
-  { key: 'AESCSF', label: 'AESCSF v2', kind: 'Framework', tab: 'aescsf', release: null, sourceFramework: 'AESCSF' },
-  { key: 'NATO', label: 'NATO Standards', kind: 'Standard', tab: 'nato', release: null, sourceFramework: 'NATO' },
-  { key: 'MITRE', label: 'MITRE ATT&CK', kind: 'Framework', tab: 'mitre', release: null, sourceFramework: 'MITRE' },
+  { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, sourceFramework: 'ISM', addedOrder: 1, defaultAddedAt: '2025-01-15 00:00:00' },
+  { key: 'PSPF', label: 'PSPF', kind: 'Policy', tab: 'pspf', release: null, sourceFramework: 'PSPF', addedOrder: 2, defaultAddedAt: '2025-02-15 00:00:00' },
+  { key: 'NIST', label: 'NIST 800-53', kind: 'Standard', tab: 'nist', release: null, sourceFramework: 'NIST', addedOrder: 3, defaultAddedAt: '2025-03-15 00:00:00' },
+  { key: 'E8', label: 'Essential Eight (2024)', kind: 'Framework', tab: 'e8', release: '2024', sourceFramework: 'E8', addedOrder: 4, defaultAddedAt: '2025-04-15 00:00:00' },
+  { key: 'DISP', label: 'DISP', kind: 'Policy', tab: 'disp', release: null, sourceFramework: 'DISP', addedOrder: 5, defaultAddedAt: '2025-05-15 00:00:00' },
+  { key: 'FIPS', label: 'FIPS', kind: 'Standard', tab: 'fips', release: null, sourceFramework: 'FIPS', addedOrder: 6, defaultAddedAt: '2025-06-15 00:00:00' },
+  { key: 'AESCSF', label: 'AESCSF v2', kind: 'Framework', tab: 'aescsf', release: null, sourceFramework: 'AESCSF', addedOrder: 7, defaultAddedAt: '2025-07-15 00:00:00' },
+  { key: 'ASD_ESSENTIALS', label: 'ASD Essentials (2026)', kind: 'Framework', tab: 'e8', release: '2026-essentials', sourceFramework: 'E8', addedOrder: 8, defaultAddedAt: '2026-10-15 00:00:00' },
+  { key: 'NATO', label: 'NATO Standards', kind: 'Standard', tab: 'nato', release: null, sourceFramework: 'NATO', addedOrder: 9, defaultAddedAt: '2026-12-01 00:00:00' },
+  { key: 'MITRE', label: 'MITRE ATT&CK', kind: 'Framework', tab: 'mitre', release: null, sourceFramework: 'MITRE', addedOrder: 10, defaultAddedAt: '2026-12-09 00:00:00' },
 ];
+
+let schemaInitPromise = null;
+
+async function ensureCatalogStatsTable() {
+  if (!schemaInitPromise) {
+    schemaInitPromise = db.query(`
+      CREATE TABLE IF NOT EXISTS grc_catalog_stats (
+        catalog_key VARCHAR(40) NOT NULL PRIMARY KEY,
+        added_order INT NOT NULL DEFAULT 0,
+        added_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        view_count INT NOT NULL DEFAULT 0,
+        last_viewed_at DATETIME NULL,
+        INDEX idx_catalog_recent (added_at, added_order),
+        INDEX idx_catalog_popular (view_count, last_viewed_at)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    `).catch((err) => {
+      schemaInitPromise = null;
+      throw err;
+    });
+  }
+  return schemaInitPromise;
+}
+
+function nowSqlString() {
+  return new Date().toISOString().slice(0, 19).replace('T', ' ');
+}
+
+function toTimestampMs(val) {
+  if (!val) return 0;
+  if (val instanceof Date) return val.getTime();
+  const s = String(val).trim();
+  const parsed = Date.parse(s.includes('T') ? s : s.replace(' ', 'T') + 'Z');
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function resolveCatalogDef(input) {
+  if (!input || typeof input !== 'object') return null;
+  const rawKey = String(input.catalog || input.key || '').trim().toUpperCase();
+  if (rawKey) {
+    return FRAMEWORK_DEFS.find((d) => d.key === rawKey) || null;
+  }
+  const rawTab = String(input.tab || '').trim().toLowerCase();
+  const rawRel = String(input.release || '').trim().toLowerCase();
+  if (!rawTab) return null;
+  if (rawTab === 'e8') {
+    if (rawRel === '2024') return FRAMEWORK_DEFS.find((d) => d.key === 'E8') || null;
+    return FRAMEWORK_DEFS.find((d) => d.key === 'ASD_ESSENTIALS') || FRAMEWORK_DEFS.find((d) => d.key === 'E8') || null;
+  }
+  return FRAMEWORK_DEFS.find((d) => d.tab === rawTab) || null;
+}
+
+async function syncAndFetchCatalogStats(activeDefs) {
+  await ensureCatalogStatsTable();
+  let rows = await db.query(
+    'SELECT catalog_key, added_order, added_at, view_count, last_viewed_at FROM grc_catalog_stats'
+  );
+  const existingKeys = new Set(rows.map((r) => String(r.catalog_key || '').toUpperCase()));
+  const missingDefs = activeDefs.filter((d) => !existingKeys.has(d.key));
+
+  if (missingDefs.length > 0) {
+    const maxRows = await db.query('SELECT COALESCE(MAX(added_order), 0) AS max_order FROM grc_catalog_stats');
+    let nextOrder = Number(maxRows && maxRows[0] && maxRows[0].max_order) || 0;
+    const nowStr = nowSqlString();
+    for (const def of missingDefs) {
+      const order = def.addedOrder ? Math.max(def.addedOrder, nextOrder < def.addedOrder ? def.addedOrder : nextOrder + 1) : ++nextOrder;
+      if (order > nextOrder) nextOrder = order;
+      const addedAt = def.defaultAddedAt || nowStr;
+      await db.query(
+        'INSERT IGNORE INTO grc_catalog_stats (catalog_key, added_order, added_at, view_count) VALUES (?, ?, ?, ?)',
+        [def.key, order, addedAt, 0]
+      );
+    }
+    rows = await db.query(
+      'SELECT catalog_key, added_order, added_at, view_count, last_viewed_at FROM grc_catalog_stats'
+    );
+  }
+
+  const byKey = new Map();
+  for (const r of rows) {
+    byKey.set(String(r.catalog_key || '').toUpperCase(), r);
+  }
+  return byKey;
+}
 
 function buildGlobalIndex(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore) {
   const entries = [];
@@ -102,28 +186,104 @@ function createSearchRouter(store, pspfStore, nistStore, e8Store, dispStore, fip
     return cachedIndex;
   }
 
-  router.get('/search/catalogs', (_req, res) => {
+  router.get('/search/catalogs', async (_req, res) => {
     const index = getIndex();
     const counts = {};
     for (const def of FRAMEWORK_DEFS) counts[def.key] = 0;
     for (const entry of index) {
       counts[entry.framework] = (counts[entry.framework] || 0) + 1;
     }
-    const catalogs = FRAMEWORK_DEFS
-      .filter((def) => (counts[def.key] || 0) > 0)
-      .map((def) => ({
+
+    const activeDefs = FRAMEWORK_DEFS.filter((def) => (counts[def.key] || 0) > 0);
+    let statsMap = new Map();
+    let statsSource = 'database';
+    try {
+      statsMap = await syncAndFetchCatalogStats(activeDefs);
+    } catch (err) {
+      statsSource = 'fallback';
+      console.warn('[search/catalogs] Failed to load grc_catalog_stats:', err.message);
+    }
+
+    const catalogs = activeDefs.map((def) => {
+      const stat = statsMap.get(def.key);
+      const addedOrder = stat ? Number(stat.added_order) || def.addedOrder || 0 : (def.addedOrder || 0);
+      const addedAt = stat && stat.added_at ? stat.added_at : (def.defaultAddedAt || null);
+      const viewCount = stat ? Number(stat.view_count) || 0 : 0;
+      const lastViewedAt = stat && stat.last_viewed_at ? stat.last_viewed_at : null;
+      return {
         key: def.key,
         label: def.label,
         kind: def.kind || 'Framework',
         tab: def.tab,
         release: def.release,
         count: counts[def.key] || 0,
-      }));
+        addedOrder,
+        addedAt,
+        viewCount,
+        lastViewedAt,
+      };
+    });
+
+    const recent = catalogs
+      .slice()
+      .sort((a, b) => (toTimestampMs(b.addedAt) - toTimestampMs(a.addedAt)) || (b.addedOrder - a.addedOrder))
+      .slice(0, 3);
+
+    const recentKeys = new Set(recent.map((c) => c.key));
+    const popularPool = catalogs.filter((c) => !recentKeys.has(c.key));
+    const popular = (popularPool.length ? popularPool : catalogs)
+      .slice()
+      .sort((a, b) =>
+        (b.viewCount - a.viewCount) ||
+        (toTimestampMs(b.lastViewedAt) - toTimestampMs(a.lastViewedAt)) ||
+        (b.count - a.count) ||
+        (a.addedOrder - b.addedOrder)
+      )
+      .slice(0, 3);
+
     return res.json({
       totalCatalogs: catalogs.length,
       totalControls: index.length,
+      statsSource,
+      recent,
+      popular,
       catalogs,
     });
+  });
+
+  router.post('/search/catalogs/view', async (req, res) => {
+    const def = resolveCatalogDef(req.body);
+    if (!def) {
+      return res.status(400).json({ error: 'Valid catalog key or tab is required' });
+    }
+
+    try {
+      await ensureCatalogStatsTable();
+      const index = getIndex();
+      const activeDefs = FRAMEWORK_DEFS.filter((d) => index.some((e) => e.framework === d.key));
+      await syncAndFetchCatalogStats(activeDefs.length ? activeDefs : FRAMEWORK_DEFS);
+
+      await db.query(
+        `INSERT INTO grc_catalog_stats (catalog_key, added_order, added_at, view_count, last_viewed_at)
+         VALUES (?, ?, NOW(), 1, NOW())
+         ON DUPLICATE KEY UPDATE view_count = view_count + 1, last_viewed_at = NOW()`,
+        [def.key, def.addedOrder || 0]
+      );
+
+      const rows = await db.query(
+        'SELECT catalog_key, added_order, added_at, view_count, last_viewed_at FROM grc_catalog_stats'
+      );
+      const row = rows.find((r) => String(r.catalog_key || '').toUpperCase() === def.key);
+      return res.json({
+        ok: true,
+        catalog: def.key,
+        viewCount: row ? Number(row.view_count) || 1 : 1,
+        lastViewedAt: row ? row.last_viewed_at : nowSqlString(),
+      });
+    } catch (err) {
+      console.error('[search/catalogs/view] DB error:', err.message);
+      return res.status(500).json({ error: 'Failed to record catalog view' });
+    }
   });
 
   router.get('/search', (req, res) => {

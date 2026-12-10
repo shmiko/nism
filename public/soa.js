@@ -76,6 +76,12 @@
       `/v1/systems/${encodeURIComponent(soa.systemId)}/soa?framework=${encodeURIComponent(soa.framework)}&release=${encodeURIComponent(soa.release)}&scope=${scopeOnly}&limit=5000`
     );
     window.currentSoaFramework = soa.framework;
+    if (window.trackCatalogView) {
+      const catKey = soa.framework === 'E8'
+        ? (soa.release === '2024' ? 'E8' : 'ASD_ESSENTIALS')
+        : soa.framework;
+      window.trackCatalogView({ catalog: catKey });
+    }
     if (window.initRaidForSystem) window.initRaidForSystem(soa.systemId, soa.framework);
     soa.items = data.results || [];
     soa.summary = data.summary;

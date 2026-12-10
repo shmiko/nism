@@ -6,6 +6,7 @@
     initialized: false,
     releases: [],
     release: '',
+    pendingRelease: '',
     isEssentials: false,
     items: [],
     strategies: [],
@@ -118,6 +119,9 @@
 
     const meta = e8.releases.find((r) => r.release === e8.release);
     e8.isEssentials = Boolean(meta && meta.frameworkType === 'ASD_ESSENTIALS');
+    if (window.trackCatalogView) {
+      window.trackCatalogView({ catalog: e8.isEssentials ? 'ASD_ESSENTIALS' : 'E8' });
+    }
     e8.strategies = meta ? (e8.isEssentials ? (meta.domains || meta.strategies || []) : (meta.strategies || [])) : [];
     e8.chapters = meta && meta.chapters ? meta.chapters : [];
 
@@ -284,7 +288,13 @@
     rSel.innerHTML = e8.releases.map((r) =>
       `<option value="${escapeHtml(r.release)}">${escapeHtml(r.title)}</option>`
     ).join('');
-    e8.release = relData.latest || e8.releases[0].release;
+    const defaultRel = relData.latest || e8.releases[0].release;
+    if (e8.pendingRelease && e8.releases.some((r) => r.release === e8.pendingRelease)) {
+      e8.release = e8.pendingRelease;
+    } else {
+      e8.release = defaultRel;
+    }
+    e8.pendingRelease = '';
     rSel.value = e8.release;
 
     rSel.addEventListener('change', (e) => {
@@ -318,5 +328,24 @@
     });
 
     await loadE8Data();
+  };
+
+  window.setE8Release = function (targetRelease) {
+    if (!targetRelease) return;
+    if (!e8.releases.length) {
+      e8.pendingRelease = targetRelease;
+      return;
+    }
+    if (e8.release === targetRelease) return;
+    if (!e8.releases.some((r) => r.release === targetRelease)) return;
+    e8.pendingRelease = '';
+    e8.release = targetRelease;
+    e8.strategy = '';
+    e8.chapter = '';
+    e8.functions = {};
+    e8.levels = {};
+    const rSel = document.getElementById('e8Release');
+    if (rSel) rSel.value = targetRelease;
+    loadE8Data();
   };
 })();

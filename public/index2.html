@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=60" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=60';" />
+  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=61" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=61';" />
   <script>
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
   </script>
@@ -1025,8 +1025,12 @@
 
       // 3. Unified tab switching logic
       function initTabContent(tabName) {
-        if (tabName === 'home' && window.initHomeReadiness) window.initHomeReadiness();
-        else if (tabName === 'soa' && window.initAuthAndSoa) window.initAuthAndSoa();
+        if (tabName === 'home') {
+          if (window.initHomeReadiness) window.initHomeReadiness();
+          if (window.refreshHeroLiveCatalogs) window.refreshHeroLiveCatalogs();
+          return;
+        }
+        if (tabName === 'soa' && window.initAuthAndSoa) window.initAuthAndSoa();
         else if (tabName === 'pspf' && window.initPspfTab) window.initPspfTab();
         else if (tabName === 'nist' && window.initNistTab) window.initNistTab();
         else if (tabName === 'e8' && window.initE8Tab) window.initE8Tab();
@@ -1036,6 +1040,10 @@
         else if (tabName === 'nato' && window.initNatoTab) window.initNatoTab();
         else if (tabName === 'mitre' && window.initMitreTab) window.initMitreTab();
         else if (tabName === 'reports' && window.initReportsTab) window.initReportsTab();
+
+        if (window.trackCatalogView && tabName !== 'e8' && tabName !== 'soa' && tabName !== 'reports') {
+          window.trackCatalogView({ tab: tabName });
+        }
       }
 
       var topNavEl = document.querySelector('.top-nav');
@@ -1193,7 +1201,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=60';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=61';
         s.onload = function () {
           idx += 1;
           loadNext();
