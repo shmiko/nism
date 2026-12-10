@@ -1,5 +1,16 @@
 (function () {
-  const { fetchJson } = window.NismHelpers;
+  const { escapeHtml, fetchJson } = window.NismHelpers;
+
+  const FRAMEWORK_ROWS = [
+    { key: 'ISM', label: 'ISM' },
+    { key: 'E8', label: 'ASD Essential Eight / Essentials' },
+    { key: 'PSPF', label: 'PSPF' },
+    { key: 'NIST', label: 'NIST 800-53' },
+    { key: 'DISP', label: 'DISP' },
+    { key: 'FIPS', label: 'FIPS' },
+    { key: 'AESCSF', label: 'AESCSF (Energy)' },
+    { key: 'NATO', label: 'NATO Standards' },
+  ];
 
   window.initReportsTab = async function () {
     const el = document.getElementById('tab-reports');
@@ -11,40 +22,31 @@
 
     try {
       const sys = encodeURIComponent(window.currentSoaSystemId);
-      const [ism, e8, pspf, nist, fips, aescsf, nato] = await Promise.all([
-        fetchJson(`/v1/systems/${sys}/soa?framework=ISM`),
-        fetchJson(`/v1/systems/${sys}/soa?framework=E8`),
-        fetchJson(`/v1/systems/${sys}/soa?framework=PSPF`),
-        fetchJson(`/v1/systems/${sys}/soa?framework=NIST`),
-        fetchJson(`/v1/systems/${sys}/soa?framework=FIPS`),
-        fetchJson(`/v1/systems/${sys}/soa?framework=AESCSF`),
-        fetchJson(`/v1/systems/${sys}/soa?framework=NATO`),
-      ]);
+      const data = await fetchJson(`/v1/systems/${sys}/readiness-summary`);
+      const frameworks = data.frameworks || {};
+      const sysName = data.system ? `${data.system.name} (${data.system.classification})` : `System #${window.currentSoaSystemId}`;
 
       el.innerHTML = `
         <div class="dash-card">
-          <div class="dash-card-title">Executive Compliance Summary</div>
+          <div class="dash-card-title">Executive Compliance Summary &mdash; ${escapeHtml(sysName)}</div>
           <table class="raid-table">
             <thead><tr><th>Framework</th><th>Compliant</th><th>Partial</th><th>Non-Comp</th><th>N/A</th><th>Unassessed</th></tr></thead>
             <tbody>
-              ${renderRow('ISM', ism.summary)}
-              ${renderRow('ASD Essential Eight', e8.summary)}
-              ${renderRow('PSPF', pspf.summary)}
-              ${renderRow('NIST 800-53', nist.summary)}
-              ${renderRow('FIPS', fips.summary)}
-              ${renderRow('AESCSF (Energy)', aescsf.summary)}
-              ${renderRow('NATO Standards', nato.summary)}
+              ${FRAMEWORK_ROWS.map((row) => renderRow(row.label, frameworks[row.key] && frameworks[row.key].summary)).join('')}
             </tbody>
           </table>
           <button class="btn primary" onclick="window.print()" style="margin-top:15px;">Print / Save as PDF Report</button>
         </div>
       `;
     } catch (err) {
-      el.innerHTML = `<div class="empty">Error loading reports: ${err.message}</div>`;
+      el.innerHTML = `<div class="empty">Error loading reports: ${escapeHtml(err.message)}</div>`;
     }
   };
 
   function renderRow(name, s) {
-    return `<tr><td><b>${name}</b></td><td>${s.compliant}</td><td>${s.partiallyCompliant}</td><td>${s.nonCompliant}</td><td>${s.notApplicable}</td><td>${s.notAssessed}</td></tr>`;
+    if (!s) {
+      return `<tr><td><b>${escapeHtml(name)}</b></td><td colspan="5" style="color:var(--muted);">Unavailable</td></tr>`;
+    }
+    return `<tr><td><b>${escapeHtml(name)}</b></td><td>${Number(s.compliant) || 0}</td><td>${Number(s.partiallyCompliant) || 0}</td><td>${Number(s.nonCompliant) || 0}</td><td>${Number(s.notApplicable) || 0}</td><td>${Number(s.notAssessed) || 0}</td></tr>`;
   }
 })();

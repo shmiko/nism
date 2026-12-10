@@ -1,5 +1,5 @@
 (function () {
-  const { escapeHtml } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson } = window.NismHelpers;
 
   function calcPct(items) {
     let compliant = 0, partial = 0, nonComp = 0, na = 0, notAssessed = 0;
@@ -18,6 +18,21 @@
     return { total, compliant, partial, nonComp, na, notAssessed, applicable, compPct, assessedPct };
   }
 
+  function overallFromSummary(soaState) {
+    const s = soaState.summary;
+    if (!s) return calcPct(soaState.items || []);
+    const total = Number(s.totalControls) || 0;
+    const compliant = Number(s.compliant) || 0;
+    const partial = Number(s.partiallyCompliant) || 0;
+    const nonComp = Number(s.nonCompliant) || 0;
+    const na = Number(s.notApplicable) || 0;
+    const notAssessed = Number(s.notAssessed) || 0;
+    const applicable = Math.max(0, total - na);
+    const compPct = applicable > 0 ? Math.round((compliant / applicable) * 100) : 0;
+    const assessedPct = total > 0 ? Math.round(((total - notAssessed) / total) * 100) : 0;
+    return { total, compliant, partial, nonComp, na, notAssessed, applicable, compPct, assessedPct };
+  }
+
   function segWidths(p) {
     if (!p.total) return [0, 0, 0, 0, 100];
     const pct = (n) => ((n / p.total) * 100).toFixed(2);
@@ -27,20 +42,33 @@
   window.renderSoaDashboard = function (soaState) {
     const el = document.getElementById('soaDashboard');
     if (!el) return;
-    const items = soaState.items || [];
-    if (!items.length) { el.innerHTML = ''; return; }
-
-    const overall = calcPct(items);
+    const overall = overallFromSummary(soaState);
+    if (!overall.total) { el.innerHTML = ''; return; }
     const w = segWidths(overall);
 
-    // Essential Eight ML1-ML3 cards (for ISM when maturity tags exist)
+    // Essential Eight ML1-ML3 cards (use server-wide maturitySummary when paginated)
     let e8Html = '';
     if (soaState.framework === 'ISM') {
       const levels = ['ML1', 'ML2', 'ML3'];
+      const matSum = soaState.maturitySummary || null;
       const cards = levels.map((ml) => {
-        const subset = items.filter((c) => (c.maturityLevels || []).includes(ml));
-        if (!subset.length) return '';
-        const p = calcPct(subset);
+        let p;
+        if (matSum && matSum[ml]) {
+          const m = matSum[ml];
+          if (!m.total) return '';
+          const compPct = m.applicable > 0 ? Math.round((m.compliant / m.applicable) * 100) : 0;
+          p = {
+            compliant: m.compliant,
+            applicable: m.applicable,
+            nonComp: m.nonCompliant,
+            notAssessed: m.notAssessed,
+            compPct,
+          };
+        } else {
+          const subset = (soaState.items || []).filter((c) => (c.maturityLevels || []).includes(ml));
+          if (!subset.length) return '';
+          p = calcPct(subset);
+        }
         const active = soaState.maturityFilter === ml ? 'active' : '';
         return `
           <div class="e8-card ${active}" data-ml="${ml}" title="Click to filter by ${ml}">
@@ -58,13 +86,21 @@
       }
     }
 
-    // Group by Guideline / Domain / Family
-    const groups = new Map();
-    for (const c of items) {
-      const key = c.guideline || 'Other';
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(c);
+    // Group by Guideline / Domain / Family (prefer full server-wide breakdown)
+    let breakdown = Array.isArray(soaState.guidelineBreakdown) ? soaState.guidelineBreakdown : null;
+    if (!breakdown) {
+      const groups = new Map();
+      for (const c of soaState.items || []) {
+        const key = c.guideline || 'Other';
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(c);
+      }
+      breakdown = Array.from(groups.entries()).map(([name, list]) => {
+        const p = calcPct(list);
+        return { name, compliant: p.compliant, applicable: p.applicable };
+      });
     }
+
     const groupTitleMap = {
       PSPF: 'Domain',
       AESCSF: 'Domain',
@@ -74,15 +110,15 @@
       DISP: 'Pillar',
     };
     const groupTitle = groupTitleMap[soaState.framework] || 'Guideline';
-    const famRows = Array.from(groups.entries()).map(([name, list]) => {
-      const p = calcPct(list);
+    const famRows = breakdown.map((g) => {
+      const compPct = g.applicable > 0 ? Math.round((g.compliant / g.applicable) * 100) : 0;
       return `
-        <div class="fam-row" data-fam="${escapeHtml(name)}">
+        <div class="fam-row" data-fam="${escapeHtml(g.name)}">
           <div style="display:flex;justify-content:space-between;gap:6px;">
-            <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(name)}</span>
-            <span><b>${p.compPct}%</b> (${p.compliant}/${p.applicable})</span>
+            <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(g.name)}</span>
+            <span><b>${compPct}%</b> (${g.compliant}/${g.applicable})</span>
           </div>
-          <div class="mini-bar"><div class="mini-fill" style="width:${p.compPct}%;"></div></div>
+          <div class="mini-bar"><div class="mini-fill" style="width:${compPct}%;"></div></div>
         </div>
       `;
     }).join('');
@@ -102,7 +138,7 @@
         </div>
         ${e8Html}
         <details style="margin-top:10px;">
-          <summary style="cursor:pointer;font-size:0.86rem;font-weight:600;">Breakdown by ${groupTitle} (${groups.size})</summary>
+          <summary style="cursor:pointer;font-size:0.86rem;font-weight:600;">Breakdown by ${groupTitle} (${breakdown.length})</summary>
           <div class="fam-grid">${famRows}</div>
         </details>
       </div>

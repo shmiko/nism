@@ -155,12 +155,12 @@ function loadSinglePspfFile(filePath, filename) {
   return { metadata, requirements, byId, searchRequirements };
 }
 
-function loadPspfStore() {
+function readPspfDisk() {
   if (!fs.existsSync(PSPF_DIR)) {
     return { releases: [], latestRelease: null, getRelease: () => null, compareReleases: () => ({ error: 'No PSPF files in data/pspf/', status: 400 }), buildPspfCsv };
   }
 
-  const files = fs.readdirSync(PSPF_DIR).filter((f) => /\.(json|js)$/i.test(f)).sort();
+  const files = fs.readdirSync(PSPF_DIR).filter((f) => /\.(json|js)$/i.test(f) && !f.includes(':Zone.Identifier')).sort();
   if (files.length === 0) {
     return { releases: [], latestRelease: null, getRelease: () => null, compareReleases: () => ({ error: 'No PSPF files in data/pspf/', status: 400 }), buildPspfCsv };
   }
@@ -208,6 +208,21 @@ function loadPspfStore() {
   }
 
   return { releases: releasesList, latestRelease, getRelease, compareReleases, buildPspfCsv };
+}
+
+function loadPspfStore() {
+  let state = null;
+  function ensureLoaded() {
+    if (!state) state = readPspfDisk();
+    return state;
+  }
+  return {
+    get releases() { return ensureLoaded().releases; },
+    get latestRelease() { return ensureLoaded().latestRelease; },
+    getRelease: (id) => ensureLoaded().getRelease(id),
+    compareReleases: (fromId, toId, filters) => ensureLoaded().compareReleases(fromId, toId, filters),
+    buildPspfCsv,
+  };
 }
 
 module.exports = { loadPspfStore };

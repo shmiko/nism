@@ -276,7 +276,7 @@ function loadSingleE8File(filePath, filename) {
   return { metadata, strategies, requirements, controls: requirements, byId, findById, search, searchControls };
 }
 
-function loadE8Store() {
+function readE8Disk() {
   if (!fs.existsSync(E8_DIR)) {
     return {
       metadata: { total: 0, totalControls: 0, strategies: [] },
@@ -284,6 +284,7 @@ function loadE8Store() {
       latestRelease: null,
       strategies: [],
       requirements: [],
+      allRequirements: [],
       byId: new Map(),
       getRelease: () => null,
       findById: () => null,
@@ -293,7 +294,7 @@ function loadE8Store() {
     };
   }
 
-  const files = fs.readdirSync(E8_DIR).filter((f) => f.toLowerCase().endsWith('.json')).sort();
+  const files = fs.readdirSync(E8_DIR).filter((f) => f.toLowerCase().endsWith('.json') && !f.includes(':Zone.Identifier')).sort();
   if (!files.length) {
     return {
       metadata: { total: 0, totalControls: 0, strategies: [] },
@@ -301,6 +302,7 @@ function loadE8Store() {
       latestRelease: null,
       strategies: [],
       requirements: [],
+      allRequirements: [],
       byId: new Map(),
       getRelease: () => null,
       findById: () => null,
@@ -349,6 +351,28 @@ function loadE8Store() {
       const rel = releasesMap.get(opts.release || latestRelease);
       return rel ? rel.searchControls(opts, maxLimit) : { release: null, total: 0, limit: 50, offset: 0, count: 0, results: [] };
     },
+    buildE8Csv,
+  };
+}
+
+function loadE8Store() {
+  let state = null;
+  function ensureLoaded() {
+    if (!state) state = readE8Disk();
+    return state;
+  }
+  return {
+    get metadata() { return ensureLoaded().metadata; },
+    get releases() { return ensureLoaded().releases; },
+    get latestRelease() { return ensureLoaded().latestRelease; },
+    get strategies() { return ensureLoaded().strategies; },
+    get requirements() { return ensureLoaded().requirements; },
+    get allRequirements() { return ensureLoaded().allRequirements; },
+    get byId() { return ensureLoaded().byId; },
+    getRelease: (id) => ensureLoaded().getRelease(id),
+    findById: (rawId) => ensureLoaded().findById(rawId),
+    search: (filters) => ensureLoaded().search(filters),
+    searchControls: (filters, maxLimit) => ensureLoaded().searchControls(filters, maxLimit),
     buildE8Csv,
   };
 }

@@ -134,14 +134,14 @@ function loadSingleAescsfFile(filePath, filename) {
   return { metadata, controls, byId, findById, searchControls };
 }
 
-function loadAescsfStore() {
+function readAescsfDisk() {
   if (!fs.existsSync(AESCSF_DIR)) {
-    return { releases: [], latestRelease: null, getRelease: () => null, buildAescsfCsv };
+    return { releases: [], latestRelease: null, releasesMap: new Map() };
   }
 
-  const files = fs.readdirSync(AESCSF_DIR).filter((f) => f.toLowerCase().endsWith('.json')).sort();
+  const files = fs.readdirSync(AESCSF_DIR).filter((f) => f.toLowerCase().endsWith('.json') && !f.includes(':Zone.Identifier')).sort();
   if (!files.length) {
-    return { releases: [], latestRelease: null, getRelease: () => null, buildAescsfCsv };
+    return { releases: [], latestRelease: null, releasesMap: new Map() };
   }
 
   const loaded = files.map((f) => loadSingleAescsfFile(path.join(AESCSF_DIR, f), f));
@@ -152,10 +152,23 @@ function loadAescsfStore() {
   const releasesList = loaded.map((r) => r.metadata);
   const latestRelease = releasesList.length ? releasesList[0].release : null;
 
+  return { releases: releasesList, latestRelease, releasesMap };
+}
+
+function loadAescsfStore() {
+  let state = null;
+  function ensureLoaded() {
+    if (!state) state = readAescsfDisk();
+    return state;
+  }
+
   return {
-    releases: releasesList,
-    latestRelease,
-    getRelease: (id) => releasesMap.get(id || latestRelease) || null,
+    get releases() { return ensureLoaded().releases; },
+    get latestRelease() { return ensureLoaded().latestRelease; },
+    getRelease: (id) => {
+      const s = ensureLoaded();
+      return s.releasesMap.get(id || s.latestRelease) || null;
+    },
     buildAescsfCsv,
   };
 }

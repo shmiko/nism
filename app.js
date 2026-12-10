@@ -74,20 +74,21 @@ api.get('/v1/disp/requirements', (req, res) => {
   res.json({ release: dispStore.metadata.release, count: results.length, results });
 });
 api.use('/v1/mappings', createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore));
-api.use('/v1', createSearchRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore));
+api.use('/v1', createSearchRouter());
 
 // ISM Generic Routes
 api.get('/v1/health', (req, res) => res.json({ status: 'healthy' }));
 api.get('/v1/releases', (req, res) => res.json({ latest: store.latestRelease, count: store.releases.length, releases: store.releases }));
 api.get('/v1/taxonomy', (req, res) => {
-  const rel = store.getRelease(req.query.release);
-  if (!rel) return res.status(404).json({ error: 'Release not found' });
-  res.json({ release: rel.metadata.release, guidelines: rel.getTaxonomy() });
+  const releaseKey = req.query.release ? String(req.query.release).trim() : store.latestRelease;
+  const taxonomy = store.getTaxonomy ? store.getTaxonomy(releaseKey) : null;
+  if (!taxonomy) return res.status(404).json({ error: 'Release not found' });
+  res.json({ release: releaseKey, guidelines: taxonomy });
 });
 api.get('/v1/controls', (req, res) => {
   const rel = store.getRelease(req.query.release);
   if (!rel) return res.status(404).json({ error: 'Release not found' });
-  res.json(rel.searchControls(req.query, 5000));
+  res.json(rel.searchControls(req.query, 200));
 });
 api.get('/v1/controls/:id', (req, res) => {
   const rel = store.getRelease(req.query.release);
@@ -97,7 +98,7 @@ api.get('/v1/controls/:id', (req, res) => {
   res.json(c);
 });
 api.get('/v1/compare', (req, res) => {
-  const result = store.compareReleases(req.query.from, req.query.to, req.query);
+  const result = store.compareReleases(req.query.from, req.query.to, req.query, 200);
   if (result.error) return res.status(result.status || 400).json({ error: result.error });
   res.json(result);
 });
@@ -113,9 +114,22 @@ api.get('/v1/maturity', (req, res) => {
 });
 api.get('/v1/export.csv', (req, res) => {
   const mode = String(req.query.mode || '').toLowerCase();
+  if (mode === 'compare') {
+    const cmp = store.compareReleases(
+      req.query.from,
+      req.query.to,
+      Object.assign({}, req.query, { limit: 5000, offset: 0 }),
+      5000
+    );
+    if (cmp.error) return res.status(cmp.status || 400).json({ error: cmp.error });
+    const csv = store.buildCompareCsv(cmp.results);
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="ism-compare-${cmp.from.release}-to-${cmp.to.release}.csv"`);
+    return res.send(csv);
+  }
   const rel = store.getRelease(req.query.release);
   if (!rel) return res.status(404).json({ error: 'Release not found' });
-  const data = rel.searchControls(Object.assign({}, req.query, { limit: 5000 }), 5000);
+  const data = rel.searchControls(Object.assign({}, req.query, { limit: 5000, offset: 0 }), 5000);
   const csv = store.buildControlsCsv(data.results);
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
   res.setHeader('Content-Disposition', `attachment; filename="ism-controls-${rel.metadata.release}.csv"`);

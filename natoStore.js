@@ -156,14 +156,19 @@ function readNatoDisk() {
 }
 
 function loadNatoStore() {
-  const state = readNatoDisk();
+  let state = null;
+  function ensureLoaded() {
+    if (!state) state = readNatoDisk();
+    return state;
+  }
 
   return {
-    get releases() { return state.releases; },
-    get latestRelease() { return state.latestRelease; },
+    get releases() { return ensureLoaded().releases; },
+    get latestRelease() { return ensureLoaded().latestRelease; },
     getRelease(releaseId) {
-      if (!releaseId || releaseId === 'latest') return state.releasesMap.get(state.latestRelease) || null;
-      return state.releasesMap.get(String(releaseId)) || null;
+      const s = ensureLoaded();
+      if (!releaseId || releaseId === 'latest') return s.releasesMap.get(s.latestRelease) || null;
+      return s.releasesMap.get(String(releaseId)) || null;
     },
     buildNatoCsv,
   };

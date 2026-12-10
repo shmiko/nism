@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { createLruCache } = require('./lruCache');
 const {
   STOPWORDS,
   normalizeClassification,
@@ -14,9 +15,38 @@ const {
   buildCompareCsv,
 } = require('./ismParser');
 
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = path.resolve(__dirname, 'data');
+const CACHE_DIR = path.join(DATA_DIR, '.cache');
+const MANIFEST_PATH = path.join(CACHE_DIR, 'ism-manifest.json');
+const MANIFEST_VERSION = 1;
 
-function loadCatalogData(json, filename, maturityByControl) {
+function resolveSafeDataFile(filename) {
+  const base = path.basename(String(filename || ''));
+  const resolved = path.resolve(DATA_DIR, base);
+  if (!resolved.startsWith(DATA_DIR + path.sep)) {
+    throw new Error('Invalid catalog file path');
+  }
+  return resolved;
+}
+
+function listTopLevelJsonFiles() {
+  if (!fs.existsSync(DATA_DIR)) return [];
+  return fs
+    .readdirSync(DATA_DIR)
+    .filter((f) => f.toLowerCase().endsWith('.json') && !f.includes(':Zone.Identifier'))
+    .sort();
+}
+
+function computeIsmFingerprint(files) {
+  return files
+    .map((f) => {
+      const st = fs.statSync(resolveSafeDataFile(f));
+      return `${f}|${st.size}|${Math.trunc(st.mtimeMs)}`;
+    })
+    .join(';');
+}
+
+function loadCatalogData(json, filename, maturityByControl, prebuiltTaxonomy) {
   const catalog = json.catalog || json;
   const meta = catalog.metadata || {};
   const releaseId = deriveReleaseId(filename, meta);
@@ -37,7 +67,7 @@ function loadCatalogData(json, filename, maturityByControl) {
     );
   }
 
-  const taxonomy = buildTaxonomy(controls);
+  const taxonomy = Array.isArray(prebuiltTaxonomy) ? prebuiltTaxonomy : buildTaxonomy(controls);
   const metadata = {
     release: releaseId,
     filename,
@@ -60,19 +90,44 @@ function loadCatalogData(json, filename, maturityByControl) {
   }
 
   function searchControls(filters, maxLimit) {
-    const q = (filters.q || '').trim().toLowerCase();
+    const opts = filters || {};
+    const q = (opts.q || '').trim().toLowerCase();
     const terms = q ? q.split(/\s+/).filter(Boolean) : [];
-    const classification = normalizeClassification(filters.classification || filters.applicability);
-    const maturity = normalizeMaturity(filters.maturity);
-    const guideline = (filters.guideline || '').trim().toLowerCase();
-    const section = (filters.section || '').trim().toLowerCase();
-    const topic = (filters.topic || '').trim().toLowerCase();
-    const updated = (filters.updated || '').trim().toLowerCase();
-    const revision = filters.revision !== undefined && filters.revision !== '' ? String(filters.revision).trim() : null;
+    const classification = normalizeClassification(opts.classification || opts.applicability);
+    const classificationsRaw = opts.classifications !== undefined ? String(opts.classifications) : null;
+    const noneMarkings = classificationsRaw !== null && classificationsRaw.trim().toUpperCase() === '__NONE__';
+    const classificationsSet =
+      classificationsRaw !== null && !noneMarkings && classificationsRaw.trim() !== ''
+        ? new Set(
+            classificationsRaw
+              .split(',')
+              .map((s) => normalizeClassification(s))
+              .filter(Boolean)
+          )
+        : null;
+
+    const maturity = normalizeMaturity(opts.maturity);
+    const maturitiesRaw = opts.maturities !== undefined ? String(opts.maturities) : null;
+    const maturitiesSet =
+      maturitiesRaw !== null && maturitiesRaw.trim() !== ''
+        ? new Set(
+            maturitiesRaw
+              .split(',')
+              .map((s) => normalizeMaturity(s))
+              .filter(Boolean)
+          )
+        : null;
+
+    const guideline = (opts.guideline || '').trim().toLowerCase();
+    const exactGuideline = String(opts.exactGuideline || '').toLowerCase() === 'true';
+    const section = (opts.section || '').trim().toLowerCase();
+    const topic = (opts.topic || '').trim().toLowerCase();
+    const updated = (opts.updated || '').trim().toLowerCase();
+    const revision = opts.revision !== undefined && opts.revision !== '' ? String(opts.revision).trim() : null;
 
     const cap = maxLimit || 2000;
-    const limit = Math.max(1, Math.min(cap, parseInt(filters.limit, 10) || 50));
-    const offset = Math.max(0, parseInt(filters.offset, 10) || 0);
+    const limit = Math.max(1, Math.min(cap, parseInt(opts.limit, 10) || 50));
+    const offset = Math.max(0, parseInt(opts.offset, 10) || 0);
 
     const matched = [];
     for (const c of controls) {
@@ -80,9 +135,24 @@ function loadCatalogData(json, filename, maturityByControl) {
         const hay = searchIndex.get(c.id) || '';
         if (!terms.every((t) => hay.indexOf(t) !== -1)) continue;
       }
-      if (classification && !c.applicability.some((a) => a.toUpperCase() === classification)) continue;
-      if (maturity && !c.maturityLevels.some((m) => m.toUpperCase() === maturity)) continue;
-      if (guideline && (!c.guideline || c.guideline.toLowerCase().indexOf(guideline) === -1)) continue;
+      if (noneMarkings) {
+        if (c.applicability.length > 0) continue;
+      } else if (classificationsSet && classificationsSet.size > 0) {
+        if (c.applicability.length > 0 && !c.applicability.some((a) => classificationsSet.has(a.toUpperCase()))) continue;
+      } else if (classification && !c.applicability.some((a) => a.toUpperCase() === classification)) {
+        continue;
+      }
+
+      if (maturitiesSet && maturitiesSet.size > 0) {
+        if (!c.maturityLevels.some((m) => maturitiesSet.has(m.toUpperCase()))) continue;
+      } else if (maturity && !c.maturityLevels.some((m) => m.toUpperCase() === maturity)) {
+        continue;
+      }
+
+      if (guideline) {
+        const cg = c.guideline ? c.guideline.toLowerCase() : '';
+        if (!cg || (exactGuideline ? cg !== guideline : cg.indexOf(guideline) === -1)) continue;
+      }
       if (section && (!c.section || c.section.toLowerCase().indexOf(section) === -1)) continue;
       if (topic && (!c.topic || c.topic.toLowerCase().indexOf(topic) === -1)) continue;
       if (updated && (!c.updated || c.updated.toLowerCase() !== updated)) continue;
@@ -147,15 +217,13 @@ function numericControlId(id) {
   return m ? parseInt(m[1], 10) : 999999;
 }
 
-function loadStore() {
-  const files = fs.readdirSync(DATA_DIR).filter((f) => f.toLowerCase().endsWith('.json')).sort();
-  if (files.length === 0) throw new Error('No .json catalog files found in data/');
-
-  const catalogInputs = [];
+function buildIsmManifest(files, fingerprint) {
+  const catalogFilenames = [];
   const maturityMapByLevel = new Map();
 
   for (const f of files) {
-    const json = JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), 'utf8'));
+    const rawText = fs.readFileSync(resolveSafeDataFile(f), 'utf8');
+    const json = JSON.parse(rawText);
     const isBaselineFile = /baseline|resolved-profile|_profile/i.test(f);
 
     if (json.profile) {
@@ -170,10 +238,10 @@ function loadStore() {
       if (e8 && e8.controlIds.length > 0) maturityMapByLevel.set(e8.level, e8);
       continue;
     }
-    catalogInputs.push({ json, filename: f });
+    catalogFilenames.push(f);
   }
 
-  if (catalogInputs.length === 0) throw new Error('No main ISM_catalog .json files found in data/');
+  if (catalogFilenames.length === 0) throw new Error('No main ISM_catalog .json files found in data/');
 
   const maturityByControl = new Map();
   const maturityLevels = {};
@@ -193,25 +261,110 @@ function loadStore() {
     }
   }
 
-  const loaded = catalogInputs.map((item) => loadCatalogData(item.json, item.filename, maturityByControl));
-  loaded.sort((a, b) => String(b.metadata.release || b.metadata.lastModified).localeCompare(String(a.metadata.release || a.metadata.lastModified)));
-
-  const releasesMap = new Map();
-  for (const rel of loaded) {
-    let key = rel.metadata.release;
-    if (releasesMap.has(key)) {
-      key = rel.metadata.filename.replace(/\.json$/i, '');
-      rel.metadata.release = key;
-    }
-    releasesMap.set(key, rel);
+  // Parse one catalog at a time and discard parsed controls immediately so boot RAM stays minimal
+  const releaseEntries = [];
+  for (const f of catalogFilenames) {
+    const json = JSON.parse(fs.readFileSync(resolveSafeDataFile(f), 'utf8'));
+    const loaded = loadCatalogData(json, f, maturityByControl);
+    releaseEntries.push({
+      metadata: loaded.metadata,
+      taxonomy: loaded.getTaxonomy(),
+    });
   }
 
-  const releasesList = Array.from(releasesMap.values()).map((r) => r.metadata);
-  const latestRelease = releasesList[0].release;
+  releaseEntries.sort((a, b) =>
+    String(b.metadata.release || b.metadata.lastModified).localeCompare(String(a.metadata.release || a.metadata.lastModified))
+  );
+
+  const usedKeys = new Set();
+  const releases = [];
+  const taxonomies = {};
+  for (const entry of releaseEntries) {
+    let key = entry.metadata.release;
+    if (usedKeys.has(key)) {
+      key = entry.metadata.filename.replace(/\.json$/i, '');
+      entry.metadata.release = key;
+    }
+    usedKeys.add(key);
+    releases.push(entry.metadata);
+    taxonomies[key] = entry.taxonomy;
+  }
+
+  const manifest = {
+    version: MANIFEST_VERSION,
+    fingerprint,
+    latestRelease: releases[0].release,
+    releases,
+    maturityLevels,
+    maturityPairs: Array.from(maturityByControl.entries()),
+    taxonomies,
+  };
+
+  try {
+    fs.mkdirSync(CACHE_DIR, { recursive: true });
+    fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest));
+  } catch (err) {
+    console.warn('[ismStore] Could not write manifest cache:', err.message);
+  }
+
+  return manifest;
+}
+
+function loadOrBuildManifest() {
+  const files = listTopLevelJsonFiles();
+  if (files.length === 0) throw new Error('No .json catalog files found in data/');
+  const fingerprint = computeIsmFingerprint(files);
+
+  if (fs.existsSync(MANIFEST_PATH)) {
+    try {
+      const cached = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+      if (cached && cached.version === MANIFEST_VERSION && cached.fingerprint === fingerprint && Array.isArray(cached.releases) && cached.releases.length > 0) {
+        return cached;
+      }
+    } catch (_e) {
+      // Rebuild below if cache unreadable
+    }
+  }
+
+  return buildIsmManifest(files, fingerprint);
+}
+
+function loadStore(options) {
+  const opts = options || {};
+  const manifest = loadOrBuildManifest();
+  const cacheMax = Math.max(1, Math.min(20, parseInt(opts.cacheMax || process.env.CATALOG_CACHE_MAX || '3', 10) || 3));
+  const releaseCache = createLruCache(cacheMax);
+
+  const releasesList = manifest.releases;
+  const latestRelease = manifest.latestRelease;
+  const maturityLevels = manifest.maturityLevels || {};
+  const taxonomies = manifest.taxonomies || {};
+  const maturityByControl = new Map(Array.isArray(manifest.maturityPairs) ? manifest.maturityPairs : []);
+  const releaseMetaById = new Map();
+  for (const r of releasesList) {
+    releaseMetaById.set(r.release, r);
+  }
 
   function getRelease(releaseId) {
-    if (!releaseId) return releasesMap.get(latestRelease);
-    return releasesMap.get(String(releaseId).trim()) || null;
+    const key = releaseId ? String(releaseId).trim() : latestRelease;
+    const meta = releaseMetaById.get(key);
+    if (!meta) return null;
+
+    const cached = releaseCache.get(key);
+    if (cached) return cached;
+
+    const json = JSON.parse(fs.readFileSync(resolveSafeDataFile(meta.filename), 'utf8'));
+    const loaded = loadCatalogData(json, meta.filename, maturityByControl, taxonomies[key]);
+    loaded.metadata.release = meta.release;
+    releaseCache.set(key, loaded);
+    return loaded;
+  }
+
+  function getTaxonomy(releaseId) {
+    const key = releaseId ? String(releaseId).trim() : latestRelease;
+    if (taxonomies[key]) return taxonomies[key];
+    const rel = getRelease(key);
+    return rel ? rel.getTaxonomy() : null;
   }
 
   function compareReleases(fromId, toId, filters, maxLimit) {
@@ -256,21 +409,64 @@ function loadStore() {
     const opts = filters || {};
     const statusFilter = opts.status ? new Set(String(opts.status).toLowerCase().split(',').map((s) => s.trim()).filter(Boolean)) : null;
     const classification = normalizeClassification(opts.classification || opts.applicability);
+    const classificationsRaw = opts.classifications !== undefined ? String(opts.classifications) : null;
+    const noneMarkings = classificationsRaw !== null && classificationsRaw.trim().toUpperCase() === '__NONE__';
+    const classificationsSet =
+      classificationsRaw !== null && !noneMarkings && classificationsRaw.trim() !== ''
+        ? new Set(
+            classificationsRaw
+              .split(',')
+              .map((s) => normalizeClassification(s))
+              .filter(Boolean)
+          )
+        : null;
+
     const maturity = normalizeMaturity(opts.maturity);
+    const maturitiesRaw = opts.maturities !== undefined ? String(opts.maturities) : null;
+    const maturitiesSet =
+      maturitiesRaw !== null && maturitiesRaw.trim() !== ''
+        ? new Set(
+            maturitiesRaw
+              .split(',')
+              .map((s) => normalizeMaturity(s))
+              .filter(Boolean)
+          )
+        : null;
+
+    const guideline = (opts.guideline || '').trim().toLowerCase();
+    const exactGuideline = String(opts.exactGuideline || '').toLowerCase() === 'true';
     const q = (opts.q || '').trim().toLowerCase();
     const terms = q ? q.split(/\s+/).filter(Boolean) : [];
     const cap = maxLimit || 5000;
-    const limit = Math.max(1, Math.min(cap, parseInt(opts.limit, 10) || 200));
+    const limit = Math.max(1, Math.min(cap, parseInt(opts.limit, 10) || 50));
     const offset = Math.max(0, parseInt(opts.offset, 10) || 0);
 
     const filtered = allDiffs.filter((item) => {
       if (statusFilter && !statusFilter.has(item.status)) return false;
-      if (classification) {
+
+      if (noneMarkings) {
+        const hasApps = (item.new && item.new.applicability.length > 0) || (item.old && item.old.applicability.length > 0);
+        if (hasApps) return false;
+      } else if (classificationsSet && classificationsSet.size > 0) {
+        const apps = [].concat(item.new ? item.new.applicability : []).concat(item.old ? item.old.applicability : []);
+        if (apps.length > 0 && !apps.some((a) => classificationsSet.has(a.toUpperCase()))) return false;
+      } else if (classification) {
         const nm = item.new && item.new.applicability.some((a) => a.toUpperCase() === classification);
         const om = item.old && item.old.applicability.some((a) => a.toUpperCase() === classification);
         if (!nm && !om) return false;
       }
-      if (maturity && !item.maturityLevels.some((m) => m.toUpperCase() === maturity)) return false;
+
+      if (maturitiesSet && maturitiesSet.size > 0) {
+        if (!item.maturityLevels.some((m) => maturitiesSet.has(m.toUpperCase()))) return false;
+      } else if (maturity && !item.maturityLevels.some((m) => m.toUpperCase() === maturity)) {
+        return false;
+      }
+
+      if (guideline) {
+        const ig = item.guideline ? item.guideline.toLowerCase() : '';
+        if (!ig || (exactGuideline ? ig !== guideline : ig.indexOf(guideline) === -1)) return false;
+      }
+
       if (terms.length > 0) {
         const hay = [item.id, item.guideline, item.section, item.topic, item.new ? item.new.description : '', item.old ? item.old.description : ''].join(' ').toLowerCase();
         if (!terms.every((t) => hay.indexOf(t) !== -1)) return false;
@@ -291,7 +487,17 @@ function loadStore() {
     return { profilesLoaded: keys.length, levels: maturityLevels };
   }
 
-  return { releases: releasesList, latestRelease, getRelease, compareReleases, getMaturityInfo, buildControlsCsv, buildCompareCsv };
+  return {
+    releases: releasesList,
+    latestRelease,
+    getRelease,
+    getTaxonomy,
+    compareReleases,
+    getMaturityInfo,
+    getCacheStats: () => releaseCache.stats(),
+    buildControlsCsv,
+    buildCompareCsv,
+  };
 }
 
 module.exports = { loadStore };

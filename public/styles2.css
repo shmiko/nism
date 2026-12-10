@@ -1382,3 +1382,63 @@ mark { background: #fef08a; padding: 0 2px; border-radius: 2px; }
   .gs-result-actions { width: 100%; justify-content: flex-end; margin-left: 0; margin-top: 4px; }
   .card-actions { width: 100%; justify-content: flex-end; margin-left: 0; margin-top: 4px; }
 }
+
+/* Server Pagination Bar */
+.pager-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin: 14px 0 6px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+.pager-info {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pager-info b {
+  color: var(--text);
+}
+.pager-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pager-size-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pager-size {
+  width: auto !important;
+  padding: 4px 8px !important;
+  font-size: 0.8rem !important;
+  font-variant-numeric: tabular-nums;
+}
+.pager-page {
+  color: var(--muted);
+  white-space: nowrap;
+  padding: 0 4px;
+}
+.pager-page b {
+  color: var(--text);
+}
+.pager-btn {
+  white-space: nowrap;
+  padding: 5px 11px !important;
+  font-size: 0.8rem !important;
+}
+.pager-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

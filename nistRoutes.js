@@ -29,7 +29,7 @@ function createNistRouter(nistStore) {
   router.get('/controls', (req, res) => {
     const rel = resolve(req, res);
     if (!rel) return;
-    res.json(rel.searchControls(req.query, 2000));
+    res.json(rel.searchControls(req.query, 200));
   });
 
   router.get('/controls/:id', (req, res) => {
@@ -43,7 +43,7 @@ function createNistRouter(nistStore) {
   router.get('/export.csv', (req, res) => {
     const rel = resolve(req, res);
     if (!rel) return;
-    const data = rel.searchControls(Object.assign({}, req.query, { limit: 2000, offset: 0 }), 2000);
+    const data = rel.searchControls(Object.assign({}, req.query, { limit: 5000, offset: 0 }), 5000);
     const csv = nistStore.buildNistCsv(data.results);
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', `attachment; filename="nist-800-53-${rel.metadata.release}.csv"`);

@@ -125,79 +125,180 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     }
   });
 
+  function csvEscape(val) {
+    if (val === null || val === undefined) return '""';
+    return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
+  }
+
+  function buildSoaCsv(framework, rows) {
+    const headers = [
+      'Framework', 'ID', 'Label', 'Title', 'Revision', 'FamilyOrGuideline', 'Section', 'Topic',
+      'Status', 'AssessedRevision', 'NeedsReview', 'RiskRating', 'Owner', 'EvidenceRef', 'Notes', 'Description',
+    ];
+    const lines = [headers.join(',')];
+    for (const c of rows) {
+      const a = c.assessment || {};
+      lines.push([
+        framework, c.id, c.label || c.id, c.title || '', c.revision, c.guideline, c.section, c.topic,
+        a.status, a.assessed_revision, a.needsReview, a.risk_rating, a.owner, a.evidence_ref, a.notes, c.description,
+      ].map(csvEscape).join(','));
+    }
+    return '\uFEFF' + lines.join('\r\n');
+  }
+
+  async function evaluateSoaQuery(req, systemId, userId, maxLimit) {
+    const sysRows = await db.query('SELECT * FROM grc_systems WHERE id = ? AND user_id = ?', [systemId, userId]);
+    if (!sysRows.length) return { error: 'System not found', status: 404 };
+    const system = sysRows[0];
+
+    const framework = parseFramework(req.query.framework);
+    const loaded = loadFrameworkItems(framework, req.query.release, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore);
+    if (loaded.error) return { error: loaded.error, status: 404 };
+
+    const assessRows = await db.query(
+      'SELECT * FROM grc_assessments WHERE system_id = ? AND framework = ?',
+      [systemId, framework]
+    );
+    const assessMap = new Map();
+    for (const a of assessRows) assessMap.set(a.control_id.toUpperCase(), a);
+
+    const sysClass = normalizeClassification(system.classification);
+    const scopeOnly = String(req.query.scope || '').toLowerCase() === 'system';
+    const statusFilter = req.query.status ? String(req.query.status).trim() : '';
+    const needsReviewOnly = String(req.query.needsReview || '').toLowerCase() === 'true';
+    const guideline = (req.query.guideline || '').trim().toLowerCase();
+    const exactGuideline = String(req.query.exactGuideline || '').toLowerCase() === 'true';
+    const maturityFilter = req.query.maturity ? String(req.query.maturity).trim().toUpperCase() : '';
+    const q = (req.query.q || '').trim().toLowerCase();
+    const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+    const cap = maxLimit || 200;
+    const limit = Math.max(1, Math.min(cap, parseInt(req.query.limit, 10) || 50));
+    const offset = Math.max(0, parseInt(req.query.offset, 10) || 0);
+
+    const summary = { totalControls: 0, compliant: 0, partiallyCompliant: 0, nonCompliant: 0, notApplicable: 0, notAssessed: 0, needsReview: 0 };
+    const guidelinesSet = new Set();
+    const guidelineMap = new Map();
+    const maturityStats = {
+      ML1: { total: 0, compliant: 0, applicable: 0, nonCompliant: 0, notAssessed: 0 },
+      ML2: { total: 0, compliant: 0, applicable: 0, nonCompliant: 0, notAssessed: 0 },
+      ML3: { total: 0, compliant: 0, applicable: 0, nonCompliant: 0, notAssessed: 0 },
+    };
+    const rows = [];
+
+    for (const c of loaded.items) {
+      const applicableToSystem = !c.useSystemScope || !sysClass || c.applicability.some((a) => a.toUpperCase() === sysClass);
+      if (scopeOnly && !applicableToSystem) continue;
+
+      const a = assessMap.get(c.id);
+      const status = a ? a.status : 'Not Assessed';
+      const needsReview = Boolean(a && a.assessed_revision !== null && c.revision !== null && Number(c.revision) > Number(a.assessed_revision));
+
+      summary.totalControls += 1;
+      if (status === 'Compliant') summary.compliant += 1;
+      else if (status === 'Partially Compliant') summary.partiallyCompliant += 1;
+      else if (status === 'Non-Compliant') summary.nonCompliant += 1;
+      else if (status === 'Not Applicable') summary.notApplicable += 1;
+      else summary.notAssessed += 1;
+      if (needsReview) summary.needsReview += 1;
+
+      if (c.guideline) guidelinesSet.add(c.guideline);
+      const gKey = c.guideline || 'Other';
+      if (!guidelineMap.has(gKey)) guidelineMap.set(gKey, { name: gKey, total: 0, compliant: 0, applicable: 0 });
+      const gRec = guidelineMap.get(gKey);
+      gRec.total += 1;
+      if (status === 'Compliant') gRec.compliant += 1;
+      if (status !== 'Not Applicable') gRec.applicable += 1;
+
+      for (const ml of c.maturityLevels || []) {
+        const mlKey = String(ml || '').toUpperCase();
+        if (maturityStats[mlKey]) {
+          const mRec = maturityStats[mlKey];
+          mRec.total += 1;
+          if (status === 'Compliant') mRec.compliant += 1;
+          if (status !== 'Not Applicable') mRec.applicable += 1;
+          if (status === 'Non-Compliant') mRec.nonCompliant += 1;
+          if (status === 'Not Assessed') mRec.notAssessed += 1;
+        }
+      }
+
+      if (statusFilter && status !== statusFilter) continue;
+      if (needsReviewOnly && !needsReview) continue;
+      if (maturityFilter && !(c.maturityLevels || []).some((m) => String(m).toUpperCase() === maturityFilter)) continue;
+      if (guideline) {
+        const cg = c.guideline ? c.guideline.toLowerCase() : '';
+        if (!cg || (exactGuideline ? cg !== guideline : cg.indexOf(guideline) === -1)) continue;
+      }
+      if (terms.length) {
+        const hay = [c.id, c.label, c.title, c.guideline, c.section, c.topic, c.description, a ? a.notes : '', a ? a.owner : ''].filter(Boolean).join(' ').toLowerCase();
+        if (!terms.every((t) => hay.indexOf(t) !== -1)) continue;
+      }
+
+      rows.push({
+        id: c.id, label: c.label, title: c.title, framework, revision: c.revision, updated: c.updated,
+        guideline: c.guideline, section: c.section, topic: c.topic, applicability: c.applicability,
+        maturityLevels: c.maturityLevels, applicableToSystem, description: c.description,
+        assessment: {
+          status, assessed_revision: a ? a.assessed_revision : null, needsReview,
+          owner: a ? a.owner : null, risk_rating: a ? a.risk_rating : null,
+          notes: a ? a.notes : null, evidence_ref: a ? a.evidence_ref : null, updated_at: a ? a.updated_at : null,
+        },
+      });
+    }
+
+    return {
+      system,
+      framework,
+      release: loaded.release,
+      summary,
+      guidelines: Array.from(guidelinesSet),
+      guidelineBreakdown: Array.from(guidelineMap.values()),
+      maturitySummary: maturityStats,
+      totalMatched: rows.length,
+      limit,
+      offset,
+      rows,
+    };
+  }
+
   router.get('/systems/:systemId/soa', requireAuth, async (req, res) => {
     try {
       const systemId = parseInt(req.params.systemId, 10);
       if (isNaN(systemId)) return res.status(400).json({ error: 'Invalid systemId' });
 
-      const sysRows = await db.query('SELECT * FROM grc_systems WHERE id = ? AND user_id = ?', [systemId, req.user.id]);
-      if (!sysRows.length) return res.status(404).json({ error: 'System not found' });
-      const system = sysRows[0];
-
-      const framework = parseFramework(req.query.framework);
-      const loaded = loadFrameworkItems(framework, req.query.release, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore);
-      if (loaded.error) return res.status(404).json({ error: loaded.error });
-
-      const assessRows = await db.query(
-        'SELECT * FROM grc_assessments WHERE system_id = ? AND framework = ?',
-        [systemId, framework]
-      );
-      const assessMap = new Map();
-      for (const a of assessRows) assessMap.set(a.control_id.toUpperCase(), a);
-
-      const sysClass = normalizeClassification(system.classification);
-      const scopeOnly = String(req.query.scope || '').toLowerCase() === 'system';
-      const statusFilter = req.query.status ? String(req.query.status).trim() : '';
-      const needsReviewOnly = String(req.query.needsReview || '').toLowerCase() === 'true';
-      const guideline = (req.query.guideline || '').trim().toLowerCase();
-      const q = (req.query.q || '').trim().toLowerCase();
-      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
-      const limit = Math.max(1, Math.min(5000, parseInt(req.query.limit, 10) || 200));
-      const offset = Math.max(0, parseInt(req.query.offset, 10) || 0);
-
-      const summary = { totalControls: 0, compliant: 0, partiallyCompliant: 0, nonCompliant: 0, notApplicable: 0, notAssessed: 0, needsReview: 0 };
-      const rows = [];
-
-      for (const c of loaded.items) {
-        const applicableToSystem = !c.useSystemScope || !sysClass || c.applicability.some((a) => a.toUpperCase() === sysClass);
-        if (scopeOnly && !applicableToSystem) continue;
-
-        const a = assessMap.get(c.id);
-        const status = a ? a.status : 'Not Assessed';
-        const needsReview = Boolean(a && a.assessed_revision !== null && c.revision !== null && Number(c.revision) > Number(a.assessed_revision));
-
-        summary.totalControls += 1;
-        if (status === 'Compliant') summary.compliant += 1;
-        else if (status === 'Partially Compliant') summary.partiallyCompliant += 1;
-        else if (status === 'Non-Compliant') summary.nonCompliant += 1;
-        else if (status === 'Not Applicable') summary.notApplicable += 1;
-        else summary.notAssessed += 1;
-        if (needsReview) summary.needsReview += 1;
-
-        if (statusFilter && status !== statusFilter) continue;
-        if (needsReviewOnly && !needsReview) continue;
-        if (guideline && (!c.guideline || c.guideline.toLowerCase().indexOf(guideline) === -1)) continue;
-        if (terms.length) {
-          const hay = [c.id, c.label, c.title, c.guideline, c.section, c.topic, c.description, a ? a.notes : '', a ? a.owner : ''].filter(Boolean).join(' ').toLowerCase();
-          if (!terms.every((t) => hay.indexOf(t) !== -1)) continue;
-        }
-
-        rows.push({
-          id: c.id, label: c.label, title: c.title, framework, revision: c.revision, updated: c.updated,
-          guideline: c.guideline, section: c.section, topic: c.topic, applicability: c.applicability,
-          maturityLevels: c.maturityLevels, applicableToSystem, description: c.description,
-          assessment: {
-            status, assessed_revision: a ? a.assessed_revision : null, needsReview,
-            owner: a ? a.owner : null, risk_rating: a ? a.risk_rating : null,
-            notes: a ? a.notes : null, evidence_ref: a ? a.evidence_ref : null, updated_at: a ? a.updated_at : null,
-          },
-        });
-      }
+      const result = await evaluateSoaQuery(req, systemId, req.user.id, 200);
+      if (result.error) return res.status(result.status || 404).json({ error: result.error });
 
       res.json({
-        system, framework, release: loaded.release, summary,
-        totalMatched: rows.length, limit, offset, results: rows.slice(offset, offset + limit),
+        system: result.system,
+        framework: result.framework,
+        release: result.release,
+        summary: result.summary,
+        guidelines: result.guidelines,
+        guidelineBreakdown: result.guidelineBreakdown,
+        maturitySummary: result.maturitySummary,
+        totalMatched: result.totalMatched,
+        limit: result.limit,
+        offset: result.offset,
+        results: result.rows.slice(result.offset, result.offset + result.limit),
       });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  router.get('/systems/:systemId/soa/export.csv', requireAuth, async (req, res) => {
+    try {
+      const systemId = parseInt(req.params.systemId, 10);
+      if (isNaN(systemId)) return res.status(400).json({ error: 'Invalid systemId' });
+
+      const result = await evaluateSoaQuery(req, systemId, req.user.id, 5000);
+      if (result.error) return res.status(result.status || 404).json({ error: result.error });
+
+      const csv = buildSoaCsv(result.framework, result.rows.slice(0, 5000));
+      const safeRel = String(result.release || 'latest').replace(/[^a-zA-Z0-9._-]/g, '_');
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+      res.setHeader('Content-Disposition', `attachment; filename="${result.framework.toLowerCase()}-soa-system-${systemId}-${safeRel}.csv"`);
+      res.send(csv);
     } catch (err) {
       res.status(500).json({ error: err.message });
     }

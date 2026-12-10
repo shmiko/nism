@@ -1,6 +1,6 @@
 (function () {
   const API_BASE = window.API_BASE || '';
-  const { escapeHtml, highlightText, fetchJson } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson, renderPagination } = window.NismHelpers;
 
   const nist = {
     initialized: false,
@@ -12,8 +12,24 @@
     family: '',
     includeEnhancements: true,
     search: '',
-    renderLimit: 200,
+    limit: 50,
+    offset: 0,
+    totalMatched: 0,
+    controller: null,
+    searchTimer: null,
+    filterTimer: null,
   };
+
+  function scheduleReload(resetOffset) {
+    if (resetOffset) nist.offset = 0;
+    if (nist.filterTimer) clearTimeout(nist.filterTimer);
+    nist.filterTimer = setTimeout(() => {
+      loadNistPage().catch((err) => {
+        if (err && err.name === 'AbortError') return;
+        document.getElementById('nistList').innerHTML = `<div class="empty">Failed to load NIST 800-53 (${escapeHtml(err.message)}).</div>`;
+      });
+    }, 30);
+  }
 
   function renderBaselineArea() {
     const el = document.getElementById('nistBaselineGroup');
@@ -26,20 +42,15 @@
     ).join('');
     el.querySelectorAll('input').forEach((cb) => cb.addEventListener('change', (e) => {
       nist.baselines[e.target.dataset.nb] = e.target.checked;
-      renderNistList();
+      scheduleReload(true);
     }));
   }
 
-  async function loadNistData() {
-    document.getElementById('nistList').innerHTML = '<div class="empty">Loading NIST 800-53 controls...</div>';
-    nist.renderLimit = 200;
-
-    const data = await fetchJson(`/v1/nist/controls?release=${encodeURIComponent(nist.release)}&limit=2000`);
-    nist.items = data.results || [];
-    nist.hasBaselines = nist.items.some((c) => c.baselines && c.baselines.length > 0);
+  function populateNistMeta() {
+    const meta = nist.releases.find((r) => r.release === nist.release);
+    nist.hasBaselines = Boolean(meta && meta.hasBaselines);
     renderBaselineArea();
 
-    const meta = nist.releases.find((r) => r.release === nist.release);
     document.getElementById('nistDetails').textContent = meta
       ? `Controls & Enhancements: ${meta.totalControls} | File: ${meta.filename}`
       : '';
@@ -50,40 +61,68 @@
     fSel.innerHTML = '<option value="">All Families</option>' + families.map((f) =>
       `<option value="${escapeHtml(f.family)}">${escapeHtml(f.family)} (${f.count})</option>`
     ).join('');
-    fSel.value = prevFam;
+    fSel.value = families.some((f) => f.family === prevFam) ? prevFam : '';
+    nist.family = fSel.value;
+  }
 
+  function updateExportLink() {
+    const activeBaselines = Object.keys(nist.baselines).filter((b) => nist.baselines[b]).join(',');
+    document.getElementById('nistExportBtn').href =
+      `${API_BASE}/v1/nist/export.csv?release=${encodeURIComponent(nist.release)}&family=${encodeURIComponent(nist.family)}&exactFamily=true&q=${encodeURIComponent(nist.search)}&enhancements=${nist.includeEnhancements}` +
+      (activeBaselines ? `&baselines=${encodeURIComponent(activeBaselines)}` : '');
+  }
+
+  async function loadNistPage() {
+    if (!nist.release) return;
+    if (nist.controller) nist.controller.abort();
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    nist.controller = controller;
+    const reqOpts = controller ? { signal: controller.signal } : {};
+
+    document.getElementById('nistList').innerHTML = '<div class="empty">Loading NIST 800-53 controls...</div>';
+    updateExportLink();
+
+    const params = new URLSearchParams();
+    params.set('release', nist.release);
+    params.set('limit', String(nist.limit));
+    params.set('offset', String(nist.offset));
+    params.set('enhancements', nist.includeEnhancements ? 'true' : 'false');
+    if (nist.family) {
+      params.set('family', nist.family);
+      params.set('exactFamily', 'true');
+    }
+    const activeBaselines = Object.keys(nist.baselines).filter((b) => nist.baselines[b]);
+    if (activeBaselines.length) params.set('baselines', activeBaselines.join(','));
+    if (nist.search.trim()) params.set('q', nist.search.trim());
+
+    const data = await fetchJson('/v1/nist/controls?' + params.toString(), reqOpts);
+    if (nist.controller !== controller) return;
+    nist.items = data.results || [];
+    nist.totalMatched = Number(data.total) || 0;
     renderNistList();
   }
 
   function renderNistList() {
-    document.getElementById('nistExportBtn').href =
-      `${API_BASE}/v1/nist/export.csv?release=${encodeURIComponent(nist.release)}&family=${encodeURIComponent(nist.family)}&q=${encodeURIComponent(nist.search)}&enhancements=${nist.includeEnhancements}`;
+    updateExportLink();
+    const total = nist.totalMatched;
+    const shownCount = nist.items.length;
+    const startNum = total > 0 ? nist.offset + 1 : 0;
+    const endNum = nist.offset + shownCount;
 
-    const activeBaselines = Object.keys(nist.baselines).filter((b) => nist.baselines[b]);
-    const terms = nist.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
-
-    const filtered = nist.items.filter((c) => {
-      if (!nist.includeEnhancements && c.isEnhancement) return false;
-      if (nist.family && c.family !== nist.family) return false;
-      if (activeBaselines.length && !activeBaselines.some((b) => (c.baselines || []).includes(b))) return false;
-      if (terms.length) {
-        const hay = [c.id, c.label, c.title, c.family, c.description, c.guidance].filter(Boolean).join(' ').toLowerCase();
-        if (!terms.every((t) => hay.indexOf(t) !== -1)) return false;
-      }
-      return true;
-    });
-
-    document.getElementById('nistMatchCount').innerHTML =
-      `Showing <b>${Math.min(filtered.length, nist.renderLimit)}</b> of <b>${filtered.length}</b> matching controls`;
+    document.getElementById('nistMatchCount').innerHTML = total > 0
+      ? `Showing <b>${startNum.toLocaleString()}&ndash;${endNum.toLocaleString()}</b> of <b>${total.toLocaleString()}</b> matching controls`
+      : 'Showing <b>0</b> matching controls';
 
     const listEl = document.getElementById('nistList');
-    if (!filtered.length) {
+    const pagerEl = document.getElementById('nistPager');
+
+    if (!nist.items.length) {
       listEl.innerHTML = '<div class="empty">No NIST controls match the selected filters.</div>';
-      document.getElementById('nistShowAllBtn').style.display = 'none';
+      renderPagination(pagerEl, { total: 0, limit: nist.limit, offset: nist.offset });
       return;
     }
 
-    listEl.innerHTML = filtered.slice(0, nist.renderLimit).map((c, idx) => {
+    listEl.innerHTML = nist.items.map((c, idx) => {
       const enhBadge = c.isEnhancement ? '<span class="badge original">Enhancement</span>' : '';
       const baseBadges = (c.baselines || []).map((b) => `<span class="badge compliant">${escapeHtml(b)}</span>`).join(' ');
       const guidanceHtml = c.guidance
@@ -93,7 +132,7 @@
       return `
         <div class="control-card nochange">
           <div class="card-top">
-            <span class="ctrl-idx">#${idx + 1}</span>
+            <span class="ctrl-idx">#${nist.offset + idx + 1}</span>
             <a class="ctrl-id" href="${API_BASE}/v1/nist/controls/${encodeURIComponent(c.label)}?release=${encodeURIComponent(nist.release)}" target="_blank">${escapeHtml(c.label)}</a>
             <span class="badge ml">${escapeHtml(c.family)}</span>
             ${enhBadge} ${baseBadges}
@@ -105,9 +144,21 @@
       `;
     }).join('');
 
-    const showBtn = document.getElementById('nistShowAllBtn');
-    showBtn.style.display = filtered.length > nist.renderLimit ? 'inline-block' : 'none';
-    showBtn.textContent = `Show all ${filtered.length} matching controls`;
+    renderPagination(pagerEl, {
+      total,
+      limit: nist.limit,
+      offset: nist.offset,
+      itemLabel: 'controls',
+      onPageChange: (nextOffset) => {
+        nist.offset = nextOffset;
+        loadNistPage().then(() => window.scrollTo({ top: 0, behavior: 'smooth' })).catch(() => {});
+      },
+      onLimitChange: (nextLimit) => {
+        nist.limit = nextLimit;
+        nist.offset = 0;
+        loadNistPage().catch(() => {});
+      },
+    });
   }
 
   window.initNistTab = async function () {
@@ -129,13 +180,31 @@
       nist.release = relData.latest || nist.releases[0].release;
       rSel.value = nist.release;
 
-      rSel.addEventListener('change', (e) => { nist.release = e.target.value; loadNistData(); });
-      document.getElementById('nistFamilyFilter').addEventListener('change', (e) => { nist.family = e.target.value; renderNistList(); });
-      document.getElementById('nistEnhCheck').addEventListener('change', (e) => { nist.includeEnhancements = e.target.checked; renderNistList(); });
-      document.getElementById('nistSearch').addEventListener('input', (e) => { nist.search = e.target.value; nist.renderLimit = 200; renderNistList(); });
-      document.getElementById('nistShowAllBtn').addEventListener('click', () => { nist.renderLimit = 5000; renderNistList(); });
+      rSel.addEventListener('change', (e) => {
+        nist.release = e.target.value;
+        nist.offset = 0;
+        populateNistMeta();
+        loadNistPage().catch(() => {});
+      });
+      document.getElementById('nistFamilyFilter').addEventListener('change', (e) => {
+        nist.family = e.target.value;
+        scheduleReload(true);
+      });
+      document.getElementById('nistEnhCheck').addEventListener('change', (e) => {
+        nist.includeEnhancements = e.target.checked;
+        scheduleReload(true);
+      });
+      document.getElementById('nistSearch').addEventListener('input', (e) => {
+        nist.search = e.target.value;
+        nist.offset = 0;
+        if (nist.searchTimer) clearTimeout(nist.searchTimer);
+        nist.searchTimer = setTimeout(() => {
+          loadNistPage().catch(() => {});
+        }, 220);
+      });
 
-      await loadNistData();
+      populateNistMeta();
+      await loadNistPage();
     } catch (err) {
       nist.initialized = false;
       const listEl = document.getElementById('nistList');

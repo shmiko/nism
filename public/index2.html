@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=65" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=65';" />
+  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=66" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=66';" />
   <script>
     window.API_BASE = window.location.pathname.replace(/\/ui2?(\/.*)?$/, '');
   </script>
@@ -573,7 +573,7 @@
             </div>
           </div>
           <div id="controlsList"></div>
-          <div style="text-align:center;margin:16px 0;"><button id="showAllBtn" class="btn" style="display:none;">Show all matching controls</button></div>
+          <div id="controlsPager" class="pager-host" style="display:none;"></div>
         </section>
       </div>
     </div>
@@ -644,7 +644,7 @@
             <div id="soaDashboard"></div>
             <div class="summary-bar"><div id="soaMatchCount">Loading SoA...</div></div>
             <div id="soaList"></div>
-            <div style="text-align:center;margin:16px 0;"><button id="soaShowAllBtn" class="btn" style="display:none;">Show all matching controls</button></div>
+            <div id="soaPager" class="pager-host" style="display:none;"></div>
           </section>
         </div>
       </div>
@@ -705,7 +705,7 @@
         <section class="main-stream">
           <div class="summary-bar"><div id="nistMatchCount">Loading NIST...</div></div>
           <div id="nistList"></div>
-          <div style="text-align:center;margin:16px 0;"><button id="nistShowAllBtn" class="btn" style="display:none;">Show all matching controls</button></div>
+          <div id="nistPager" class="pager-host" style="display:none;"></div>
         </section>
       </div>
     </div>
@@ -1201,7 +1201,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=65';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=66';
         s.onload = function () {
           idx += 1;
           loadNext();

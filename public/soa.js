@@ -1,11 +1,27 @@
 (function () {
-  const { escapeHtml, highlightText, fetchJson } = window.NismHelpers;
+  const API_BASE = window.API_BASE || '';
+  const { escapeHtml, highlightText, fetchJson, renderPagination } = window.NismHelpers;
   const STATUSES = ['Not Assessed', 'Compliant', 'Partially Compliant', 'Non-Compliant', 'Not Applicable'];
   const RATINGS = ['', 'Low', 'Medium', 'High', 'Extreme'];
 
   const soa = {
-    listenersBound: false, systems: [], systemId: '', framework: 'ISM',
-    release: '', releasesCache: {}, items: [], summary: null, maturityFilter: '', renderLimit: 100,
+    listenersBound: false,
+    systems: [],
+    systemId: '',
+    framework: 'ISM',
+    release: '',
+    releasesCache: {},
+    items: [],
+    summary: null,
+    maturitySummary: null,
+    guidelineBreakdown: null,
+    maturityFilter: '',
+    limit: 50,
+    offset: 0,
+    totalMatched: 0,
+    controller: null,
+    searchTimer: null,
+    filterTimer: null,
   };
 
   function statusClass(s) {
@@ -27,6 +43,44 @@
     ).join('');
   }
 
+  function buildSoaQueryParams(opts) {
+    const o = opts || {};
+    const scopeOnly = document.getElementById('soaScopeOnly').checked ? 'system' : 'all';
+    const st = document.getElementById('soaStatusFilter').value;
+    const gl = document.getElementById('soaGuidelineFilter').value;
+    const nr = document.getElementById('soaNeedsReview').checked;
+    const q = document.getElementById('soaSearch').value.trim();
+
+    const params = new URLSearchParams();
+    params.set('framework', soa.framework);
+    params.set('release', soa.release);
+    params.set('scope', scopeOnly);
+    if (!o.forExport) {
+      params.set('limit', String(o.limit !== undefined ? o.limit : soa.limit));
+      params.set('offset', String(o.offset !== undefined ? o.offset : soa.offset));
+    }
+    if (st) params.set('status', st);
+    if (gl) {
+      params.set('guideline', gl);
+      params.set('exactGuideline', 'true');
+    }
+    if (soa.maturityFilter) params.set('maturity', soa.maturityFilter);
+    if (nr) params.set('needsReview', 'true');
+    if (q) params.set('q', q);
+    return params;
+  }
+
+  function scheduleReload(resetOffset) {
+    if (resetOffset) soa.offset = 0;
+    if (soa.filterTimer) clearTimeout(soa.filterTimer);
+    soa.filterTimer = setTimeout(() => {
+      loadSoa().catch((err) => {
+        if (err && err.name === 'AbortError') return;
+        document.getElementById('soaList').innerHTML = `<div class="empty">Error loading SoA: ${escapeHtml(err.message)}</div>`;
+      });
+    }, 30);
+  }
+
   async function loadSystems() {
     const data = await fetchJson('/v1/systems');
     soa.systems = data.systems || [];
@@ -42,7 +96,7 @@
 
   async function loadReleasesForFramework() {
     if (!soa.releasesCache[soa.framework]) {
-        const endpoints = {
+      const endpoints = {
         'PSPF': '/v1/pspf/releases',
         'NIST': '/v1/nist/releases',
         'E8': '/v1/e8/releases',
@@ -63,18 +117,25 @@
   }
 
   async function loadSoa() {
-      window.currentSoaSystemId = soa.systemId;
+    window.currentSoaSystemId = soa.systemId;
     if (!soa.systemId || !soa.release) {
       document.getElementById('soaList').innerHTML = '<div class="empty">Create a system above to start assessing controls.</div>';
+      renderPagination(document.getElementById('soaPager'), { total: 0 });
       return;
     }
+
+    if (soa.controller) soa.controller.abort();
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    soa.controller = controller;
+    const reqOpts = controller ? { signal: controller.signal } : {};
+
     document.getElementById('soaList').innerHTML = '<div class="empty">Loading SoA...</div>';
     document.getElementById('soaMatchCount').textContent = `Loading ${soa.framework}...`;
-    soa.renderLimit = 100;
-    const scopeOnly = document.getElementById('soaScopeOnly').checked ? 'system' : 'all';
-    const data = await fetchJson(
-      `/v1/systems/${encodeURIComponent(soa.systemId)}/soa?framework=${encodeURIComponent(soa.framework)}&release=${encodeURIComponent(soa.release)}&scope=${scopeOnly}&limit=5000`
-    );
+
+    const params = buildSoaQueryParams();
+    const data = await fetchJson(`/v1/systems/${encodeURIComponent(soa.systemId)}/soa?${params.toString()}`, reqOpts);
+    if (soa.controller !== controller) return;
+
     window.currentSoaFramework = soa.framework;
     if (window.trackCatalogView) {
       const catKey = soa.framework === 'E8'
@@ -83,12 +144,18 @@
       window.trackCatalogView({ catalog: catKey });
     }
     if (window.initRaidForSystem) window.initRaidForSystem(soa.systemId, soa.framework);
+
     soa.items = data.results || [];
-    soa.summary = data.summary;
+    soa.summary = data.summary || null;
+    soa.maturitySummary = data.maturitySummary || null;
+    soa.guidelineBreakdown = data.guidelineBreakdown || null;
+    soa.totalMatched = Number(data.totalMatched) || 0;
 
     const gSel = document.getElementById('soaGuidelineFilter');
     const prev = gSel.value;
-    const gSet = Array.from(new Set(soa.items.map((i) => i.guideline).filter(Boolean)));
+    const gSet = Array.isArray(data.guidelines) && data.guidelines.length
+      ? data.guidelines
+      : Array.from(new Set(soa.items.map((i) => i.guideline).filter(Boolean)));
     const labelMap = {
       PSPF: 'All Domains',
       AESCSF: 'All Domains',
@@ -107,39 +174,27 @@
     renderSoaList();
   }
 
-  function getFiltered() {
-    const st = document.getElementById('soaStatusFilter').value;
-    const gl = document.getElementById('soaGuidelineFilter').value;
-    const nr = document.getElementById('soaNeedsReview').checked;
-    const q = document.getElementById('soaSearch').value.trim().toLowerCase();
-    const terms = q ? q.split(/\s+/).filter(Boolean) : [];
-
-    return soa.items.filter((item) => {
-      if (st && item.assessment.status !== st) return false;
-      if (gl && item.guideline !== gl) return false;
-      if (soa.maturityFilter && !(item.maturityLevels || []).includes(soa.maturityFilter)) return false;
-      if (nr && !item.assessment.needsReview) return false;
-      if (terms.length) {
-        const hay = [item.id, item.label, item.title, item.guideline, item.section, item.topic, item.description, item.assessment.owner, item.assessment.notes].filter(Boolean).join(' ').toLowerCase();
-        if (!terms.every((t) => hay.indexOf(t) !== -1)) return false;
-      }
-      return true;
-    });
-  }
-
   function renderSoaList() {
     const q = document.getElementById('soaSearch').value;
-    const filtered = getFiltered();
-    document.getElementById('soaMatchCount').innerHTML = `Showing <b>${Math.min(filtered.length, soa.renderLimit)}</b> of <b>${filtered.length}</b> ${soa.framework} items`;
+    const total = soa.totalMatched;
+    const shownCount = soa.items.length;
+    const startNum = total > 0 ? soa.offset + 1 : 0;
+    const endNum = soa.offset + shownCount;
+
+    document.getElementById('soaMatchCount').innerHTML = total > 0
+      ? `Showing <b>${startNum.toLocaleString()}&ndash;${endNum.toLocaleString()}</b> of <b>${total.toLocaleString()}</b> ${escapeHtml(soa.framework)} items`
+      : `Showing <b>0</b> ${escapeHtml(soa.framework)} items`;
 
     const listEl = document.getElementById('soaList');
-    if (!filtered.length) {
+    const pagerEl = document.getElementById('soaPager');
+
+    if (!soa.items.length) {
       listEl.innerHTML = '<div class="empty">No items match these filters.</div>';
-      document.getElementById('soaShowAllBtn').style.display = 'none';
+      renderPagination(pagerEl, { total: 0 });
       return;
     }
 
-    listEl.innerHTML = filtered.slice(0, soa.renderLimit).map((c) => {
+    listEl.innerHTML = soa.items.map((c) => {
       const a = c.assessment;
       const sc = statusClass(a.status);
       const revBadge = a.needsReview ? `<span class="badge review">Needs Review (Assessed Rev ${escapeHtml(a.assessed_revision)} &rarr; ${escapeHtml(c.revision)})</span>` : '';
@@ -176,9 +231,23 @@
     }).join('');
 
     listEl.querySelectorAll('.save-soa-btn').forEach((btn) => btn.addEventListener('click', saveAssessment));
-    const showBtn = document.getElementById('soaShowAllBtn');
-    showBtn.style.display = filtered.length > soa.renderLimit ? 'inline-block' : 'none';
-    showBtn.textContent = `Show all ${filtered.length} matching items`;
+
+    renderPagination(pagerEl, {
+      total,
+      limit: soa.limit,
+      offset: soa.offset,
+      itemLabel: `${soa.framework} items`,
+      onPageChange: (nextOffset) => {
+        soa.offset = nextOffset;
+        loadSoa().then(() => window.scrollTo({ top: 0, behavior: 'smooth' })).catch(() => {});
+      },
+      onLimitChange: (nextLimit) => {
+        soa.limit = nextLimit;
+        soa.offset = 0;
+        loadSoa().catch(() => {});
+      },
+    });
+
     if (window.hydrateSoaMappings) window.hydrateSoaMappings();
     if (window.refreshRaidCardBadges) window.refreshRaidCardBadges();
   }
@@ -223,6 +292,8 @@
       const scopeOnly = document.getElementById('soaScopeOnly').checked ? 'system' : 'all';
       const fresh = await fetchJson(`/v1/systems/${encodeURIComponent(soa.systemId)}/soa?framework=${encodeURIComponent(soa.framework)}&release=${encodeURIComponent(soa.release)}&scope=${scopeOnly}&limit=1`);
       soa.summary = fresh.summary;
+      soa.maturitySummary = fresh.maturitySummary || soa.maturitySummary;
+      soa.guidelineBreakdown = fresh.guidelineBreakdown || soa.guidelineBreakdown;
       renderStats();
       if (window.renderSoaDashboard) window.renderSoaDashboard(soa);
     } catch (err) {
@@ -231,38 +302,75 @@
     }
   }
 
-  function exportSoaCsv() {
-    const esc = (v) => '"' + String(v == null ? '' : v).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-    const rows = getFiltered();
-    const lines = ['Framework,ID,Label,Title,Revision,FamilyOrGuideline,Section,Topic,Status,AssessedRevision,NeedsReview,RiskRating,Owner,EvidenceRef,Notes,Description'];
-    rows.forEach((c) => {
-      const a = c.assessment;
-      lines.push([soa.framework, c.id, c.label || c.id, c.title || '', c.revision, c.guideline, c.section, c.topic, a.status, a.assessed_revision, a.needsReview, a.risk_rating, a.owner, a.evidence_ref, a.notes, c.description].map(esc).join(','));
-    });
-    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${soa.framework.toLowerCase()}-soa-system-${soa.systemId}-${soa.release}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
+  async function exportSoaCsv() {
+    if (!soa.systemId || !soa.release) return;
+    const btn = document.getElementById('soaExportBtn');
+    const origLabel = btn ? btn.textContent : 'Export SoA CSV';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Exporting...';
+    }
+    try {
+      const params = buildSoaQueryParams({ forExport: true });
+      const headers = {};
+      const token = localStorage.getItem('nism_auth_token');
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+
+      const res = await fetch(`${API_BASE}/v1/systems/${encodeURIComponent(soa.systemId)}/soa/export.csv?${params.toString()}`, { headers });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || ('HTTP ' + res.status));
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${soa.framework.toLowerCase()}-soa-system-${soa.systemId}-${soa.release}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      document.getElementById('soaMatchCount').textContent = 'Export error: ' + err.message;
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = origLabel;
+      }
+    }
   }
 
   function bindListenersOnce() {
     if (soa.listenersBound) return;
     soa.listenersBound = true;
-    document.getElementById('soaSystem').addEventListener('change', (e) => { soa.systemId = e.target.value; loadSoa(); });
+    document.getElementById('soaSystem').addEventListener('change', (e) => {
+      soa.systemId = e.target.value;
+      soa.offset = 0;
+      loadSoa();
+    });
     document.getElementById('soaFramework').addEventListener('change', async (e) => {
       soa.framework = e.target.value;
       soa.maturityFilter = '';
+      soa.offset = 0;
       await loadReleasesForFramework();
       await loadSoa();
     });
-    document.getElementById('soaRelease').addEventListener('change', (e) => { soa.release = e.target.value; loadSoa(); });
-    document.getElementById('soaScopeOnly').addEventListener('change', loadSoa);
-    ['soaStatusFilter', 'soaGuidelineFilter', 'soaNeedsReview'].forEach((id) => document.getElementById(id).addEventListener('change', renderSoaList));
-    document.getElementById('soaSearch').addEventListener('input', () => { soa.renderLimit = 100; renderSoaList(); });
-    document.getElementById('soaShowAllBtn').addEventListener('click', () => { soa.renderLimit = 5000; renderSoaList(); });
+    document.getElementById('soaRelease').addEventListener('change', (e) => {
+      soa.release = e.target.value;
+      soa.offset = 0;
+      loadSoa();
+    });
+    document.getElementById('soaScopeOnly').addEventListener('change', () => scheduleReload(true));
+    ['soaStatusFilter', 'soaGuidelineFilter', 'soaNeedsReview'].forEach((id) =>
+      document.getElementById(id).addEventListener('change', () => scheduleReload(true))
+    );
+    document.getElementById('soaSearch').addEventListener('input', () => {
+      soa.offset = 0;
+      if (soa.searchTimer) clearTimeout(soa.searchTimer);
+      soa.searchTimer = setTimeout(() => {
+        loadSoa().catch(() => {});
+      }, 220);
+    });
     document.getElementById('soaExportBtn').addEventListener('click', exportSoaCsv);
 
     document.getElementById('toggleNewSysBtn').addEventListener('click', () => {
@@ -277,6 +385,7 @@
         body: JSON.stringify({ name, classification: document.getElementById('newSysClass').value, description: document.getElementById('newSysDesc').value.trim() }),
       });
       soa.systemId = String(created.id);
+      soa.offset = 0;
       document.getElementById('newSysName').value = '';
       document.getElementById('newSysDesc').value = '';
       document.getElementById('newSysBox').style.display = 'none';
@@ -287,8 +396,8 @@
 
   window.toggleSoaMaturityFilter = function (ml) {
     soa.maturityFilter = soa.maturityFilter === ml ? '' : ml;
-    if (window.renderSoaDashboard) window.renderSoaDashboard(soa);
-    renderSoaList();
+    soa.offset = 0;
+    loadSoa().catch(() => {});
   };
 
   async function applyPendingSoaTarget() {
@@ -300,20 +409,17 @@
     const fwSel = document.getElementById('soaFramework');
     const relSel = document.getElementById('soaRelease');
 
-    let needReload = false;
     if (fwSel && soa.framework !== targetFw) {
       soa.framework = targetFw;
       fwSel.value = targetFw;
       soa.maturityFilter = '';
       await loadReleasesForFramework();
-      needReload = true;
     }
 
     if (target.release && relSel && Array.from(relSel.options).some((o) => o.value === target.release)) {
       if (soa.release !== target.release) {
         soa.release = target.release;
         relSel.value = target.release;
-        needReload = true;
       }
     }
 
@@ -322,33 +428,28 @@
     document.getElementById('soaGuidelineFilter').value = '';
     document.getElementById('soaNeedsReview').checked = false;
     soa.maturityFilter = '';
+    soa.offset = 0;
 
-    if (needReload) {
-      await loadSoa();
+    const searchEl = document.getElementById('soaSearch');
+    if (searchEl && target.controlId) {
+      searchEl.value = target.controlId;
     }
 
-    if (target.controlId) {
-      const want = String(target.controlId).trim().toUpperCase();
-      const existsInCurrent = soa.items.some((it) =>
-        String(it.id || '').toUpperCase() === want || String(it.label || '').toUpperCase() === want
-      );
+    await loadSoa();
+
+    if (target.controlId && soa.totalMatched === 0) {
       const scopeCb = document.getElementById('soaScopeOnly');
-      if (!existsInCurrent && scopeCb && scopeCb.checked) {
+      if (scopeCb && scopeCb.checked) {
         scopeCb.checked = false;
         await loadSoa();
       }
-      const searchEl = document.getElementById('soaSearch');
-      if (searchEl) {
-        searchEl.value = target.controlId;
-        soa.renderLimit = 100;
-        renderSoaList();
-      }
-      const firstCard = document.querySelector('#soaList .control-card');
-      if (firstCard) {
-        firstCard.classList.add('soa-highlight-pulse');
-        firstCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(() => firstCard.classList.remove('soa-highlight-pulse'), 2200);
-      }
+    }
+
+    const firstCard = document.querySelector('#soaList .control-card');
+    if (firstCard) {
+      firstCard.classList.add('soa-highlight-pulse');
+      firstCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => firstCard.classList.remove('soa-highlight-pulse'), 2200);
     }
   }
 
@@ -363,8 +464,11 @@
     bindListenersOnce();
     await loadSystems();
     await loadReleasesForFramework();
-    await loadSoa();
-    await applyPendingSoaTarget();
+    if (window.pendingSoaTarget) {
+      await applyPendingSoaTarget();
+    } else {
+      await loadSoa();
+    }
   };
 
   window.resetSoaWorkspace = function () {
@@ -372,9 +476,14 @@
     soa.systemId = '';
     soa.items = [];
     soa.summary = null;
+    soa.maturitySummary = null;
+    soa.guidelineBreakdown = null;
     soa.maturityFilter = '';
+    soa.offset = 0;
+    soa.totalMatched = 0;
     document.getElementById('soaList').innerHTML = '';
     document.getElementById('soaStats').innerHTML = '';
+    renderPagination(document.getElementById('soaPager'), { total: 0 });
     const dash = document.getElementById('soaDashboard');
     if (window.clearRaidUi) window.clearRaidUi();
     if (dash) dash.innerHTML = '';

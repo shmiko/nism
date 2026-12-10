@@ -16,7 +16,9 @@
     statuses: { added: true, updated: true, removed: true, original: false, nochange: false },
     markings: { NC: true, OS: true, P: true, S: true, TS: true },
     maturities: { ML1: false, ML2: false, ML3: false },
-    guideline: '', search: '', renderLimit: 200,
+    guideline: '', search: '',
+    limit: 50, offset: 0, totalMatched: 0,
+    controller: null, searchTimer: null, filterTimer: null,
   };
 
   function escapeHtml(str) {
@@ -31,6 +33,7 @@
     if (!terms.length) return safe;
     return safe.replace(new RegExp('(' + terms.map(escapeRegExp).join('|') + ')', 'gi'), '<mark>$1</mark>');
   }
+
   async function fetchJson(path, opts) {
     const options = Object.assign({}, opts);
     const headers = Object.assign({}, options.headers || {});
@@ -40,12 +43,13 @@
     }
     options.headers = headers;
     const method = String(options.method || 'GET').toUpperCase();
-    const maxAttempts = method === 'GET' ? 2 : 1;
+    const externalSignal = options.signal || null;
+    const maxAttempts = externalSignal ? 1 : (method === 'GET' ? 2 : 1);
     const timeoutMs = Number(options.timeoutMs) || 12000;
     let res;
     let lastErr;
     for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-      const controller = !options.signal && typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const controller = !externalSignal && typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
       const reqOpts = controller ? Object.assign({}, options, { signal: controller.signal }) : options;
       try {
@@ -54,6 +58,9 @@
         break;
       } catch (err) {
         if (timer) clearTimeout(timer);
+        if (externalSignal && externalSignal.aborted) {
+          throw err;
+        }
         lastErr = err && err.name === 'AbortError'
           ? new Error('Request timed out after ' + Math.round(timeoutMs / 1000) + 's')
           : err;
@@ -69,7 +76,91 @@
     if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
     return data;
   }
-  window.NismHelpers = { escapeHtml, highlightText, fetchJson };
+
+  function renderPagination(container, opts) {
+    if (!container) return;
+    const total = Number(opts.total) || 0;
+    const limit = Number(opts.limit) || 50;
+    const offset = Math.max(0, Number(opts.offset) || 0);
+    if (total <= 0) {
+      container.innerHTML = '';
+      container.style.display = 'none';
+      return;
+    }
+    container.style.display = 'flex';
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+    const currentPage = Math.min(totalPages, Math.floor(offset / limit) + 1);
+    const startItem = Math.min(total, offset + 1);
+    const endItem = Math.min(total, offset + limit);
+    const label = opts.itemLabel || 'items';
+
+    container.className = 'pager-bar';
+    container.innerHTML = `
+      <div class="pager-info">Showing <b>${startItem.toLocaleString()}&ndash;${endItem.toLocaleString()}</b> of <b>${total.toLocaleString()}</b> ${escapeHtml(label)}</div>
+      <div class="pager-controls">
+        <label class="pager-size-wrap">
+          <span>Per page</span>
+          <select class="pager-size" aria-label="Items per page">
+            <option value="50" ${limit === 50 ? 'selected' : ''}>50</option>
+            <option value="100" ${limit === 100 ? 'selected' : ''}>100</option>
+            <option value="200" ${limit === 200 ? 'selected' : ''}>200</option>
+          </select>
+        </label>
+        <button type="button" class="btn pager-btn" data-pager="prev" ${currentPage <= 1 ? 'disabled' : ''}>&larr; Prev</button>
+        <span class="pager-page">Page <b>${currentPage}</b> of <b>${totalPages}</b></span>
+        <button type="button" class="btn pager-btn" data-pager="next" ${currentPage >= totalPages ? 'disabled' : ''}>Next &rarr;</button>
+      </div>
+    `;
+
+    const prevBtn = container.querySelector('[data-pager="prev"]');
+    const nextBtn = container.querySelector('[data-pager="next"]');
+    const sizeSel = container.querySelector('.pager-size');
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (currentPage > 1 && opts.onPageChange) {
+          opts.onPageChange(Math.max(0, (currentPage - 2) * limit));
+        }
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (currentPage < totalPages && opts.onPageChange) {
+          opts.onPageChange(currentPage * limit);
+        }
+      });
+    }
+    if (sizeSel) {
+      sizeSel.addEventListener('change', (e) => {
+        const nextLimit = parseInt(e.target.value, 10) || 50;
+        if (opts.onLimitChange) opts.onLimitChange(nextLimit);
+      });
+    }
+  }
+
+  window.NismHelpers = { escapeHtml, highlightText, fetchJson, renderPagination };
+
+  function getMarkingsQueryValue() {
+    const active = MARKINGS.map((m) => m.code).filter((code) => state.markings[code]);
+    if (active.length === MARKINGS.length) return '';
+    if (active.length === 0) return '__NONE__';
+    return active.join(',');
+  }
+
+  function getMaturitiesQueryValue() {
+    return MATURITIES.filter((ml) => state.maturities[ml]).join(',');
+  }
+
+  function scheduleReload(resetOffset) {
+    if (resetOffset) state.offset = 0;
+    if (state.filterTimer) clearTimeout(state.filterTimer);
+    state.filterTimer = setTimeout(() => {
+      loadControlsPage().catch((err) => {
+        if (err && err.name === 'AbortError') return;
+        document.getElementById('controlsList').innerHTML = `<div class="empty">Failed to load controls: ${escapeHtml(err.message)}</div>`;
+      });
+    }, 30);
+  }
 
   function renderFilterControls() {
     const mEl = document.getElementById('markingGroup');
@@ -83,11 +174,11 @@
 
     mEl.querySelectorAll('input').forEach((cb) => cb.addEventListener('change', (e) => {
       state.markings[e.target.dataset.marking] = e.target.checked;
-      renderList();
+      scheduleReload(true);
     }));
     matEl.querySelectorAll('input').forEach((cb) => cb.addEventListener('change', (e) => {
       state.maturities[e.target.dataset.maturity] = e.target.checked;
-      renderList();
+      scheduleReload(true);
     }));
   }
 
@@ -107,7 +198,7 @@
     row.querySelectorAll('input[data-status]').forEach((cb) => cb.addEventListener('change', (e) => {
       state.statuses[e.target.dataset.status] = e.target.checked;
       renderStatusToggles();
-      renderList();
+      scheduleReload(true);
     }));
   }
 
@@ -122,27 +213,82 @@
     fromSel.value = state.fromRelease;
   }
 
-  async function loadData() {
-    document.getElementById('controlsList').innerHTML = '<div class="empty">Loading controls...</div>';
-    state.renderLimit = 200;
+  function updateExportLinks() {
+    const markingsVal = getMarkingsQueryValue();
+    const maturitiesVal = getMaturitiesQueryValue();
+    const extraParams =
+      (markingsVal ? `&classifications=${encodeURIComponent(markingsVal)}` : '') +
+      (maturitiesVal ? `&maturities=${encodeURIComponent(maturitiesVal)}` : '');
+
+    document.getElementById('exportCurrentBtn').href =
+      `${API_BASE}/v1/export.csv?release=${encodeURIComponent(state.toRelease)}&q=${encodeURIComponent(state.search)}&guideline=${encodeURIComponent(state.guideline)}&exactGuideline=true${extraParams}`;
+
+    const cmpBtn = document.getElementById('exportCompareBtn');
+    if (state.fromRelease) {
+      const activeSt = STATUS_ORDER.filter((s) => state.statuses[s]).join(',') || '__NONE__';
+      cmpBtn.href =
+        `${API_BASE}/v1/export.csv?mode=compare&from=${encodeURIComponent(state.fromRelease)}&to=${encodeURIComponent(state.toRelease)}&status=${encodeURIComponent(activeSt)}&guideline=${encodeURIComponent(state.guideline)}&exactGuideline=true&q=${encodeURIComponent(state.search)}${extraParams}`;
+      cmpBtn.classList.remove('disabled');
+    } else {
+      cmpBtn.href = '#';
+      cmpBtn.classList.add('disabled');
+    }
+  }
+
+  async function loadTaxonomy() {
     const toMeta = state.releases.find((r) => r.release === state.toRelease);
     document.getElementById('toDetails').textContent = toMeta ? `Controls: ${toMeta.totalControls} | Version: ${toMeta.version || '-'}` : '';
-
     const tax = await fetchJson('/v1/taxonomy?release=' + encodeURIComponent(state.toRelease));
     const gSel = document.getElementById('guidelineSelect');
     const prev = state.guideline;
     gSel.innerHTML = '<option value="">All Guidelines</option>' + tax.guidelines.map((g) => `<option value="${escapeHtml(g.guideline)}">${escapeHtml(g.guideline)} (${g.controlCount})</option>`).join('');
-    gSel.value = prev;
+    gSel.value = tax.guidelines.some((g) => g.guideline === prev) ? prev : '';
+    state.guideline = gSel.value;
+  }
+
+  async function loadControlsPage() {
+    if (state.controller) {
+      state.controller.abort();
+    }
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    state.controller = controller;
+    const reqOpts = controller ? { signal: controller.signal } : {};
+
+    document.getElementById('controlsList').innerHTML = '<div class="empty">Loading controls...</div>';
+    updateExportLinks();
+
+    const params = new URLSearchParams();
+    params.set('limit', String(state.limit));
+    params.set('offset', String(state.offset));
+    if (state.search.trim()) params.set('q', state.search.trim());
+    if (state.guideline) {
+      params.set('guideline', state.guideline);
+      params.set('exactGuideline', 'true');
+    }
+    const markingsVal = getMarkingsQueryValue();
+    if (markingsVal) params.set('classifications', markingsVal);
+    const maturitiesVal = getMaturitiesQueryValue();
+    if (maturitiesVal) params.set('maturities', maturitiesVal);
 
     if (state.fromRelease) {
-      const diff = await fetchJson(`/v1/compare?from=${encodeURIComponent(state.fromRelease)}&to=${encodeURIComponent(state.toRelease)}&limit=5000`);
+      params.set('from', state.fromRelease);
+      params.set('to', state.toRelease);
+      const activeStatuses = STATUS_ORDER.filter((s) => state.statuses[s]);
+      params.set('status', activeStatuses.length ? activeStatuses.join(',') : '__none__');
+
+      const diff = await fetchJson('/v1/compare?' + params.toString(), reqOpts);
+      if (state.controller !== controller) return;
       state.stats = diff.stats;
-      state.items = diff.results;
+      state.items = diff.results || [];
+      state.totalMatched = Number(diff.totalMatched) || 0;
       document.getElementById('fromDetails').textContent = `Controls: ${diff.from.totalControls} | Processed: ${diff.stats.total} | Delta: ${diff.stats.delta >= 0 ? '+' : ''}${diff.stats.delta}`;
     } else {
-      const list = await fetchJson(`/v1/controls?release=${encodeURIComponent(state.toRelease)}&limit=5000`);
+      params.set('release', state.toRelease);
+      const list = await fetchJson('/v1/controls?' + params.toString(), reqOpts);
+      if (state.controller !== controller) return;
       state.stats = null;
-      state.items = list.results.map((c) => ({
+      state.totalMatched = Number(list.total) || 0;
+      state.items = (list.results || []).map((c) => ({
         id: c.id, status: 'single', guideline: c.guideline, section: c.section, topic: c.topic,
         maturityLevels: c.maturityLevels || [],
         new: { revision: c.revision, updated: c.updated, applicability: c.applicability || [], description: c.description },
@@ -150,59 +296,55 @@
       }));
       document.getElementById('fromDetails').textContent = 'Select a previous release above to compare changes.';
     }
+
     renderStatusToggles();
     renderList();
   }
 
   function renderList() {
-    document.getElementById('exportCurrentBtn').href = `${API_BASE}/v1/export.csv?release=${encodeURIComponent(state.toRelease)}&q=${encodeURIComponent(state.search)}&guideline=${encodeURIComponent(state.guideline)}`;
-    const cmpBtn = document.getElementById('exportCompareBtn');
-    if (state.fromRelease) {
-      const activeSt = STATUS_ORDER.filter((s) => state.statuses[s]).join(',');
-      cmpBtn.href = `${API_BASE}/v1/export.csv?mode=compare&from=${encodeURIComponent(state.fromRelease)}&to=${encodeURIComponent(state.toRelease)}&status=${encodeURIComponent(activeSt)}&q=${encodeURIComponent(state.search)}`;
-      cmpBtn.classList.remove('disabled');
-    } else {
-      cmpBtn.href = '#';
-      cmpBtn.classList.add('disabled');
-    }
+    updateExportLinks();
 
-    const activeMarkings = new Set(Object.keys(state.markings).filter((k) => state.markings[k]));
-    const activeMats = Object.keys(state.maturities).filter((k) => state.maturities[k]);
-    const terms = state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const total = state.totalMatched;
+    const shownCount = state.items.length;
+    const startNum = total > 0 ? state.offset + 1 : 0;
+    const endNum = state.offset + shownCount;
+    document.getElementById('matchCount').innerHTML = total > 0
+      ? `Showing <b>${startNum.toLocaleString()}&ndash;${endNum.toLocaleString()}</b> of <b>${total.toLocaleString()}</b> matching controls`
+      : 'Showing <b>0</b> matching controls';
 
-    const filtered = state.items.filter((item) => {
-      if (state.fromRelease && !state.statuses[item.status]) return false;
-      if (state.guideline && item.guideline !== state.guideline) return false;
-      const apps = [].concat(item.new ? item.new.applicability : []).concat(item.old ? item.old.applicability : []);
-      if (apps.length && !apps.some((a) => activeMarkings.has(a.toUpperCase()))) return false;
-      if (activeMats.length && !activeMats.some((m) => (item.maturityLevels || []).includes(m))) return false;
-      if (terms.length) {
-        const hay = [item.id, item.guideline, item.section, item.topic, item.new ? item.new.description : '', item.old ? item.old.description : ''].join(' ').toLowerCase();
-        if (!terms.every((t) => hay.indexOf(t) !== -1)) return false;
-      }
-      return true;
-    });
-
-    document.getElementById('matchCount').innerHTML = `Showing <b>${Math.min(filtered.length, state.renderLimit)}</b> of <b>${filtered.length}</b> matching controls`;
     const listEl = document.getElementById('controlsList');
-    if (!filtered.length) {
+    const pagerEl = document.getElementById('controlsPager');
+
+    if (!state.items.length) {
       listEl.innerHTML = '<div class="empty">No controls match the selected filters.</div>';
-      document.getElementById('showAllBtn').style.display = 'none';
+      renderPagination(pagerEl, { total: 0, limit: state.limit, offset: state.offset });
       return;
     }
 
-    listEl.innerHTML = filtered.slice(0, state.renderLimit).map((c, idx) => {
+    listEl.innerHTML = state.items.map((c, idx) => {
       const badge = c.status !== 'single' ? `<span class="badge ${c.status}">${c.status}</span>` : '';
       const ml = (c.maturityLevels || []).map((m) => `<span class="badge ml">${escapeHtml(m)}</span>`).join(' ');
       const nb = c.new ? `<div class="stmt-block"><div class="stmt-meta">Revision: ${escapeHtml(c.new.revision ?? '-')} &bull; Updated: ${escapeHtml(c.new.updated || '-')} &bull; Marking: ${escapeHtml((c.new.applicability || []).join(', ') || '-')}</div><div class="stmt-text">${highlightText(c.new.description, state.search)}</div></div>` : '';
       const ob = c.old && (c.status === 'updated' || c.status === 'removed') ? `<div class="stmt-block old"><div class="stmt-meta">Previous (${escapeHtml(state.fromRelease)}) &mdash; Revision: ${escapeHtml(c.old.revision ?? '-')} &bull; Updated: ${escapeHtml(c.old.updated || '-')} &bull; Marking: ${escapeHtml((c.old.applicability || []).join(', ') || '-')}</div><div class="stmt-text">${highlightText(c.old.description, state.search)}</div></div>` : '';
       const crumb = [c.guideline, c.section, c.topic].filter(Boolean).map(escapeHtml).join(' &rsaquo; ');
-      return `<div class="control-card ${c.status}"><div class="card-top"><span class="ctrl-idx">#${idx + 1}</span><a class="ctrl-id" href="${API_BASE}/v1/controls/${encodeURIComponent(c.id)}?release=${encodeURIComponent(state.toRelease)}" target="_blank">${escapeHtml(c.id)}</a>${badge} ${ml}</div><div class="breadcrumb">${crumb}</div>${nb}${ob}</div>`;
+      return `<div class="control-card ${c.status}"><div class="card-top"><span class="ctrl-idx">#${state.offset + idx + 1}</span><a class="ctrl-id" href="${API_BASE}/v1/controls/${encodeURIComponent(c.id)}?release=${encodeURIComponent(state.toRelease)}" target="_blank">${escapeHtml(c.id)}</a>${badge} ${ml}</div><div class="breadcrumb">${crumb}</div>${nb}${ob}</div>`;
     }).join('');
 
-    const showBtn = document.getElementById('showAllBtn');
-    showBtn.style.display = filtered.length > state.renderLimit ? 'inline-block' : 'none';
-    showBtn.textContent = `Show all ${filtered.length} matching controls`;
+    renderPagination(pagerEl, {
+      total,
+      limit: state.limit,
+      offset: state.offset,
+      itemLabel: 'controls',
+      onPageChange: (nextOffset) => {
+        state.offset = nextOffset;
+        loadControlsPage().then(() => window.scrollTo({ top: 0, behavior: 'smooth' })).catch(() => {});
+      },
+      onLimitChange: (nextLimit) => {
+        state.limit = nextLimit;
+        state.offset = 0;
+        loadControlsPage().catch(() => {});
+      },
+    });
   }
 
   async function init() {
@@ -218,17 +360,31 @@
     document.getElementById('toRelease').addEventListener('change', async (e) => {
       state.toRelease = e.target.value;
       if (state.fromRelease === state.toRelease) state.fromRelease = '';
+      state.offset = 0;
       populateReleaseDropdowns();
-      await loadData();
+      await loadTaxonomy();
+      await loadControlsPage();
     });
     document.getElementById('fromRelease').addEventListener('change', async (e) => {
       state.fromRelease = e.target.value;
-      await loadData();
+      state.offset = 0;
+      await loadControlsPage();
     });
-    document.getElementById('guidelineSelect').addEventListener('change', (e) => { state.guideline = e.target.value; renderList(); });
-    document.getElementById('searchInput').addEventListener('input', (e) => { state.search = e.target.value; state.renderLimit = 200; renderList(); });
-    document.getElementById('showAllBtn').addEventListener('click', () => { state.renderLimit = 5000; renderList(); });
-    await loadData();
+    document.getElementById('guidelineSelect').addEventListener('change', (e) => {
+      state.guideline = e.target.value;
+      scheduleReload(true);
+    });
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      state.offset = 0;
+      if (state.searchTimer) clearTimeout(state.searchTimer);
+      state.searchTimer = setTimeout(() => {
+        loadControlsPage().catch(() => {});
+      }, 220);
+    });
+
+    await loadTaxonomy();
+    await loadControlsPage();
   }
 
   init().catch((err) => {

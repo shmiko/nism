@@ -156,10 +156,10 @@ function readFipsDisk() {
 }
 
 function loadFipsStore() {
-  let state = readFipsDisk();
+  let state = null;
 
   function ensureLoaded() {
-    if (!state.latestRelease) {
+    if (!state) {
       state = readFipsDisk();
     }
     return state;

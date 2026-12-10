@@ -3,9 +3,9 @@ const path = require('path');
 
 const DISP_FILE = path.join(__dirname, 'data', 'disp', 'disp_requirements.json');
 
-function loadDispStore() {
+function readDispDisk() {
   if (!fs.existsSync(DISP_FILE)) {
-    return { metadata: { total: 0 }, requirements: [], byId: new Map() };
+    return { metadata: { total: 0 }, pillars: [], requirements: [], byId: new Map(), search: () => [] };
   }
 
   const raw = JSON.parse(fs.readFileSync(DISP_FILE, 'utf8'));
@@ -14,7 +14,7 @@ function loadDispStore() {
   const byId = new Map();
 
   for (const p of pillars) {
-    for (const r of (r_list = p.requirements || [])) {
+    for (const r of (p.requirements || [])) {
       const item = {
         id: r.id.toUpperCase(),
         pillarCode: p.code,
@@ -54,6 +54,21 @@ function loadDispStore() {
         return true;
       });
     },
+  };
+}
+
+function loadDispStore() {
+  let state = null;
+  function ensureLoaded() {
+    if (!state) state = readDispDisk();
+    return state;
+  }
+  return {
+    get metadata() { return ensureLoaded().metadata; },
+    get pillars() { return ensureLoaded().pillars; },
+    get requirements() { return ensureLoaded().requirements; },
+    get byId() { return ensureLoaded().byId; },
+    search: (filters) => ensureLoaded().search(filters),
   };
 }
 
