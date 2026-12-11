@@ -29,7 +29,7 @@
     }
 
     try {
-      const res = await fetchJson(`${API_BASE}/v1/glossary/terms`);
+      const res = await fetchJson('/v1/glossary/terms');
       glossaryState.terms = Array.isArray(res.terms) ? res.terms : [];
       glossaryState.categories = Array.isArray(res.categories) ? res.categories : [];
       glossaryState.frameworks = Array.isArray(res.frameworks) ? res.frameworks : [];
@@ -80,9 +80,9 @@
       // Search query
       if (q) {
         const termMatch = (t.term || '').toLowerCase().includes(q);
-        const nameMatch = (t.fullName || '').toLowerCase().includes(q);
+        const nameMatch = (t.expansion || t.fullName || '').toLowerCase().includes(q);
         const defMatch = (t.definition || '').toLowerCase().includes(q);
-        const ctxMatch = (t.context || '').toLowerCase().includes(q);
+        const ctxMatch = (t.sampleContext || t.context || '').toLowerCase().includes(q);
         const fwMatch = Array.isArray(t.frameworks) && t.frameworks.some((f) => f.toLowerCase().includes(q));
         if (!termMatch && !nameMatch && !defMatch && !ctxMatch && !fwMatch) {
           return false;
@@ -233,11 +233,13 @@
   function renderTermCard(t, q) {
     const termSafe = escapeHtml(t.term || '');
     const termHighlighted = highlightText(termSafe, q);
-    const fullNameSafe = escapeHtml(t.fullName || '');
+    const expansionVal = t.expansion || t.fullName || '';
+    const fullNameSafe = escapeHtml(expansionVal);
     const fullNameHighlighted = highlightText(fullNameSafe, q);
     const defSafe = escapeHtml(t.definition || '');
     const defHighlighted = highlightText(defSafe, q);
-    const contextSafe = escapeHtml(t.context || '');
+    const contextVal = t.sampleContext || t.context || '';
+    const contextSafe = escapeHtml(contextVal);
     const categorySafe = escapeHtml(t.category || 'General');
 
     const fws = Array.isArray(t.frameworks) ? t.frameworks : [];
@@ -248,7 +250,7 @@
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
             <div>
               <span style="font-size:1.15rem;font-weight:700;color:var(--text);letter-spacing:-0.01em;">${termHighlighted}</span>
-              ${t.fullName ? `<div style="font-size:0.86rem;font-weight:600;color:var(--primary);margin-top:2px;">${fullNameHighlighted}</div>` : ''}
+              ${expansionVal ? `<div style="font-size:0.86rem;font-weight:600;color:var(--primary);margin-top:2px;">${fullNameHighlighted}</div>` : ''}
             </div>
             <span class="meta-line" style="background:var(--bg-subtle);padding:2px 8px;border-radius:4px;font-size:0.75rem;font-weight:600;white-space:nowrap;">
               ${categorySafe}
@@ -259,7 +261,7 @@
             ${defHighlighted}
           </div>
 
-          ${t.context ? `
+          ${contextVal ? `
             <div style="margin-top:10px;padding:8px 10px;background:var(--bg-subtle);border-radius:4px;font-size:0.8rem;line-height:1.4;color:var(--text-muted);border-left:3px solid var(--border);">
               <strong style="color:var(--text);">GRC Application:</strong> ${contextSafe}
             </div>
@@ -278,7 +280,7 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             Search Controls
           </button>
-          <button type="button" class="btn btn-ghost btn-sm btn-copy-term" data-term="${escapeHtml(t.term)}" data-name="${escapeHtml(t.fullName || '')}" data-def="${escapeHtml(t.definition)}" title="Copy term &amp; definition" style="font-size:0.78rem;padding:4px 8px;">
+          <button type="button" class="btn btn-ghost btn-sm btn-copy-term" data-term="${escapeHtml(t.term)}" data-name="${escapeHtml(expansionVal)}" data-def="${escapeHtml(t.definition)}" title="Copy term &amp; definition" style="font-size:0.78rem;padding:4px 8px;">
             Copy
           </button>
         </div>
@@ -322,13 +324,13 @@
 
   function searchInCatalogs(term) {
     if (!term) return;
-    // If globalSearch is available, switch to global search or open modal
-    if (typeof window.openGlobalSearchModal === 'function') {
+    if (typeof window.openGlobalSearch === 'function') {
+      window.openGlobalSearch(term);
+    } else if (typeof window.openGlobalSearchModal === 'function') {
       window.openGlobalSearchModal(term);
     } else if (typeof window.triggerGlobalSearch === 'function') {
       window.triggerGlobalSearch(term);
     } else {
-      // Fallback: switch to first live framework tab or trigger search
       const gsInput = document.getElementById('gsModalInput') || document.getElementById('globalSearchInput');
       if (gsInput) {
         gsInput.value = term;
@@ -377,7 +379,7 @@
     if (resultsEl) resultsEl.innerHTML = '';
 
     try {
-      const res = await fetchJson(`${API_BASE}/v1/glossary/detect`, {
+      const res = await fetchJson('/v1/glossary/detect', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -406,7 +408,7 @@
             <div style="padding:8px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
               <div style="flex:1;">
                 <div style="font-weight:700;color:var(--text);font-size:0.9rem;">
-                  ${escapeHtml(t.term)} <span style="font-weight:400;color:var(--primary);font-size:0.82rem;">${escapeHtml(t.fullName || '')}</span>
+                  ${escapeHtml(t.term)} <span style="font-weight:400;color:var(--primary);font-size:0.82rem;">${escapeHtml(t.expansion || t.fullName || '')}</span>
                 </div>
                 <div style="font-size:0.8rem;color:var(--text);margin-top:2px;">${escapeHtml(t.definition)}</div>
                 <div class="meta-line" style="font-size:0.72rem;margin-top:3px;">
@@ -430,7 +432,7 @@
           b.disabled = true;
           b.textContent = 'Saving...';
           try {
-            await fetchJson(`${API_BASE}/v1/glossary/terms`, {
+            await fetchJson('/v1/glossary/terms', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(termObj),
@@ -452,7 +454,7 @@
           let savedCount = 0;
           for (const item of detected) {
             try {
-              await fetchJson(`${API_BASE}/v1/glossary/terms`, {
+              await fetchJson('/v1/glossary/terms', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(item),
@@ -516,7 +518,7 @@
     if (resultBox) resultBox.innerHTML = '';
 
     try {
-      const def = await fetchJson(`${API_BASE}/v1/glossary/define`, {
+      const def = await fetchJson('/v1/glossary/define', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ term, context }),
@@ -524,12 +526,15 @@
 
       if (statusEl) statusEl.textContent = 'Definition generated successfully:';
 
+      const defExp = def.expansion || def.fullName || '';
+      const defCtx = def.sampleContext || def.context || '';
+
       resultBox.innerHTML = `
         <div class="dash-box" style="margin-top:10px;border-top:3px solid var(--primary);">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;">
             <div>
               <div style="font-size:1.1rem;font-weight:700;">${escapeHtml(def.term)}</div>
-              ${def.fullName ? `<div style="font-size:0.9rem;font-weight:600;color:var(--primary);">${escapeHtml(def.fullName)}</div>` : ''}
+              ${defExp ? `<div style="font-size:0.9rem;font-weight:600;color:var(--primary);">${escapeHtml(defExp)}</div>` : ''}
             </div>
             <span class="meta-line" style="background:var(--bg-subtle);padding:2px 8px;border-radius:4px;font-weight:600;">${escapeHtml(def.category || 'General')}</span>
           </div>
@@ -538,9 +543,9 @@
             ${escapeHtml(def.definition)}
           </div>
 
-          ${def.context ? `
+          ${defCtx ? `
             <div style="margin-top:8px;font-size:0.8rem;color:var(--text-muted);background:var(--bg-subtle);padding:6px 10px;border-radius:4px;">
-              <strong>GRC Context:</strong> ${escapeHtml(def.context)}
+              <strong>GRC Context:</strong> ${escapeHtml(defCtx)}
             </div>
           ` : ''}
 
@@ -560,7 +565,7 @@
           saveBtn.disabled = true;
           saveBtn.textContent = 'Saving...';
           try {
-            await fetchJson(`${API_BASE}/v1/glossary/terms`, {
+            await fetchJson('/v1/glossary/terms', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(def),
