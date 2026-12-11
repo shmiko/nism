@@ -1,8 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Design Tokens
-   Centralized color palette, typography, and spacing constants.
+   Design Tokens — GRC Command Center Palette & Layout Alignment
    Colors resolve to CSS custom properties injected by applyTheme().
-   All pages/components import from here to stay on-brand.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 import { buildCssVarColors } from "./applyTheme";
@@ -13,18 +11,15 @@ export const colors = buildCssVarColors();
 
 /**
  * Create a transparent variant of any CSS variable color.
- * Uses `color-mix()` so it works with `var(--color-*)` references.
- * @param cssVar  e.g. `colors.navy`  (which is `"var(--color-navy)"`)
- * @param pct     opacity percentage 0-100 (default 5)
  */
 export function alpha(cssVar: string, pct: number = 5): string {
   return `color-mix(in srgb, ${cssVar} ${pct}%, transparent)`;
 }
 
-/* ── Typography ── */
+/* ── Typography (exact match to public/styles2.css) ── */
 export const fonts = {
-  sans: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-  mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+  mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
 } as const;
 
 /* ── Spacing scale (px) ── */
@@ -37,19 +32,19 @@ export const space = {
   xxl: 48,
 } as const;
 
-/* ── Border radii ── */
+/* ── Border radii (matching GRC Command) ── */
 export const radii = {
   sm: 6,
   md: 8,
-  lg: 10,
+  lg: 12,
   pill: 9999,
 } as const;
 
-/* ── Shadows (subtle single-elevation depth matching GRC Command) ── */
+/* ── Shadows (flat GRC Command card depth) ── */
 export const shadows = {
-  sm: `0 1px 2px ${colors.shadow}`,
-  md: `0 2px 6px ${colors.shadow}`,
-  lg: `0 8px 20px ${colors.shadow}`,
+  sm: "0 1px 2px rgba(0, 0, 0, 0.03)",
+  md: "0 1px 3px rgba(15, 23, 42, 0.06)",
+  lg: "0 10px 24px rgba(15, 23, 42, 0.12)",
 };
 
 /* ── OSCAL model metadata ── */
@@ -67,50 +62,50 @@ export const oscalModels: OscalModel[] = [
     key: "catalog",
     label: "Catalog",
     path: "/catalog",
-    description: "A collection of security and privacy controls.",
-    color: colors.navy,
+    description: "Browse security and privacy control hierarchies, statements, guidance, and parameters.",
+    color: colors.brightBlue,
   },
   {
     key: "profile",
     label: "Profile",
     path: "/profile",
-    description: "A selection and tailoring of controls from one or more catalogs.",
-    color: colors.brightBlue,
+    description: "Inspect control selections, tailoring, and upstream catalog imports.",
+    color: colors.cobalt,
   },
   {
     key: "component-definition",
     label: "Component Definition",
     path: "/component-definition",
-    description: "Defines capabilities and control implementations for components.",
-    color: colors.cobalt,
+    description: "Review reusable technical components, capabilities, and implemented control narratives.",
+    color: colors.brightCyan,
   },
   {
     key: "ssp",
     label: "SSP",
     path: "/ssp",
-    description: "System Security Plan — documents the security controls for a system.",
+    description: "System Security Plan — inspect system characteristics, leveraged authorizations, and control implementation.",
     color: colors.darkGreen,
   },
   {
     key: "assessment-plan",
     label: "Assessment Plan",
     path: "/assessment-plan",
-    description: "Describes the plan for assessing a system's security controls.",
-    color: colors.purple,
+    description: "Examine planned scope, objectives, tasks, and reviewed controls from an imported SSP.",
+    color: colors.navy,
   },
   {
     key: "assessment-results",
     label: "Assessment Results",
     path: "/assessment-results",
-    description: "Captures the results of a security control assessment.",
-    color: colors.yellow,
+    description: "Audit control observations, findings, and pass/fail status across assessment runs.",
+    color: colors.darkGreen,
   },
   {
     key: "poam",
     label: "POA&M",
     path: "/poam",
-    description: "Plan of Action and Milestones — tracks remediation of findings.",
-    color: colors.red,
+    description: "Plan of Action and Milestones — track open findings, risks, and remediation milestones.",
+    color: colors.yellow,
   },
 ];
 

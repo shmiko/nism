@@ -1,6 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   PageStub — reusable placeholder for OSCAL model pages not yet implemented.
-   Shows the model name, description, color accent, and a file-upload zone.
+   PageStub — GRC Command styled model header & upload prompt
    ═══════════════════════════════════════════════════════════════════════════ */
 
 import type { CSSProperties, ReactNode } from "react";
@@ -24,16 +23,16 @@ export default function PageStub({
 }: PageStubProps) {
   return (
     <div>
-      {/* Hero banner */}
+      {/* Model Summary Header Card (matching .control-card / .dash-card) */}
       <div
         style={{
           ...styles.hero,
-          borderLeft: `5px solid ${accentColor}`,
+          borderLeft: `4px solid ${accentColor}`,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ color: accentColor }}>{icon}</span>
-          <h1 style={{ ...styles.title, color: accentColor }}>{title}</h1>
+          <h1 style={styles.title}>{title}</h1>
         </div>
         <p style={styles.desc}>{description}</p>
       </div>
@@ -41,12 +40,11 @@ export default function PageStub({
       {/* Content area — either children or a default upload prompt */}
       {children ?? (
         <div style={styles.uploadZone}>
-          <Upload size={40} style={{ color: colors.gray }} />
-          <p style={{ marginTop: 12, fontSize: 15, color: colors.black }}>
-            Drop an OSCAL <strong>{title}</strong> JSON file here, or click to
-            browse
+          <Upload size={36} style={{ color: colors.textMuted }} />
+          <p style={{ marginTop: 10, fontSize: 14, color: colors.textPrimary }}>
+            Drop an OSCAL <strong>{title}</strong> JSON file here, or click to browse
           </p>
-          <p style={{ fontSize: 12, color: colors.gray, marginTop: 4 }}>
+          <p style={{ fontSize: 12, color: colors.textMuted, marginTop: 4 }}>
             Supports OSCAL JSON format
           </p>
         </div>
@@ -58,34 +56,36 @@ export default function PageStub({
 const styles: Record<string, CSSProperties> = {
   hero: {
     backgroundColor: colors.card,
+    border: `1px solid ${colors.border}`,
     borderRadius: radii.md,
-    padding: "24px 28px",
-    marginBottom: 24,
+    padding: "16px 20px",
+    marginBottom: 16,
     boxShadow: shadows.sm,
   },
   title: {
-    fontSize: "1.6rem",
+    fontSize: "1.25rem",
     fontFamily: fonts.sans,
-    fontWeight: 700,
+    fontWeight: 800,
+    color: colors.textPrimary,
     margin: 0,
   },
   desc: {
-    marginTop: 8,
-    fontSize: 14,
-    color: colors.black,
-    lineHeight: 1.6,
+    marginTop: 6,
+    fontSize: 13.5,
+    color: colors.textMuted,
+    lineHeight: 1.5,
   },
   uploadZone: {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
-    border: `2px dashed ${colors.paleGray}`,
-    borderRadius: radii.lg,
-    padding: "48px 24px",
+    border: `2px dashed ${colors.border}`,
+    borderRadius: radii.md,
+    padding: "40px 24px",
     backgroundColor: colors.card,
     textAlign: "center",
     cursor: "pointer",
-    transition: "border-color .2s",
+    transition: "border-color .15s",
   },
 };

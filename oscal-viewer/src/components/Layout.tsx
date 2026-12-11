@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Layout — GRC Command Center shell header + OSCAL model sub-navigation bar.
-   Wraps every OSCAL page via <Outlet />.
+   Layout — Exact GRC Command Center Top Navigation Bar + OSCAL Model Bar
+   Matches public/index2.html (.top-nav) and public/drone.html navigation.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 import { useState, useEffect, useRef } from "react";
@@ -36,10 +36,8 @@ export default function Layout() {
   const apiDocsHref = `${grcBase}/api`;
   const brandLogoSrc = resolveViewerAssetUrl(brand.logoUrl || brand.favicon || "grccommand.svg");
 
-  /* Close the menu when the route changes */
   useEffect(() => { setMenuOpen(false); }, [location.pathname]);
 
-  /* Close the menu when tapping outside */
   useEffect(() => {
     if (!menuOpen) return;
     const handler = (e: MouseEvent | TouchEvent) => {
@@ -52,7 +50,6 @@ export default function Layout() {
     return () => { document.removeEventListener("mousedown", handler); document.removeEventListener("touchstart", handler); };
   }, [menuOpen]);
 
-  /* Close JWT popover when tapping outside */
   useEffect(() => {
     if (!jwtOpen) return;
     const handler = (e: MouseEvent | TouchEvent) => {
@@ -77,56 +74,40 @@ export default function Layout() {
     setJwtOpen(false);
   };
 
+  const activeModel = oscalModels.find((m) => location.pathname.startsWith(m.path));
+  const mobileLabel = activeModel ? activeModel.label : (location.pathname.startsWith("/docs") ? "OSCAL Docs" : "OSCAL Viewer");
+
   return (
-    <div style={styles.shell}>
-      {/* ── Top Bar (matches GRC Command Center top-nav) ── */}
-      <header style={{ ...styles.header, padding: isMobile ? "0 14px" : "0 20px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-          {isMobile && (
-            <button
-              ref={hamburgerRef}
-              onClick={() => setMenuOpen((v) => !v)}
-              aria-label="Toggle navigation menu"
-              style={styles.hamburger}
-            >
-              {menuOpen ? "\u2715" : "\u2630"}
-            </button>
-          )}
-          <NavLink to="/" style={styles.brand}>
-            <img src={brandLogoSrc} alt="" style={{ width: 26, height: 26, flexShrink: 0 }} />
-            <span style={styles.brandText}>{brand.appName}</span>
+    <div className="grc-shell">
+      {/* ── Top Bar (matches public/index2.html .top-nav) ── */}
+      <header className="grc-top-nav">
+        <a href={mainGrcHref} className="grc-brand">
+          <img src={brandLogoSrc} alt="Logo" style={{ width: 28, height: 28 }} />
+          <span>{brand.appName}</span>
+        </a>
+
+        <div className="grc-nav-tabs">
+          <a href={mainGrcHref} className="grc-tab-btn">&larr; Main GRC UI</a>
+          <a href={droneHref} className="grc-tab-btn ext-link">Drone</a>
+          <NavLink to="/" end className="grc-tab-btn active">
+            OSCAL Viewer
           </NavLink>
-          {!isMobile && (
-            <span style={styles.brandSubTag}>OSCAL Viewer</span>
-          )}
+          <a href={apiDocsHref} className="grc-tab-btn ext-link">API Docs</a>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          {!isMobile && (
-            <>
-              <a href={mainGrcHref} style={styles.navExtLink}>
-                &larr; Back to Main GRC UI
-              </a>
-              <a href={droneHref} style={styles.navExtLink}>
-                Drone
-              </a>
-              <a href={apiDocsHref} style={styles.navExtLink}>
-                API Docs
-              </a>
-            </>
-          )}
-
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
           <div style={{ position: "relative" }} ref={jwtRef}>
             <button
+              type="button"
               onClick={() => { setJwtOpen((v) => !v); setJwtDraft(""); }}
               aria-label={isAuthenticated ? "Token loaded — click to manage" : "Load access token"}
               title={isAuthenticated ? "Registry access token loaded — click to manage" : "Load registry access token"}
-              style={{
-                ...styles.iconBtn,
-                backgroundColor: isAuthenticated ? colors.successBg : colors.card,
-                borderColor: isAuthenticated ? colors.successBorder : colors.border,
-                color: isAuthenticated ? colors.successFg : colors.textMuted,
-              }}
+              className="grc-icon-btn"
+              style={isAuthenticated ? {
+                backgroundColor: colors.successBg,
+                borderColor: colors.successBorder,
+                color: colors.successFg,
+              } : undefined}
             >
               {isAuthenticated ? <Lock size={15} /> : <Unlock size={15} />}
             </button>
@@ -142,79 +123,38 @@ export default function Layout() {
           </div>
 
           <button
+            type="button"
             onClick={toggleMode}
             aria-label={resolvedMode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             title={resolvedMode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            style={styles.iconBtn}
+            className="grc-icon-btn"
           >
-            {resolvedMode === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            {resolvedMode === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
+
+          <button
+            ref={hamburgerRef}
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+            className="grc-menu-toggle"
+          >
+            <span style={{ color: colors.textMuted }}>{mobileLabel}</span>
+            <span>{menuOpen ? "\u2715" : "\u2630"}</span>
           </button>
         </div>
       </header>
 
-      {/* ── Desktop Model Sub-Navigation Bar ── */}
-      {!isMobile && (
-        <nav style={styles.tabBar} aria-label="OSCAL Models">
-          <NavLink to="/" end style={() => tabStyle(location.pathname === "/")}>
-            Overview
-          </NavLink>
-          {oscalModels.map((m) => {
-            const loadedEntries = loadedByModel(m.key);
-            const loaded = loadedEntries.length > 0 || isLoaded(m.key);
-            const loadedTitle = loadedEntries.length > 0 ? loadedEntries.join("\n") : undefined;
-            if (m.disabled) {
-              return (
-                <span
-                  key={m.key}
-                  style={{
-                    ...tabStyle(false),
-                    opacity: 0.45,
-                    cursor: "default",
-                    pointerEvents: "none",
-                  }}
-                  title="Coming soon"
-                >
-                  <StatusDot color={colors.gray} loaded={false} />
-                  {m.label}
-                </span>
-              );
-            }
-            return (
-              <NavLink
-                key={m.key}
-                to={m.path}
-                title={loadedTitle}
-                style={() => tabStyle(location.pathname.startsWith(m.path))}
-              >
-                <StatusDot color={loaded ? m.color : colors.gray} loaded={loaded} />
-                {m.label}
-                {loadedEntries.length > 1 && <DocumentCountBadge count={loadedEntries.length} title={loadedTitle} />}
-              </NavLink>
-            );
-          })}
-
-          <NavLink
-            to="/docs"
-            style={({ isActive }) => ({
-              ...tabStyle(isActive),
-              marginLeft: "auto",
-              color: isActive ? colors.orange : colors.textMuted,
-            })}
-          >
-            OSCAL Docs
-          </NavLink>
-        </nav>
-      )}
-
-      {/* ── Mobile Menu Overlay ── */}
+      {/* ── Mobile Dropdown Menu Overlay ── */}
       {isMobile && menuOpen && (
         <>
           <div style={styles.menuBackdrop} />
           <div ref={menuRef} style={styles.mobileMenu}>
-            <div style={{ padding: "10px 16px", borderBottom: `1px solid ${colors.border}`, display: "flex", flexWrap: "wrap", gap: 6, backgroundColor: colors.surfaceMuted }}>
-              <a href={mainGrcHref} style={styles.navExtLink}>&larr; Main GRC UI</a>
-              <a href={droneHref} style={styles.navExtLink}>Drone</a>
-              <a href={apiDocsHref} style={styles.navExtLink}>API Docs</a>
+            <div style={{ padding: "10px 14px", borderBottom: `1px solid ${colors.border}`, display: "flex", flexWrap: "wrap", gap: 6, backgroundColor: colors.surfaceMuted }}>
+              <a href={mainGrcHref} className="grc-tab-btn ext-link">&larr; Main GRC UI</a>
+              <a href={droneHref} className="grc-tab-btn ext-link">Drone</a>
+              <a href={apiDocsHref} className="grc-tab-btn ext-link">API Docs</a>
             </div>
             <MobileMenuItem to="/" label="Overview" isActive={location.pathname === "/"} onTap={() => setMenuOpen(false)} />
             {oscalModels.map((m) => {
@@ -239,19 +179,60 @@ export default function Layout() {
         </>
       )}
 
-      {/* ── Page Content ── */}
-      <main style={{ ...styles.main, padding: isMobile ? 12 : "18px 20px" }}>
+      {/* ── Main Content Container (matching .app-container) ── */}
+      <main className="grc-app-container">
+        {/* ── GRC-Styled OSCAL Model Switcher Bar ── */}
+        <nav className="grc-subnav-bar" aria-label="OSCAL Models">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) => `grc-tab-btn${isActive ? " active" : ""}`}
+          >
+            Overview
+          </NavLink>
+          {oscalModels.map((m) => {
+            const loadedEntries = loadedByModel(m.key);
+            const loaded = loadedEntries.length > 0 || isLoaded(m.key);
+            const loadedTitle = loadedEntries.length > 0 ? loadedEntries.join("\n") : undefined;
+            const active = location.pathname.startsWith(m.path);
+            if (m.disabled) {
+              return (
+                <span key={m.key} className="grc-tab-btn" style={{ opacity: 0.45, cursor: "default" }} title="Coming soon">
+                  {m.label}
+                </span>
+              );
+            }
+            return (
+              <NavLink
+                key={m.key}
+                to={m.path}
+                title={loadedTitle}
+                className={`grc-tab-btn${active ? " active" : ""}`}
+              >
+                {loaded && <StatusDot active={active} />}
+                <span>{m.label}</span>
+                {loadedEntries.length > 1 && <DocumentCountBadge count={loadedEntries.length} active={active} title={loadedTitle} />}
+              </NavLink>
+            );
+          })}
+
+          <NavLink
+            to="/docs"
+            className={({ isActive }) => `grc-tab-btn grc-subnav-spacer${isActive ? " active" : " ext-link"}`}
+          >
+            OSCAL Docs
+          </NavLink>
+        </nav>
+
         <Outlet />
       </main>
 
-      {/* ── Footer ── */}
-      <footer style={styles.footer}>
-        <span style={{ fontSize: 12, color: colors.textMuted, fontFamily: fonts.sans }}>
-          {brand.footerText}
-        </span>
+      {/* ── Footer (matching public/drone.html footer) ── */}
+      <footer className="grc-footer">
+        <span>{brand.footerText}</span>
         <span style={{ color: colors.border }}>|</span>
-        <NavLink to="/docs" style={styles.footerLink}>Documentation</NavLink>
-        <NavLink to="/privacy" style={styles.footerLink}>Privacy Policy</NavLink>
+        <NavLink to="/docs" style={styles.footerLink}>OSCAL Docs</NavLink>
+        <NavLink to="/privacy" style={styles.footerLink}>Data Handling</NavLink>
         <a href={mainGrcHref} style={styles.footerLink}>Main GRC Workspace</a>
       </footer>
     </div>
@@ -260,7 +241,6 @@ export default function Layout() {
 
 /* ── Small presentational helpers ── */
 
-/** Popover for entering / viewing / clearing an access token */
 function JwtPopover({
   token,
   draft,
@@ -278,8 +258,8 @@ function JwtPopover({
     position: "absolute",
     top: "calc(100% + 8px)",
     right: 0,
-    width: 320,
-    padding: 16,
+    width: 310,
+    padding: 14,
     backgroundColor: colors.card,
     border: `1px solid ${colors.border}`,
     borderRadius: radii.md,
@@ -294,27 +274,16 @@ function JwtPopover({
     fontWeight: 700,
     fontFamily: fonts.sans,
     color: colors.textPrimary,
-    marginBottom: 2,
   };
   const inputStyle: CSSProperties = {
     width: "100%",
-    padding: "8px 10px",
+    padding: "7px 9px",
     fontSize: 12,
     fontFamily: fonts.mono,
     border: `1px solid ${colors.border}`,
     borderRadius: radii.sm,
     backgroundColor: colors.bg,
     color: colors.textPrimary,
-    boxSizing: "border-box",
-  };
-  const btnBase: CSSProperties = {
-    padding: "6px 14px",
-    fontSize: 13,
-    fontWeight: 600,
-    fontFamily: fonts.sans,
-    border: "none",
-    borderRadius: radii.sm,
-    cursor: "pointer",
   };
 
   return (
@@ -325,31 +294,17 @@ function JwtPopover({
 
       {token ? (
         <>
-          <div
-            style={{
-              ...inputStyle,
-              wordBreak: "break-all",
-              maxHeight: 80,
-              overflowY: "auto",
-              opacity: 0.75,
-              fontSize: 11,
-            }}
-          >
+          <div style={{ ...inputStyle, wordBreak: "break-all", maxHeight: 72, overflowY: "auto", opacity: 0.75, fontSize: 11 }}>
             {token.slice(0, 10)}{"\u2022".repeat(20)}{token.slice(-6)}
           </div>
-          <div style={{ display: "flex", gap: 8 }}>
-            <button
-              onClick={onClear}
-              style={{
-                ...btnBase,
-                backgroundColor: colors.red,
-                color: colors.white,
-                flex: 1,
-              }}
-            >
-              Clear Token
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onClear}
+            className="grc-btn"
+            style={{ backgroundColor: colors.red, borderColor: colors.red, color: colors.white }}
+          >
+            Clear Token
+          </button>
         </>
       ) : (
         <>
@@ -364,24 +319,19 @@ function JwtPopover({
             }}
             placeholder="Paste your registry access token here..."
             rows={3}
-            style={{
-              ...inputStyle,
-              resize: "vertical" as const,
-            }}
+            style={{ ...inputStyle, resize: "vertical" as const }}
           />
           {draft.trim() && !isValidBearerTokenFormat(draft.trim()) && (
-            <div style={{ fontSize: 11, color: colors.red, lineHeight: 1.3 }}>
+            <div style={{ fontSize: 11, color: colors.red }}>
               Not a valid bearer token format.
             </div>
           )}
           <button
+            type="button"
             onClick={onSubmit}
             disabled={!draft.trim() || !isValidBearerTokenFormat(draft.trim())}
-            style={{
-              ...btnBase,
-              backgroundColor: draft.trim() && isValidBearerTokenFormat(draft.trim()) ? colors.orange : colors.paleGray,
-              color: colors.white,
-            }}
+            className="grc-btn primary"
+            style={!draft.trim() || !isValidBearerTokenFormat(draft.trim()) ? { opacity: 0.45, cursor: "not-allowed" } : undefined}
           >
             Save Token
           </button>
@@ -389,27 +339,22 @@ function JwtPopover({
       )}
 
       <div style={{ fontSize: 11, color: colors.textMuted, lineHeight: 1.4 }}>
-        Stored in sessionStorage and sent as a Bearer token only to OSCAL registry/API requests.
-        Clears when the tab closes.
+        Stored in sessionStorage for this browser tab and sent only to OSCAL registry endpoints.
       </div>
     </div>
   );
 }
 
-function StatusDot({ color, loaded }: { color: string; loaded: boolean }) {
+function StatusDot({ active }: { active: boolean }) {
   return (
     <span
       style={{
-        width: 8,
-        height: 8,
+        width: 7,
+        height: 7,
         borderRadius: "50%",
-        backgroundColor: loaded ? color : colors.border,
+        backgroundColor: active ? "#86efac" : colors.loadedDot,
         display: "inline-block",
-        marginRight: 7,
         flexShrink: 0,
-        boxSizing: "content-box" as const,
-        border: loaded ? `2px solid ${colors.loadedDot}` : "2px solid transparent",
-        boxShadow: loaded ? `0 0 0 1px ${alpha(colors.loadedDot, 30)}` : "none",
       }}
     />
   );
@@ -448,15 +393,13 @@ function unwrapOscalModel(raw: Record<string, unknown> | null): Record<string, u
   return raw;
 }
 
-function DocumentCountBadge({ count, title }: { count: number; title?: string }) {
+function DocumentCountBadge({ count, active, title }: { count: number; active: boolean; title?: string }) {
   return (
     <span title={title} style={{
-      marginLeft: 6,
-      padding: "1px 6px",
-      borderRadius: radii.sm,
-      backgroundColor: alpha(colors.darkGreen, 12),
-      color: colors.darkGreen,
-      border: `1px solid ${alpha(colors.darkGreen, 28)}`,
+      padding: "0 5px",
+      borderRadius: 4,
+      backgroundColor: active ? "rgba(255,255,255,0.22)" : alpha(colors.darkGreen, 14),
+      color: active ? "#ffffff" : colors.darkGreen,
       fontSize: 10,
       fontWeight: 700,
       fontVariantNumeric: "tabular-nums",
@@ -482,180 +425,42 @@ function MobileMenuItem({ to, label, isActive, title, dot, onTap }: {
         display: "flex",
         alignItems: "center",
         gap: 10,
-        padding: "13px 18px",
-        fontSize: 14,
-        fontWeight: isActive ? 700 : 500,
+        padding: "12px 16px",
+        fontSize: 13.5,
+        fontWeight: isActive ? 700 : 600,
         fontFamily: fonts.sans,
-        color: isActive ? colors.orange : colors.textPrimary,
+        color: isActive ? "#ffffff" : colors.textPrimary,
         textDecoration: "none",
-        backgroundColor: isActive ? alpha(colors.orange, 8) : "transparent",
+        backgroundColor: isActive ? colors.orange : "transparent",
         borderBottom: `1px solid ${colors.border}`,
-        minHeight: 46,
       }}
     >
-      {dot && <StatusDot color={dot.color} loaded={dot.loaded} />}
+      {dot?.loaded && <StatusDot active={isActive} />}
       {label}
     </NavLink>
   );
 }
 
-/* ── Style helpers ── */
-
-function tabStyle(isActive: boolean): CSSProperties {
-  return {
-    display: "inline-flex",
-    alignItems: "center",
-    padding: "10px 14px",
-    fontSize: 13,
-    fontWeight: isActive ? 700 : 600,
-    fontFamily: fonts.sans,
-    color: isActive ? colors.orange : colors.textMuted,
-    textDecoration: "none",
-    borderBottom: isActive
-      ? `2px solid ${colors.orange}`
-      : "2px solid transparent",
-    transition: "color .15s, border-color .15s",
-    whiteSpace: "nowrap",
-  };
-}
-
 const styles: Record<string, CSSProperties> = {
-  shell: {
-    display: "flex",
-    flexDirection: "column",
-    minHeight: "100vh",
-    backgroundColor: colors.bg,
-  },
-  header: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    padding: "0 20px",
-    height: 54,
-    backgroundColor: colors.darkNavy,
-    color: colors.textPrimary,
-    borderBottom: `1px solid ${colors.border}`,
-    position: "sticky",
-    top: 0,
-    zIndex: 100,
-  },
-  brand: {
-    display: "flex",
-    alignItems: "center",
-    gap: 10,
-    textDecoration: "none",
-    color: colors.orange,
-    minHeight: 40,
-  },
-  brandText: {
-    fontSize: 17,
-    fontWeight: 800,
-    fontFamily: fonts.sans,
-    letterSpacing: "-0.01em",
-    color: colors.orange,
-    whiteSpace: "nowrap",
-  },
-  brandSubTag: {
-    fontSize: 11,
-    fontWeight: 700,
-    fontFamily: fonts.sans,
-    color: colors.textMuted,
-    backgroundColor: colors.surfaceSubtle,
-    border: `1px solid ${colors.border}`,
-    borderRadius: radii.sm,
-    padding: "2px 8px",
-    whiteSpace: "nowrap",
-  },
-  navExtLink: {
-    display: "inline-flex",
-    alignItems: "center",
-    padding: "6px 11px",
-    border: `1px solid ${colors.border}`,
-    borderRadius: radii.sm,
-    backgroundColor: colors.card,
-    color: colors.textMuted,
-    fontSize: 12.5,
-    fontWeight: 600,
-    fontFamily: fonts.sans,
-    textDecoration: "none",
-    whiteSpace: "nowrap",
-    transition: "background-color .15s, color .15s",
-  },
-  iconBtn: {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    width: 34,
-    height: 34,
-    borderRadius: radii.sm,
-    backgroundColor: colors.card,
-    border: `1px solid ${colors.border}`,
-    color: colors.textMuted,
-    cursor: "pointer",
-    flexShrink: 0,
-  } as CSSProperties,
-  tabBar: {
-    display: "flex",
-    alignItems: "center",
-    gap: 2,
-    backgroundColor: colors.card,
-    borderBottom: `1px solid ${colors.border}`,
-    padding: "0 20px",
-    overflowX: "auto",
-    position: "sticky",
-    top: 54,
-    zIndex: 99,
-  },
-  main: {
-    flex: 1,
-    padding: "18px 20px",
-    maxWidth: "98%",
-    width: "100%",
-    margin: "0 auto",
-  },
-  /* ── Mobile-specific ── */
-  hamburger: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    width: 36,
-    height: 36,
-    fontSize: 20,
-    color: colors.textPrimary,
-    background: colors.card,
-    border: `1px solid ${colors.border}`,
-    borderRadius: radii.sm,
-    cursor: "pointer",
-  },
   menuBackdrop: {
     position: "fixed" as const,
     inset: 0,
-    top: 54,
+    top: 52,
     backgroundColor: colors.surfaceOverlay,
     zIndex: 98,
   },
   mobileMenu: {
     position: "fixed" as const,
-    top: 54,
+    top: 52,
     left: 0,
     right: 0,
-    maxHeight: "calc(100vh - 54px)",
+    maxHeight: "calc(100vh - 52px)",
     overflowY: "auto" as const,
     backgroundColor: colors.card,
     borderBottom: `1px solid ${colors.border}`,
     boxShadow: shadows.lg,
     zIndex: 99,
   },
-  footer: {
-    display: "flex",
-    flexWrap: "wrap",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 14,
-    padding: "14px 20px",
-    borderTop: `1px solid ${colors.border}`,
-    backgroundColor: colors.card,
-  } as CSSProperties,
   footerLink: {
     fontSize: 12,
     fontFamily: fonts.sans,

@@ -1,10 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Global Styles
-   Imported once in main.tsx; every page inherits these styles.
-   Colors use CSS custom properties injected by applyTheme().
+   Global Styles — GRC Command Center Alignment
+   Mirrors public/styles2.css typography, navigation bar, buttons, and cards.
    ═══════════════════════════════════════════════════════════════════════════ */
-
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* ── Reset ── */
 *,
@@ -17,9 +14,10 @@
 
 /* ── Root / Body ── */
 :root {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-weight: 400;
   line-height: 1.5;
+  font-size: 14px;
   color: var(--color-text-primary);
   background-color: var(--color-bg);
   color-scheme: light;
@@ -39,30 +37,31 @@ body {
   min-height: 100vh;
   background-color: var(--color-bg);
   color: var(--color-text-primary);
+  font-size: 14px;
 }
 
 /* ── Typography ── */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: inherit;
   font-weight: 700;
-  color: var(--color-navy);
+  color: var(--color-text-primary);
   line-height: 1.25;
 }
 
-h1 { font-size: 1.75rem; }
-h2 { font-size: 1.35rem; }
-h3 { font-size: 1.15rem; }
-h4 { font-size: 1.02rem; }
+h1 { font-size: 1.65rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+h4 { font-size: 0.95rem; }
 
 p {
   font-size: 0.9rem;
-  line-height: 1.65;
+  line-height: 1.55;
 }
 
 a {
   color: var(--color-bright-blue);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
 }
 a:hover {
   color: var(--color-cobalt);
@@ -73,7 +72,7 @@ code, pre, table, .oscal-param {
 }
 
 code, pre {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 /* ── Scrollbar ── */
@@ -82,20 +81,434 @@ code, pre {
 ::-webkit-scrollbar-thumb { background: var(--color-pale-gray); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-gray); }
 
-/* ── Buttons ── */
+/* ── Form Controls & Buttons (matching styles2.css) ── */
 button {
   font-family: inherit;
   cursor: pointer;
   border: none;
   border-radius: 6px;
-  transition: background-color 0.15s, border-color 0.15s, filter 0.15s, box-shadow 0.15s;
+  transition: all 0.15s;
 }
-button:hover {
-  filter: brightness(0.98);
-}
-button:focus-visible {
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: 2px solid var(--color-orange);
   outline-offset: 2px;
+}
+
+/* ── Shared GRC Command Chrome Classes ── */
+.grc-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.grc-top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-dark-navy);
+  border-bottom: 1px solid var(--color-border);
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.grc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  white-space: nowrap;
+  margin-right: auto;
+  text-decoration: none;
+  color: inherit;
+}
+.grc-brand span {
+  color: var(--color-orange);
+}
+
+.grc-nav-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.grc-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.grc-tab-btn:hover {
+  background: var(--color-surface-subtle);
+  color: var(--color-text-primary);
+}
+.grc-tab-btn.active {
+  background: var(--color-orange);
+  color: #ffffff;
+  border-color: var(--color-orange);
+}
+.grc-tab-btn.ext-link {
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  color: var(--color-text-muted);
+}
+.grc-tab-btn.ext-link:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
+  border-color: var(--color-cobalt);
+}
+
+.grc-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+.grc-icon-btn:hover {
+  background: var(--color-surface-subtle);
+  color: var(--color-text-primary);
+}
+
+.grc-menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-card);
+  color: var(--color-text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.grc-app-container {
+  flex: 1;
+  max-width: 98%;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+
+.grc-subnav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.grc-subnav-spacer {
+  margin-left: auto;
+}
+
+.grc-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--color-pale-gray);
+  border-radius: 6px;
+  background: var(--color-card);
+  color: var(--color-text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.grc-btn:hover {
+  background: var(--color-surface-muted);
+  border-color: #93c5fd;
+}
+.grc-btn.primary {
+  background: var(--color-orange);
+  color: #ffffff;
+  border-color: var(--color-orange);
+}
+.grc-btn.primary:hover {
+  background: var(--color-cobalt);
+  border-color: var(--color-cobalt);
+  color: #ffffff;
+}
+
+/* Home Hero & Intro Cards (matching index2.html Snapshot) */
+.grc-intro-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.grc-hero-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 26px 28px;
+  background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.35), transparent 48%),
+              linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #1d4ed8 100%);
+  color: #f8fafc;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+}
+
+.grc-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14);
+  color: #bfdbfe;
+  border: 1px solid rgba(191, 219, 254, 0.25);
+  margin-bottom: 10px;
+}
+
+.grc-hero-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.grc-hero-sub {
+  margin: 0;
+  max-width: 720px;
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.grc-hero-controls {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.grc-hero-search-form {
+  display: flex;
+  flex: 1 1 380px;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+}
+
+.grc-hero-search-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #0f172a;
+  font-size: 0.88rem;
+  padding: 6px 10px;
+  min-width: 0;
+  outline: none;
+}
+
+.grc-hero-btn-white {
+  padding: 9px 15px;
+  border-radius: 8px;
+  border: 0;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.grc-hero-btn-white:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.grc-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+.grc-hero-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.grc-hero-chip:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.grc-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.grc-hero-metric-val {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+.grc-hero-metric-lbl {
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+.grc-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.grc-section-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+.grc-section-head span {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.grc-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 14px;
+}
+
+.grc-intro-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.grc-intro-card:hover {
+  transform: translateY(-2px);
+  border-color: #60a5fa;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.12), 0 0 0 2px rgba(147, 197, 253, 0.35);
+}
+
+.grc-intro-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.grc-intro-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--color-tint-blue);
+  color: var(--color-cobalt);
+}
+.grc-intro-tag.loaded {
+  background: var(--color-status-pass-bg);
+  color: var(--color-status-pass-fg);
+}
+
+.grc-intro-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+.grc-intro-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.grc-intro-foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.grc-footer {
+  margin-top: 28px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-card);
 }
 
 /* ── OSCAL Markup Rendering ── */
@@ -142,7 +555,7 @@ button:focus-visible {
   background: var(--color-code-bg);
   color: var(--color-code-fg);
   padding: 8px 12px;
-  border-radius: 4px;
+  border-radius: 6px;
   border: 1px solid var(--color-code-border);
   overflow-x: auto;
   font-size: 0.85em;
@@ -154,25 +567,25 @@ button:focus-visible {
   padding: 0;
 }
 .oscal-markup a { color: var(--color-bright-blue); text-decoration: underline; }
-.oscal-markup a:hover { color: var(--color-orange); }
+.oscal-markup a:hover { color: var(--color-cobalt); }
 .oscal-markup strong { font-weight: 600; }
 .oscal-markup em { font-style: italic; }
 
-/* Parameter pills inside prose: orange for an assignment, cobalt for a selection */
+/* Parameter pills inside prose */
 .oscal-param {
-  font-family: 'Roboto Mono', 'Consolas', 'Courier New', monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-weight: 600;
   color: var(--color-orange);
-  background-color: color-mix(in srgb, var(--color-orange) 7%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-orange) 20%, transparent);
+  background-color: color-mix(in srgb, var(--color-orange) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-orange) 22%, transparent);
   padding: 1px 6px;
   border-radius: 4px;
   overflow-wrap: anywhere;
 }
 .oscal-param-selection {
   color: var(--color-cobalt);
-  background-color: color-mix(in srgb, var(--color-cobalt) 7%, transparent);
-  border-color: color-mix(in srgb, var(--color-cobalt) 20%, transparent);
+  background-color: color-mix(in srgb, var(--color-cobalt) 8%, transparent);
+  border-color: color-mix(in srgb, var(--color-cobalt) 22%, transparent);
 }
 .oscal-markup blockquote {
   border-left: 3px solid var(--color-pale-gray);
@@ -187,12 +600,12 @@ button:focus-visible {
 }
 .oscal-markup th,
 .oscal-markup td {
-  border: 1px solid var(--color-pale-gray);
-  padding: 4px 8px;
+  border: 1px solid var(--color-border);
+  padding: 5px 8px;
   text-align: left;
 }
 .oscal-markup th {
-  background: var(--color-bg);
+  background: var(--color-surface-subtle);
   font-weight: 600;
 }
 
@@ -229,16 +642,26 @@ button:focus-visible {
   align-items: flex-start !important;
 }
 
-/* ── Mobile Responsive ── */
+/* ── Responsive Collapse (matches styles2.css @media 1024px) ── */
+@media (max-width: 1024px) {
+  .grc-top-nav {
+    padding: 8px 14px;
+    gap: 10px;
+  }
+  .grc-nav-tabs {
+    display: none;
+  }
+  .grc-menu-toggle {
+    display: inline-flex;
+  }
+  .grc-subnav-bar {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   body { min-width: 0; }
-  h1 { font-size: 1.5rem; }
-  h2 { font-size: 1.25rem; }
-  h3 { font-size: 1.1rem; }
-
-  /* Ensure touch targets are adequate */
-  button, a, [role="button"] { min-height: 44px; }
-
-  /* Tables scroll horizontally */
+  .grc-app-container { padding: 12px; }
+  .grc-hero-banner { padding: 18px 16px; border-radius: 12px; }
   .oscal-markup table { display: block; overflow-x: auto; max-width: 100%; }
 }

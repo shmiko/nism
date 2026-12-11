@@ -1,14 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Home Page — GRC Command Center OSCAL Viewer Dashboard
-   Provides local JSON upload / drag-and-drop, remote URL loader, sample
-   artifacts, and direct cards for all 7 OSCAL models.
+   Home Page — GRC Command Center OSCAL Viewer Overview
+   Mirrors public/index2.html Snapshot hero banner and intro cards.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 import { Link, useNavigate } from "react-router-dom";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type DragEvent, type FormEvent } from "react";
-import { FileJson, FolderOpen, Globe, Grid3X3, Shield, TriangleAlert, Upload } from "lucide-react";
-import { alpha, colors, fonts, oscalModels, shadows, radii, brand } from "../theme/tokens";
-import useIsMobile from "../hooks/useIsMobile";
+import { FolderOpen, Upload } from "lucide-react";
+import { alpha, colors, oscalModels, radii, shadows } from "../theme/tokens";
 import { useOscal, type Catalog } from "../context/OscalContext";
 import { useAuth, authFetch } from "../context/AuthContext";
 import { fileNameFromUrl } from "../hooks/useUrlDocument";
@@ -29,6 +27,16 @@ const MODEL_PATHS: Record<UploadModelKey, string> = {
   "assessment-plan": "/assessment-plan",
   "assessment-results": "/assessment-results",
   poam: "/poam",
+};
+
+const MODEL_TAGS: Record<string, string> = {
+  catalog: "Controls & Parameters",
+  profile: "Baseline Tailoring",
+  "component-definition": "Architecture & Modules",
+  ssp: "System Security Plan",
+  "assessment-plan": "Audit Scope",
+  "assessment-results": "Findings & Evidence",
+  poam: "Remediation Plan",
 };
 
 const SAMPLE_DOCUMENTS: { label: string; file: string }[] = [
@@ -79,11 +87,9 @@ function isFileDrag(e: DragEvent): boolean {
 }
 
 export default function HomePage() {
-  const isMobile = useIsMobile();
   const navigate = useNavigate();
   const oscal = useOscal();
   const { token } = useAuth();
-  const [notesOpen, setNotesOpen] = useState(false);
   const [draggingFile, setDraggingFile] = useState(false);
   const [uploadError, setUploadError] = useState("");
   const [urlInput, setUrlInput] = useState("");
@@ -232,13 +238,16 @@ export default function HomePage() {
     };
   }, [uploadFile]);
 
+  const loadedCount = oscalModels.filter((m) => oscal.isLoaded(m.key)).length;
+
   return (
     <div
       onDragEnter={handleDragEnter}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      style={styles.pageWrap}
+      className="grc-intro-shell"
+      style={{ position: "relative" }}
     >
       <input
         ref={fileInputRef}
@@ -265,200 +274,117 @@ export default function HomePage() {
 
       {uploadError && <div style={styles.uploadError}>{uploadError}</div>}
 
-      {/* ── Primary GRC Command Workbench Banner ── */}
-      <section style={{ ...styles.banner, ...(isMobile ? { padding: "14px 16px", marginBottom: 16 } : {}) }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <Shield size={isMobile ? 22 : 26} style={{ color: colors.orange, flexShrink: 0 }} />
-            <div>
-              <h1 style={{ ...styles.heading, ...(isMobile ? { fontSize: "1.15rem" } : {}) }}>{brand.heading}</h1>
-              <p style={{ ...styles.subtitle, ...(isMobile ? { fontSize: 12.5 } : {}) }}>
-                Inspect local or remote NIST OSCAL JSON documents across all seven OSCAL models inside GRC Command Center.
-              </p>
-            </div>
-          </div>
+      {/* ── Hero Banner (matches public/index2.html Snapshot hero-banner) ── */}
+      <section className="grc-hero-banner">
+        <div className="grc-hero-pill">&#9670; Standalone NIST OSCAL Workbench</div>
+        <h1 className="grc-hero-title">OSCAL Document Viewer</h1>
+        <p className="grc-hero-sub">
+          Inspect local or remote NIST OSCAL JSON artifacts across all seven core models, drag and drop files directly into your browser session, and resolve upstream Profile &amp; Catalog import chains via the built-in server proxy.
+        </p>
 
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            style={styles.primaryBtn}
-          >
-            <FolderOpen size={15} />
-            <span>Upload OSCAL JSON</span>
-          </button>
-        </div>
-
-        {/* ── Remote URL Loader & Sample Strip ── */}
-        <form onSubmit={handleUrlSubmit} style={styles.urlForm}>
-          <div style={{ position: "relative", flex: 1, minWidth: isMobile ? "100%" : 280 }}>
-            <Globe size={15} style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", color: colors.textMuted, pointerEvents: "none" }} />
+        <div className="grc-hero-controls">
+          <form onSubmit={handleUrlSubmit} className="grc-hero-search-form">
             <input
               type="url"
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
               placeholder="Paste remote OSCAL JSON URL (e.g. https://raw.githubusercontent.com/.../catalog.json)"
               aria-label="Remote OSCAL JSON URL"
-              style={styles.urlInput}
+              className="grc-hero-search-input"
             />
-          </div>
-          <button
-            type="submit"
-            disabled={loadingRemote || !urlInput.trim()}
-            style={{
-              ...styles.secondaryBtn,
-              opacity: loadingRemote || !urlInput.trim() ? 0.55 : 1,
-            }}
-          >
-            {loadingRemote ? "Loading..." : "Open URL"}
-          </button>
-        </form>
+            <button
+              type="submit"
+              disabled={loadingRemote || !urlInput.trim()}
+              className="grc-btn primary"
+              style={loadingRemote || !urlInput.trim() ? { opacity: 0.6, cursor: "not-allowed" } : undefined}
+            >
+              {loadingRemote ? "Loading..." : "Open URL"}
+            </button>
+          </form>
 
-        <div style={styles.sampleRow}>
-          <span style={{ fontSize: 12, fontWeight: 700, color: colors.textMuted, display: "inline-flex", alignItems: "center", gap: 5 }}>
-            <FileJson size={13} />
-            Samples:
-          </span>
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="grc-hero-btn-white"
+          >
+            <FolderOpen size={15} />
+            <span>Upload OSCAL JSON</span>
+          </button>
+        </div>
+
+        <div className="grc-hero-chips">
+          <span>Quick samples:</span>
           {SAMPLE_DOCUMENTS.map((sample) => (
             <button
               key={sample.file}
               type="button"
               disabled={loadingRemote}
               onClick={() => void loadRemoteUrl(resolveViewerAssetUrl(sample.file), sample.file.split("/").pop(), false)}
-              style={styles.sampleBtn}
+              className="grc-hero-chip"
             >
               {sample.label}
             </button>
           ))}
         </div>
 
-        {/* Notes — full on desktop, collapsible on mobile */}
-        {isMobile ? (
-          <div style={{ marginTop: 10 }}>
-            <button
-              type="button"
-              onClick={() => setNotesOpen((v) => !v)}
-              style={styles.notesToggle}
-            >
-              <Shield size={12} style={{ color: colors.orange, flexShrink: 0 }} />
-              <span>Workspace &amp; Import Notes</span>
-              <span style={{ marginLeft: "auto", fontSize: 10 }}>{notesOpen ? "\u25B2" : "\u25BC"}</span>
-            </button>
-            {notesOpen && (
-              <div style={{ display: "grid", gap: 8, marginTop: 8 }}>
-                <div style={{ ...styles.noteCard, padding: "8px 10px" }}>
-                  <div style={styles.noteHeader}>
-                    <Shield size={14} style={{ color: colors.orange, flexShrink: 0 }} />
-                    <span style={styles.noteLabel}>Standalone Session</span>
-                  </div>
-                  <p style={{ ...styles.noteText, fontSize: 12 }}>
-                    Uploaded files stay in your browser session and are not written to GRC Command databases.
-                  </p>
-                </div>
-                <div style={{ ...styles.noteCard, padding: "8px 10px" }}>
-                  <div style={styles.noteHeader}>
-                    <TriangleAlert size={14} style={{ color: colors.yellow, flexShrink: 0 }} />
-                    <span style={styles.noteLabel}>Import Resolution</span>
-                  </div>
-                  <p style={{ ...styles.noteText, fontSize: 12 }}>
-                    Cross-origin remote URLs and nested upstream imports automatically route through GRC Command&apos;s server proxy.
-                  </p>
-                </div>
-              </div>
-            )}
+        <div className="grc-hero-metrics">
+          <div>
+            <div className="grc-hero-metric-val">7 OSCAL Models</div>
+            <div className="grc-hero-metric-lbl">Catalog, Profile, Component, SSP, AP, AR &amp; POA&amp;M</div>
           </div>
-        ) : (
-          <div style={styles.notesRow}>
-            <div style={styles.noteCard}>
-              <div style={styles.noteHeader}>
-                <Shield size={15} style={{ color: colors.orange, flexShrink: 0 }} />
-                <span style={styles.noteLabel}>Standalone Session</span>
-              </div>
-              <p style={styles.noteText}>
-                Local OSCAL uploads stay in browser session memory without altering your ISM, NIST, ZTA, or SoA database records. Drop any OSCAL JSON file anywhere on this screen to auto-detect its model.
-              </p>
-            </div>
-            <div style={styles.noteCard}>
-              <div style={styles.noteHeader}>
-                <TriangleAlert size={15} style={{ color: colors.yellow, flexShrink: 0 }} />
-                <span style={styles.noteLabel}>Import Resolution</span>
-              </div>
-              <p style={styles.noteText}>
-                Downstream models (SSP, Component Definition, Assessment Plan) resolve upstream catalog references. Cross-origin remote URLs are fetched via the GRC Command server proxy.
-              </p>
-            </div>
+          <div>
+            <div className="grc-hero-metric-val">Session Privacy</div>
+            <div className="grc-hero-metric-lbl">Local uploads stay in-browser ({loadedCount} active)</div>
           </div>
-        )}
+          <div>
+            <div className="grc-hero-metric-val">Import Graph Resolution</div>
+            <div className="grc-hero-metric-lbl">Traces SSP &rarr; Profile &rarr; Catalog dependencies</div>
+          </div>
+          <div>
+            <div className="grc-hero-metric-val">Server URL Proxy</div>
+            <div className="grc-hero-metric-lbl">Cross-origin GitHub &amp; registry URL support</div>
+          </div>
+        </div>
       </section>
 
-      {/* ── Model Cards Grid ── */}
-      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: isMobile ? 10 : 14 }}>
-        <Grid3X3 size={16} style={{ color: colors.textMuted }} />
-        <h2 style={{ fontSize: isMobile ? 14 : 15, fontWeight: 700, color: colors.textPrimary, margin: 0 }}>
-          OSCAL Models
-        </h2>
+      {/* ── Model Cards Section (matches public/index2.html intro-grid cards) ── */}
+      <div className="grc-section-head">
+        <h2>OSCAL Document Models</h2>
+        <span>Select a model workspace or drop any OSCAL JSON file anywhere on this page</span>
       </div>
 
-      <div style={{ ...styles.grid, ...(isMobile ? { gridTemplateColumns: "1fr 1fr", gap: 10 } : {}) }}>
+      <section className="grc-intro-grid">
         {oscalModels.map((m) => {
           const loaded = oscal.isLoaded(m.key);
-          const inner = (
-            <div
-              style={{
-                ...(isMobile ? styles.cardMobile : styles.card),
-                borderTop: `3px solid ${m.disabled ? colors.gray : m.color}`,
-                ...(m.disabled ? { opacity: 0.45, cursor: "default", filter: "grayscale(50%)" } : {}),
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                <span
-                  style={{
-                    display: "inline-block",
-                    width: 9,
-                    height: 9,
-                    borderRadius: "50%",
-                    backgroundColor: m.disabled ? colors.gray : m.color,
-                  }}
-                />
-                {loaded && (
-                  <span style={styles.loadedTag}>Loaded</span>
-                )}
+          return (
+            <article key={m.key} className="grc-intro-card">
+              <div>
+                <div className="grc-intro-card-top">
+                  <span className={`grc-intro-tag${loaded ? " loaded" : ""}`}>
+                    {loaded ? "Loaded in Session" : (MODEL_TAGS[m.key] || "OSCAL Model")}
+                  </span>
+                  <span style={{ fontSize: "0.75rem", color: colors.textMuted }}>JSON / URL</span>
+                </div>
+                <h3>{m.label}</h3>
+                <p>{m.description}</p>
               </div>
-              <h3 style={{
-                ...(isMobile ? styles.cardTitleMobile : styles.cardTitle),
-                color: m.disabled ? colors.gray : colors.textPrimary,
-              }}>{m.label}</h3>
-              {!isMobile && <p style={styles.cardDesc}>{m.description}</p>}
-              {m.disabled
-                ? <span style={{ fontSize: isMobile ? 10 : 12, fontWeight: 500, color: colors.gray, fontStyle: "italic" }}>Coming soon</span>
-                : <span style={{ ...(isMobile ? styles.cardLinkMobile : styles.cardLink) }}>Open Model &rarr;</span>}
-            </div>
-          );
-          return m.disabled ? (
-            <div key={m.key} style={{ textDecoration: "none" }}>{inner}</div>
-          ) : (
-            <Link key={m.key} to={m.path} style={{ textDecoration: "none" }}>{inner}</Link>
+              <div className="grc-intro-foot">
+                <span style={{ fontSize: "0.75rem", color: colors.textMuted }}>
+                  {loaded ? "Ready to inspect" : "Drop file or open"}
+                </span>
+                <Link to={m.path} className="grc-btn primary">
+                  Open &rarr;
+                </Link>
+              </div>
+            </article>
           );
         })}
-      </div>
-
-      {/* Subtle link to Docs */}
-      <div style={{ textAlign: "center", marginTop: isMobile ? 18 : 26, paddingBottom: 8 }}>
-        <Link
-          to="/docs"
-          style={{ fontSize: 12.5, color: colors.textMuted, textDecoration: "none", fontFamily: fonts.sans, fontWeight: 600 }}
-        >
-          View OSCAL Documentation &rarr;
-        </Link>
-      </div>
+      </section>
     </div>
   );
 }
 
 const styles: Record<string, CSSProperties> = {
-  pageWrap: {
-    minHeight: "calc(100vh - 160px)",
-    position: "relative",
-  },
   dropHint: {
     display: "inline-flex",
     alignItems: "center",
@@ -468,7 +394,6 @@ const styles: Record<string, CSSProperties> = {
     backgroundColor: colors.orange,
     color: colors.white,
     boxShadow: shadows.lg,
-    fontFamily: fonts.sans,
     fontSize: 13,
     fontWeight: 700,
   },
@@ -491,213 +416,12 @@ const styles: Record<string, CSSProperties> = {
     backgroundColor: alpha(colors.orange, 8),
   },
   uploadError: {
-    marginBottom: 12,
     padding: "10px 12px",
     borderRadius: radii.sm,
     backgroundColor: colors.errorBg,
     border: `1px solid ${colors.statusFailBorder}`,
     color: colors.dangerFg,
     fontSize: 12.5,
-    fontFamily: fonts.sans,
     fontWeight: 600,
   },
-  banner: {
-    backgroundColor: colors.card,
-    border: `1px solid ${colors.border}`,
-    borderLeft: `4px solid ${colors.orange}`,
-    borderRadius: radii.md,
-    padding: "20px 24px",
-    marginBottom: 22,
-    boxShadow: shadows.sm,
-  },
-  heading: {
-    fontSize: "1.45rem",
-    fontFamily: fonts.sans,
-    fontWeight: 800,
-    color: colors.textPrimary,
-    margin: 0,
-  },
-  subtitle: {
-    fontSize: 13.5,
-    color: colors.textMuted,
-    lineHeight: 1.5,
-    marginTop: 2,
-    marginBottom: 0,
-  },
-  primaryBtn: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: 7,
-    padding: "8px 14px",
-    backgroundColor: colors.orange,
-    color: colors.white,
-    border: `1px solid ${colors.orange}`,
-    borderRadius: radii.sm,
-    fontSize: 13,
-    fontWeight: 600,
-    whiteSpace: "nowrap",
-  },
-  secondaryBtn: {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: "8px 14px",
-    backgroundColor: colors.card,
-    color: colors.textPrimary,
-    border: `1px solid ${colors.border}`,
-    borderRadius: radii.sm,
-    fontSize: 13,
-    fontWeight: 600,
-    whiteSpace: "nowrap",
-  },
-  urlForm: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: 8,
-    marginTop: 14,
-  },
-  urlInput: {
-    width: "100%",
-    padding: "8px 10px 8px 32px",
-    border: `1px solid ${colors.border}`,
-    borderRadius: radii.sm,
-    fontSize: 13,
-    fontFamily: fonts.sans,
-    backgroundColor: colors.bg,
-    color: colors.textPrimary,
-  },
-  sampleRow: {
-    display: "flex",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: 6,
-    marginTop: 10,
-  },
-  sampleBtn: {
-    padding: "4px 9px",
-    border: `1px solid ${colors.border}`,
-    borderRadius: radii.sm,
-    backgroundColor: colors.surfaceMuted,
-    color: colors.textSecondary,
-    fontSize: 11.5,
-    fontWeight: 600,
-    fontFamily: fonts.sans,
-  },
-  notesRow: {
-    display: "grid",
-    gridTemplateColumns: "1fr 1fr",
-    gap: 12,
-    marginTop: 14,
-  },
-  noteCard: {
-    backgroundColor: colors.surfaceMuted,
-    border: `1px solid ${colors.border}`,
-    borderRadius: radii.sm,
-    padding: "10px 12px",
-  },
-  noteHeader: {
-    display: "flex",
-    alignItems: "center",
-    gap: 6,
-    marginBottom: 4,
-  },
-  noteLabel: {
-    fontSize: 11.5,
-    fontWeight: 700,
-    textTransform: "uppercase" as const,
-    letterSpacing: "0.04em",
-    color: colors.textPrimary,
-  },
-  noteText: {
-    fontSize: 12.5,
-    lineHeight: 1.5,
-    color: colors.textSecondary,
-    margin: 0,
-  },
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-    gap: 14,
-  },
-  card: {
-    backgroundColor: colors.card,
-    border: `1px solid ${colors.border}`,
-    borderRadius: radii.md,
-    padding: "16px 18px",
-    boxShadow: shadows.sm,
-    transition: "border-color .15s, box-shadow .15s",
-    cursor: "pointer",
-    height: "100%",
-  },
-  loadedTag: {
-    fontSize: 10.5,
-    fontWeight: 700,
-    padding: "2px 7px",
-    borderRadius: radii.sm,
-    backgroundColor: colors.statusPassBg,
-    color: colors.statusPassFg,
-    border: `1px solid ${colors.statusPassBorder}`,
-  },
-  cardTitle: {
-    fontSize: 15,
-    fontWeight: 700,
-    fontFamily: fonts.sans,
-    margin: 0,
-    marginBottom: 6,
-  },
-  cardDesc: {
-    fontSize: 12.5,
-    color: colors.textMuted,
-    lineHeight: 1.55,
-    marginBottom: 10,
-  },
-  cardLink: {
-    fontSize: 12.5,
-    fontWeight: 600,
-    color: colors.orange,
-  },
-
-  /* Mobile-specific */
-  notesToggle: {
-    display: "flex",
-    alignItems: "center",
-    gap: 6,
-    width: "100%",
-    padding: "6px 10px",
-    fontSize: 11,
-    fontWeight: 600,
-    fontFamily: fonts.sans,
-    color: colors.textPrimary,
-    backgroundColor: colors.surfaceMuted,
-    border: `1px solid ${colors.border}`,
-    borderRadius: radii.sm,
-    cursor: "pointer",
-    textTransform: "uppercase" as const,
-    letterSpacing: "0.04em",
-  } as CSSProperties,
-  cardMobile: {
-    backgroundColor: colors.card,
-    border: `1px solid ${colors.border}`,
-    borderRadius: radii.sm,
-    padding: "12px",
-    boxShadow: shadows.sm,
-    cursor: "pointer",
-    height: "100%",
-    display: "flex",
-    flexDirection: "column" as const,
-    justifyContent: "center",
-    alignItems: "flex-start",
-  } as CSSProperties,
-  cardTitleMobile: {
-    fontSize: 13,
-    fontWeight: 700,
-    fontFamily: fonts.sans,
-    margin: "0 0 4px",
-    lineHeight: 1.25,
-  } as CSSProperties,
-  cardLinkMobile: {
-    fontSize: 11.5,
-    fontWeight: 600,
-    color: colors.orange,
-  } as CSSProperties,
 };
