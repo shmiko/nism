@@ -66,7 +66,7 @@
             { id: 'mitre-d3fend', name: 'MITRE D3FEND', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://d3fend.mitre.org/', desc: 'Knowledge graph of defensive cybersecurity countermeasures mapped to ATT&CK techniques.', relatedTabs: ['explorer', 'nist'] },
             { id: 'sabsa', name: 'SABSA', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://sabsa.org/', desc: 'Business-driven enterprise security architecture methodology connecting business attributes to technical controls.', relatedTabs: ['soa'] },
             { id: 'togaf', name: 'TOGAF', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://www.opengroup.org/togaf', desc: 'The Open Group Architecture Framework for enterprise architecture design and governance.', relatedTabs: ['soa'] },
-            { id: 'zero-trust', name: 'Zero Trust (NIST 800-207)', kind: 'Standard', status: 'planned', region: 'US / Global', authUrl: 'https://csrc.nist.gov/pubs/sp/800/207/final', desc: 'Zero Trust Architecture principles eliminating implicit trust based on network location.', relatedTabs: ['nist', 'explorer', 'e8'], searchHint: 'authentication' },
+            { id: 'zero-trust', name: 'Zero Trust (NIST 800-207)', kind: 'Standard', status: 'live', tab: 'zta', region: 'US / Global', badge: 'Live' },
           ],
         },
         {
@@ -162,7 +162,7 @@
     },
   ];
 
-  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre', 'irap', 'soc2', 'cps234', 'iso', 'glossary']);
+  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre', 'irap', 'soc2', 'cps234', 'iso', 'zta', 'glossary']);
   const AU_CORE_TABS = new Set(['explorer', 'e8', 'pspf', 'disp', 'aescsf', 'irap', 'cps234']);
   const AU_CORE_CONFIG = {
     live: [
@@ -193,6 +193,7 @@
     soc2: 'SOC 2',
     cps234: 'APRA CPS 234',
     iso: 'ISO 27001 / 27002',
+    zta: 'NIST 800-207 (ZTA)',
     glossary: 'Glossary',
     soa: 'GRC Workspace',
     reports: 'Reports',
@@ -571,6 +572,7 @@
           <button type="button" class="mega-quick-chip" data-quick-tab="soc2">SOC 2</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="cps234">APRA CPS 234</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="iso">ISO 27001 / 27002</button>
+          <button type="button" class="mega-quick-chip" data-quick-tab="zta">NIST 800-207 (ZTA)</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="glossary">AI Glossary</button>
           <a id="megaDroneQuickLink" class="mega-quick-chip ext" href="${escapeHtml(apiBase() + '/drone')}">Drone Fleet &rarr;</a>
         </div>

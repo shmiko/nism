@@ -93,6 +93,12 @@
       checkboxGroups: [{ containerId: 'isoLevelGroup', defaultChecked: false }],
     },
     {
+      panelSelector: '#tab-zta .side-panel',
+      textIds: ['ztaSearch'],
+      selectIds: ['ztaStandardFilter', 'ztaCategoryFilter'],
+      checkboxGroups: [{ containerId: 'ztaLevelGroup', defaultChecked: false }],
+    },
+    {
       panelSelector: '#droneWorkspace .side-panel',
       textIds: ['dSearch'],
       selectIds: ['dSourceFilter', 'dCatFilter', 'dStatusFilter'],

@@ -114,6 +114,11 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}) {
             if (rel && rel.controls) {
               sampleControls.push(...rel.controls.slice(0, 10).map((c) => ({ framework: 'ISM', id: c.id, title: c.title || c.id, description: c.description })));
             }
+          } else if (fw === 'ZTA' && frameworkStores.ztaStore) {
+            const rel = frameworkStores.ztaStore.getRelease();
+            if (rel && rel.controls) {
+              sampleControls.push(...rel.controls.slice(0, 12).map((c) => ({ framework: 'ZTA', id: c.id, title: c.title, description: c.description })));
+            }
           }
         }
       }

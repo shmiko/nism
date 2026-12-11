@@ -162,6 +162,16 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/iso/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/iso/export.csv" target="_blank">ISO CSV</a></td></tr>
     </table>
 
+    <h2>NIST SP 800-207 (Zero Trust Architecture)</h2>
+    <table class="api-table">
+      <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/zta/releases</code></td><td>List loaded NIST SP 800-207 datasets from <code>data/zta/</code>.</td><td><a data-href="/v1/zta/releases" target="_blank">ZTA Releases</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/zta/standards</code></td><td>List Zero Trust Tenets, Logical Components, Deployment Models, Trust Algorithms, Threats &amp; Migration steps.</td><td><a data-href="/v1/zta/standards" target="_blank">ZTA Domains</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/zta/controls</code></td><td><code>?standard=&amp;category=&amp;level=&amp;q=&amp;limit=200</code> Search 40+ ZTA items.</td><td><a data-href="/v1/zta/controls?standard=ZTA-COMP" target="_blank">ZTA Components</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/zta/controls/:id</code></td><td>Lookup single ZTA item (e.g. <code>ZTA-T1</code>, <code>ZTA-C-PEP</code>, <code>ZTA-MIG-1</code>).</td><td><a data-href="/v1/zta/controls/ZTA-C-PEP" target="_blank">ZTA-C-PEP</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/zta/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/zta/export.csv" target="_blank">ZTA CSV</a></td></tr>
+    </table>
+
     <h2>Cybersecurity &amp; GRC Glossary (AI Powered)</h2>
     <table class="api-table">
       <tr><th style="width:75px;">Method</th><th style="width:260px;">Path</th><th>Switches &amp; Description</th><th style="width:140px;">Example</th></tr>

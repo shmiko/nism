@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
-  <meta name="description" content="Multi-framework cybersecurity compliance and Statement of Applicability platform supporting ISM, PSPF, NIST, E8, DISP, FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, APRA CPS 234, and ISO 27001/27002 with AI-powered terminology glossary." />
+  <meta name="description" content="Multi-framework cybersecurity compliance and Statement of Applicability platform supporting ISM, PSPF, NIST 800-53, NIST 800-207 (ZTA), E8, DISP, FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, APRA CPS 234, and ISO 27001/27002." />
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=72" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=72';" />
+  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=73" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=73';" />
   <script>
     (function () {
       var p = window.location.pathname;
@@ -389,6 +389,26 @@
           <article class="intro-card">
             <div class="intro-card-body">
               <div class="intro-card-top">
+                <span class="intro-tag purple">Zero Trust Reference</span>
+                <span class="meta-line">SP 800-207 &bull; 49 Items</span>
+              </div>
+              <h3>NIST SP 800-207 (ZTA)</h3>
+              <p>Reference model for Zero Trust Architecture covering the 7 tenets, PE/PA/PEP logical components, deployment models, trust algorithms, and 7-step migration.</p>
+              <ul class="intro-list">
+                <li>Control plane (<code>PE</code>, <code>PA</code>) vs. data plane (<code>PEP</code>)</li>
+                <li>EIG, Micro-Segmentation, SDP &amp; enclave models</li>
+                <li>Trust algorithm inputs, threats &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="zta">Open ZTA &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-card-body">
+              <div class="intro-card-top">
                 <span class="intro-tag" style="background:#fdf4ff;color:#a21caf;">AI Powered</span>
                 <span class="meta-line">Curated Terms &bull; Multi-Framework</span>
               </div>
@@ -720,6 +740,7 @@
                   <option value="SOC2">SOC 2 (Trust Services)</option>
                   <option value="CPS234">APRA CPS 234 (InfoSec)</option>
                   <option value="ISO">ISO 27001 &amp; 27002 (ISMS)</option>
+                  <option value="ZTA">NIST SP 800-207 (Zero Trust)</option>
                   <option value="DISP">DISP</option>
                 </select>
               </div>
@@ -1157,6 +1178,39 @@
       </div>
     </div>
 
+    <!-- TAB 12B: NIST SP 800-207 ZERO TRUST ARCHITECTURE -->
+    <div id="tab-zta" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">NIST SP 800-207 Publication</div>
+            <div class="row"><select id="ztaRelease"></select></div>
+            <div class="meta-line" id="ztaDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="ztaSearch" placeholder="Search PEP, Policy Engine, tenet, micro-segmentation..." style="margin-bottom:6px;" />
+            <div class="row"><select id="ztaStandardFilter"><option value="">All ZTA Sections</option></select></div>
+            <div class="row"><select id="ztaCategoryFilter"><option value="">All Categories</option></select></div>
+            <label class="inline">Architectural Focus</label>
+            <div class="check-group" id="ztaLevelGroup" style="margin-bottom:6px;"></div>
+            <a id="ztaExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export NIST 800-207 CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="ztaOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="ztaMatchCount">Loading NIST SP 800-207 (Zero Trust Architecture)...</div>
+              <div id="ztaApiLink"></div>
+            </div>
+          </div>
+          <div id="ztaList"></div>
+          <div id="ztaPager" class="pager-host" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+
     <!-- TAB 13: CYBERSECURITY & GRC GLOSSARY (AI POWERED) -->
     <div id="tab-glossary" class="tab-panel">
       <div style="max-width:1200px;margin:0 auto;padding:0 8px;">
@@ -1420,6 +1474,7 @@
         else if (tabName === 'soc2' && window.initSoc2Tab) window.initSoc2Tab();
         else if (tabName === 'cps234' && window.initCps234Tab) window.initCps234Tab();
         else if (tabName === 'iso' && window.initIsoTab) window.initIsoTab();
+        else if (tabName === 'zta' && window.initZtaTab) window.initZtaTab();
         else if (tabName === 'glossary' && window.initGlossaryTab) window.initGlossaryTab();
         else if (tabName === 'reports' && window.initReportsTab) window.initReportsTab();
 
@@ -1477,6 +1532,7 @@
         soc2: 'SOC 2',
         cps234: 'APRA CPS 234',
         iso: 'ISO 27001 / 27002',
+        zta: 'NIST 800-207 (ZTA)',
         glossary: 'Glossary',
         soa: 'GRC Workspace',
         reports: 'Reports'
@@ -1577,7 +1633,7 @@
       // 5. Load script files sequentially (always advance idx to avoid infinite loops)
       var files = [
         'explorer.js', 'megaMenu.js', 'globalSearch.js', 'filterReset.js', 'cardActions.js', 'homeReadiness.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
-        'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'cps234.js', 'iso.js', 'glossary.js', 'reports.js'
+        'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'cps234.js', 'iso.js', 'zta.js', 'glossary.js', 'reports.js'
       ];
       var idx = 0;
 
@@ -1588,7 +1644,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=72';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=73';
         s.onload = function () {
           idx += 1;
           loadNext();

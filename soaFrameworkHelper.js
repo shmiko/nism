@@ -1,11 +1,12 @@
 function parseFramework(raw) {
   const f = String(raw || 'ISM').trim().toUpperCase();
   if (f === 'ISO27001' || f === 'ISO27002' || f === 'ISO/IEC27001' || f === 'ISO/IEC27002') return 'ISO';
-  if (['PSPF', 'NIST', 'E8', 'DISP', 'FIPS', 'AESCSF', 'NATO', 'MITRE', 'IRAP', 'SOC2', 'CPS234', 'ISO'].includes(f)) return f;
+  if (f === 'NIST800-207' || f === 'NIST-800-207' || f === 'SP800-207' || f === 'ZERO-TRUST' || f === 'ZEROTRUST' || f === '800-207') return 'ZTA';
+  if (['PSPF', 'NIST', 'E8', 'DISP', 'FIPS', 'AESCSF', 'NATO', 'MITRE', 'IRAP', 'SOC2', 'CPS234', 'ISO', 'ZTA'].includes(f)) return f;
   return 'ISM';
 }
 
-function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore) {
+function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore) {
   if (framework === 'PSPF') {
     const rel = pspfStore && pspfStore.getRelease(releaseQuery);
     if (!rel) return { error: 'PSPF release not found' };
@@ -287,6 +288,28 @@ function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore
     };
   }
 
+  if (framework === 'ZTA') {
+    const rel = ztaStore && ztaStore.getRelease(releaseQuery);
+    if (!rel) return { error: 'NIST SP 800-207 (ZTA) release not found' };
+    return {
+      release: rel.metadata.release,
+      items: rel.controls.map((c) => ({
+        id: c.id,
+        label: c.id,
+        title: c.title || null,
+        revision: 1,
+        updated: rel.metadata.release,
+        guideline: c.standardName || c.standard,
+        section: c.category,
+        topic: c.section || null,
+        applicability: c.levels && c.levels.length ? c.levels : ['Zero Trust Architecture'],
+        maturityLevels: [],
+        useSystemScope: false,
+        description: c.description,
+      })),
+    };
+  }
+
   const rel = store.getRelease(releaseQuery);
   if (!rel) return { error: 'ISM release not found' };
   return {
@@ -308,7 +331,7 @@ function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore
   };
 }
 
-function findFrameworkControl(framework, releaseQuery, rawId, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore) {
+function findFrameworkControl(framework, releaseQuery, rawId, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore) {
   if (framework === 'PSPF') {
     const rel = pspfStore && pspfStore.getRelease(releaseQuery);
     if (!rel) return { error: 'PSPF release not found' };
@@ -393,6 +416,13 @@ function findFrameworkControl(framework, releaseQuery, rawId, store, pspfStore, 
     if (!rel) return { error: 'ISO 27001 / ISO 27002 release not found' };
     const item = rel.findById(rawId);
     return item ? { control: Object.assign({ revision: 1 }, item) } : { error: `ISO 27001/27002 control ${rawId} not found` };
+  }
+
+  if (framework === 'ZTA') {
+    const rel = ztaStore && ztaStore.getRelease(releaseQuery);
+    if (!rel) return { error: 'NIST SP 800-207 (ZTA) release not found' };
+    const item = rel.findById(rawId);
+    return item ? { control: Object.assign({ revision: 1 }, item) } : { error: `NIST SP 800-207 control ${rawId} not found` };
   }
 
   const rel = store.getRelease(releaseQuery);

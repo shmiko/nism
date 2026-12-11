@@ -14,6 +14,7 @@
     { key: 'SOC2', label: 'SOC 2 (Trust Services)' },
     { key: 'CPS234', label: 'APRA CPS 234 (InfoSec)' },
     { key: 'ISO', label: 'ISO 27001 / 27002 (ISMS)' },
+    { key: 'ZTA', label: 'NIST SP 800-207 (Zero Trust Architecture)' },
   ];
 
   window.initReportsTab = async function () {

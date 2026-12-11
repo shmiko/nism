@@ -836,6 +836,7 @@ mark { background: #fef08a; padding: 0 2px; border-radius: 2px; }
 .gs-fw-soc2 { background: #fae8ff; color: #86198f; }
 .gs-fw-cps234 { background: #fef3c7; color: #92400e; }
 .gs-fw-iso { background: #e0f2fe; color: #0284c7; }
+.gs-fw-zta { background: #f0fdfa; color: #0f766e; }
 
 .modal-backdrop-custom {
   position: fixed;

@@ -58,6 +58,10 @@
       searchId: 'isoSearch',
       selectIds: ['isoStandardFilter', 'isoCategoryFilter'],
     },
+    zta: {
+      searchId: 'ztaSearch',
+      selectIds: ['ztaStandardFilter', 'ztaCategoryFilter'],
+    },
   };
 
   const state = {
@@ -482,7 +486,7 @@
   }
 
   const FALLBACK_CATALOG_META = {
-    totalCatalogs: 14,
+    totalCatalogs: 15,
     totalControls: null,
     catalogs: [
       { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, count: null, addedOrder: 1, viewCount: 0 },
@@ -499,6 +503,7 @@
       { key: 'SOC2', label: 'SOC 2', kind: 'Standard', tab: 'soc2', release: null, count: null, addedOrder: 12, viewCount: 0 },
       { key: 'CPS234', label: 'APRA CPS 234', kind: 'Standard', tab: 'cps234', release: null, count: null, addedOrder: 13, viewCount: 0 },
       { key: 'ISO', label: 'ISO 27001 / 27002', kind: 'Standard', tab: 'iso', release: null, count: null, addedOrder: 14, viewCount: 0 },
+      { key: 'ZTA', label: 'NIST 800-207 (ZTA)', kind: 'Standard', tab: 'zta', release: null, count: null, addedOrder: 15, viewCount: 0 },
     ],
   };
 
@@ -520,6 +525,7 @@
       soc2: 'SOC2',
       cps234: 'CPS234',
       iso: 'ISO',
+      zta: 'ZTA',
     };
     if (tab === 'e8') {
       return rel === '2024' ? 'E8' : 'ASD_ESSENTIALS';
