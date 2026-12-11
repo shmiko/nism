@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "node app.js",
     "start": "node app.js",
-    "build": "node --check app.js",
-    "lint": "node --check app.js",
+    "build": "node --check app.js oscalRoutes.js && npm --prefix oscal-viewer run build",
+    "lint": "node --check app.js oscalRoutes.js",
     "build-index": "node searchIndexBuilder.js --force"
   },
   "dependencies": {

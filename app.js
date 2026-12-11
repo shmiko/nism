@@ -33,6 +33,7 @@ const { createGlossaryRouter } = require('./glossaryRoutes');
 const { createMappingRouter } = require('./mappingRoutes');
 const { createRaidRouter } = require('./raidRoutes');
 const { createDroneRouter } = require('./droneRoutes');
+const { createOscalRouter } = require('./oscalRoutes');
 const { createSearchRouter } = require('./searchRoutes');
 const { securityHeaders } = require('./security');
 
@@ -165,6 +166,7 @@ api.get('/', (req, res) => res.redirect((req.baseUrl || '') + '/ui'));
 api.get('/ui', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index2.html')));
 api.get('/ui-classic', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index_classic.html')));
 api.get('/drone', (req, res) => res.sendFile(path.join(__dirname, 'public', 'drone.html')));
+api.use('/oscal', createOscalRouter());
 api.get('/api', (req, res) => res.sendFile(path.join(__dirname, 'public', 'api.html')));
 api.use('/ui-assets', express.static(path.join(__dirname, 'public'), { maxAge: 0 }));
 

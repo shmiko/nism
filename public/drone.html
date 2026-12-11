@@ -32,6 +32,7 @@
     </button>
     <div id="droneNavMenu" class="nav-tabs">
       <a id="backToGrcLink" class="tab-btn ext-link" href="#">&larr; Back to Main GRC UI</a>
+      <a id="droneOscalLink" class="tab-btn ext-link" href="#">OSCAL Viewer</a>
       <a id="droneApiLink" class="tab-btn ext-link" href="#">API Docs</a>
     </div>
   </header>
@@ -137,6 +138,7 @@
 
   <script>
     document.getElementById('backToGrcLink').href = (window.API_BASE || '') + '/ui';
+    document.getElementById('droneOscalLink').href = (window.API_BASE || '') + '/oscal/';
     document.getElementById('droneApiLink').href = (window.API_BASE || '') + '/api';
 
     (function () {

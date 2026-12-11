@@ -36,6 +36,7 @@
       </div>
       <div class="tabs">
         <a id="uiLink" class="btn primary" href="#">Open Web Explorer &amp; SoA UI</a>
+        <a id="apiOscalLink" class="btn" href="#">OSCAL Viewer</a>
       </div>
     </header>
 
@@ -215,6 +216,7 @@
       var fullBase = window.location.origin + base;
       document.getElementById('baseUrlText').textContent = fullBase;
       document.getElementById('uiLink').href = base + '/ui';
+      document.getElementById('apiOscalLink').href = base + '/oscal/';
       document.querySelectorAll('a[data-href]').forEach(function (a) {
         a.href = base + a.getAttribute('data-href');
       });
