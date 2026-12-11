@@ -6,7 +6,7 @@
   <title>GRC Command Center</title>
   <meta name="description" content="Multi-framework cybersecurity compliance and Statement of Applicability platform supporting ISM, PSPF, NIST, E8, DISP, FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, APRA CPS 234, and ISO 27001/27002 with AI-powered terminology glossary." />
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=70" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=70';" />
+  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=72" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=72';" />
   <script>
     (function () {
       var p = window.location.pathname;
@@ -390,14 +390,14 @@
             <div class="intro-card-body">
               <div class="intro-card-top">
                 <span class="intro-tag" style="background:#fdf4ff;color:#a21caf;">AI Powered</span>
-                <span class="meta-line">120+ Terms &bull; Gemini</span>
+                <span class="meta-line">Curated Terms &bull; Multi-Framework</span>
               </div>
               <h3>Cybersecurity &amp; GRC Glossary</h3>
               <p>Interactive dictionary of industry acronyms, terms, and definitions across ISM, ISO, NIST, APRA CPS 234, SOC 2, and E8 with AI-driven extraction and definition.</p>
               <ul class="intro-list">
                 <li>A&ndash;Z alphabetical &amp; framework category filtering</li>
                 <li>Direct cross-catalog control search per term</li>
-                <li>AI term extraction from policy text via Gemini</li>
+                <li>AI term extraction from policy text</li>
               </ul>
             </div>
             <div class="intro-card-foot">
@@ -1166,7 +1166,6 @@
             <div>
               <div style="display:flex;align-items:center;gap:8px;">
                 <h2 style="margin:0;font-size:1.35rem;font-weight:800;color:var(--text);letter-spacing:-0.02em;">Cybersecurity &amp; GRC Glossary</h2>
-                <span style="background:#fdf4ff;color:#a21caf;border:1px solid #f0abfc;font-size:0.75rem;font-weight:700;padding:2px 8px;border-radius:4px;">Gemini AI</span>
               </div>
               <p class="meta-line" style="margin-top:4px;font-size:0.86rem;max-width:760px;line-height:1.4;">
                 Centralized multi-framework reference for acronyms, technical definitions, and control terminology across ISM, ISO 27001/27002, NIST SP 800-53, APRA CPS 234, SOC 2, E8, and PSPF.
@@ -1186,7 +1185,7 @@
         </div>
 
         <!-- Stats Bar -->
-        <div id="glossaryStatsBar" class="dash-grid" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;margin-bottom:14px;"></div>
+        <div id="glossaryStatsBar" class="stats-grid" style="grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:10px;margin-bottom:12px;"></div>
 
         <!-- Filter Bar -->
         <div class="dash-box" style="margin-bottom:12px;">
@@ -1232,7 +1231,7 @@
         <div style="padding:16px 20px;border-bottom:1px solid var(--border);background:var(--bg-subtle);display:flex;justify-content:space-between;align-items:center;">
           <div>
             <h3 id="aiDetectModalTitle" style="margin:0;font-size:1.1rem;font-weight:700;">Detect Acronyms &amp; Terms with AI</h3>
-            <span class="meta-line">Analyzes regulatory policy or audit text with Gemini AI to identify terms &amp; definitions</span>
+            <span class="meta-line">Analyzes regulatory policy or audit text automatically using AI to identify terms &amp; definitions</span>
           </div>
           <button type="button" class="btn btn-ghost btn-sm" id="glossaryCloseAiDetectBtn" style="font-size:1.2rem;line-height:1;padding:4px 8px;">&times;</button>
         </div>
@@ -1589,7 +1588,7 @@
           return;
         }
         var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=71';
+        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=72';
         s.onload = function () {
           idx += 1;
           loadNext();

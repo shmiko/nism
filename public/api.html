@@ -170,8 +170,8 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/glossary/frameworks</code></td><td>List all referenced frameworks.</td><td><a data-href="/v1/glossary/frameworks" target="_blank">Frameworks</a></td></tr>
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/glossary/terms/:id</code></td><td>Lookup single acronym or term (e.g. <code>/v1/glossary/terms/ISMS</code>).</td><td><a data-href="/v1/glossary/terms/ISMS" target="_blank">Term ISMS</a></td></tr>
       <tr><td><span class="m m-post">POST</span></td><td><code>/v1/glossary/terms</code></td><td>Body: <code>{"term":"...","fullName":"...","definition":"...","category":"...","frameworks":[...]}</code> Save term.</td><td>JSON</td></tr>
-      <tr><td><span class="m m-post">POST</span></td><td><code>/v1/glossary/detect</code></td><td>Body: <code>{"text":"...","frameworks":["ISO","CPS234"]}</code> Detect terms with Gemini AI.</td><td>JSON</td></tr>
-      <tr><td><span class="m m-post">POST</span></td><td><code>/v1/glossary/define</code></td><td>Body: <code>{"term":"SASE","context":"cloud network security"}</code> Generate GRC definition with Gemini AI.</td><td>JSON</td></tr>
+      <tr><td><span class="m m-post">POST</span></td><td><code>/v1/glossary/detect</code></td><td>Body: <code>{"text":"...","frameworks":["ISO","CPS234"]}</code> Detect terms with AI.</td><td>JSON</td></tr>
+      <tr><td><span class="m m-post">POST</span></td><td><code>/v1/glossary/define</code></td><td>Body: <code>{"term":"SASE","context":"cloud network security"}</code> Generate GRC definition with AI.</td><td>JSON</td></tr>
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/glossary/export.csv</code></td><td><code>?category=&amp;framework=&amp;q=</code> Download full glossary CSV.</td><td><a data-href="/v1/glossary/export.csv" target="_blank">Glossary CSV</a></td></tr>
     </table>
 

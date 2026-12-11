@@ -106,24 +106,17 @@
     const frameworksCount = glossaryState.frameworks.length;
 
     statsEl.innerHTML = `
-      <div class="stat-card">
-        <div class="stat-num">${visibleCount} <span style="font-size:0.85rem;font-weight:400;color:var(--text-muted);">/ ${totalCount}</span></div>
-        <div class="stat-label">Terms &amp; Acronyms</div>
+      <div class="stat-card" style="background:var(--card);padding:10px 12px;">
+        <div class="stat-val" style="color:var(--accent);">${visibleCount} <span style="font-size:0.78rem;font-weight:500;color:var(--muted);">/ ${totalCount}</span></div>
+        <div class="stat-lbl" style="margin-top:3px;">Terms &amp; Acronyms</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-num">${categoriesCount}</div>
-        <div class="stat-label">Domain Categories</div>
+      <div class="stat-card" style="background:var(--card);padding:10px 12px;">
+        <div class="stat-val">${categoriesCount}</div>
+        <div class="stat-lbl" style="margin-top:3px;">Domain Categories</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-num">${frameworksCount}</div>
-        <div class="stat-label">Mapped Frameworks</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" style="color:var(--primary);display:flex;align-items:center;gap:6px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-          Gemini
-        </div>
-        <div class="stat-label">AI Extraction &amp; Definition</div>
+      <div class="stat-card" style="background:var(--card);padding:10px 12px;">
+        <div class="stat-val">${frameworksCount}</div>
+        <div class="stat-lbl" style="margin-top:3px;">Mapped Frameworks</div>
       </div>
     `;
   }
@@ -375,7 +368,7 @@
     const btn = document.getElementById('aiDetectSubmitBtn');
 
     if (btn) btn.disabled = true;
-    if (statusEl) statusEl.innerHTML = '<span class="spinner" style="display:inline-block;vertical-align:middle;margin-right:6px;"></span> Detecting terms with Gemini AI...';
+    if (statusEl) statusEl.innerHTML = '<span class="spinner" style="display:inline-block;vertical-align:middle;margin-right:6px;"></span> Detecting terms with AI...';
     if (resultsEl) resultsEl.innerHTML = '';
 
     try {
@@ -514,7 +507,7 @@
     const btn = document.getElementById('aiDefineSubmitBtn');
 
     if (btn) btn.disabled = true;
-    if (statusEl) statusEl.innerHTML = '<span class="spinner" style="display:inline-block;vertical-align:middle;margin-right:6px;"></span> Generating definition with Gemini AI...';
+    if (statusEl) statusEl.innerHTML = '<span class="spinner" style="display:inline-block;vertical-align:middle;margin-right:6px;"></span> Generating definition with AI...';
     if (resultBox) resultBox.innerHTML = '';
 
     try {
