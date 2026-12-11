@@ -212,14 +212,19 @@ function createOscalRouter() {
 
   // Serve built static assets & bundled samples under /oscal/
   router.use(express.static(distDir, { index: false, maxAge: 0 }));
+  router.use(express.static(path.join(__dirname, 'oscal-viewer', 'dist'), { index: false, maxAge: 0 }));
 
   // SPA entry & deep-link fallback with <base href="<mountBase>/"> injection
   router.get('*', (req, res) => {
-    if (!fs.existsSync(indexFile)) {
-      return res.status(503).send('OSCAL Viewer bundle is not built yet.');
+    const fallbackIndex = path.join(__dirname, 'oscal-viewer', 'dist', 'index.html');
+    const resolvedIndex = fs.existsSync(indexFile) ? indexFile : (fs.existsSync(fallbackIndex) ? fallbackIndex : null);
+    if (!resolvedIndex) {
+      return res.status(503).send(
+        'OSCAL Viewer bundle not found on server (missing public/oscal/index.html). Please upload the public/oscal/ directory alongside app.js and restart Node.'
+      );
     }
     const mountBase = sanitizeMountBase(req.baseUrl);
-    let html = fs.readFileSync(indexFile, 'utf8');
+    let html = fs.readFileSync(resolvedIndex, 'utf8');
     if (mountBase && !/<base\b/i.test(html)) {
       html = html.replace('<head>', `<head>\n    <base href="${mountBase}/" />`);
     }
