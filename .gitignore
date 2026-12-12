@@ -1,2 +1,9 @@
 node_modules/
 .env
+
+# Written by the app at runtime; must not make the server's checkout dirty
+data/.cache/
+*.log
+
+# Deploy bookkeeping written on the server by .github/workflows/deploy.yml
+.deploy/
