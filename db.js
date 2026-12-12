@@ -683,6 +683,14 @@ async function executeMock(sql, params = []) {
     }];
   }
 
+  if (ql.startsWith('insert into grc_sessions (token, user_id, expires_at, user_agent, ip)')) {
+    const [token, user_id, seconds, user_agent, ip] = params;
+    tables.grc_sessions.push({
+      token, user_id: Number(user_id), user_agent, ip,
+      expiresAtMs: Date.now() + Number(seconds) * 1000, createdAtMs: Date.now(),
+    });
+    return { affectedRows: 1 };
+  }
   if (ql.startsWith('insert into grc_sessions')) {
     const [token, user_id, seconds, createdSecondsAgo] = params;
     tables.grc_sessions.push({
@@ -702,6 +710,23 @@ async function executeMock(sql, params = []) {
     return { affectedRows: s ? 1 : 0 };
   }
 
+  if (ql.startsWith('select token, timestampdiff(second, created_at, now()) as age, timestampdiff(second, now(), expires_at) as ttl')) {
+    const now = Date.now();
+    const withDevice = ql.includes('user_agent');
+    return tables.grc_sessions
+      .filter((x) => x.user_id === Number(params[0]) && x.expiresAtMs > now)
+      .sort((a, b) => b.createdAtMs - a.createdAtMs)
+      .map((x) => Object.assign(
+        { token: x.token, age: Math.floor((now - x.createdAtMs) / 1000), ttl: Math.floor((x.expiresAtMs - now) / 1000) },
+        withDevice ? { user_agent: x.user_agent || null, ip: x.ip || null } : {}
+      ));
+  }
+  if (ql.startsWith('delete from grc_sessions where token = ? and user_id = ?')) {
+    const [token, uid] = params;
+    const before = tables.grc_sessions.length;
+    tables.grc_sessions = tables.grc_sessions.filter((x) => !(x.token === token && x.user_id === Number(uid)));
+    return { affectedRows: before - tables.grc_sessions.length };
+  }
   if (ql.startsWith('delete from grc_sessions where user_id = ? and token <> ?')) {
     const [uid, keep] = params;
     const before = tables.grc_sessions.length;

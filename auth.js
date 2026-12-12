@@ -116,14 +116,83 @@ function bearerTokenFrom(req) {
   return authHeader.toLowerCase().startsWith('bearer ') ? authHeader.slice(7).trim() : '';
 }
 
+/**
+ * grc_sessions.user_agent and .ip (sql/2026-12-session-devices.sql) let a user tell
+ * their sessions apart. Without them sessions still work and are listed without a device.
+ */
+let sessionDeviceColumns = true;
+function noteMissingSessionColumns(err) {
+  if (!err || err.code !== 'ER_BAD_FIELD_ERROR') return false;
+  if (sessionDeviceColumns) console.warn('[auth] grc_sessions.user_agent/ip are missing: run sql/2026-12-session-devices.sql and restart.');
+  sessionDeviceColumns = false;
+  return true;
+}
+
 /** Issues a session token. Only its digest is stored (see secretsAtRest.js). */
-async function createSession(userId) {
+async function createSession(userId, req) {
   const token = generateToken();
+  if (sessionDeviceColumns && req) {
+    try {
+      await db.query(
+        'INSERT INTO grc_sessions (token, user_id, expires_at, user_agent, ip) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL ? SECOND), ?, ?)',
+        [storedSecret(token), userId, sessionIdleSeconds(), String(req.headers['user-agent'] || '').slice(0, 255) || null, String(req.ip || '').slice(0, 45) || null]
+      );
+      return token;
+    } catch (err) {
+      if (!noteMissingSessionColumns(err)) throw err;
+    }
+  }
   await db.query(
     'INSERT INTO grc_sessions (token, user_id, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL ? SECOND))',
     [storedSecret(token), userId, sessionIdleSeconds()]
   );
   return token;
+}
+
+/**
+ * A session's public id: derived from its stored digest, so the digest itself (which
+ * is enough to find the row, though not to use the session) is never sent to the browser.
+ */
+function sessionPublicId(storedToken) {
+  return crypto.createHash('sha256').update(`nism-session-id:${storedToken}`).digest('hex').slice(0, 24);
+}
+
+/**
+ * The user's live sessions, newest first (ASVS 5.0 V7.5.2). Times are seconds ago,
+ * so the browser needs no knowledge of the database's time zone. Last seen is
+ * worked out from the sliding expiry, so it is accurate to about a minute.
+ */
+async function listUserSessions(userId, currentToken) {
+  const columns = 'token, TIMESTAMPDIFF(SECOND, created_at, NOW()) AS age, TIMESTAMPDIFF(SECOND, NOW(), expires_at) AS ttl';
+  const where = 'FROM grc_sessions WHERE user_id = ? AND expires_at > NOW() ORDER BY created_at DESC LIMIT 100';
+  let rows = null;
+  if (sessionDeviceColumns) {
+    try {
+      rows = await db.query(`SELECT ${columns}, user_agent, ip ${where}`, [userId]);
+    } catch (err) {
+      if (!noteMissingSessionColumns(err)) throw err;
+    }
+  }
+  if (!rows) rows = await db.query(`SELECT ${columns} ${where}`, [userId]);
+  const current = currentToken ? storedSecret(currentToken) : null;
+  const idle = sessionIdleSeconds();
+  return rows.map((r) => ({
+    id: sessionPublicId(r.token),
+    current: r.token === current,
+    signed_in_seconds_ago: Math.max(0, Number(r.age) || 0),
+    last_seen_seconds_ago: Math.max(0, Math.min(Number(r.age) || 0, idle - (Number(r.ttl) || 0))),
+    user_agent: r.user_agent || null,
+    ip: r.ip || null,
+  }));
+}
+
+/** Ends one of the user's sessions by its public id. True when one was found. */
+async function deleteUserSession(userId, publicId) {
+  const rows = await db.query('SELECT token FROM grc_sessions WHERE user_id = ?', [userId]);
+  const match = rows.find((r) => sessionPublicId(r.token) === String(publicId));
+  if (!match) return false;
+  await db.query('DELETE FROM grc_sessions WHERE token = ? AND user_id = ?', [match.token, userId]);
+  return true;
 }
 
 /** Deletes one session, whether it is stored hashed or (before conversion) in plaintext. */
@@ -322,6 +391,8 @@ module.exports = {
   sessionMaxSeconds,
   bearerTokenFrom,
   createSession,
+  listUserSessions,
+  deleteUserSession,
   deleteSession,
   revokeUserSessions,
   resolveUserFromRequest,
