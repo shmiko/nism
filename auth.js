@@ -22,24 +22,81 @@ function generateToken() {
   return crypto.randomBytes(32).toString('hex');
 }
 
-async function resolveUserFromRequest(req) {
-  const authHeader = String(req.headers['authorization'] || '');
-  const apiKey = String(req.headers['x-api-key'] || req.query.api_key || '').trim();
+// Used when the username does not exist, so a failed sign-in costs the same scrypt
+// work either way and response time does not reveal which usernames exist.
+let dummyHash = null;
+function verifyAgainstDummy(password) {
+  if (!dummyHash) dummyHash = hashPassword(generateToken());
+  verifyPassword(password, dummyHash);
+  return false;
+}
 
-  let bearerToken = '';
-  if (authHeader.toLowerCase().startsWith('bearer ')) {
-    bearerToken = authHeader.slice(7).trim();
+/**
+ * Sessions expire after SESSION_IDLE_MINUTES (default 60) without a request.
+ * Each authenticated request slides expires_at forward, but only when it has
+ * drifted SESSION_TOUCH_SECONDS from a full window, so a busy session writes to
+ * the database at most once a minute. Sessions issued with a longer lifetime
+ * (the old 7-day ones) are cut back to the idle window on their next use.
+ */
+const SESSION_TOUCH_SECONDS = 60;
+
+function sessionIdleSeconds() {
+  const minutes = Number(process.env.SESSION_IDLE_MINUTES);
+  const m = Number.isFinite(minutes) && minutes > 0 ? minutes : 60;
+  return Math.max(60, Math.round(m * 60));
+}
+
+function bearerTokenFrom(req) {
+  const authHeader = String(req.headers['authorization'] || '');
+  return authHeader.toLowerCase().startsWith('bearer ') ? authHeader.slice(7).trim() : '';
+}
+
+async function createSession(userId) {
+  const token = generateToken();
+  await db.query(
+    'INSERT INTO grc_sessions (token, user_id, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL ? SECOND))',
+    [token, userId, sessionIdleSeconds()]
+  );
+  return token;
+}
+
+/** Sign the user out everywhere, or everywhere but exceptToken (the caller's own session). */
+async function revokeUserSessions(userId, exceptToken) {
+  if (exceptToken) {
+    return db.query('DELETE FROM grc_sessions WHERE user_id = ? AND token <> ?', [userId, exceptToken]);
   }
+  return db.query('DELETE FROM grc_sessions WHERE user_id = ?', [userId]);
+}
+
+async function touchSession(token, ttlSeconds) {
+  const idle = sessionIdleSeconds();
+  if (Math.abs(idle - Number(ttlSeconds)) < SESSION_TOUCH_SECONDS) return;
+  try {
+    await db.query('UPDATE grc_sessions SET expires_at = DATE_ADD(NOW(), INTERVAL ? SECOND) WHERE token = ?', [idle, token]);
+  } catch (err) {
+    // A failed extension only shortens the session; never fail the request for it.
+    console.error('[auth] Could not extend session:', err && (err.code || err.message));
+  }
+}
+
+async function resolveUserFromRequest(req) {
+  const apiKey = String(req.headers['x-api-key'] || req.query.api_key || '').trim();
+  const bearerToken = bearerTokenFrom(req);
 
   if (bearerToken) {
     const rows = await db.query(`
-      SELECT u.id, u.username, u.role, u.api_key, u.is_active
+      SELECT u.id, u.username, u.role, u.api_key, u.is_active,
+        TIMESTAMPDIFF(SECOND, NOW(), s.expires_at) AS session_ttl
       FROM grc_sessions s
       JOIN grc_users u ON u.id = s.user_id
       WHERE s.token = ? AND s.expires_at > NOW() AND u.is_active = 1
       LIMIT 1
     `, [bearerToken]);
-    if (rows.length) return rows[0];
+    if (rows.length) {
+      const { session_ttl: ttl, ...user } = rows[0];
+      await touchSession(bearerToken, ttl);
+      return user;
+    }
   }
 
   if (apiKey) {
@@ -79,6 +136,11 @@ module.exports = {
   hashPassword,
   verifyPassword,
   generateToken,
+  verifyAgainstDummy,
+  sessionIdleSeconds,
+  bearerTokenFrom,
+  createSession,
+  revokeUserSessions,
   resolveUserFromRequest,
   requireAuth,
   requireAdmin,

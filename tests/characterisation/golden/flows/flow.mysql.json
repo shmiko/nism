@@ -4262,7 +4262,9 @@
           "username": "Admin",
           "role": "admin",
           "is_active": 1,
-          "created_at": "<datetime:iso>"
+          "created_at": "<datetime:iso>",
+          "locked": false,
+          "locked_minutes_left": 0
         }
       ]
     }

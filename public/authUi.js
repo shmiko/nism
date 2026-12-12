@@ -77,6 +77,7 @@
           <button id="loginBtn" class="btn primary">Sign In</button>
           <span id="authMsg" class="save-msg"></span>
         </div>
+        <p class="meta-line" style="margin:4px 0 0;">Sessions end after 60 minutes without activity. Repeated failed sign-ins lock the account for a while; an admin can unlock it.</p>
       </fieldset>
     `;
 
@@ -120,10 +121,11 @@
         <tr>
           <td style="padding:6px 8px;">${escapeHtml(u.username)}</td>
           <td style="padding:6px 8px;">${escapeHtml(u.role)}</td>
-          <td style="padding:6px 8px;">${u.is_active ? 'Active' : 'Disabled'}</td>
+          <td style="padding:6px 8px;">${u.is_active ? 'Active' : 'Disabled'}${u.locked ? ` <span class="badge" style="background:#fff8c5;color:#9a6700;" title="Sign-in locked after repeated failed attempts">Locked ${Number(u.locked_minutes_left) || 1} min</span>` : ''}</td>
           <td style="padding:6px 8px;">
             ${u.id !== currentUser.id ? `<button class="btn toggle-user-btn" data-uid="${u.id}" data-active="${u.is_active ? 0 : 1}">${u.is_active ? 'Disable' : 'Enable'}</button>` : '<span class="meta-line">(You)</span>'}
             <button class="btn reset-pw-btn" data-uid="${u.id}">Reset Password</button>
+            ${u.locked ? `<button class="btn unlock-user-btn" data-uid="${u.id}">Unlock</button>` : ''}
           </td>
         </tr>
       `).join('');
@@ -201,7 +203,17 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ password: pw }),
           });
-          window.alert('Password updated.');
+          window.alert('Password updated. The user has been signed out of all their sessions.');
+          await renderAdminUsers();
+        } catch (err) {
+          window.alert('Error: ' + err.message);
+        }
+      }));
+
+      box.querySelectorAll('.unlock-user-btn').forEach((btn) => btn.addEventListener('click', async () => {
+        try {
+          await fetchJson('/v1/auth/users/' + btn.dataset.uid + '/unlock', { method: 'POST' });
+          await renderAdminUsers();
         } catch (err) {
           window.alert('Error: ' + err.message);
         }
@@ -210,6 +222,97 @@
       box.innerHTML = `<div class="meta-line" style="color:#a40e26;">${escapeHtml(err.message)}</div>`;
     }
   }
+
+  // Change your own password. The server signs out every other session of the account.
+  function togglePasswordPanel() {
+    const box = document.getElementById('changePasswordBox');
+    if (!box) return;
+    if (box.style.display === 'block') { box.style.display = 'none'; box.innerHTML = ''; return; }
+    box.style.display = 'block';
+    box.innerHTML = `
+      <div style="margin-top:10px;padding:12px;border:1px solid var(--border);border-radius:8px;">
+        <b>Change your password</b>
+        <p class="meta-line" style="margin:6px 0;">You stay signed in here. Every other browser or device signed in to this account is signed out. Your API key does not change.</p>
+        <div class="row">
+          <input type="password" id="cpCurrent" placeholder="Current password" autocomplete="current-password" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;max-width:200px;" />
+          <input type="password" id="cpNew" placeholder="New password (min 8 chars)" autocomplete="new-password" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;max-width:200px;" />
+          <input type="password" id="cpConfirm" placeholder="Repeat new password" autocomplete="new-password" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;max-width:200px;" />
+          <button id="cpGo" class="btn primary">Change Password</button>
+          <span id="cpMsg" class="save-msg"></span>
+        </div>
+      </div>
+    `;
+    document.getElementById('cpGo').addEventListener('click', async () => {
+      const msg = document.getElementById('cpMsg');
+      const currentPassword = document.getElementById('cpCurrent').value;
+      const newPassword = document.getElementById('cpNew').value;
+      if (newPassword !== document.getElementById('cpConfirm').value) {
+        msg.textContent = 'The new passwords do not match.';
+        msg.style.color = '#a40e26';
+        return;
+      }
+      msg.textContent = 'Saving...';
+      msg.style.color = '#656d76';
+      try {
+        const res = await fetchJson('/v1/auth/password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ currentPassword, newPassword }),
+        });
+        box.style.display = 'none';
+        box.innerHTML = '';
+        const n = Number(res.other_sessions_signed_out) || 0;
+        setAccountMsg(`Password changed.${n ? ` ${n} other session${n === 1 ? ' was' : 's were'} signed out.` : ''}`, '#15803d');
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.style.color = '#a40e26';
+      }
+    });
+  }
+
+  // Shown on any tab when a request comes back 401 mid-session (60 minutes idle, or
+  // signed out by a password change elsewhere). Sends the user to the sign-in form.
+  function hideExpiredBanner() {
+    const el = document.getElementById('sessionExpiredBanner');
+    if (el) el.remove();
+  }
+
+  function showExpiredBanner() {
+    if (document.getElementById('sessionExpiredBanner')) return;
+    const el = document.createElement('div');
+    el.id = 'sessionExpiredBanner';
+    el.setAttribute('role', 'alert');
+    el.style.cssText = 'position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:10000;max-width:92vw;'
+      + 'display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:8px;'
+      + 'background:#fff8c5;color:#3d2e00;border:1px solid #d4a72c;box-shadow:0 4px 16px rgba(0,0,0,0.15);font-size:0.9rem;';
+    el.innerHTML = '<span>Your session has expired. Please sign in again.</span>'
+      + '<button type="button" class="btn primary" id="sessionExpiredSignIn">Sign In</button>'
+      + '<button type="button" class="btn" id="sessionExpiredClose" aria-label="Dismiss">&times;</button>';
+    document.body.appendChild(el);
+    document.getElementById('sessionExpiredSignIn').addEventListener('click', () => {
+      if (window.switchGrcTab) window.switchGrcTab('soa');
+      const area = document.getElementById('soaAuthArea');
+      if (area && area.scrollIntoView) area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const input = document.getElementById('loginUser');
+      if (input) input.focus();
+      hideExpiredBanner();
+    });
+    document.getElementById('sessionExpiredClose').addEventListener('click', hideExpiredBanner);
+  }
+
+  window.addEventListener('nism:session-expired', () => {
+    if (!currentUser) return; // not signed in from this page's point of view: nothing to undo
+    currentUser = null;
+    showUsersPanel = false;
+    if (window.resetSoaWorkspace) window.resetSoaWorkspace();
+    renderLoginCard();
+    const msg = document.getElementById('authMsg');
+    if (msg) {
+      msg.textContent = 'Your session has expired. Please sign in again.';
+      msg.style.color = '#9a6700';
+    }
+    showExpiredBanner();
+  });
 
   function setAccountMsg(text, color) {
     const msg = document.getElementById('accountMsg');
@@ -306,12 +409,14 @@
           </div>
           <div>
             ${user.role === 'admin' ? '<button id="manageUsersBtn" class="btn">Manage Users</button>' : ''}
+            <button id="changePasswordBtn" class="btn">Change Password</button>
             <button id="exportDataBtn" class="btn" title="Download everything held about your account (JSON)">Export My Data</button>
             <button id="deleteAccountBtn" class="btn" title="Permanently delete your account and workspace">Delete Account</button>
             <button id="logoutBtn" class="btn">Sign Out</button>
           </div>
         </div>
         <div id="accountMsg" class="save-msg" style="display:block;"></div>
+        <div id="changePasswordBox" style="display:none;"></div>
         <div id="deleteAccountBox" style="display:none;"></div>
         <div id="adminUsersBox" style="display:none;"></div>
       </fieldset>
@@ -329,6 +434,7 @@
       });
     }
 
+    document.getElementById('changePasswordBtn').addEventListener('click', togglePasswordPanel);
     document.getElementById('exportDataBtn').addEventListener('click', exportMyData);
     document.getElementById('deleteAccountBtn').addEventListener('click', () => toggleDeletePanel(user));
 
@@ -352,6 +458,7 @@
       renderLoginCard();
       return;
     }
+    hideExpiredBanner();
     renderAuthenticatedBar(status.user);
     if (window.loadSoaWorkspace) await window.loadSoaWorkspace();
   };
