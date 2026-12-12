@@ -1,7 +1,7 @@
 const express = require('express');
 const db = require('./db');
 const { requireAuth } = require('./auth');
-const { requireWorkspace, findDrone } = require('./workspaces');
+const { workspaceLimiter, requireWorkspace, findDrone } = require('./workspaces');
 const { sendInternalError } = require('./security');
 
 const VALID_STATUSES = ['Not Assessed', 'Compliant', 'Partially Compliant', 'Non-Compliant', 'Not Applicable'];
@@ -11,7 +11,7 @@ const VALID_SOURCES = ['ISO 21384-3', 'Drone Cyber', 'CASA / Custom'];
 function createDroneRouter() {
   const router = express.Router();
 
-  router.get('/assets', requireAuth, requireWorkspace('viewer'), async (req, res) => {
+  router.get('/assets', workspaceLimiter, requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const rows = await db.query(`
         SELECT d.*,
@@ -32,7 +32,7 @@ function createDroneRouter() {
     }
   });
 
-  router.post('/assets', requireAuth, requireWorkspace('editor'), async (req, res) => {
+  router.post('/assets', workspaceLimiter, requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const b = req.body || {};
       const name = String(b.name || '').trim();
@@ -61,7 +61,7 @@ function createDroneRouter() {
     }
   });
 
-  router.delete('/assets/:droneId', requireAuth, requireWorkspace('editor'), async (req, res) => {
+  router.delete('/assets/:droneId', workspaceLimiter, requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const droneId = parseInt(req.params.droneId, 10);
       if (isNaN(droneId)) return res.status(400).json({ error: 'Invalid droneId' });
@@ -76,7 +76,7 @@ function createDroneRouter() {
     }
   });
 
-  router.get('/controls', requireAuth, requireWorkspace('viewer'), async (req, res) => {
+  router.get('/controls', workspaceLimiter, requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const rows = await db.query(
         'SELECT * FROM drone_controls WHERE (user_id = 0 AND workspace_id IS NULL) OR workspace_id = ? ORDER BY source ASC, category ASC, control_code ASC',
@@ -88,7 +88,7 @@ function createDroneRouter() {
     }
   });
 
-  router.post('/controls/import', requireAuth, requireWorkspace('editor'), async (req, res) => {
+  router.post('/controls/import', workspaceLimiter, requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const b = req.body || {};
       const list = Array.isArray(b.controls) ? b.controls : [];
@@ -127,7 +127,7 @@ function createDroneRouter() {
     }
   });
 
-  router.delete('/controls/:controlId', requireAuth, requireWorkspace('editor'), async (req, res) => {
+  router.delete('/controls/:controlId', workspaceLimiter, requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const cid = parseInt(req.params.controlId, 10);
       if (isNaN(cid)) return res.status(400).json({ error: 'Invalid controlId' });
@@ -148,7 +148,7 @@ function createDroneRouter() {
     }
   });
 
-  router.get('/assets/:droneId/compliance', requireAuth, requireWorkspace('viewer'), async (req, res) => {
+  router.get('/assets/:droneId/compliance', workspaceLimiter, requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const droneId = parseInt(req.params.droneId, 10);
       if (isNaN(droneId)) return res.status(400).json({ error: 'Invalid droneId' });
@@ -200,7 +200,7 @@ function createDroneRouter() {
     }
   });
 
-  router.put('/assets/:droneId/assessments/:controlId', requireAuth, requireWorkspace('editor'), async (req, res) => {
+  router.put('/assets/:droneId/assessments/:controlId', workspaceLimiter, requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const droneId = parseInt(req.params.droneId, 10);
       const controlId = parseInt(req.params.controlId, 10);

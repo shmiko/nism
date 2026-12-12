@@ -21,8 +21,19 @@
  * the shared drone library). It grants no access to anyone's workspace.
  */
 const db = require('./db');
+const { createRateLimiter } = require('./security');
 
 const ROLE_RANK = { viewer: 1, editor: 2, owner: 3 };
+
+// Every workspace route reads the database before it can refuse a request, so all of
+// them share one per-IP limit. It is far above what one person clicking through the
+// UI sends; RATE_LIMIT_WORKSPACE_API_MAX / _WINDOW_MS override it.
+const workspaceLimiter = createRateLimiter({
+  name: 'workspace_api',
+  windowMs: 15 * 60 * 1000,
+  max: 3000,
+  message: 'Too many requests. Please try again later.',
+});
 
 function parseWorkspaceId(req) {
   const raw = req.headers['x-workspace-id'] || (req.query && req.query.workspace_id);
@@ -120,6 +131,7 @@ async function listWorkspaces(userId) {
 
 module.exports = {
   ROLE_RANK,
+  workspaceLimiter,
   ensurePersonalWorkspace,
   membership,
   requireWorkspace,

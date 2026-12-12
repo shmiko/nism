@@ -1,7 +1,7 @@
 const express = require('express');
 const db = require('./db');
 const { requireAuth } = require('./auth');
-const { requireWorkspace, findSystem, ensurePersonalWorkspace, listWorkspaces } = require('./workspaces');
+const { workspaceLimiter, requireWorkspace, findSystem, ensurePersonalWorkspace, listWorkspaces } = require('./workspaces');
 const { sendInternalError } = require('./security');
 const { normalizeClassification } = require('./ismParser');
 const { parseFramework, loadFrameworkItems, findFrameworkControl } = require('./soaFrameworkHelper');
@@ -23,7 +23,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
 
   // The workspaces the caller belongs to, personal one first. Send a workspace's id as
   // the X-Workspace-Id header to work in it; without one, requests use the personal one.
-  router.get('/workspaces', requireAuth, async (req, res) => {
+  router.get('/workspaces', workspaceLimiter, requireAuth, async (req, res) => {
     try {
       await ensurePersonalWorkspace(req.user);
       const rows = await listWorkspaces(req.user.id);
@@ -35,7 +35,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     }
   });
 
-  router.get('/systems', requireAuth, requireWorkspace('viewer'), async (req, res) => {
+  router.get('/systems', workspaceLimiter, requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const rows = await db.query(`
         SELECT s.*,
@@ -56,7 +56,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     }
   });
 
-  router.post('/systems', requireAuth, requireWorkspace('editor'), async (req, res) => {
+  router.post('/systems', workspaceLimiter, requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const name = String((req.body && req.body.name) || '').trim();
       const classification = normalizeClassification((req.body && req.body.classification) || 'P') || 'P';
@@ -74,7 +74,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     }
   });
 
-  router.get('/systems/:systemId/readiness-summary', requireAuth, requireWorkspace('viewer'), async (req, res) => {
+  router.get('/systems/:systemId/readiness-summary', workspaceLimiter, requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const systemId = parseInt(req.params.systemId, 10);
       if (isNaN(systemId)) return res.status(400).json({ error: 'Invalid systemId' });
@@ -274,7 +274,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     };
   }
 
-  router.get('/systems/:systemId/soa', requireAuth, requireWorkspace('viewer'), async (req, res) => {
+  router.get('/systems/:systemId/soa', workspaceLimiter, requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const systemId = parseInt(req.params.systemId, 10);
       if (isNaN(systemId)) return res.status(400).json({ error: 'Invalid systemId' });
@@ -300,7 +300,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     }
   });
 
-  router.get('/systems/:systemId/soa/export.csv', requireAuth, requireWorkspace('viewer'), async (req, res) => {
+  router.get('/systems/:systemId/soa/export.csv', workspaceLimiter, requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const systemId = parseInt(req.params.systemId, 10);
       if (isNaN(systemId)) return res.status(400).json({ error: 'Invalid systemId' });
@@ -318,7 +318,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     }
   });
 
-  router.put('/systems/:systemId/assessments/:controlId', requireAuth, requireWorkspace('editor'), async (req, res) => {
+  router.put('/systems/:systemId/assessments/:controlId', workspaceLimiter, requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const systemId = parseInt(req.params.systemId, 10);
       if (isNaN(systemId)) return res.status(400).json({ error: 'Invalid systemId' });

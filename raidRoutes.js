@@ -1,7 +1,7 @@
 const express = require('express');
 const db = require('./db');
 const { requireAuth } = require('./auth');
-const { requireWorkspace, findSystem } = require('./workspaces');
+const { workspaceLimiter, requireWorkspace, findSystem } = require('./workspaces');
 const { sendInternalError } = require('./security');
 
 const VALID_TYPES = ['Risk', 'Assumption', 'Issue', 'Dependency'];
@@ -24,7 +24,7 @@ function createRaidRouter() {
     return systemId;
   }
 
-  router.get('/systems/:systemId/raid', requireAuth, requireWorkspace('viewer'), async (req, res) => {
+  router.get('/systems/:systemId/raid', workspaceLimiter, requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const systemId = await verifySystem(req, res);
       if (!systemId) return;
@@ -70,7 +70,7 @@ function createRaidRouter() {
     }
   });
 
-  router.post('/systems/:systemId/raid', requireAuth, requireWorkspace('editor'), async (req, res) => {
+  router.post('/systems/:systemId/raid', workspaceLimiter, requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const systemId = await verifySystem(req, res);
       if (!systemId) return;
@@ -106,7 +106,7 @@ function createRaidRouter() {
     }
   });
 
-  router.patch('/systems/:systemId/raid/:raidId', requireAuth, requireWorkspace('editor'), async (req, res) => {
+  router.patch('/systems/:systemId/raid/:raidId', workspaceLimiter, requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const systemId = await verifySystem(req, res);
       if (!systemId) return;
@@ -149,7 +149,7 @@ function createRaidRouter() {
     }
   });
 
-  router.delete('/systems/:systemId/raid/:raidId', requireAuth, requireWorkspace('editor'), async (req, res) => {
+  router.delete('/systems/:systemId/raid/:raidId', workspaceLimiter, requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const systemId = await verifySystem(req, res);
       if (!systemId) return;
