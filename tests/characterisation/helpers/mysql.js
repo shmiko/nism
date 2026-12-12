@@ -16,7 +16,7 @@ const mysql = require('mysql2/promise');
 const TABLES = [
   'grc_users', 'grc_sessions', 'grc_systems', 'grc_assessments', 'grc_mappings', 'grc_raid_items',
   'drone_assets', 'drone_controls', 'drone_assessments', 'grc_glossary_terms', 'grc_catalog_stats', 'grc_login_attempts',
-  'grc_workspaces', 'grc_workspace_members',
+  'grc_workspaces', 'grc_workspace_members', 'grc_security_events',
 ];
 
 function mysqlConfigFromEnv() {

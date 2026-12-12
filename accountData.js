@@ -142,7 +142,7 @@ async function exportUserData(userId) {
     not_included: {
       password_hash: 'A one-way hash of your password. It is a credential, not portable data.',
       session_tokens: 'Secrets that would let anyone holding this file act as you.',
-      api_key: 'A secret credential. You can view it while signed in (Show API Key).',
+      api_key: 'A secret credential, stored only as a SHA-256 digest. Make a new one while signed in (New API Key).',
       shared_drone_controls: 'The built-in drone control library (user_id 0) is shared reference data, not yours.',
       shared_workspace_records: 'Records in workspaces you share with others belong to that workspace; only those you created or last changed are included.',
       browser_storage: 'Your browser holds nism_auth_token (your session token) and nism_storage_notice in localStorage. The server cannot read them; clear them in your browser or by signing out.',

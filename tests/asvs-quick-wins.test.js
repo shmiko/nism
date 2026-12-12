@@ -131,9 +131,9 @@ test('the API key is only sent when asked for, and only accepted in the header',
     assert.equal(status.authenticated, true);
     assert.equal('api_key' in status.user, false);
 
-    assert.equal((await fetch(`${baseUrl}/v1/auth/api-key`)).status, 401);
-    const keyRes = await fetch(`${baseUrl}/v1/auth/api-key`, { headers: auth });
-    assert.equal(keyRes.status, 200);
+    assert.equal((await fetch(`${baseUrl}/v1/auth/api-key`, { method: 'POST' })).status, 401);
+    const keyRes = await fetch(`${baseUrl}/v1/auth/api-key`, { method: 'POST', headers: auth });
+    assert.equal(keyRes.status, 201);
     assert.equal(keyRes.headers.get('cache-control'), 'no-store');
     const { api_key: apiKey } = await keyRes.json();
     assert.match(apiKey, /^[0-9a-f]{64}$/);

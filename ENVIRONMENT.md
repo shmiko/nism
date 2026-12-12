@@ -22,7 +22,7 @@ Outside production with no `SETUP_TOKEN` (local development, tests), setup stays
 
 ## Where the settings below can be set
 
-On the cPanel host, variables set in "Setup Node.js App" do not reach the app. `CSP_ENFORCE`, `OSCAL_PROXY_AUTH` and `OSCAL_PROXY_ALLOW_HTTP` are therefore also read from a JSON file outside the repository, `~/.nism/settings.json` (or the path in `$NISM_SETTINGS`), next to `dbConfig.json`. An environment variable, where one does reach the app, wins over the file. The file is read at start-up, so restart the app after changing it. Example:
+On the cPanel host, variables set in "Setup Node.js App" do not reach the app. `CSP_ENFORCE`, `OSCAL_PROXY_AUTH`, `OSCAL_PROXY_ALLOW_HTTP` and `SECURITY_LOG_RETENTION_DAYS` are therefore also read from a JSON file outside the repository, `~/.nism/settings.json` (or the path in `$NISM_SETTINGS`), next to `dbConfig.json`. An environment variable, where one does reach the app, wins over the file. The file is read at start-up, so restart the app after changing it. Example:
 
 ```json
 { "OSCAL_PROXY_AUTH": "off", "CSP_ENFORCE": "off" }
@@ -40,6 +40,12 @@ On the cPanel host, variables set in "Setup Node.js App" do not reach the app. `
 |---|---|---|
 | `OSCAL_PROXY_AUTH` | on | The proxy fetches remote OSCAL documents for the viewer, so it needs a signed-in user (the viewer sends the main app's session). Signed-out visitors can still open local files and the bundled samples. `OSCAL_PROXY_AUTH=off` restores anonymous use; it is a rollback switch only. |
 | `OSCAL_PROXY_ALLOW_HTTP` | off | The proxy fetches `https://` URLs only. `on` also allows plain `http://`. |
+
+## Security event log
+
+| Variable | Default | What it does |
+|---|---|---|
+| `SECURITY_LOG_RETENTION_DAYS` | 365 | Rows in `grc_security_events` older than this are deleted (checked at most hourly). Every event is also written to the app log as a `[security]` JSON line, which this setting does not touch. |
 
 ## Sessions and sign-in lockout
 
@@ -68,7 +74,8 @@ Limits are per client IP, per app process, in a fixed window. Each can be change
 | `GLOSSARY_WRITE` | `POST /v1/glossary/terms`, `DELETE /v1/glossary/terms/:id` | 120 per 15 min |
 | `OSCAL_PROXY` | `POST /oscal/__proxy` | 120 per 15 min |
 | `CATALOG_VIEW` | `POST /v1/search/catalogs/view` | 60 per 15 min |
-| `API_KEY_VIEW` | `GET /v1/auth/api-key` | 20 per 15 min |
+| `API_KEY` | `POST /v1/auth/api-key` | 20 per 15 min |
+| `SECURITY_EVENTS` | `GET /v1/auth/security-events` | 60 per 15 min |
 | `CSP_REPORT` | `POST /v1/csp-report` | 200 per 15 min |
 
 Example: `RATE_LIMIT_GLOSSARY_AI_MAX=50`.

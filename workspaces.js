@@ -22,6 +22,7 @@
  */
 const db = require('./db');
 const { createRateLimiter } = require('./security');
+const securityLog = require('./securityLog');
 
 const ROLE_RANK = { viewer: 1, editor: 2, owner: 3 };
 
@@ -90,6 +91,10 @@ function requireWorkspace(minRole = 'viewer') {
       const m = await membership(req.user.id, wsId);
       if (!m) return res.status(404).json({ error: 'Workspace not found.' });
       if ((ROLE_RANK[m.role] || 0) < needed) {
+        securityLog.record(req, {
+          event: 'access.workspace_denied', outcome: 'failure',
+          detail: { workspace_id: wsId, role: m.role, needed: minRole, path: req.originalUrl.split('?')[0] },
+        });
         return res.status(403).json({ error: `This needs the ${minRole} role in this workspace.` });
       }
       req.workspace = m;

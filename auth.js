@@ -1,6 +1,8 @@
 const crypto = require('crypto');
 const db = require('./db');
 const { sendInternalError } = require('./security');
+const { storedSecret, isLegacyFormat, migrateLegacySecrets } = require('./secretsAtRest');
+const securityLog = require('./securityLog');
 
 function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -51,64 +53,102 @@ function bearerTokenFrom(req) {
   return authHeader.toLowerCase().startsWith('bearer ') ? authHeader.slice(7).trim() : '';
 }
 
+/** Issues a session token. Only its digest is stored (see secretsAtRest.js). */
 async function createSession(userId) {
   const token = generateToken();
   await db.query(
     'INSERT INTO grc_sessions (token, user_id, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL ? SECOND))',
-    [token, userId, sessionIdleSeconds()]
+    [storedSecret(token), userId, sessionIdleSeconds()]
   );
   return token;
+}
+
+/** Deletes one session, whether it is stored hashed or (before conversion) in plaintext. */
+async function deleteSession(token) {
+  if (!token) return;
+  await db.query('DELETE FROM grc_sessions WHERE token = ?', [storedSecret(token)]);
+  if (isLegacyFormat(token)) await db.query('DELETE FROM grc_sessions WHERE token = ?', [token]);
 }
 
 /** Sign the user out everywhere, or everywhere but exceptToken (the caller's own session). */
 async function revokeUserSessions(userId, exceptToken) {
   if (exceptToken) {
-    return db.query('DELETE FROM grc_sessions WHERE user_id = ? AND token <> ?', [userId, exceptToken]);
+    return db.query('DELETE FROM grc_sessions WHERE user_id = ? AND token <> ?', [userId, storedSecret(exceptToken)]);
   }
   return db.query('DELETE FROM grc_sessions WHERE user_id = ?', [userId]);
 }
 
-async function touchSession(token, ttlSeconds) {
+async function touchSession(storedToken, ttlSeconds) {
   const idle = sessionIdleSeconds();
   if (Math.abs(idle - Number(ttlSeconds)) < SESSION_TOUCH_SECONDS) return;
   try {
-    await db.query('UPDATE grc_sessions SET expires_at = DATE_ADD(NOW(), INTERVAL ? SECOND) WHERE token = ?', [idle, token]);
+    await db.query('UPDATE grc_sessions SET expires_at = DATE_ADD(NOW(), INTERVAL ? SECOND) WHERE token = ?', [idle, storedToken]);
   } catch (err) {
     // A failed extension only shortens the session; never fail the request for it.
     console.error('[auth] Could not extend session:', err && (err.code || err.message));
   }
 }
 
-async function resolveUserFromRequest(req) {
-  // The API key is read from the X-API-Key header only. A key in the URL (?api_key=)
-  // ends up in proxy and server logs, browser history and Referer headers.
-  const apiKey = String(req.headers['x-api-key'] || '').trim();
-  const bearerToken = bearerTokenFrom(req);
-
-  if (bearerToken) {
-    const rows = await db.query(`
+const SESSION_LOOKUP_SQL = `
       SELECT u.id, u.username, u.role, u.is_active,
         TIMESTAMPDIFF(SECOND, NOW(), s.expires_at) AS session_ttl
       FROM grc_sessions s
       JOIN grc_users u ON u.id = s.user_id
       WHERE s.token = ? AND s.expires_at > NOW() AND u.is_active = 1
       LIMIT 1
-    `, [bearerToken]);
+    `;
+const API_KEY_LOOKUP_SQL = `
+      SELECT id, username, role, is_active
+      FROM grc_users
+      WHERE api_key = ? AND is_active = 1
+      LIMIT 1
+    `;
+
+/**
+ * Looks a secret up by its stored digest. Dual-read window: a row written before
+ * secrets were hashed still holds the plaintext, so a 64-hex secret that misses is
+ * tried once more as plaintext and, if found, that row is converted on the spot.
+ * migrateLegacySecrets() converts every remaining row in bulk.
+ */
+async function lookupBySecret(sql, table, column, secret) {
+  const stored = storedSecret(secret);
+  let rows = await db.query(sql, [stored]);
+  if (rows.length || !isLegacyFormat(secret)) return { rows, stored };
+  rows = await db.query(sql, [secret]);
+  if (rows.length) {
+    try {
+      await db.query(`UPDATE ${table} SET ${column} = ? WHERE ${column} = ?`, [stored, secret]);
+    } catch (err) {
+      console.error(`[auth] Could not hash a plaintext ${table}.${column} value:`, err && (err.code || err.message));
+      return { rows, stored: secret };
+    }
+  }
+  return { rows, stored };
+}
+
+async function resolveUserFromRequest(req) {
+  await migrateLegacySecrets();
+  // The API key is read from the X-API-Key header only. A key in the URL (?api_key=)
+  // ends up in proxy and server logs, browser history and Referer headers.
+  const apiKey = String(req.headers['x-api-key'] || '').trim();
+  const bearerToken = bearerTokenFrom(req);
+
+  if (bearerToken) {
+    const { rows, stored } = await lookupBySecret(SESSION_LOOKUP_SQL, 'grc_sessions', 'token', bearerToken);
     if (rows.length) {
       const { session_ttl: ttl, ...user } = rows[0];
-      await touchSession(bearerToken, ttl);
+      await touchSession(stored, ttl);
+      req.authMethod = 'session';
       return user;
     }
   }
 
   if (apiKey) {
-    const rows = await db.query(`
-      SELECT id, username, role, is_active
-      FROM grc_users
-      WHERE api_key = ? AND is_active = 1
-      LIMIT 1
-    `, [apiKey]);
-    if (rows.length) return rows[0];
+    const { rows } = await lookupBySecret(API_KEY_LOOKUP_SQL, 'grc_users', 'api_key', apiKey);
+    if (rows.length) {
+      req.authMethod = 'api_key';
+      return rows[0];
+    }
   }
 
   return null;
@@ -118,6 +158,14 @@ async function requireAuth(req, res, next) {
   try {
     const user = await resolveUserFromRequest(req);
     if (!user) {
+      // Only a credential that was sent and refused is logged; a request with none is not.
+      if (bearerTokenFrom(req) || req.headers['x-api-key']) {
+        securityLog.record(req, {
+          event: 'access.credential_rejected',
+          outcome: 'failure',
+          detail: { method: bearerTokenFrom(req) ? 'session' : 'api_key', path: req.originalUrl.split('?')[0] },
+        });
+      }
       return res.status(401).json({ error: 'Authentication required. Please log in or provide X-API-Key.' });
     }
     req.user = user;
@@ -129,6 +177,7 @@ async function requireAuth(req, res, next) {
 
 function requireAdmin(req, res, next) {
   if (!req.user || req.user.role !== 'admin') {
+    securityLog.record(req, { event: 'access.admin_denied', outcome: 'failure', detail: { path: req.originalUrl.split('?')[0] } });
     return res.status(403).json({ error: 'Admin privileges required.' });
   }
   next();
@@ -142,6 +191,7 @@ module.exports = {
   sessionIdleSeconds,
   bearerTokenFrom,
   createSession,
+  deleteSession,
   revokeUserSessions,
   resolveUserFromRequest,
   requireAuth,
