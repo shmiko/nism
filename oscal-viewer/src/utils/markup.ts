@@ -95,7 +95,7 @@ export function renderProse(text: string, param?: (id: string) => ProseParam | n
 export function markupPlainText(text: string): string {
   if (!text) return "";
   const fragment = markupPurify.sanitize(marked.parse(text) as string, { ...MARKUP_CONFIG, RETURN_DOM_FRAGMENT: true });
-  return (fragment.textContent ?? "").replace(/\s+/g, " ").trim();
+  return (fragment?.textContent ?? "").replace(/\s+/g, " ").trim();
 }
 
 /* ── Titles (markup-line) ── */
@@ -188,7 +188,7 @@ export function markupLineText(value: unknown): string {
   if (hit !== undefined) return hit;
   const html = lineMarked.parseInline(text) as string;
   const fragment = linePurify.sanitize(html, { ...LINE_CONFIG, RETURN_DOM_FRAGMENT: true });
-  return remember(lineTextCache, text, fragment.textContent ?? "");
+  return remember(lineTextCache, text, fragment?.textContent ?? "");
 }
 
 /** Sanitize a rendered Mermaid diagram before it is inlined into the page. */
