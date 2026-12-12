@@ -7,7 +7,7 @@
     "start": "node app.js",
     "test": "PASSWORD_BREACH_CHECK=off MFA_REQUIRED=off MFA_KEY=00000000000000000000000000000000000000000000000000000000000000aa node --test \"tests/**/*.test.js\"",
     "test:characterisation": "PASSWORD_BREACH_CHECK=off MFA_REQUIRED=off MFA_KEY=00000000000000000000000000000000000000000000000000000000000000aa node --test \"tests/characterisation/*.test.js\"",
-    "test:security": "PASSWORD_BREACH_CHECK=off MFA_REQUIRED=off MFA_KEY=00000000000000000000000000000000000000000000000000000000000000aa node --test tests/password-policy.test.js tests/mfa.test.js tests/asvs-quick-wins.test.js tests/secrets-at-rest.test.js tests/security.test.js tests/ui-assets.test.js tests/auth-routes.test.js tests/glossary-routes.test.js tests/setup-lockdown.test.js tests/rate-limits.test.js tests/ui-html-safety.test.js",
+    "test:security": "PASSWORD_BREACH_CHECK=off MFA_REQUIRED=off MFA_KEY=00000000000000000000000000000000000000000000000000000000000000aa node --test tests/password-policy.test.js tests/mfa.test.js tests/asvs-quick-wins.test.js tests/secrets-at-rest.test.js tests/security.test.js tests/ui-assets.test.js tests/auth-routes.test.js tests/glossary-routes.test.js tests/setup-lockdown.test.js tests/rate-limits.test.js tests/ui-html-safety.test.js tests/admin-api-key.test.js",
     "test:e2e": "playwright test",
     "test:data": "node --test tests/data-integrity.test.js",
     "build": "node --check app.js oscalRoutes.js scripts/buildOscal.js && node scripts/buildOscal.js",

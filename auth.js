@@ -3,7 +3,7 @@ const db = require('./db');
 const { sendInternalError } = require('./security');
 const { storedSecret, isLegacyFormat, migrateLegacySecrets } = require('./secretsAtRest');
 const securityLog = require('./securityLog');
-const { getSetting } = require('./serverSettings');
+const { getSetting, isOn } = require('./serverSettings');
 
 function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -185,10 +185,33 @@ async function requireAuth(req, res, next) {
   }
 }
 
+/**
+ * Admin routes need a signed-in session, not an API key (ASVS 5.0 V6.3, ISM-1173).
+ * A session only exists after the full sign-in, second factor included, and it
+ * expires; an API key is a single factor that never expires, so accepting one here
+ * would let a leaked admin key reset other users' passwords and MFA. API keys still
+ * work for an admin's ordinary (non-admin) API calls.
+ * ADMIN_API_KEYS=on (environment or ~/.nism/settings.json) restores the old
+ * behaviour; it is a rollback switch only.
+ */
+function adminApiKeysAllowed() {
+  return isOn('ADMIN_API_KEYS');
+}
+
+const ADMIN_NEEDS_SESSION = 'Admin actions need a signed-in session. API keys cannot be used for them.';
+
 function requireAdmin(req, res, next) {
+  const path = req.originalUrl.split('?')[0];
   if (!req.user || req.user.role !== 'admin') {
-    securityLog.record(req, { event: 'access.admin_denied', outcome: 'failure', detail: { path: req.originalUrl.split('?')[0] } });
+    securityLog.record(req, { event: 'access.admin_denied', outcome: 'failure', detail: { path } });
     return res.status(403).json({ error: 'Admin privileges required.' });
+  }
+  if (req.authMethod !== 'session' && !adminApiKeysAllowed()) {
+    securityLog.record(req, {
+      event: 'access.admin_denied', outcome: 'failure',
+      detail: { path, reason: 'api_key', method: req.authMethod || null },
+    });
+    return res.status(403).json({ error: ADMIN_NEEDS_SESSION, code: 'admin_session_required' });
   }
   next();
 }

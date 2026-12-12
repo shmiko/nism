@@ -54,11 +54,12 @@ Applied when a password is set: first-run setup, an admin creating a user or res
 
 ## Multi-factor sign-in
 
-Users add a 6-digit code from an authenticator app (Microsoft Authenticator, Google Authenticator, 1Password and so on) to each sign-in, set up from **Multi-Factor** in the account bar. Setting it up gives 10 one-time recovery codes for a lost phone. API keys are not affected.
+Users add a 6-digit code from an authenticator app (Microsoft Authenticator, Google Authenticator, 1Password and so on) to each sign-in, set up from **Multi-Factor** in the account bar. Setting it up gives 10 one-time recovery codes for a lost phone. API keys are not affected, but they cannot be used for admin actions (below).
 
 | Variable | Default | What it does |
 |---|---|---|
 | `MFA_REQUIRED` | admins | Who must use it. `admins`: an admin without an authenticator is asked to set one up at their next sign-in, before getting a session (ISM-1173). `all`: every user (ISM-1504). `off`: nobody is forced; anyone can still turn it on. Users it covers cannot turn it off. |
+| `ADMIN_API_KEYS` | off | Admin routes (user management, password and MFA resets, unlocks, the security log, glossary deletes) need a signed-in session, which only exists after the full sign-in with its second factor. An API key, a single factor that does not expire, gets `403` with `code: "admin_session_required"` there, and the refusal is logged as `access.admin_denied` with `reason: "api_key"`. An admin's key still works for their ordinary API calls. `ADMIN_API_KEYS=on` lets keys back onto admin routes; it is a rollback switch only. |
 | `MFA_KEY` | (generated) | Key that encrypts the authenticator secrets in the database: 64 hex characters (`openssl rand -hex 32`). If unset, the app generates one into `~/.nism/mfa.key` (chmod 600) the first time it is needed. **Back up that file with `dbConfig.json`.** If the key is lost, every enrolled user must sign in with a recovery code or have an admin reset their MFA. |
 
 A wrong code counts towards the sign-in lockout like a wrong password. An admin can remove a user's authenticator with **Manage Users → Reset MFA** (`POST /v1/auth/users/:id/mfa-reset`); the user is signed out and, if `MFA_REQUIRED` covers them, sets it up again at their next sign-in. Sessions that already exist when this is deployed keep working until they expire (at most 12 hours).

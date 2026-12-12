@@ -11,10 +11,12 @@ const { withServer } = require('./helpers/http');
 function fakeRequireAuth(req, res, next) {
   if (req.headers.authorization === 'Bearer good') {
     req.user = { id: 1, username: 'tester', role: 'user' };
+    req.authMethod = 'session';
     return next();
   }
   if (req.headers.authorization === 'Bearer admin') {
     req.user = { id: 2, username: 'boss', role: 'admin' };
+    req.authMethod = 'session';
     return next();
   }
   return res.status(401).json({ error: 'Authentication required. Please log in or provide X-API-Key.' });

@@ -191,6 +191,7 @@
     </table>
 
     <h2>Authentication &amp; GRC Statement of Applicability (Auth Required)</h2>
+    <p>Routes marked <b>Admin</b> need a signed-in admin session (the <code>token</code> from sign-in, with its second factor). An API key is refused there with <code>403</code> and <code>"code":"admin_session_required"</code>; it still works on routes marked <b>Key</b>.</p>
     <table class="api-table">
       <tr><th style="width:75px;">Method</th><th style="width:290px;">Path</th><th>Body / Headers / Notes</th><th style="width:110px;">Access</th></tr>
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/auth/status</code></td><td>Check setup state and current user (<a data-href="/v1/auth/status" target="_blank">Status</a>).</td><td>Public</td></tr>
