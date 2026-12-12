@@ -12,8 +12,12 @@ permissions:
   contents: read
 
 # Tests never call the Have I Been Pwned API (passwordPolicy.js); the local list still applies.
+# Multi-factor sign-in is not required by default in tests (tests/mfa.test.js turns it on),
+# and a fixed test key stops mfa.js writing ~/.nism/mfa.key.
 env:
   PASSWORD_BREACH_CHECK: 'off'
+  MFA_REQUIRED: 'off'
+  MFA_KEY: '00000000000000000000000000000000000000000000000000000000000000aa'
 
 jobs:
   server:
@@ -66,6 +70,7 @@ jobs:
       - run: node --test tests/session-lockout-mysql.test.js
       - run: node --test tests/workspace-isolation-mysql.test.js
       - run: node --test tests/secrets-at-rest-mysql.test.js
+      - run: node --test tests/mfa-mysql.test.js
 
   oscal-viewer:
     runs-on: ubuntu-latest

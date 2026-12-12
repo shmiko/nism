@@ -50,6 +50,19 @@ Applied when a password is set: first-run setup, an admin creating a user or res
 | `PASSWORD_MIN_LENGTH` | 15 | Minimum length (ISM-0421 for systems up to PROTECTED; use 17 for SECRET and 20 for TOP SECRET). Never below 8. The maximum is 256. There are no complexity rules (ISM-2080). |
 | `PASSWORD_BREACH_CHECK` | on | Also refuse passwords found in known data breaches, using the Have I Been Pwned range API, which only receives the first 5 characters of the password's SHA-1 hash. If the API cannot be reached the change goes ahead. `off` uses only the built-in list of about 46,000 common passwords (`data/security/common-passwords.txt`), which always applies. |
 
+## Multi-factor sign-in
+
+Users add a 6-digit code from an authenticator app (Microsoft Authenticator, Google Authenticator, 1Password and so on) to each sign-in, set up from **Multi-Factor** in the account bar. Setting it up gives 10 one-time recovery codes for a lost phone. API keys are not affected.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `MFA_REQUIRED` | admins | Who must use it. `admins`: an admin without an authenticator is asked to set one up at their next sign-in, before getting a session (ISM-1173). `all`: every user (ISM-1504). `off`: nobody is forced; anyone can still turn it on. Users it covers cannot turn it off. |
+| `MFA_KEY` | (generated) | Key that encrypts the authenticator secrets in the database: 64 hex characters (`openssl rand -hex 32`). If unset, the app generates one into `~/.nism/mfa.key` (chmod 600) the first time it is needed. **Back up that file with `dbConfig.json`.** If the key is lost, every enrolled user must sign in with a recovery code or have an admin reset their MFA. |
+
+A wrong code counts towards the sign-in lockout like a wrong password. An admin can remove a user's authenticator with **Manage Users → Reset MFA** (`POST /v1/auth/users/:id/mfa-reset`); the user is signed out and, if `MFA_REQUIRED` covers them, sets it up again at their next sign-in. Sessions that already exist when this is deployed keep working until they expire (at most 12 hours).
+
+Enrolments are stored in `grc_user_mfa`. Create it with `sql/2026-12-mfa.sql`; the app also creates it on first use when its database user may. If the table cannot be used, sign-in carries on with a password only and the server logs `[auth] Multi-factor sign-in unavailable`.
+
 ## Security event log
 
 | Variable | Default | What it does |

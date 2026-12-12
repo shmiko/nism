@@ -63,6 +63,9 @@ async function startApp(opts = {}) {
   const env = {
     PORT: String(port), TZ: 'UTC', LANG: 'C', CATALOG_CACHE_MAX: '20',
     PASSWORD_BREACH_CHECK: 'off',
+    // Multi-factor sign-in is covered by tests/mfa.test.js; the transcripts sign in with a password only.
+    MFA_REQUIRED: 'off',
+    MFA_KEY: '00000000000000000000000000000000000000000000000000000000000000aa',
     NISM_SETTINGS: path.join(os.tmpdir(), 'nism-characterisation-no-settings.json'),
   };
   for (const key of BASE_ENV_KEYS) if (process.env[key] !== undefined) env[key] = process.env[key];

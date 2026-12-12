@@ -94,6 +94,8 @@
             password: document.getElementById('loginPass').value,
           }),
         });
+        if (res.mfa_required) return renderMfaCodeCard(res.mfa_token);
+        if (res.mfa_enrolment_required) return renderMfaEnrolmentCard(res.mfa_token);
         setToken(res.token);
         await window.initAuthAndSoa();
       } catch (err) {
@@ -154,6 +156,259 @@
     }
   }
 
+  // ---- Multi-factor sign-in ----
+  const INPUT_STYLE = 'padding:6px 10px;border:1px solid var(--border);border-radius:6px;';
+
+  function showMsg(el, text, color) {
+    if (!el) return;
+    el.textContent = text;
+    el.style.color = color || '#656d76';
+  }
+
+  function backToSignIn(text) {
+    renderLoginCard();
+    showMsg(document.getElementById('authMsg'), text, '#a40e26');
+  }
+
+  // Second sign-in step: a code from the authenticator app, or a recovery code.
+  function renderMfaCodeCard(mfaToken) {
+    const area = document.getElementById('soaAuthArea');
+    if (!area) return;
+    area.innerHTML = `
+      <fieldset style="max-width:440px;">
+        <legend>Multi-factor sign-in</legend>
+        <p class="meta-line" style="margin-top:0;">Enter the 6-digit code from your authenticator app. Lost your phone? Enter one of your recovery codes instead.</p>
+        <div class="row">
+          <input type="text" id="mfaCode" placeholder="123456" inputmode="numeric" autocomplete="one-time-code" maxlength="20" style="width:100%;${INPUT_STYLE}" />
+        </div>
+        <div class="row">
+          <button id="mfaVerifyBtn" class="btn primary">Verify</button>
+          <button id="mfaCancelBtn" class="btn">Cancel</button>
+          <span id="authMsg" class="save-msg"></span>
+        </div>
+      </fieldset>
+    `;
+    const input = document.getElementById('mfaCode');
+    input.focus();
+    const verify = async () => {
+      const msg = document.getElementById('authMsg');
+      showMsg(msg, 'Checking...');
+      try {
+        const res = await fetchJson('/v1/auth/login/mfa', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mfa_token: mfaToken, code: input.value.trim() }),
+        });
+        setToken(res.token);
+        await window.initAuthAndSoa();
+      } catch (err) {
+        if (err.data && err.data.code === 'mfa_expired') return backToSignIn(err.message);
+        showMsg(msg, err.message, '#a40e26');
+        input.select();
+      }
+    };
+    document.getElementById('mfaVerifyBtn').addEventListener('click', verify);
+    document.getElementById('mfaCancelBtn').addEventListener('click', () => renderLoginCard());
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') verify(); });
+  }
+
+  // Sign-in for an account that must use MFA but has not set it up yet.
+  function renderMfaEnrolmentCard(mfaToken) {
+    const area = document.getElementById('soaAuthArea');
+    if (!area) return;
+    area.innerHTML = `
+      <fieldset style="max-width:520px;">
+        <legend>Set up multi-factor sign-in</legend>
+        <p class="meta-line" style="margin-top:0;">Your account needs a second sign-in step. Set up an authenticator app (such as Microsoft Authenticator, Google Authenticator or 1Password) to finish signing in.</p>
+        <div id="mfaEnrolBox"></div>
+        <div class="row"><button id="mfaCancelBtn" class="btn">Cancel</button></div>
+      </fieldset>
+    `;
+    document.getElementById('mfaCancelBtn').addEventListener('click', () => renderLoginCard());
+    startMfaEnrolment(document.getElementById('mfaEnrolBox'), mfaToken, async (res) => {
+      setToken(res.token);
+      await window.initAuthAndSoa();
+    });
+  }
+
+  function qrImage(text) {
+    if (typeof window.qrcode !== 'function') return null;
+    try {
+      const qr = window.qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+      const img = document.createElement('img');
+      img.src = qr.createDataURL(4, 4);
+      img.alt = 'QR code for your authenticator app';
+      img.style.cssText = 'display:block;margin:8px 0;image-rendering:pixelated;';
+      return img;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function renderRecoveryCodes(box, codes, onDone) {
+    box.innerHTML = `
+      <p style="margin:6px 0;"><b>Save your recovery codes.</b> Each one signs you in once if you lose your phone. They will not be shown again.</p>
+      <pre id="mfaRecoveryCodes" style="background:var(--surface-2, #f6f8fa);padding:10px;border-radius:6px;font-size:0.95rem;line-height:1.5;"></pre>
+      <div class="row">
+        <button id="mfaCopyCodesBtn" class="btn">Copy</button>
+        <button id="mfaCodesDoneBtn" class="btn primary">I have saved them</button>
+      </div>
+    `;
+    const pre = document.getElementById('mfaRecoveryCodes');
+    pre.textContent = codes.join('\n');
+    document.getElementById('mfaCopyCodesBtn').addEventListener('click', () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(codes.join('\n')).catch(() => {});
+    });
+    document.getElementById('mfaCodesDoneBtn').addEventListener('click', onDone);
+  }
+
+  // Enrolment: show the secret (QR code and text), then confirm with a code.
+  // mfaToken is set during sign-in, and null for a signed-in user.
+  async function startMfaEnrolment(box, mfaToken, onEnabled) {
+    box.innerHTML = '<div class="meta-line">Preparing...</div>';
+    let setup;
+    try {
+      setup = await fetchJson('/v1/auth/mfa/setup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(mfaToken ? { mfa_token: mfaToken } : {}),
+      });
+    } catch (err) {
+      if (mfaToken && err.data && err.data.code === 'mfa_expired') return backToSignIn(err.message);
+      box.innerHTML = '';
+      const p = document.createElement('div');
+      p.className = 'meta-line';
+      p.style.color = '#a40e26';
+      p.textContent = err.message;
+      box.appendChild(p);
+      return;
+    }
+    box.innerHTML = `
+      <ol style="margin:6px 0;padding-left:20px;">
+        <li>In your authenticator app, add an account and scan this code.<div id="mfaQr"></div>
+          Can't scan it? Enter this key instead: <code id="mfaSecret" style="word-break:break-all;"></code></li>
+        <li>Enter the 6-digit code the app shows.</li>
+      </ol>
+      <div class="row">
+        <input type="text" id="mfaEnrolCode" placeholder="123456" inputmode="numeric" autocomplete="one-time-code" maxlength="8" style="max-width:140px;${INPUT_STYLE}" />
+        <button id="mfaEnableBtn" class="btn primary">Turn On</button>
+        <span id="mfaEnrolMsg" class="save-msg"></span>
+      </div>
+    `;
+    const img = qrImage(setup.otpauth_uri);
+    if (img) document.getElementById('mfaQr').appendChild(img);
+    document.getElementById('mfaSecret').textContent = String(setup.secret || '').replace(/(.{4})/g, '$1 ').trim();
+    const input = document.getElementById('mfaEnrolCode');
+    const enable = async () => {
+      const msg = document.getElementById('mfaEnrolMsg');
+      showMsg(msg, 'Checking...');
+      try {
+        const res = await fetchJson('/v1/auth/mfa/enable', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(mfaToken ? { mfa_token: mfaToken, code: input.value.trim() } : { code: input.value.trim() }),
+        });
+        renderRecoveryCodes(box, res.recovery_codes || [], () => onEnabled(res));
+      } catch (err) {
+        if (mfaToken && err.data && err.data.code === 'mfa_expired') return backToSignIn(err.message);
+        showMsg(msg, err.message, '#a40e26');
+      }
+    };
+    document.getElementById('mfaEnableBtn').addEventListener('click', enable);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') enable(); });
+    input.focus();
+  }
+
+  // The signed-in user's own MFA panel: set up, new recovery codes, turn off.
+  async function toggleMfaPanel(forceOpen, note) {
+    const box = document.getElementById('mfaBox');
+    if (!box) return;
+    if (box.style.display === 'block' && !forceOpen) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    box.style.display = 'block';
+    box.innerHTML = '<div class="meta-line">Loading...</div>';
+    let st;
+    try {
+      st = await fetchJson('/v1/auth/mfa');
+    } catch (err) {
+      box.innerHTML = '';
+      return setAccountMsg(err.message, '#a40e26');
+    }
+    const wrap = 'margin-top:10px;padding:12px;border:1px solid var(--border);border-radius:8px;';
+    if (!st.enabled) {
+      box.innerHTML = `
+        <div style="${wrap}">
+          <b>Multi-factor sign-in is off</b>
+          <p class="meta-line" style="margin:6px 0;" id="mfaNote">${st.required ? 'Your account requires it: you will be asked to set it up at your next sign-in.' : 'Add a code from an authenticator app to each sign-in.'}</p>
+          <div id="mfaEnrolBox"><button id="mfaStartBtn" class="btn primary">Set Up</button></div>
+        </div>
+      `;
+      if (note) document.getElementById('mfaNote').textContent = note;
+      document.getElementById('mfaStartBtn').addEventListener('click', () => {
+        startMfaEnrolment(document.getElementById('mfaEnrolBox'), null, () => {
+          box.style.display = 'none';
+          box.innerHTML = '';
+          setAccountMsg('Multi-factor sign-in is on.', '#15803d');
+        });
+      });
+      return;
+    }
+    box.innerHTML = `
+      <div style="${wrap}">
+        <b>Multi-factor sign-in is on</b>
+        <p class="meta-line" style="margin:6px 0;">${Number(st.recovery_codes_left) || 0} recovery code(s) left.${st.required ? ' Your account requires multi-factor sign-in, so it cannot be turned off.' : ''}</p>
+        <div class="row">
+          <input type="text" id="mfaMgmtCode" placeholder="Current 6-digit code" inputmode="numeric" autocomplete="one-time-code" maxlength="20" style="max-width:180px;${INPUT_STYLE}" />
+          <button id="mfaNewCodesBtn" class="btn">New Recovery Codes</button>
+          ${st.required ? '' : `<input type="password" id="mfaOffPass" placeholder="Password" autocomplete="current-password" style="max-width:180px;${INPUT_STYLE}" />
+          <button id="mfaOffBtn" class="btn">Turn Off</button>`}
+          <span id="mfaMgmtMsg" class="save-msg"></span>
+        </div>
+        <div id="mfaCodesOut"></div>
+      </div>
+    `;
+    const msg = document.getElementById('mfaMgmtMsg');
+    document.getElementById('mfaNewCodesBtn').addEventListener('click', async () => {
+      try {
+        const res = await fetchJson('/v1/auth/mfa/recovery-codes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: document.getElementById('mfaMgmtCode').value.trim() }),
+        });
+        renderRecoveryCodes(document.getElementById('mfaCodesOut'), res.recovery_codes || [], () => toggleMfaPanel(true));
+      } catch (err) {
+        showMsg(msg, err.message, '#a40e26');
+      }
+    });
+    const offBtn = document.getElementById('mfaOffBtn');
+    if (offBtn) offBtn.addEventListener('click', async () => {
+      try {
+        await fetchJson('/v1/auth/mfa/disable', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: document.getElementById('mfaMgmtCode').value.trim(), password: document.getElementById('mfaOffPass').value }),
+        });
+        box.style.display = 'none';
+        box.innerHTML = '';
+        setAccountMsg('Multi-factor sign-in is off.', '#9a6700');
+      } catch (err) {
+        showMsg(msg, err.message, '#a40e26');
+      }
+    });
+  }
+
+  // A signed-in account that must use MFA but has none (e.g. the first admin, right
+  // after setup) is shown the set-up panel straight away.
+  async function promptMfaIfRequired() {
+    try {
+      const st = await fetchJson('/v1/auth/mfa');
+      if (st.required && !st.enabled) {
+        await toggleMfaPanel(true, 'Your account requires multi-factor sign-in. Set it up now; you will need it at your next sign-in.');
+      }
+    } catch (e) { /* not critical */ }
+  }
+
   async function renderAdminUsers() {
     const box = document.getElementById('adminUsersBox');
     if (!box) return;
@@ -167,11 +422,13 @@
         <tr>
           <td style="padding:6px 8px;">${escapeHtml(u.username)}</td>
           <td style="padding:6px 8px;">${escapeHtml(u.role)}</td>
+          <td style="padding:6px 8px;">${u.mfa_enabled ? 'On' : 'Off'}</td>
           <td style="padding:6px 8px;">${u.is_active ? 'Active' : 'Disabled'}${u.locked ? ` <span class="badge" style="background:#fff8c5;color:#9a6700;" title="Sign-in locked after repeated failed attempts">Locked ${Number(u.locked_minutes_left) || 1} min</span>` : ''}</td>
           <td style="padding:6px 8px;">
             ${u.id !== currentUser.id ? `<button class="btn toggle-user-btn" data-uid="${u.id}" data-active="${u.is_active ? 0 : 1}">${u.is_active ? 'Disable' : 'Enable'}</button>` : '<span class="meta-line">(You)</span>'}
             <button class="btn reset-pw-btn" data-uid="${u.id}">Reset Password</button>
             ${u.locked ? `<button class="btn unlock-user-btn" data-uid="${u.id}">Unlock</button>` : ''}
+            ${u.mfa_enabled ? `<button class="btn reset-mfa-btn" data-uid="${u.id}" title="For a user who lost their authenticator and recovery codes">Reset MFA</button>` : ''}
           </td>
         </tr>
       `).join('');
@@ -188,7 +445,7 @@
           </div>
           <table style="width:100%;border-collapse:collapse;font-size:0.86rem;margin-top:8px;">
             <thead><tr style="text-align:left;border-bottom:1px solid var(--border);">
-              <th style="padding:6px 8px;">Username</th><th>Role</th><th>Status</th><th>Actions</th>
+              <th style="padding:6px 8px;">Username</th><th>Role</th><th>MFA</th><th>Status</th><th>Actions</th>
             </tr></thead>
             <tbody>${rows}</tbody>
           </table>
@@ -256,6 +513,16 @@
             body: JSON.stringify({ password: pw }),
           });
           window.alert('Password updated. The user has been signed out of all their sessions.');
+          await renderAdminUsers();
+        } catch (err) {
+          window.alert('Error: ' + err.message);
+        }
+      }));
+
+      box.querySelectorAll('.reset-mfa-btn').forEach((btn) => btn.addEventListener('click', async () => {
+        if (!window.confirm('Remove this user\'s authenticator and recovery codes? They will be signed out, and set it up again at their next sign-in if their account requires it.')) return;
+        try {
+          await fetchJson('/v1/auth/users/' + btn.dataset.uid + '/mfa-reset', { method: 'POST' });
           await renderAdminUsers();
         } catch (err) {
           window.alert('Error: ' + err.message);
@@ -471,6 +738,7 @@
           <div>
             ${user.role === 'admin' ? '<button id="manageUsersBtn" class="btn">Manage Users</button>' : ''}
             <button id="changePasswordBtn" class="btn">Change Password</button>
+            <button id="mfaBtn" class="btn" title="A code from an authenticator app at each sign-in">Multi-Factor</button>
             <button id="exportDataBtn" class="btn" title="Download everything held about your account (JSON)">Export My Data</button>
             <button id="deleteAccountBtn" class="btn" title="Permanently delete your account and workspace">Delete Account</button>
             <button id="logoutBtn" class="btn">Sign Out</button>
@@ -478,6 +746,7 @@
         </div>
         <div id="accountMsg" class="save-msg" style="display:block;"></div>
         <div id="changePasswordBox" style="display:none;"></div>
+        <div id="mfaBox" style="display:none;"></div>
         <div id="deleteAccountBox" style="display:none;"></div>
         <div id="adminUsersBox" style="display:none;"></div>
       </fieldset>
@@ -521,6 +790,7 @@
     }
 
     document.getElementById('changePasswordBtn').addEventListener('click', togglePasswordPanel);
+    document.getElementById('mfaBtn').addEventListener('click', () => toggleMfaPanel(false));
     document.getElementById('exportDataBtn').addEventListener('click', exportMyData);
     document.getElementById('deleteAccountBtn').addEventListener('click', () => toggleDeletePanel(user));
 
@@ -546,6 +816,7 @@
     }
     hideExpiredBanner();
     renderAuthenticatedBar(status.user);
+    promptMfaIfRequired();
     if (window.loadSoaWorkspace) await window.loadSoaWorkspace();
   };
 })();

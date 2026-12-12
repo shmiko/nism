@@ -18,6 +18,7 @@ const EVENTS = new Set([
   'auth.api_key_created', 'access.credential_rejected', 'access.admin_denied', 'access.workspace_denied',
   'admin.user_created', 'admin.user_disabled', 'admin.user_enabled', 'admin.password_reset', 'admin.user_unlocked',
   'account.exported', 'account.deleted',
+  'auth.mfa', 'auth.mfa_enabled', 'auth.mfa_disabled', 'auth.mfa_recovery_codes', 'admin.mfa_reset',
 ]);
 
 const CREATE_TABLE_SQL = `
