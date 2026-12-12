@@ -16,6 +16,8 @@ Outside production with no `SETUP_TOKEN` (local development, tests), setup stays
 
 ## Glossary
 
+The AI tools (Detect terms, Define term) use Google Gemini when `GEMINI_API_KEY` is set, in the environment or `~/.nism/settings.json`. Without it they answer "not configured" and nothing leaves the server. What they send to Google is described in [docs/security/README.md](docs/security/README.md#6-google-gemini-glossary-ai-tools); leave the key unset if users might paste classified text.
+
 | Variable | Default | What it does |
 |---|---|---|
 | `GLOSSARY_AUTH` | on | Reading the glossary is always public. Adding terms and the AI detect/define tools need a signed-in user; deleting a term (`DELETE /v1/glossary/terms/:id`) needs an admin, since every user shares the glossary. `GLOSSARY_AUTH=off` restores anonymous writes; it is a rollback switch only. |

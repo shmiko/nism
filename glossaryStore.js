@@ -473,6 +473,7 @@ try {
 }
 
 const { csvEscape } = require('./csvSafe');
+const { getSetting } = require('./serverSettings');
 
 class GlossaryStore {
   constructor() {
@@ -523,10 +524,10 @@ class GlossaryStore {
   }
 
   getAiClient() {
-    if (!GoogleGenAI || !process.env.GEMINI_API_KEY) return null;
+    if (!GoogleGenAI || !getSetting('GEMINI_API_KEY')) return null;
     try {
       return new GoogleGenAI({
-        apiKey: process.env.GEMINI_API_KEY,
+        apiKey: getSetting('GEMINI_API_KEY'),
         httpOptions: {
           headers: {
             'User-Agent': 'aistudio-build',
@@ -551,13 +552,15 @@ class GlossaryStore {
       return response.text || '';
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = getSetting('GEMINI_API_KEY');
     if (apiKey && typeof fetch === 'function') {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+      // The key goes in a header, not the URL, so it stays out of proxy and request logs.
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
       const resp = await fetch(url, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
           'User-Agent': 'aistudio-build',
         },
         body: JSON.stringify({
