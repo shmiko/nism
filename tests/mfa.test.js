@@ -64,11 +64,14 @@ test('challenge tokens are signed, expire, and die with a password change', () =
   }
 });
 
-test('MFA_REQUIRED: admins by default, or all, or off', () => {
+test('MFA_REQUIRED: all by default, or admins, or off', () => {
   const prev = process.env.MFA_REQUIRED;
   try {
     delete process.env.MFA_REQUIRED;
-    assert.equal(mfa.requiredMode(), 'admins');
+    assert.equal(mfa.requiredMode(), 'all');
+    assert.equal(mfa.isRequiredFor({ role: 'admin' }), true);
+    assert.equal(mfa.isRequiredFor({ role: 'user' }), true);
+    process.env.MFA_REQUIRED = 'admins';
     assert.equal(mfa.isRequiredFor({ role: 'admin' }), true);
     assert.equal(mfa.isRequiredFor({ role: 'user' }), false);
     process.env.MFA_REQUIRED = 'all';

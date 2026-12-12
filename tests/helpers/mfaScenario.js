@@ -134,6 +134,23 @@ async function runMfaScenario() {
       process.env.MFA_REQUIRED = 'off';
       assert.ok((await login('dana', 'meadow-copper-44-fern')).body.token);
 
+      // If the MFA table cannot be read, a user MFA covers is refused rather than let
+      // in on a password alone; a user it does not cover still signs in.
+      const realGetRow = mfa.getRow;
+      mfa.getRow = async () => { throw Object.assign(new Error('denied'), { code: 'ER_TABLEACCESS_DENIED_ERROR' }); };
+      try {
+        process.env.MFA_REQUIRED = 'all';
+        const refused = await login('dana', 'meadow-copper-44-fern');
+        assert.equal(refused.status, 503);
+        assert.equal(refused.body.code, 'mfa_unavailable');
+        assert.equal(refused.body.token, undefined);
+        process.env.MFA_REQUIRED = 'admins';
+        assert.ok((await login('dana', 'meadow-copper-44-fern')).body.token);
+        assert.equal((await login('root', 'violet-harbour-19-mint')).status, 503);
+      } finally {
+        mfa.getRow = realGetRow;
+      }
+
       // The security log records the MFA events.
       const events = await call('/v1/auth/security-events?limit=200', null, { token: rootToken, method: 'GET' });
       const names = new Set(events.body.events.map((e) => e.event));

@@ -281,7 +281,7 @@
     area.innerHTML = `
       <fieldset style="max-width:520px;">
         <legend>Set up multi-factor sign-in</legend>
-        <p class="meta-line" style="margin-top:0;">Your account needs a second sign-in step. Set up an authenticator app (such as Microsoft Authenticator, Google Authenticator or 1Password) to finish signing in.</p>
+        <p class="meta-line" style="margin-top:0;">Every account now needs a second sign-in step, so a stolen password is not enough to get in. Set up an authenticator app (such as Microsoft Authenticator, Google Authenticator or 1Password) to finish signing in. It takes about a minute, and you only do it once.</p>
         <div id="mfaEnrolBox"></div>
         <div class="row"><button id="mfaCancelBtn" class="btn">Cancel</button></div>
       </fieldset>
