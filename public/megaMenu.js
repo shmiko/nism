@@ -212,6 +212,7 @@
   let auTriggerBtn = null;
   let auWrapEl = null;
   let auPanelEl = null;
+  let stdReturnFocusEl = null;
   let megaPanelEl = null;
   let stdModalEl = null;
   let filterInputEl = null;
@@ -255,12 +256,35 @@
     return { total, live, au, planned, frameworks, standards, policies };
   }
 
+  // Show/hide a panel for assistive tech. Hiding uses aria-hidden plus inert,
+  // and first moves focus out (to returnFocusTo) if it sits inside the panel,
+  // so a focused descendant is never hidden from screen reader users.
+  function showPanel(el) {
+    if (!el) return;
+    el.removeAttribute('inert');
+    el.setAttribute('aria-hidden', 'false');
+  }
+
+  function hidePanel(el, returnFocusTo) {
+    if (!el) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && el.contains(active)) {
+      if (returnFocusTo && document.contains(returnFocusTo) && !el.contains(returnFocusTo)) {
+        returnFocusTo.focus({ preventScroll: true });
+      } else {
+        active.blur();
+      }
+    }
+    el.setAttribute('inert', '');
+    el.setAttribute('aria-hidden', 'true');
+  }
+
   function closeMegaMenu() {
     if (!state.isOpen) return;
     state.isOpen = false;
     if (megaPanelEl) {
       megaPanelEl.classList.remove('is-open');
-      megaPanelEl.setAttribute('aria-hidden', 'true');
+      hidePanel(megaPanelEl, triggerBtn);
     }
     if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'false');
     const topNav = document.querySelector('.top-nav');
@@ -272,7 +296,7 @@
     state.auOpen = false;
     if (auPanelEl) {
       auPanelEl.classList.remove('is-open');
-      auPanelEl.setAttribute('aria-hidden', 'true');
+      hidePanel(auPanelEl, auTriggerBtn);
     }
     if (auTriggerBtn) auTriggerBtn.setAttribute('aria-expanded', 'false');
     if (auWrapEl) auWrapEl.classList.remove('is-open');
@@ -334,7 +358,7 @@
     state.auOpen = true;
     renderAuMenu();
     auPanelEl.classList.add('is-open');
-    auPanelEl.setAttribute('aria-hidden', 'false');
+    showPanel(auPanelEl);
     if (auTriggerBtn) auTriggerBtn.setAttribute('aria-expanded', 'true');
     if (auWrapEl) auWrapEl.classList.add('is-open');
   }
@@ -344,7 +368,7 @@
     ensureMegaPanel();
     state.isOpen = true;
     megaPanelEl.classList.add('is-open');
-    megaPanelEl.setAttribute('aria-hidden', 'false');
+    showPanel(megaPanelEl);
     if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'true');
     const topNav = document.querySelector('.top-nav');
     if (topNav) topNav.classList.add('mega-open');
@@ -388,6 +412,7 @@
       stdModalEl.className = 'gs-backdrop';
       stdModalEl.id = 'stdBriefModal';
       stdModalEl.setAttribute('aria-hidden', 'true');
+      stdModalEl.setAttribute('inert', '');
       document.body.appendChild(stdModalEl);
       stdModalEl.addEventListener('click', (e) => {
         if (e.target === stdModalEl) closeStandardBriefModal();
@@ -430,8 +455,12 @@
     `;
 
     stdModalEl.classList.add('is-open');
-    stdModalEl.setAttribute('aria-hidden', 'false');
-    document.getElementById('stdBriefClose').addEventListener('click', closeStandardBriefModal);
+    const opener = document.activeElement;
+    if (opener && opener !== document.body && !stdModalEl.contains(opener)) stdReturnFocusEl = opener;
+    showPanel(stdModalEl);
+    const closeBtn = document.getElementById('stdBriefClose');
+    closeBtn.addEventListener('click', closeStandardBriefModal);
+    closeBtn.focus({ preventScroll: true });
     stdModalEl.querySelectorAll('[data-brief-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const t = btn.dataset.briefTab;
@@ -451,7 +480,8 @@
   function closeStandardBriefModal() {
     if (!stdModalEl) return;
     stdModalEl.classList.remove('is-open');
-    stdModalEl.setAttribute('aria-hidden', 'true');
+    hidePanel(stdModalEl, stdReturnFocusEl || triggerBtn);
+    stdReturnFocusEl = null;
   }
 
   function renderMegaGrid() {
@@ -536,6 +566,7 @@
     megaPanelEl.id = 'fwMegaPanel';
     megaPanelEl.className = 'mega-panel';
     megaPanelEl.setAttribute('aria-hidden', 'true');
+    megaPanelEl.setAttribute('inert', '');
     megaPanelEl.innerHTML = `
       <div class="mega-panel-inner">
         <div class="mega-toolbar">
@@ -697,6 +728,7 @@
     auTriggerBtn = document.getElementById('auCoreBtn');
     auWrapEl = document.getElementById('auCoreWrap');
     auPanelEl = document.getElementById('auMenuPanel');
+    if (auPanelEl && !state.auOpen) auPanelEl.setAttribute('inert', '');
 
     if (auTriggerBtn) {
       auTriggerBtn.addEventListener('click', (e) => {
