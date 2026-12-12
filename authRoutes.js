@@ -10,6 +10,7 @@ const {
   verifyAgainstDummy,
   bearerTokenFrom,
   createSession,
+  deleteSession,
   revokeUserSessions,
   resolveUserFromRequest,
   requireAuth,
@@ -17,6 +18,8 @@ const {
 } = require('./auth');
 const lockout = require('./loginLockout');
 const { exportUserData, deleteUserAccount, AccountDeletionError } = require('./accountData');
+const { storedSecret } = require('./secretsAtRest');
+const securityLog = require('./securityLog');
 
 /**
  * First-run admin setup policy.
@@ -72,10 +75,16 @@ function createAuthRouter() {
     message: 'Too many password change attempts. Please try again later.',
   });
   const apiKeyLimiter = createRateLimiter({
-    name: 'api_key_view',
+    name: 'api_key',
     windowMs: 15 * 60 * 1000,
     max: 20,
     message: 'Too many API key requests. Please try again later.',
+  });
+  const securityEventsLimiter = createRateLimiter({
+    name: 'security_events',
+    windowMs: 15 * 60 * 1000,
+    max: 60,
+    message: 'Too many security log requests. Please try again later.',
   });
   const accountDeleteLimiter = createRateLimiter({
     name: 'account_delete',
@@ -116,6 +125,7 @@ function createAuthRouter() {
       if (policy.mode === 'token') {
         const supplied = String((req.body && req.body.setupToken) || req.headers['x-setup-token'] || '');
         if (!supplied || !safeEqual(supplied, policy.token)) {
+          securityLog.record(req, { event: 'auth.setup', outcome: 'failure', detail: { reason: 'bad_setup_token' } });
           return res.status(403).json({ error: 'A valid setup token is required.' });
         }
       }
@@ -127,10 +137,11 @@ function createAuthRouter() {
       }
 
       const passHash = hashPassword(password);
-      const apiKey = generateToken();
+      // Only the key's digest is stored; nobody is shown this one. The admin can make a
+      // key of their own with "New API Key".
       const [result] = await db.getPool().execute(
         'INSERT INTO grc_users (username, password_hash, role, api_key) VALUES (?, ?, ?, ?)',
-        [username, passHash, 'admin', apiKey]
+        [username, passHash, 'admin', storedSecret(generateToken())]
       );
 
       // Assign any existing systems created before auth to the initial admin's workspace
@@ -141,6 +152,7 @@ function createAuthRouter() {
       );
 
       const token = await createSession(result.insertId);
+      securityLog.record(req, { event: 'auth.setup', outcome: 'success', username, userId: result.insertId });
 
       res.status(201).json({
         token,
@@ -164,6 +176,7 @@ function createAuthRouter() {
       const lock = await lockoutSafely('check', () => lockout.getLockStatus(username), { locked: false });
       if (lock.locked) {
         verifyAgainstDummy(password);
+        securityLog.record(req, { event: 'auth.login', outcome: 'failure', username, detail: { reason: 'locked' } });
         return res.status(401).json({ error: INVALID_LOGIN });
       }
 
@@ -172,9 +185,19 @@ function createAuthRouter() {
         ? verifyPassword(password, rows[0].password_hash)
         : verifyAgainstDummy(password);
       if (!rows.length || !rows[0].is_active || !passwordOk) {
+        let reason = 'bad_password';
+        if (!rows.length) reason = 'unknown_user';
+        else if (!rows[0].is_active) reason = 'disabled';
+        securityLog.record(req, {
+          event: 'auth.login', outcome: 'failure', username, userId: rows.length ? rows[0].id : null, detail: { reason },
+        });
         const failure = await lockoutSafely('record', () => lockout.recordFailure(username), null);
         if (failure && failure.lockedNow) {
           console.warn(`[auth] Sign-in for "${lockout.lockKey(username)}" locked for ${Math.round(failure.lockSeconds / 60)} min after ${failure.failedCount} failed attempts.`);
+          securityLog.record(req, {
+            event: 'auth.lockout', outcome: 'success', username: lockout.lockKey(username),
+            detail: { minutes: Math.round(failure.lockSeconds / 60), failed_attempts: failure.failedCount },
+          });
         }
         return res.status(401).json({ error: INVALID_LOGIN });
       }
@@ -184,6 +207,7 @@ function createAuthRouter() {
       await db.query('DELETE FROM grc_sessions WHERE expires_at <= NOW()');
       await lockoutSafely('prune', () => lockout.pruneStale(), null);
       const token = await createSession(user.id);
+      securityLog.record(req, { event: 'auth.login', outcome: 'success', username: user.username, userId: user.id });
 
       res.json({
         token,
@@ -197,7 +221,11 @@ function createAuthRouter() {
   router.post('/logout', async (req, res) => {
     try {
       const token = bearerTokenFrom(req);
-      if (token) await db.query('DELETE FROM grc_sessions WHERE token = ?', [token]);
+      if (token) {
+        const user = await resolveUserFromRequest(req);
+        await deleteSession(token);
+        if (user) securityLog.record(req, { event: 'auth.logout', outcome: 'success', username: user.username, userId: user.id });
+      }
       res.json({ status: 'logged_out' });
     } catch (err) {
       sendInternalError(res, err);
@@ -217,11 +245,16 @@ function createAuthRouter() {
       const rows = await db.query('SELECT * FROM grc_users WHERE username = ? LIMIT 1', [req.user.username]);
       if (!rows.length || Number(rows[0].id) !== Number(req.user.id) || !verifyPassword(currentPassword, rows[0].password_hash)) {
         // 403, not 401: the UI treats a 401 as an expired session and signs the user out.
+        securityLog.record(req, { event: 'auth.password_change', outcome: 'failure', detail: { reason: 'wrong_current_password' } });
         return res.status(403).json({ error: 'Current password is incorrect.' });
       }
 
       await db.query('UPDATE grc_users SET password_hash = ? WHERE id = ?', [hashPassword(newPassword), req.user.id]);
       const revoked = await revokeUserSessions(req.user.id, bearerTokenFrom(req));
+      securityLog.record(req, {
+        event: 'auth.password_change', outcome: 'success',
+        detail: { other_sessions_signed_out: Number((revoked && revoked.affectedRows) || 0) },
+      });
       res.setHeader('Cache-Control', 'no-store');
       res.json({ status: 'password_changed', other_sessions_signed_out: Number((revoked && revoked.affectedRows) || 0) });
     } catch (err) {
@@ -229,14 +262,16 @@ function createAuthRouter() {
     }
   });
 
-  // The caller's own API key, only when asked for (the Show API Key button). Sign-in and
-  // /status no longer return it, so it is not sent to the browser on every page load.
-  router.get('/api-key', apiKeyLimiter, requireAuth, async (req, res) => {
+  // A new API key for the caller, replacing the old one, which stops working at once.
+  // Keys are stored only as a digest, so this response is the only time the key is shown.
+  router.post('/api-key', apiKeyLimiter, requireAuth, async (req, res) => {
     try {
-      const rows = await db.query('SELECT id, api_key FROM grc_users WHERE id = ? AND is_active = 1 LIMIT 1', [req.user.id]);
-      if (!rows.length) return res.status(404).json({ error: 'Account not found.' });
+      const apiKey = generateToken();
+      const result = await db.query('UPDATE grc_users SET api_key = ? WHERE id = ? AND is_active = 1', [storedSecret(apiKey), req.user.id]);
+      if (!result || !Number(result.affectedRows)) return res.status(404).json({ error: 'Account not found.' });
+      securityLog.record(req, { event: 'auth.api_key_created', outcome: 'success', detail: { via: req.authMethod || null } });
       res.setHeader('Cache-Control', 'no-store');
-      res.json({ api_key: rows[0].api_key });
+      res.status(201).json({ api_key: apiKey });
     } catch (err) {
       sendInternalError(res, err);
     }
@@ -248,6 +283,7 @@ function createAuthRouter() {
     try {
       const data = await exportUserData(req.user.id);
       if (!data) return res.status(404).json({ error: 'Account not found.' });
+      securityLog.record(req, { event: 'account.exported', outcome: 'success' });
       const safeName = String(req.user.username || 'user').replace(/[^A-Za-z0-9_.-]+/g, '_').slice(0, 60) || 'user';
       const day = new Date().toISOString().slice(0, 10);
       res.setHeader('Cache-Control', 'no-store');
@@ -271,10 +307,13 @@ function createAuthRouter() {
       const rows = await db.query('SELECT * FROM grc_users WHERE username = ? LIMIT 1', [req.user.username]);
       if (!rows.length || Number(rows[0].id) !== Number(req.user.id) || !verifyPassword(password, rows[0].password_hash)) {
         // 403, not 401: the UI drops the stored token on any 401, which would sign the user out.
+        securityLog.record(req, { event: 'account.deleted', outcome: 'failure', detail: { reason: 'wrong_password' } });
         return res.status(403).json({ error: 'Password is incorrect.' });
       }
 
       const deleted = await deleteUserAccount(req.user.id);
+      // actor_id stays null in the row once the account is gone; username and user_id keep the record.
+      securityLog.record(req, { event: 'account.deleted', outcome: 'success' });
       res.setHeader('Cache-Control', 'no-store');
       res.json({ status: 'deleted', deleted });
     } catch (err) {
@@ -315,7 +354,7 @@ function createAuthRouter() {
       const apiKey = generateToken();
       const [result] = await db.getPool().execute(
         'INSERT INTO grc_users (username, password_hash, role, api_key) VALUES (?, ?, ?, ?)',
-        [username, passHash, role, apiKey]
+        [username, passHash, role, storedSecret(apiKey)]
       );
 
       // Give each new user a personal workspace with a starter system in it
@@ -325,6 +364,8 @@ function createAuthRouter() {
         [result.insertId, wsId, `${username}'s Default System`, 'P', 'Starter GRC workspace']
       );
 
+      securityLog.record(req, { event: 'admin.user_created', outcome: 'success', username, userId: result.insertId, detail: { role } });
+      // The new user's key is shown once, here, to the admin who created the account.
       res.status(201).json({ id: result.insertId, username, role, is_active: 1, api_key: apiKey });
     } catch (err) {
       if (err.code === 'ER_DUP_ENTRY') {
@@ -342,6 +383,11 @@ function createAuthRouter() {
       if (req.body && req.body.is_active !== undefined) {
         await db.query('UPDATE grc_users SET is_active = ? WHERE id = ?', [req.body.is_active ? 1 : 0, uid]);
         if (!req.body.is_active) await revokeUserSessions(uid);
+        const who = await db.query('SELECT id, username, role, is_active, created_at FROM grc_users WHERE id = ?', [uid]);
+        securityLog.record(req, {
+          event: req.body.is_active ? 'admin.user_enabled' : 'admin.user_disabled',
+          outcome: 'success', username: who.length ? who[0].username : null, userId: uid,
+        });
       }
       if (req.body && req.body.password) {
         if (String(req.body.password).length < 8) {
@@ -353,11 +399,23 @@ function createAuthRouter() {
         await revokeUserSessions(uid, uid === Number(req.user.id) ? bearerTokenFrom(req) : '');
         const target = await db.query('SELECT id, username, role, is_active, created_at FROM grc_users WHERE id = ?', [uid]);
         if (target.length) await lockoutSafely('clear', () => lockout.clearFailures(target[0].username), null);
+        securityLog.record(req, { event: 'admin.password_reset', outcome: 'success', username: target.length ? target[0].username : null, userId: uid });
       }
 
       const rows = await db.query('SELECT id, username, role, is_active, created_at FROM grc_users WHERE id = ?', [uid]);
       if (!rows.length) return res.status(404).json({ error: 'User not found' });
       res.json(rows[0]);
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // The security event log, newest first. ?limit= (max 500), ?event=, ?username=.
+  router.get('/security-events', securityEventsLimiter, requireAuth, requireAdmin, async (req, res) => {
+    try {
+      const events = await securityLog.list(req.query || {});
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ events });
     } catch (err) {
       sendInternalError(res, err);
     }
@@ -371,6 +429,7 @@ function createAuthRouter() {
       const rows = await db.query('SELECT id, username, role, is_active, created_at FROM grc_users WHERE id = ?', [uid]);
       if (!rows.length) return res.status(404).json({ error: 'User not found' });
       await lockout.clearFailures(rows[0].username);
+      securityLog.record(req, { event: 'admin.user_unlocked', outcome: 'success', username: rows[0].username, userId: uid });
       res.json({ status: 'unlocked', id: uid, username: rows[0].username });
     } catch (err) {
       sendInternalError(res, err);

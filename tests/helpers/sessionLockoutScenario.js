@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const express = require('express');
 const db = require('../../db');
+const { storedSecret } = require('../../secretsAtRest');
 const { createAuthRouter } = require('../../authRoutes');
 const { withServer } = require('./http');
 
@@ -52,10 +53,15 @@ async function sessionExpiries(uid) {
   return rows.map((r) => (r.expires_at instanceof Date ? r.expires_at.getTime() : Date.parse(String(r.expires_at).replace(' ', 'T') + 'Z')));
 }
 
+// Sessions are stored as a digest (secretsAtRest.js); the test keeps the token itself.
 async function insertSession(uid, seconds) {
   const token = crypto.randomBytes(32).toString('hex');
-  await db.query('INSERT INTO grc_sessions (token, user_id, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL ? SECOND))', [token, uid, seconds]);
+  await db.query('INSERT INTO grc_sessions (token, user_id, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL ? SECOND))', [storedSecret(token), uid, seconds]);
   return token;
+}
+
+async function deleteSessionRow(token) {
+  await db.query('DELETE FROM grc_sessions WHERE token = ?', [storedSecret(token)]);
 }
 
 async function login(baseUrl, creds) {
@@ -84,14 +90,14 @@ async function runSessionScenario() {
     const expired = await insertSession(uid, -5);
     assert.equal(await sessionWorks(baseUrl, expired), false);
     assert.equal(await apiKeyWorks(baseUrl, apiKey), true);
-    await db.query('DELETE FROM grc_sessions WHERE token = ?', [expired]);
+    await deleteSessionRow(expired);
 
     // Activity slides a nearly idle session forward to a full window.
     const nearlyIdle = await insertSession(uid, 120);
     assert.equal(await sessionWorks(baseUrl, nearlyIdle), true);
     [exp] = await sessionExpiries(uid);
     assert.ok(exp - Date.now() > 58 * 60 * 1000, 'session was extended');
-    await db.query('DELETE FROM grc_sessions WHERE token = ?', [nearlyIdle]);
+    await deleteSessionRow(nearlyIdle);
 
     // A session touched less than a minute ago is not written again.
     const fresh = await insertSession(uid, 3590);
@@ -99,14 +105,14 @@ async function runSessionScenario() {
     assert.equal(await sessionWorks(baseUrl, fresh), true);
     const [after] = await sessionExpiries(uid);
     assert.equal(after, before, 'no write inside the touch interval');
-    await db.query('DELETE FROM grc_sessions WHERE token = ?', [fresh]);
+    await deleteSessionRow(fresh);
 
     // Sessions issued under the old 7-day rule are cut back on their next use.
     const legacy = await insertSession(uid, 7 * 24 * 3600);
     assert.equal(await sessionWorks(baseUrl, legacy), true);
     [exp] = await sessionExpiries(uid);
     assert.ok(exp - Date.now() <= 61 * 60 * 1000, 'legacy session cut back');
-    await db.query('DELETE FROM grc_sessions WHERE token = ?', [legacy]);
+    await deleteSessionRow(legacy);
 
     // Changing your own password signs out your other sessions, keeps this one and the API key.
     const a = (await login(baseUrl, ANALYST)).json.token;

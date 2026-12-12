@@ -1,6 +1,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const crypto = require('crypto');
 const mysql = require('mysql2/promise');
 
 const CONN_ERROR_CODES = new Set([
@@ -92,6 +93,7 @@ let tables = {
   grc_users: [],
   grc_sessions: [],
   grc_login_attempts: [],
+  grc_security_events: [],
   grc_systems: [],
   grc_assessments: [],
   grc_mappings: [],
@@ -107,6 +109,7 @@ let tables = {
 
 let nextIds = {
   grc_users: 1,
+  grc_security_events: 1,
   grc_systems: 1,
   grc_assessments: 1,
   grc_mappings: 1,
@@ -338,6 +341,78 @@ function normSql(sql) {
 async function executeMock(sql, params = []) {
   const q = normSql(sql);
   const ql = q.toLowerCase();
+
+  // ---- SECRETS AT REST (secretsAtRest.js) ----
+  // Same digest as MariaDB's CONCAT('h$', TO_BASE64(UNHEX(SHA2(x, 256)))).
+  const mockDigest = (v) => 'h$' + crypto.createHash('sha256').update(String(v), 'utf8').digest('base64');
+  if (ql.startsWith("update grc_sessions set token = concat('h$', to_base64(unhex(sha2(token, 256)))) where token not like 'h$%'")) {
+    let affectedRows = 0;
+    for (const sess of tables.grc_sessions) {
+      if (!String(sess.token).startsWith('h$')) { sess.token = mockDigest(sess.token); affectedRows += 1; }
+    }
+    return { affectedRows };
+  }
+  if (ql.startsWith("update grc_users set api_key = concat('h$', to_base64(unhex(sha2(api_key, 256)))) where api_key not like 'h$%'")) {
+    let affectedRows = 0;
+    for (const u of tables.grc_users) {
+      if (!String(u.api_key).startsWith('h$')) { u.api_key = mockDigest(u.api_key); affectedRows += 1; }
+    }
+    return { affectedRows };
+  }
+  if (ql.startsWith('update grc_sessions set token = ? where token = ?')) {
+    const [next, prev] = params;
+    let affectedRows = 0;
+    for (const sess of tables.grc_sessions) if (sess.token === prev) { sess.token = next; affectedRows += 1; }
+    return { affectedRows };
+  }
+  if (ql.startsWith('update grc_users set api_key = ? where api_key = ?')) {
+    const [next, prev] = params;
+    let affectedRows = 0;
+    for (const u of tables.grc_users) if (u.api_key === prev) { u.api_key = next; affectedRows += 1; }
+    return { affectedRows };
+  }
+  if (ql.startsWith('update grc_users set api_key = ? where id = ? and is_active = 1')) {
+    const [next, uid] = params;
+    let affectedRows = 0;
+    for (const u of tables.grc_users) if (u.id === Number(uid) && u.is_active === 1) { u.api_key = next; affectedRows += 1; }
+    return { affectedRows };
+  }
+
+  if (ql.startsWith('select token from grc_sessions where user_id = ?')) {
+    return tables.grc_sessions.filter((x) => x.user_id === Number(params[0])).map((x) => ({ token: x.token }));
+  }
+  if (ql.startsWith('select api_key from grc_users where id = ?')) {
+    return tables.grc_users.filter((u) => u.id === Number(params[0])).map((u) => ({ api_key: u.api_key }));
+  }
+
+  // ---- SECURITY EVENTS (securityLog.js) ----
+  if (ql.startsWith('create table if not exists grc_security_events')) {
+    return { affectedRows: 0 };
+  }
+  if (ql.startsWith('insert into grc_security_events')) {
+    const [event, outcome, username, user_id, actor_id, ip, user_agent, detail] = params;
+    const id = nextIds.grc_security_events++;
+    tables.grc_security_events.push({
+      id, occurred_at: nowIso(), occurredAtMs: Date.now(), event, outcome, username, user_id, actor_id, ip, user_agent, detail,
+    });
+    return { insertId: id, affectedRows: 1 };
+  }
+  if (ql.startsWith('delete from grc_security_events where occurred_at < date_sub(now(), interval ? day)')) {
+    const cutoff = Date.now() - Number(params[0]) * 86400000;
+    const before = tables.grc_security_events.length;
+    tables.grc_security_events = tables.grc_security_events.filter((e) => e.occurredAtMs >= cutoff);
+    return { affectedRows: before - tables.grc_security_events.length };
+  }
+  if (ql.startsWith('select id, occurred_at, event, outcome, username, user_id, actor_id, ip, user_agent, detail from grc_security_events')) {
+    let rows = tables.grc_security_events.slice();
+    let i = 0;
+    if (ql.includes('event = ?')) { const v = params[i++]; rows = rows.filter((e) => e.event === v); }
+    if (ql.includes('username = ?')) { const v = String(params[i++]).toLowerCase(); rows = rows.filter((e) => String(e.username || '').toLowerCase() === v); }
+    const m = ql.match(/limit (\d+)/);
+    rows.sort((a, b) => b.id - a.id);
+    return rows.slice(0, m ? Number(m[1]) : rows.length)
+      .map(({ occurredAtMs, ...r }) => r);
+  }
 
   if (ql === 'select 1 as ok') {
     return [{ ok: 1 }];

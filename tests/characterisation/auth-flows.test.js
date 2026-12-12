@@ -59,8 +59,9 @@ async function runFlows(baseUrl) {
   const setupToken = setup.body.token;
   await call('status with setup token', 'GET', '/v1/auth/status', { token: setupToken });
   // The key is no longer part of setup, login or status responses; it is fetched on request.
-  const apiKey = (await createRecorder(baseUrl).call('api key', 'GET', '/v1/auth/api-key', { token: setupToken })).body.api_key;
-  await call('api key without credentials', 'GET', '/v1/auth/api-key');
+  // Keys are stored as a digest, so a key is shown once, when it is made.
+  const apiKey = (await createRecorder(baseUrl).call('new api key', 'POST', '/v1/auth/api-key', { token: setupToken })).body.api_key;
+  await call('new api key without credentials', 'POST', '/v1/auth/api-key');
   await call('systems without credentials', 'GET', '/v1/systems');
   await call('systems with bad token', 'GET', '/v1/systems', { token: 'f'.repeat(64) });
   await call('login wrong password', 'POST', '/v1/auth/login', { body: { username: ADMIN.username, password: 'wrong-password' } });

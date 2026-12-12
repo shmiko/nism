@@ -108,6 +108,52 @@
     });
   }
 
+  async function toggleSecurityLog() {
+    const box = document.getElementById('securityLogBox');
+    const btn = document.getElementById('securityLogBtn');
+    if (!box || !btn) return;
+    if (box.style.display !== 'none') {
+      box.style.display = 'none';
+      box.innerHTML = '';
+      btn.textContent = 'Show Security Log';
+      return;
+    }
+    box.style.display = 'block';
+    btn.textContent = 'Hide Security Log';
+    box.innerHTML = '<div class="meta-line">Loading security log...</div>';
+    try {
+      const data = await fetchJson('/v1/auth/security-events?limit=200');
+      const events = data.events || [];
+      if (!events.length) {
+        box.innerHTML = '<div class="meta-line">No security events recorded yet.</div>';
+        return;
+      }
+      const rows = events.map((e) => `
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:4px 8px;white-space:nowrap;">${escapeHtml(String(e.occurred_at || '').replace('T', ' ').slice(0, 19))}</td>
+          <td style="padding:4px 8px;">${escapeHtml(e.event)}</td>
+          <td style="padding:4px 8px;color:${e.outcome === 'failure' ? '#a40e26' : 'inherit'};">${escapeHtml(e.outcome)}</td>
+          <td style="padding:4px 8px;">${escapeHtml(e.username || '')}</td>
+          <td style="padding:4px 8px;">${escapeHtml(e.ip || '')}</td>
+          <td style="padding:4px 8px;font-size:0.8rem;">${escapeHtml(e.detail ? JSON.stringify(e.detail) : '')}</td>
+        </tr>
+      `).join('');
+      box.innerHTML = `
+        <div style="max-height:360px;overflow:auto;margin-top:8px;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.82rem;">
+            <thead><tr style="text-align:left;border-bottom:1px solid var(--border);">
+              <th style="padding:4px 8px;">When (server time)</th><th>Event</th><th>Outcome</th><th>User</th><th>IP</th><th>Detail</th>
+            </tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="meta-line">Newest 200 events. The same events are written to the app log as [security] lines.</div>
+      `;
+    } catch (err) {
+      box.innerHTML = `<div class="meta-line" style="color:#a40e26;">${escapeHtml(err.message || 'Could not load the security log.')}</div>`;
+    }
+  }
+
   async function renderAdminUsers() {
     const box = document.getElementById('adminUsersBox');
     if (!box) return;
@@ -146,8 +192,14 @@
             </tr></thead>
             <tbody>${rows}</tbody>
           </table>
+          <div class="row" style="margin-top:10px;">
+            <button id="securityLogBtn" class="btn" title="Sign-ins, lockouts, admin actions and refused access">Show Security Log</button>
+          </div>
+          <div id="securityLogBox" style="display:none;"></div>
         </div>
       `;
+
+      document.getElementById('securityLogBtn').addEventListener('click', toggleSecurityLog);
 
       document.getElementById('createUserBtn').addEventListener('click', async () => {
         const msg = document.getElementById('adminMsg');
@@ -404,8 +456,17 @@
           <div>
             Signed in as <b>${escapeHtml(user.username)}</b>
             <span class="badge original">${escapeHtml(user.role)}</span>
-            <button id="toggleApiKeyBtn" class="btn" style="margin-left:8px;">Show API Key</button>
-            <code id="apiKeyVal" style="display:none;margin-left:6px;font-size:0.8rem;"></code>
+            <button id="toggleApiKeyBtn" class="btn" style="margin-left:8px;" title="Keys are stored only in scrambled form, so a key can be shown once, when it is made">New API Key</button>
+            <span id="apiKeyConfirm" style="display:none;margin-left:6px;font-size:0.85rem;">
+              Your current key, if any, stops working.
+              <button id="apiKeyCreateBtn" class="btn primary">Create key</button>
+              <button id="apiKeyCancelBtn" class="btn">Cancel</button>
+            </span>
+            <span id="apiKeyShown" style="display:none;margin-left:6px;font-size:0.85rem;">
+              <code id="apiKeyVal" style="font-size:0.8rem;"></code>
+              Copy it now: it will not be shown again.
+              <button id="apiKeyDoneBtn" class="btn">Done</button>
+            </span>
           </div>
           <div>
             ${user.role === 'admin' ? '<button id="manageUsersBtn" class="btn">Manage Users</button>' : ''}
@@ -422,25 +483,31 @@
       </fieldset>
     `;
 
-    document.getElementById('toggleApiKeyBtn').addEventListener('click', async () => {
-      const el = document.getElementById('apiKeyVal');
-      const btn = document.getElementById('toggleApiKeyBtn');
-      if (el.style.display !== 'none') {
-        el.style.display = 'none';
-        el.textContent = '';
-        btn.textContent = 'Show API Key';
-        return;
-      }
-      // Fetched on demand and dropped again on hide, so the key is not kept in the page.
+    const keyConfirm = document.getElementById('apiKeyConfirm');
+    const keyShown = document.getElementById('apiKeyShown');
+    const keyVal = document.getElementById('apiKeyVal');
+    const hideKey = () => {
+      keyShown.style.display = 'none';
+      keyVal.textContent = '';
+    };
+    document.getElementById('toggleApiKeyBtn').addEventListener('click', () => {
+      hideKey();
+      keyConfirm.style.display = keyConfirm.style.display === 'none' ? 'inline' : 'none';
+    });
+    document.getElementById('apiKeyCancelBtn').addEventListener('click', () => {
+      keyConfirm.style.display = 'none';
+    });
+    document.getElementById('apiKeyDoneBtn').addEventListener('click', hideKey);
+    document.getElementById('apiKeyCreateBtn').addEventListener('click', async () => {
+      keyConfirm.style.display = 'none';
       try {
-        const data = await fetchJson('/v1/auth/api-key');
-        el.textContent = data.api_key || '';
-        el.style.display = 'inline';
-        btn.textContent = 'Hide API Key';
+        const data = await fetchJson('/v1/auth/api-key', { method: 'POST' });
+        keyVal.textContent = data.api_key || '';
+        keyShown.style.display = 'inline';
       } catch (err) {
         const msg = document.getElementById('accountMsg');
         if (msg) {
-          msg.textContent = err.message || 'Could not load the API key.';
+          msg.textContent = err.message || 'Could not create an API key.';
           msg.style.color = '#a40e26';
         }
       }
