@@ -20,6 +20,21 @@ Outside production with no `SETUP_TOKEN` (local development, tests), setup stays
 |---|---|---|
 | `GLOSSARY_AUTH` | on | Reading the glossary is always public. Adding or deleting terms and the AI detect/define tools need a signed-in user. `GLOSSARY_AUTH=off` restores anonymous writes; it is a rollback switch only. |
 
+## Sessions and sign-in lockout
+
+| Variable | Default | What it does |
+|---|---|---|
+| `SESSION_IDLE_MINUTES` | 60 | A browser session ends after this many minutes without a request. Each request moves the expiry forward (at most one database write a minute per session). API keys are not affected. |
+| `LOGIN_LOCKOUT_THRESHOLD` | 5 | Failed sign-ins for one username, from any IP address, before it is locked. |
+| `LOGIN_LOCKOUT_MINUTES` | 15 | Length of the first lock. Each further lock doubles it (15, 30, 60, ...). |
+| `LOGIN_LOCKOUT_MAX_MINUTES` | 1440 | The longest a lock can last. |
+
+A locked username gets the same "Invalid username or password." answer as a wrong password, and unknown usernames are locked in the same way, so the lockout does not reveal which usernames exist. The count resets on a successful sign-in, and the history is forgotten a day after the last failure or lock. An admin can lift a lock early with **Manage Users → Unlock** (`POST /v1/auth/users/:id/unlock`) or by resetting the user's password.
+
+Changing your own password (`POST /v1/auth/password`) signs out every other session of the account; an admin password reset signs the user out everywhere. Neither changes the API key.
+
+The lockout is stored in `grc_login_attempts`. Create it with `sql/2026-12-session-timeout-and-lockout.sql` before deploying; the app also creates it on first use when its database user may. If the table cannot be used, sign-in keeps working without the lockout and the server logs `[auth] Login lockout unavailable`.
+
 ## Rate limits
 
 Limits are per client IP, per app process, in a fixed window. Each can be changed with `RATE_LIMIT_<NAME>_MAX` (requests per window) and `RATE_LIMIT_<NAME>_WINDOW_MS`. Setting `_MAX` very high effectively turns a limiter off.
@@ -27,6 +42,7 @@ Limits are per client IP, per app process, in a fixed window. Each can be change
 | Name | Routes | Default |
 |---|---|---|
 | `AUTH` | `POST /v1/auth/login`, `POST /v1/auth/setup` (shared) | 10 per 15 min |
+| `PASSWORD_CHANGE` | `POST /v1/auth/password` | 10 per 15 min |
 | `GLOSSARY_AI` | `POST /v1/glossary/detect`, `POST /v1/glossary/define` (and `/api/glossary/...`) | 20 per 15 min |
 | `GLOSSARY_WRITE` | `POST /v1/glossary/terms`, `DELETE /v1/glossary/terms/:id` | 120 per 15 min |
 | `OSCAL_PROXY` | `POST /oscal/__proxy` | 120 per 15 min |

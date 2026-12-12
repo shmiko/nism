@@ -6,10 +6,15 @@ const {
   hashPassword,
   verifyPassword,
   generateToken,
+  verifyAgainstDummy,
+  bearerTokenFrom,
+  createSession,
+  revokeUserSessions,
   resolveUserFromRequest,
   requireAuth,
   requireAdmin,
 } = require('./auth');
+const lockout = require('./loginLockout');
 const { exportUserData, deleteUserAccount, AccountDeletionError } = require('./accountData');
 
 /**
@@ -31,6 +36,20 @@ function safeEqual(a, b) {
   return crypto.timingSafeEqual(ha, hb);
 }
 
+// Lockout storage problems (e.g. the table could not be created) are logged and
+// sign-in carries on without the lockout, so a database permission issue cannot
+// lock every user, the admin included, out of the application.
+async function lockoutSafely(label, fn, fallback) {
+  try {
+    return await fn();
+  } catch (err) {
+    console.error(`[auth] Login lockout unavailable (${label}):`, err && (err.code || err.message));
+    return fallback;
+  }
+}
+
+const INVALID_LOGIN = 'Invalid username or password.';
+
 function createAuthRouter() {
   const router = express.Router();
   const authAttemptLimiter = createRateLimiter({
@@ -44,6 +63,12 @@ function createAuthRouter() {
     windowMs: 15 * 60 * 1000,
     max: 10,
     message: 'Too many data export requests. Please try again later.',
+  });
+  const passwordChangeLimiter = createRateLimiter({
+    name: 'password_change',
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    message: 'Too many password change attempts. Please try again later.',
   });
   const accountDeleteLimiter = createRateLimiter({
     name: 'account_delete',
@@ -104,11 +129,7 @@ function createAuthRouter() {
       // Assign any existing systems created before auth to the initial admin
       await db.query('UPDATE grc_systems SET user_id = ? WHERE user_id IS NULL', [result.insertId]);
 
-      const token = generateToken();
-      await db.query(
-        'INSERT INTO grc_sessions (token, user_id, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 7 DAY))',
-        [token, result.insertId]
-      );
+      const token = await createSession(result.insertId);
 
       res.status(201).json({
         token,
@@ -127,18 +148,31 @@ function createAuthRouter() {
         return res.status(400).json({ error: 'Username and password required.' });
       }
 
+      // A locked username gets the same answer as a wrong password, and the password
+      // is still hashed, so neither the body nor the timing says it is locked.
+      const lock = await lockoutSafely('check', () => lockout.getLockStatus(username), { locked: false });
+      if (lock.locked) {
+        verifyAgainstDummy(password);
+        return res.status(401).json({ error: INVALID_LOGIN });
+      }
+
       const rows = await db.query('SELECT * FROM grc_users WHERE username = ? LIMIT 1', [username]);
-      if (!rows.length || !rows[0].is_active || !verifyPassword(password, rows[0].password_hash)) {
-        return res.status(401).json({ error: 'Invalid username or password.' });
+      const passwordOk = rows.length
+        ? verifyPassword(password, rows[0].password_hash)
+        : verifyAgainstDummy(password);
+      if (!rows.length || !rows[0].is_active || !passwordOk) {
+        const failure = await lockoutSafely('record', () => lockout.recordFailure(username), null);
+        if (failure && failure.lockedNow) {
+          console.warn(`[auth] Sign-in for "${lockout.lockKey(username)}" locked for ${Math.round(failure.lockSeconds / 60)} min after ${failure.failedCount} failed attempts.`);
+        }
+        return res.status(401).json({ error: INVALID_LOGIN });
       }
 
       const user = rows[0];
-      const token = generateToken();
+      await lockoutSafely('clear', () => lockout.clearFailures(username), null);
       await db.query('DELETE FROM grc_sessions WHERE expires_at <= NOW()');
-      await db.query(
-        'INSERT INTO grc_sessions (token, user_id, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 7 DAY))',
-        [token, user.id]
-      );
+      await lockoutSafely('prune', () => lockout.pruneStale(), null);
+      const token = await createSession(user.id);
 
       res.json({
         token,
@@ -151,12 +185,34 @@ function createAuthRouter() {
 
   router.post('/logout', async (req, res) => {
     try {
-      const authHeader = String(req.headers['authorization'] || '');
-      if (authHeader.toLowerCase().startsWith('bearer ')) {
-        const token = authHeader.slice(7).trim();
-        await db.query('DELETE FROM grc_sessions WHERE token = ?', [token]);
-      }
+      const token = bearerTokenFrom(req);
+      if (token) await db.query('DELETE FROM grc_sessions WHERE token = ?', [token]);
       res.json({ status: 'logged_out' });
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // Change your own password. Every other session of the account is signed out;
+  // the session making the change stays signed in. The API key is not changed.
+  router.post('/password', passwordChangeLimiter, requireAuth, async (req, res) => {
+    try {
+      const currentPassword = String((req.body && req.body.currentPassword) || '');
+      const newPassword = String((req.body && req.body.newPassword) || '');
+      if (!currentPassword || newPassword.length < 8) {
+        return res.status(400).json({ error: 'Current password and a new password (min 8 chars) required.' });
+      }
+
+      const rows = await db.query('SELECT * FROM grc_users WHERE username = ? LIMIT 1', [req.user.username]);
+      if (!rows.length || Number(rows[0].id) !== Number(req.user.id) || !verifyPassword(currentPassword, rows[0].password_hash)) {
+        // 403, not 401: the UI treats a 401 as an expired session and signs the user out.
+        return res.status(403).json({ error: 'Current password is incorrect.' });
+      }
+
+      await db.query('UPDATE grc_users SET password_hash = ? WHERE id = ?', [hashPassword(newPassword), req.user.id]);
+      const revoked = await revokeUserSessions(req.user.id, bearerTokenFrom(req));
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ status: 'password_changed', other_sessions_signed_out: Number((revoked && revoked.affectedRows) || 0) });
     } catch (err) {
       sendInternalError(res, err);
     }
@@ -210,7 +266,13 @@ function createAuthRouter() {
       const users = await db.query(
         'SELECT id, username, role, is_active, created_at FROM grc_users ORDER BY id ASC'
       );
-      res.json({ users });
+      const locked = await lockoutSafely('list', () => lockout.listLocked(), new Map());
+      res.json({
+        users: users.map((u) => {
+          const left = locked.get(lockout.lockKey(u.username));
+          return { ...u, locked: Boolean(left), locked_minutes_left: left ? Math.ceil(left / 60) : 0 };
+        }),
+      });
     } catch (err) {
       sendInternalError(res, err);
     }
@@ -254,18 +316,37 @@ function createAuthRouter() {
 
       if (req.body && req.body.is_active !== undefined) {
         await db.query('UPDATE grc_users SET is_active = ? WHERE id = ?', [req.body.is_active ? 1 : 0, uid]);
-        if (!req.body.is_active) await db.query('DELETE FROM grc_sessions WHERE user_id = ?', [uid]);
+        if (!req.body.is_active) await revokeUserSessions(uid);
       }
       if (req.body && req.body.password) {
         if (String(req.body.password).length < 8) {
           return res.status(400).json({ error: 'Password must be at least 8 characters.' });
         }
         await db.query('UPDATE grc_users SET password_hash = ? WHERE id = ?', [hashPassword(req.body.password), uid]);
+        // A reset signs the user out everywhere (an admin resetting their own password
+        // keeps the session they are using) and lifts any sign-in lock.
+        await revokeUserSessions(uid, uid === Number(req.user.id) ? bearerTokenFrom(req) : '');
+        const target = await db.query('SELECT id, username, role, is_active, created_at FROM grc_users WHERE id = ?', [uid]);
+        if (target.length) await lockoutSafely('clear', () => lockout.clearFailures(target[0].username), null);
       }
 
       const rows = await db.query('SELECT id, username, role, is_active, created_at FROM grc_users WHERE id = ?', [uid]);
       if (!rows.length) return res.status(404).json({ error: 'User not found' });
       res.json(rows[0]);
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // Lift a sign-in lockout before it runs out.
+  router.post('/users/:id/unlock', requireAuth, requireAdmin, async (req, res) => {
+    try {
+      const uid = parseInt(req.params.id, 10);
+      if (isNaN(uid)) return res.status(400).json({ error: 'Invalid user ID' });
+      const rows = await db.query('SELECT id, username, role, is_active, created_at FROM grc_users WHERE id = ?', [uid]);
+      if (!rows.length) return res.status(404).json({ error: 'User not found' });
+      await lockout.clearFailures(rows[0].username);
+      res.json({ status: 'unlocked', id: uid, username: rows[0].username });
     } catch (err) {
       sendInternalError(res, err);
     }

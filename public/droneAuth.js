@@ -20,9 +20,25 @@
     }
     if (res.status === 401 && token && path.indexOf('/v1/auth/login') !== 0) {
       localStorage.removeItem('nism_auth_token');
+      onSessionExpired();
     }
     if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
     return data;
+  }
+
+  // The session ran out (60 minutes idle) or was signed out elsewhere: go back to the
+  // sign-in form once, with a message, instead of leaving a workspace that only errors.
+  let expiredShown = false;
+  function onSessionExpired() {
+    if (expiredShown) return;
+    expiredShown = true;
+    if (window.resetDroneWorkspace) window.resetDroneWorkspace();
+    renderLogin();
+    const msg = document.getElementById('dAuthMsg');
+    if (msg) {
+      msg.textContent = 'Your session has expired. Please sign in again.';
+      msg.style.color = '#9a6700';
+    }
   }
 
   function renderLogin() {
@@ -50,6 +66,7 @@
           }),
         });
         localStorage.setItem('nism_auth_token', res.token);
+        expiredShown = false;
         await initDroneAuth();
       } catch (err) {
         msg.textContent = err.message;

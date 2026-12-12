@@ -326,6 +326,10 @@
       if (token) headers['Authorization'] = 'Bearer ' + token;
 
       const res = await fetch(`${API_BASE}/v1/systems/${encodeURIComponent(soa.systemId)}/soa/export.csv?${params.toString()}`, { headers });
+      if (res.status === 401 && token) {
+        localStorage.removeItem('nism_auth_token');
+        window.dispatchEvent(new CustomEvent('nism:session-expired'));
+      }
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
         throw new Error(errData.error || ('HTTP ' + res.status));

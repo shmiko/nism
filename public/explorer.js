@@ -71,7 +71,10 @@
     if (!res) throw lastErr || new Error('Network request failed');
     const data = await res.json();
     if (res.status === 401 && token && path.indexOf('/v1/auth/login') !== 0) {
+      // The session ran out (60 minutes idle) or was signed out elsewhere, e.g. by a
+      // password change. authUi.js listens and shows the sign-in prompt.
       localStorage.removeItem('nism_auth_token');
+      window.dispatchEvent(new CustomEvent('nism:session-expired'));
     }
     if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
     return data;

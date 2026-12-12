@@ -91,6 +91,7 @@ function getConfig() {
 let tables = {
   grc_users: [],
   grc_sessions: [],
+  grc_login_attempts: [],
   grc_systems: [],
   grc_assessments: [],
   grc_mappings: [],
@@ -336,17 +337,34 @@ async function executeMock(sql, params = []) {
     if (!s) return [];
     const u = tables.grc_users.find((usr) => usr.id === s.user_id && usr.is_active === 1);
     if (!u) return [];
-    return [{ id: u.id, username: u.username, role: u.role, api_key: u.api_key, is_active: u.is_active }];
+    return [{
+      id: u.id, username: u.username, role: u.role, api_key: u.api_key, is_active: u.is_active,
+      session_ttl: Math.floor((s.expiresAtMs - now) / 1000),
+    }];
   }
 
   if (ql.startsWith('insert into grc_sessions')) {
-    const [token, user_id] = params;
+    const [token, user_id, seconds] = params;
     tables.grc_sessions.push({
       token,
       user_id: Number(user_id),
-      expiresAtMs: Date.now() + 7 * 24 * 60 * 60 * 1000,
+      expiresAtMs: Date.now() + Number(seconds) * 1000,
     });
     return { affectedRows: 1 };
+  }
+
+  if (ql.startsWith('update grc_sessions set expires_at = date_add(now(), interval ? second) where token = ?')) {
+    const [seconds, token] = params;
+    const s = tables.grc_sessions.find((sess) => sess.token === token);
+    if (s) s.expiresAtMs = Date.now() + Number(seconds) * 1000;
+    return { affectedRows: s ? 1 : 0 };
+  }
+
+  if (ql.startsWith('delete from grc_sessions where user_id = ? and token <> ?')) {
+    const [uid, keep] = params;
+    const before = tables.grc_sessions.length;
+    tables.grc_sessions = tables.grc_sessions.filter((s) => s.user_id !== Number(uid) || s.token === keep);
+    return { affectedRows: before - tables.grc_sessions.length };
   }
 
   if (ql.startsWith('delete from grc_sessions where expires_at <= now()')) {
@@ -368,6 +386,76 @@ async function executeMock(sql, params = []) {
     const before = tables.grc_sessions.length;
     tables.grc_sessions = tables.grc_sessions.filter((s) => s.user_id !== Number(uid));
     return { affectedRows: before - tables.grc_sessions.length };
+  }
+
+  // ---- LOGIN LOCKOUT (see loginLockout.js) ----
+  // Rows keep times as epoch ms: lockedUntilMs, lastFailedMs.
+  if (ql.startsWith('create table if not exists grc_login_attempts')) {
+    return { affectedRows: 0 };
+  }
+
+  if (ql.startsWith('select failed_count, lockouts,') && ql.includes('from grc_login_attempts where username = ?')) {
+    const [key] = params;
+    const now = Date.now();
+    const a = tables.grc_login_attempts.find((r) => r.username === key);
+    if (!a) return [];
+    const lastEvent = Math.max(a.lastFailedMs || 0, a.lockedUntilMs || 0);
+    return [{
+      failed_count: a.failed_count,
+      lockouts: a.lockouts,
+      lock_remaining: a.lockedUntilMs == null ? null : Math.floor((a.lockedUntilMs - now) / 1000),
+      idle_seconds: a.lastFailedMs == null ? null : Math.floor((now - lastEvent) / 1000),
+    }];
+  }
+
+  if (ql.startsWith('update grc_login_attempts set failed_count = 0, lockouts = 0, locked_until = null where username = ?')) {
+    const [key] = params;
+    const a = tables.grc_login_attempts.find((r) => r.username === key);
+    if (a) Object.assign(a, { failed_count: 0, lockouts: 0, lockedUntilMs: null });
+    return { affectedRows: a ? 1 : 0 };
+  }
+
+  if (ql.startsWith('insert into grc_login_attempts')) {
+    const [key] = params;
+    const a = tables.grc_login_attempts.find((r) => r.username === key);
+    if (a) {
+      a.failed_count += 1;
+      a.lastFailedMs = Date.now();
+      return { affectedRows: 2 };
+    }
+    tables.grc_login_attempts.push({ username: key, failed_count: 1, lockouts: 0, lockedUntilMs: null, lastFailedMs: Date.now() });
+    return { affectedRows: 1 };
+  }
+
+  if (ql.startsWith('update grc_login_attempts set failed_count = 0, lockouts = lockouts + 1')) {
+    const [seconds, key, threshold] = params;
+    const a = tables.grc_login_attempts.find((r) => r.username === key && r.failed_count >= Number(threshold));
+    if (a) Object.assign(a, { failed_count: 0, lockouts: a.lockouts + 1, lockedUntilMs: Date.now() + Number(seconds) * 1000 });
+    return { affectedRows: a ? 1 : 0 };
+  }
+
+  if (ql.startsWith('delete from grc_login_attempts where username = ?')) {
+    const [key] = params;
+    const before = tables.grc_login_attempts.length;
+    tables.grc_login_attempts = tables.grc_login_attempts.filter((r) => r.username !== key);
+    return { affectedRows: before - tables.grc_login_attempts.length };
+  }
+
+  if (ql.startsWith('select username, timestampdiff(second, now(), locked_until) as lock_remaining from grc_login_attempts')) {
+    const now = Date.now();
+    return tables.grc_login_attempts
+      .filter((r) => r.lockedUntilMs != null && r.lockedUntilMs > now)
+      .map((r) => ({ username: r.username, lock_remaining: Math.floor((r.lockedUntilMs - now) / 1000) }));
+  }
+
+  if (ql.startsWith('delete from grc_login_attempts where greatest(')) {
+    const [seconds] = params;
+    const cutoff = Date.now() - Number(seconds) * 1000;
+    const before = tables.grc_login_attempts.length;
+    tables.grc_login_attempts = tables.grc_login_attempts.filter(
+      (r) => Math.max(r.lastFailedMs || 0, r.lockedUntilMs || 0) >= cutoff
+    );
+    return { affectedRows: before - tables.grc_login_attempts.length };
   }
 
   // ---- GRC SYSTEMS ----
