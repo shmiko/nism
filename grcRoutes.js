@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('./db');
 const { requireAuth } = require('./auth');
+const { requireWorkspace, findSystem, ensurePersonalWorkspace, listWorkspaces } = require('./workspaces');
 const { sendInternalError } = require('./security');
 const { normalizeClassification } = require('./ismParser');
 const { parseFramework, loadFrameworkItems, findFrameworkControl } = require('./soaFrameworkHelper');
@@ -20,7 +21,21 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     }
   });
 
-  router.get('/systems', requireAuth, async (req, res) => {
+  // The workspaces the caller belongs to, personal one first. Send a workspace's id as
+  // the X-Workspace-Id header to work in it; without one, requests use the personal one.
+  router.get('/workspaces', requireAuth, async (req, res) => {
+    try {
+      await ensurePersonalWorkspace(req.user);
+      const rows = await listWorkspaces(req.user.id);
+      res.json({
+        workspaces: rows.map((w) => ({ id: Number(w.id), name: w.name, role: w.role, personal: Boolean(Number(w.personal)) })),
+      });
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  router.get('/systems', requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const rows = await db.query(`
         SELECT s.*,
@@ -31,17 +46,17 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
           SUM(CASE WHEN a.status = 'Not Applicable' THEN 1 ELSE 0 END) AS na_count
         FROM grc_systems s
         LEFT JOIN grc_assessments a ON a.system_id = s.id
-        WHERE s.user_id = ?
+        WHERE s.workspace_id = ?
         GROUP BY s.id
         ORDER BY s.id ASC
-      `, [req.user.id]);
+      `, [req.workspace.id]);
       res.json({ systems: rows });
     } catch (err) {
       sendInternalError(res, err);
     }
   });
 
-  router.post('/systems', requireAuth, async (req, res) => {
+  router.post('/systems', requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const name = String((req.body && req.body.name) || '').trim();
       const classification = normalizeClassification((req.body && req.body.classification) || 'P') || 'P';
@@ -49,8 +64,8 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
       if (!name) return res.status(400).json({ error: 'System name is required' });
 
       const [result] = await db.getPool().execute(
-        'INSERT INTO grc_systems (user_id, name, classification, description) VALUES (?, ?, ?, ?)',
-        [req.user.id, name, classification, description]
+        'INSERT INTO grc_systems (user_id, workspace_id, name, classification, description) VALUES (?, ?, ?, ?, ?)',
+        [req.user.id, req.workspace.id, name, classification, description]
       );
       const rows = await db.query('SELECT * FROM grc_systems WHERE id = ?', [result.insertId]);
       res.status(201).json(rows[0]);
@@ -59,14 +74,13 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     }
   });
 
-  router.get('/systems/:systemId/readiness-summary', requireAuth, async (req, res) => {
+  router.get('/systems/:systemId/readiness-summary', requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const systemId = parseInt(req.params.systemId, 10);
       if (isNaN(systemId)) return res.status(400).json({ error: 'Invalid systemId' });
 
-      const sysRows = await db.query('SELECT * FROM grc_systems WHERE id = ? AND user_id = ?', [systemId, req.user.id]);
-      if (!sysRows.length) return res.status(404).json({ error: 'System not found' });
-      const system = sysRows[0];
+      const system = await findSystem(req, systemId);
+      if (!system) return res.status(404).json({ error: 'System not found' });
       const sysClass = normalizeClassification(system.classification);
 
       const [assessRows, raidRows] = await Promise.all([
@@ -147,10 +161,9 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     return '\uFEFF' + lines.join('\r\n');
   }
 
-  async function evaluateSoaQuery(req, systemId, userId, maxLimit) {
-    const sysRows = await db.query('SELECT * FROM grc_systems WHERE id = ? AND user_id = ?', [systemId, userId]);
-    if (!sysRows.length) return { error: 'System not found', status: 404 };
-    const system = sysRows[0];
+  async function evaluateSoaQuery(req, systemId, maxLimit) {
+    const system = await findSystem(req, systemId);
+    if (!system) return { error: 'System not found', status: 404 };
 
     const framework = parseFramework(req.query.framework);
     const loaded = loadFrameworkItems(framework, req.query.release, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore);
@@ -261,12 +274,12 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     };
   }
 
-  router.get('/systems/:systemId/soa', requireAuth, async (req, res) => {
+  router.get('/systems/:systemId/soa', requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const systemId = parseInt(req.params.systemId, 10);
       if (isNaN(systemId)) return res.status(400).json({ error: 'Invalid systemId' });
 
-      const result = await evaluateSoaQuery(req, systemId, req.user.id, 200);
+      const result = await evaluateSoaQuery(req, systemId, 200);
       if (result.error) return res.status(result.status || 404).json({ error: result.error });
 
       res.json({
@@ -287,12 +300,12 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     }
   });
 
-  router.get('/systems/:systemId/soa/export.csv', requireAuth, async (req, res) => {
+  router.get('/systems/:systemId/soa/export.csv', requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const systemId = parseInt(req.params.systemId, 10);
       if (isNaN(systemId)) return res.status(400).json({ error: 'Invalid systemId' });
 
-      const result = await evaluateSoaQuery(req, systemId, req.user.id, 5000);
+      const result = await evaluateSoaQuery(req, systemId, 5000);
       if (result.error) return res.status(result.status || 404).json({ error: result.error });
 
       const csv = buildSoaCsv(result.framework, result.rows.slice(0, 5000));
@@ -305,13 +318,12 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
     }
   });
 
-  router.put('/systems/:systemId/assessments/:controlId', requireAuth, async (req, res) => {
+  router.put('/systems/:systemId/assessments/:controlId', requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const systemId = parseInt(req.params.systemId, 10);
       if (isNaN(systemId)) return res.status(400).json({ error: 'Invalid systemId' });
 
-      const sysRows = await db.query('SELECT id FROM grc_systems WHERE id = ? AND user_id = ?', [systemId, req.user.id]);
-      if (!sysRows.length) return res.status(404).json({ error: 'System not found' });
+      if (!(await findSystem(req, systemId))) return res.status(404).json({ error: 'System not found' });
 
       const body = req.body || {};
       const framework = parseFramework(body.framework || req.query.framework);
@@ -330,16 +342,17 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
         : (typeof control.revision === 'number' ? control.revision : null);
 
       await db.query(`
-        INSERT INTO grc_assessments (system_id, framework, control_id, status, assessed_revision, owner, risk_rating, notes, evidence_ref)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO grc_assessments (system_id, framework, control_id, status, assessed_revision, owner, risk_rating, notes, evidence_ref, updated_by)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
           status = VALUES(status), assessed_revision = VALUES(assessed_revision),
           owner = VALUES(owner), risk_rating = VALUES(risk_rating),
-          notes = VALUES(notes), evidence_ref = VALUES(evidence_ref)
+          notes = VALUES(notes), evidence_ref = VALUES(evidence_ref), updated_by = VALUES(updated_by)
       `, [
         systemId, framework, control.id, status, assessedRevision,
         body.owner ? String(body.owner).trim() : null, riskRating,
         body.notes ? String(body.notes) : null, body.evidence_ref ? String(body.evidence_ref).trim() : null,
+        req.user.id,
       ]);
 
       const saved = await db.query(

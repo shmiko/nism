@@ -130,6 +130,7 @@ async function runAccountScenario() {
     del = await call(baseUrl, 'DELETE', '/v1/auth/account', { token: bobToken, body: { password: 'bob-pass-12', confirm: 'DELETE' } });
     assert.equal(del.status, 200);
     assert.equal(del.json.status, 'deleted');
+    // bob's personal workspace (starter system) plus the rows seeded without a workspace.
     assert.deepEqual(del.json.deleted, {
       drone_assessments: 1,
       drone_assets: 1,
@@ -137,7 +138,10 @@ async function runAccountScenario() {
       raid_items: 1,
       assessments: 1,
       systems: 2,
+      workspaces: 1,
+      authorship_cleared: 0,
       mappings_anonymised: 1,
+      memberships: 0,
       sessions: 1,
       account: 1,
     });

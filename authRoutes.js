@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const express = require('express');
 const db = require('./db');
+const { ensurePersonalWorkspace } = require('./workspaces');
 const { createRateLimiter, sendInternalError } = require('./security');
 const {
   hashPassword,
@@ -126,8 +127,12 @@ function createAuthRouter() {
         [username, passHash, 'admin', apiKey]
       );
 
-      // Assign any existing systems created before auth to the initial admin
-      await db.query('UPDATE grc_systems SET user_id = ? WHERE user_id IS NULL', [result.insertId]);
+      // Assign any existing systems created before auth to the initial admin's workspace
+      const wsId = await ensurePersonalWorkspace({ id: result.insertId, username });
+      await db.query(
+        'UPDATE grc_systems SET user_id = ?, workspace_id = ? WHERE user_id IS NULL AND workspace_id IS NULL',
+        [result.insertId, wsId]
+      );
 
       const token = await createSession(result.insertId);
 
@@ -294,10 +299,11 @@ function createAuthRouter() {
         [username, passHash, role, apiKey]
       );
 
-      // Give each new user a starter system in their isolated workspace
+      // Give each new user a personal workspace with a starter system in it
+      const wsId = await ensurePersonalWorkspace({ id: result.insertId, username });
       await db.query(
-        'INSERT INTO grc_systems (user_id, name, classification, description) VALUES (?, ?, ?, ?)',
-        [result.insertId, `${username}'s Default System`, 'P', 'Starter GRC workspace']
+        'INSERT INTO grc_systems (user_id, workspace_id, name, classification, description) VALUES (?, ?, ?, ?, ?)',
+        [result.insertId, wsId, `${username}'s Default System`, 'P', 'Starter GRC workspace']
       );
 
       res.status(201).json({ id: result.insertId, username, role, is_active: 1, api_key: apiKey });

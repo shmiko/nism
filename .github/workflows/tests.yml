@@ -60,6 +60,7 @@ jobs:
       - run: npm run test:characterisation
       - run: node --test tests/account-data-mysql.test.js
       - run: node --test tests/session-lockout-mysql.test.js
+      - run: node --test tests/workspace-isolation-mysql.test.js
 
   oscal-viewer:
     runs-on: ubuntu-latest

@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('./db');
 const { requireAuth } = require('./auth');
+const { requireWorkspace, findDrone } = require('./workspaces');
 const { sendInternalError } = require('./security');
 
 const VALID_STATUSES = ['Not Assessed', 'Compliant', 'Partially Compliant', 'Non-Compliant', 'Not Applicable'];
@@ -10,7 +11,7 @@ const VALID_SOURCES = ['ISO 21384-3', 'Drone Cyber', 'CASA / Custom'];
 function createDroneRouter() {
   const router = express.Router();
 
-  router.get('/assets', requireAuth, async (req, res) => {
+  router.get('/assets', requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const rows = await db.query(`
         SELECT d.*,
@@ -21,17 +22,17 @@ function createDroneRouter() {
           SUM(CASE WHEN a.status = 'Not Applicable' THEN 1 ELSE 0 END) AS na_count
         FROM drone_assets d
         LEFT JOIN drone_assessments a ON a.drone_id = d.id
-        WHERE d.user_id = ?
+        WHERE d.workspace_id = ?
         GROUP BY d.id
         ORDER BY d.id ASC
-      `, [req.user.id]);
+      `, [req.workspace.id]);
       res.json({ assets: rows });
     } catch (err) {
       sendInternalError(res, err);
     }
   });
 
-  router.post('/assets', requireAuth, async (req, res) => {
+  router.post('/assets', requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const b = req.body || {};
       const name = String(b.name || '').trim();
@@ -39,10 +40,11 @@ function createDroneRouter() {
 
       const [result] = await db.getPool().execute(`
         INSERT INTO drone_assets
-          (user_id, name, registration_id, manufacturer_model, gcs_type, c2_encryption, firmware_version, op_category, notes)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+          (user_id, workspace_id, name, registration_id, manufacturer_model, gcs_type, c2_encryption, firmware_version, op_category, notes)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `, [
         req.user.id,
+        req.workspace.id,
         name,
         b.registration_id ? String(b.registration_id).trim() : null,
         b.manufacturer_model ? String(b.manufacturer_model).trim() : null,
@@ -59,13 +61,13 @@ function createDroneRouter() {
     }
   });
 
-  router.delete('/assets/:droneId', requireAuth, async (req, res) => {
+  router.delete('/assets/:droneId', requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const droneId = parseInt(req.params.droneId, 10);
       if (isNaN(droneId)) return res.status(400).json({ error: 'Invalid droneId' });
       const [result] = await db.getPool().execute(
-        'DELETE FROM drone_assets WHERE id = ? AND user_id = ?',
-        [droneId, req.user.id]
+        'DELETE FROM drone_assets WHERE id = ? AND workspace_id = ?',
+        [droneId, req.workspace.id]
       );
       if (!result.affectedRows) return res.status(404).json({ error: 'Drone asset not found' });
       res.json({ deleted: droneId });
@@ -74,11 +76,11 @@ function createDroneRouter() {
     }
   });
 
-  router.get('/controls', requireAuth, async (req, res) => {
+  router.get('/controls', requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const rows = await db.query(
-        'SELECT * FROM drone_controls WHERE user_id = 0 OR user_id = ? ORDER BY source ASC, category ASC, control_code ASC',
-        [req.user.id]
+        'SELECT * FROM drone_controls WHERE (user_id = 0 AND workspace_id IS NULL) OR workspace_id = ? ORDER BY source ASC, category ASC, control_code ASC',
+        [req.workspace.id]
       );
       res.json({ count: rows.length, controls: rows });
     } catch (err) {
@@ -86,13 +88,17 @@ function createDroneRouter() {
     }
   });
 
-  router.post('/controls/import', requireAuth, async (req, res) => {
+  router.post('/controls/import', requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const b = req.body || {};
       const list = Array.isArray(b.controls) ? b.controls : [];
       if (!list.length) return res.status(400).json({ error: 'Provide a non-empty controls array.' });
 
-      const targetUserId = req.user.role === 'admin' && b.shared !== false ? 0 : req.user.id;
+      // Instance admins import into the shared library unless they ask otherwise;
+      // everyone else imports custom controls into the active workspace.
+      const shared = req.user.role === 'admin' && b.shared !== false;
+      const targetUserId = shared ? 0 : req.user.id;
+      const targetWorkspaceId = shared ? null : req.workspace.id;
       let imported = 0;
 
       for (const item of list) {
@@ -106,32 +112,34 @@ function createDroneRouter() {
         const guidance = item.guidance ? String(item.guidance).trim() : null;
 
         await db.query(`
-          INSERT INTO drone_controls (user_id, control_code, source, category, title, description, guidance)
-          VALUES (?, ?, ?, ?, ?, ?, ?)
+          INSERT INTO drone_controls (user_id, workspace_id, control_code, source, category, title, description, guidance)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
           ON DUPLICATE KEY UPDATE
             source = VALUES(source), category = VALUES(category),
             title = VALUES(title), description = VALUES(description), guidance = VALUES(guidance)
-        `, [targetUserId, code, source, category, title || code, description, guidance]);
+        `, [targetUserId, targetWorkspaceId, code, source, category, title || code, description, guidance]);
         imported += 1;
       }
 
-      res.status(201).json({ imported, sharedWithAllUsers: targetUserId === 0 });
+      res.status(201).json({ imported, sharedWithAllUsers: shared });
     } catch (err) {
       sendInternalError(res, err);
     }
   });
 
-  router.delete('/controls/:controlId', requireAuth, async (req, res) => {
+  router.delete('/controls/:controlId', requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const cid = parseInt(req.params.controlId, 10);
       if (isNaN(cid)) return res.status(400).json({ error: 'Invalid controlId' });
       const rows = await db.query('SELECT * FROM drone_controls WHERE id = ?', [cid]);
       if (!rows.length) return res.status(404).json({ error: 'Control not found' });
-      if (rows[0].user_id === 0 && req.user.role !== 'admin') {
+      const isShared = rows[0].user_id === 0 && rows[0].workspace_id === null;
+      if (isShared && req.user.role !== 'admin') {
         return res.status(403).json({ error: 'Only admins can delete shared controls.' });
       }
-      if (rows[0].user_id !== 0 && rows[0].user_id !== req.user.id) {
-        return res.status(403).json({ error: 'Not allowed.' });
+      if (!isShared && Number(rows[0].workspace_id) !== req.workspace.id) {
+        // Another workspace's custom control: don't reveal that it exists.
+        return res.status(404).json({ error: 'Control not found' });
       }
       await db.query('DELETE FROM drone_controls WHERE id = ?', [cid]);
       res.json({ deleted: cid });
@@ -140,17 +148,17 @@ function createDroneRouter() {
     }
   });
 
-  router.get('/assets/:droneId/compliance', requireAuth, async (req, res) => {
+  router.get('/assets/:droneId/compliance', requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const droneId = parseInt(req.params.droneId, 10);
       if (isNaN(droneId)) return res.status(400).json({ error: 'Invalid droneId' });
 
-      const dRows = await db.query('SELECT * FROM drone_assets WHERE id = ? AND user_id = ?', [droneId, req.user.id]);
-      if (!dRows.length) return res.status(404).json({ error: 'Drone asset not found' });
+      const drone = await findDrone(req, droneId);
+      if (!drone) return res.status(404).json({ error: 'Drone asset not found' });
 
       const ctrlRows = await db.query(
-        'SELECT * FROM drone_controls WHERE user_id = 0 OR user_id = ? ORDER BY source ASC, category ASC, control_code ASC',
-        [req.user.id]
+        'SELECT * FROM drone_controls WHERE (user_id = 0 AND workspace_id IS NULL) OR workspace_id = ? ORDER BY source ASC, category ASC, control_code ASC',
+        [req.workspace.id]
       );
       const assessRows = await db.query('SELECT * FROM drone_assessments WHERE drone_id = ?', [droneId]);
       const assessMap = new Map();
@@ -174,7 +182,7 @@ function createDroneRouter() {
           title: c.title,
           description: c.description,
           guidance: c.guidance,
-          isShared: c.user_id === 0,
+          isShared: c.user_id === 0 && c.workspace_id === null,
           assessment: {
             status,
             risk_rating: a ? a.risk_rating : null,
@@ -186,22 +194,24 @@ function createDroneRouter() {
         };
       });
 
-      res.json({ drone: dRows[0], summary, results });
+      res.json({ drone, summary, results });
     } catch (err) {
       sendInternalError(res, err);
     }
   });
 
-  router.put('/assets/:droneId/assessments/:controlId', requireAuth, async (req, res) => {
+  router.put('/assets/:droneId/assessments/:controlId', requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const droneId = parseInt(req.params.droneId, 10);
       const controlId = parseInt(req.params.controlId, 10);
       if (isNaN(droneId) || isNaN(controlId)) return res.status(400).json({ error: 'Invalid ID' });
 
-      const dRows = await db.query('SELECT id FROM drone_assets WHERE id = ? AND user_id = ?', [droneId, req.user.id]);
-      if (!dRows.length) return res.status(404).json({ error: 'Drone asset not found' });
+      if (!(await findDrone(req, droneId))) return res.status(404).json({ error: 'Drone asset not found' });
 
-      const cRows = await db.query('SELECT id FROM drone_controls WHERE id = ? AND (user_id = 0 OR user_id = ?)', [controlId, req.user.id]);
+      const cRows = await db.query(
+        'SELECT id FROM drone_controls WHERE id = ? AND ((user_id = 0 AND workspace_id IS NULL) OR workspace_id = ?)',
+        [controlId, req.workspace.id]
+      );
       if (!cRows.length) return res.status(404).json({ error: 'Drone control not found' });
 
       const b = req.body || {};
@@ -212,16 +222,18 @@ function createDroneRouter() {
       if (riskRating !== null && VALID_RATINGS.indexOf(riskRating) === -1) return res.status(400).json({ error: 'Invalid risk_rating' });
 
       await db.query(`
-        INSERT INTO drone_assessments (drone_id, control_id, status, risk_rating, owner, evidence_ref, notes)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO drone_assessments (drone_id, control_id, status, risk_rating, owner, evidence_ref, notes, updated_by)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
           status = VALUES(status), risk_rating = VALUES(risk_rating),
-          owner = VALUES(owner), evidence_ref = VALUES(evidence_ref), notes = VALUES(notes)
+          owner = VALUES(owner), evidence_ref = VALUES(evidence_ref), notes = VALUES(notes),
+          updated_by = VALUES(updated_by)
       `, [
         droneId, controlId, status, riskRating,
         b.owner ? String(b.owner).trim() : null,
         b.evidence_ref ? String(b.evidence_ref).trim() : null,
         b.notes ? String(b.notes) : null,
+        req.user.id,
       ]);
 
       const saved = await db.query('SELECT * FROM drone_assessments WHERE drone_id = ? AND control_id = ?', [droneId, controlId]);

@@ -219,6 +219,7 @@
     "body": {
       "id": 1,
       "user_id": 1,
+      "workspace_id": 1,
       "name": "Payroll Platform",
       "classification": "P",
       "description": "HR and payroll",
@@ -238,6 +239,7 @@
     "body": {
       "id": 2,
       "user_id": 1,
+      "workspace_id": 1,
       "name": "Website",
       "classification": "P",
       "description": null,
@@ -256,6 +258,7 @@
         {
           "id": 1,
           "user_id": 1,
+          "workspace_id": 1,
           "name": "Payroll Platform",
           "classification": "P",
           "description": "HR and payroll",
@@ -269,6 +272,7 @@
         {
           "id": 2,
           "user_id": 1,
+          "workspace_id": 1,
           "name": "Website",
           "classification": "P",
           "description": null,
@@ -304,6 +308,7 @@
       "risk_rating": null,
       "notes": null,
       "evidence_ref": null,
+      "updated_by": 1,
       "updated_at": "<datetime:sql>"
     }
   },
@@ -334,6 +339,7 @@
       "risk_rating": "Low",
       "notes": "Reviewed",
       "evidence_ref": "DOC-1",
+      "updated_by": 1,
       "updated_at": "<datetime:sql>"
     }
   },
@@ -361,6 +367,7 @@
       "risk_rating": "Medium",
       "notes": null,
       "evidence_ref": null,
+      "updated_by": 1,
       "updated_at": "<datetime:sql>"
     }
   },
@@ -388,6 +395,7 @@
       "risk_rating": "High",
       "notes": null,
       "evidence_ref": null,
+      "updated_by": 1,
       "updated_at": "<datetime:sql>"
     }
   },
@@ -415,6 +423,7 @@
       "risk_rating": null,
       "notes": null,
       "evidence_ref": null,
+      "updated_by": 1,
       "updated_at": "<datetime:sql>"
     }
   },
@@ -489,6 +498,7 @@
       "risk_rating": null,
       "notes": null,
       "evidence_ref": null,
+      "updated_by": 1,
       "updated_at": "<datetime:sql>"
     }
   },
@@ -514,6 +524,7 @@
       "risk_rating": null,
       "notes": null,
       "evidence_ref": null,
+      "updated_by": 1,
       "updated_at": "<datetime:sql>"
     }
   },
@@ -539,6 +550,7 @@
       "risk_rating": null,
       "notes": null,
       "evidence_ref": null,
+      "updated_by": 1,
       "updated_at": "<datetime:sql>"
     }
   },
@@ -584,6 +596,7 @@
         {
           "id": 1,
           "user_id": 1,
+          "workspace_id": 1,
           "name": "Payroll Platform",
           "classification": "P",
           "description": "HR and payroll",
@@ -597,6 +610,7 @@
         {
           "id": 2,
           "user_id": 1,
+          "workspace_id": 1,
           "name": "Website",
           "classification": "P",
           "description": null,
@@ -621,6 +635,7 @@
       "system": {
         "id": 1,
         "user_id": 1,
+        "workspace_id": 1,
         "name": "Payroll Platform",
         "classification": "P",
         "description": "HR and payroll",
@@ -817,6 +832,7 @@
       "system": {
         "id": 1,
         "user_id": 1,
+        "workspace_id": 1,
         "name": "Payroll Platform",
         "classification": "P",
         "description": "HR and payroll",
@@ -1139,6 +1155,7 @@
       "system": {
         "id": 1,
         "user_id": 1,
+        "workspace_id": 1,
         "name": "Payroll Platform",
         "classification": "P",
         "description": "HR and payroll",
@@ -1461,6 +1478,7 @@
       "system": {
         "id": 1,
         "user_id": 1,
+        "workspace_id": 1,
         "name": "Payroll Platform",
         "classification": "P",
         "description": "HR and payroll",
@@ -1724,6 +1742,7 @@
       "system": {
         "id": 1,
         "user_id": 1,
+        "workspace_id": 1,
         "name": "Payroll Platform",
         "classification": "P",
         "description": "HR and payroll",
@@ -1987,6 +2006,7 @@
       "system": {
         "id": 1,
         "user_id": 1,
+        "workspace_id": 1,
         "name": "Payroll Platform",
         "classification": "P",
         "description": "HR and payroll",
@@ -2650,6 +2670,7 @@
       "system": {
         "id": 1,
         "user_id": 1,
+        "workspace_id": 1,
         "name": "Payroll Platform",
         "classification": "P",
         "description": "HR and payroll",
@@ -2949,6 +2970,7 @@
       "system": {
         "id": 1,
         "user_id": 1,
+        "workspace_id": 1,
         "name": "Payroll Platform",
         "classification": "P",
         "description": "HR and payroll",
@@ -3177,6 +3199,7 @@
       "system": {
         "id": 1,
         "user_id": 1,
+        "workspace_id": 1,
         "name": "Payroll Platform",
         "classification": "P",
         "description": "HR and payroll",
@@ -3492,6 +3515,7 @@
       "owner": "Ops",
       "due_date": null,
       "mitigation": "Patch monthly",
+      "updated_by": null,
       "created_at": "<datetime:sql>",
       "updated_at": "<datetime:sql>"
     }
@@ -3524,6 +3548,7 @@
       "owner": null,
       "due_date": "2027-03-31",
       "mitigation": null,
+      "updated_by": null,
       "created_at": "<datetime:sql>",
       "updated_at": "<datetime:sql>"
     }
@@ -3556,6 +3581,7 @@
       "owner": null,
       "due_date": null,
       "mitigation": null,
+      "updated_by": null,
       "created_at": "<datetime:sql>",
       "updated_at": "<datetime:sql>"
     }
@@ -3594,6 +3620,7 @@
           "owner": null,
           "due_date": null,
           "mitigation": null,
+          "updated_by": null,
           "created_at": "<datetime:sql>",
           "updated_at": "<datetime:sql>"
         },
@@ -3611,6 +3638,7 @@
           "owner": "Ops",
           "due_date": null,
           "mitigation": "Patch monthly",
+          "updated_by": null,
           "created_at": "<datetime:sql>",
           "updated_at": "<datetime:sql>"
         },
@@ -3628,6 +3656,7 @@
           "owner": null,
           "due_date": "2027-03-31",
           "mitigation": null,
+          "updated_by": null,
           "created_at": "<datetime:sql>",
           "updated_at": "<datetime:sql>"
         }
@@ -3659,6 +3688,7 @@
       "owner": null,
       "due_date": null,
       "mitigation": "Patch monthly",
+      "updated_by": 1,
       "created_at": "<datetime:sql>",
       "updated_at": "<datetime:sql>"
     }
@@ -3725,6 +3755,7 @@
           "owner": null,
           "due_date": null,
           "mitigation": "Patch monthly",
+          "updated_by": 1,
           "created_at": "<datetime:sql>",
           "updated_at": "<datetime:sql>"
         }
@@ -3765,6 +3796,7 @@
           "owner": null,
           "due_date": null,
           "mitigation": "Patch monthly",
+          "updated_by": 1,
           "created_at": "<datetime:sql>",
           "updated_at": "<datetime:sql>"
         }
@@ -3782,6 +3814,7 @@
       "system": {
         "id": 1,
         "user_id": 1,
+        "workspace_id": 1,
         "name": "Payroll Platform",
         "classification": "P",
         "description": "HR and payroll",
@@ -4381,6 +4414,7 @@
         {
           "id": 3,
           "user_id": 2,
+          "workspace_id": 2,
           "name": "analyst's Default System",
           "classification": "P",
           "description": "Starter GRC workspace",
@@ -4549,6 +4583,7 @@
     "body": {
       "id": 1,
       "user_id": 1,
+      "workspace_id": 1,
       "name": "Survey Quad",
       "registration_id": "REG-1",
       "manufacturer_model": "Acme X4",
@@ -4647,6 +4682,7 @@
         {
           "id": 2,
           "user_id": 0,
+          "workspace_id": null,
           "control_code": "ISO-01",
           "source": "ISO 21384-3",
           "category": "Operational Procedures",
@@ -4658,6 +4694,7 @@
         {
           "id": 1,
           "user_id": 0,
+          "workspace_id": null,
           "control_code": "DC-02",
           "source": "Drone Cyber",
           "category": "C2 Link",
@@ -4680,6 +4717,7 @@
       "drone": {
         "id": 1,
         "user_id": 1,
+        "workspace_id": 1,
         "name": "Survey Quad",
         "registration_id": "REG-1",
         "manufacturer_model": "Acme X4",
@@ -4760,6 +4798,7 @@
       "owner": "Pilot",
       "evidence_ref": null,
       "notes": "Checked",
+      "updated_by": 1,
       "updated_at": "<datetime:sql>"
     }
   },
@@ -4782,6 +4821,7 @@
       "owner": null,
       "evidence_ref": null,
       "notes": null,
+      "updated_by": 1,
       "updated_at": "<datetime:sql>"
     }
   },
@@ -4824,6 +4864,7 @@
       "drone": {
         "id": 1,
         "user_id": 1,
+        "workspace_id": 1,
         "name": "Survey Quad",
         "registration_id": "REG-1",
         "manufacturer_model": "Acme X4",
@@ -4894,6 +4935,7 @@
         {
           "id": 1,
           "user_id": 1,
+          "workspace_id": 1,
           "name": "Survey Quad",
           "registration_id": "REG-1",
           "manufacturer_model": "Acme X4",
@@ -5442,6 +5484,7 @@
         {
           "id": 1,
           "user_id": 1,
+          "workspace_id": 1,
           "name": "Payroll Platform",
           "classification": "P",
           "description": "HR and payroll",
@@ -5455,6 +5498,7 @@
         {
           "id": 2,
           "user_id": 1,
+          "workspace_id": 1,
           "name": "Website",
           "classification": "P",
           "description": null,

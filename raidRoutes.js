@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('./db');
 const { requireAuth } = require('./auth');
+const { requireWorkspace, findSystem } = require('./workspaces');
 const { sendInternalError } = require('./security');
 
 const VALID_TYPES = ['Risk', 'Assumption', 'Issue', 'Dependency'];
@@ -16,15 +17,14 @@ function createRaidRouter() {
       res.status(400).json({ error: 'Invalid systemId' });
       return null;
     }
-    const rows = await db.query('SELECT id FROM grc_systems WHERE id = ? AND user_id = ?', [systemId, req.user.id]);
-    if (!rows.length) {
+    if (!(await findSystem(req, systemId))) {
       res.status(404).json({ error: 'System not found' });
       return null;
     }
     return systemId;
   }
 
-  router.get('/systems/:systemId/raid', requireAuth, async (req, res) => {
+  router.get('/systems/:systemId/raid', requireAuth, requireWorkspace('viewer'), async (req, res) => {
     try {
       const systemId = await verifySystem(req, res);
       if (!systemId) return;
@@ -70,7 +70,7 @@ function createRaidRouter() {
     }
   });
 
-  router.post('/systems/:systemId/raid', requireAuth, async (req, res) => {
+  router.post('/systems/:systemId/raid', requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const systemId = await verifySystem(req, res);
       if (!systemId) return;
@@ -106,7 +106,7 @@ function createRaidRouter() {
     }
   });
 
-  router.patch('/systems/:systemId/raid/:raidId', requireAuth, async (req, res) => {
+  router.patch('/systems/:systemId/raid/:raidId', requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const systemId = await verifySystem(req, res);
       if (!systemId) return;
@@ -129,7 +129,7 @@ function createRaidRouter() {
 
       await db.query(`
         UPDATE grc_raid_items
-        SET raid_type = ?, title = ?, description = ?, severity = ?, status = ?, owner = ?, due_date = ?, mitigation = ?
+        SET raid_type = ?, title = ?, description = ?, severity = ?, status = ?, owner = ?, due_date = ?, mitigation = ?, updated_by = ?
         WHERE id = ? AND system_id = ?
       `, [
         raidType, title,
@@ -138,6 +138,7 @@ function createRaidRouter() {
         b.owner !== undefined ? (b.owner ? String(b.owner).trim().slice(0, 120) : null) : cur.owner,
         dueDate,
         b.mitigation !== undefined ? (b.mitigation ? String(b.mitigation).trim() : null) : cur.mitigation,
+        req.user.id,
         raidId, systemId,
       ]);
 
@@ -148,7 +149,7 @@ function createRaidRouter() {
     }
   });
 
-  router.delete('/systems/:systemId/raid/:raidId', requireAuth, async (req, res) => {
+  router.delete('/systems/:systemId/raid/:raidId', requireAuth, requireWorkspace('editor'), async (req, res) => {
     try {
       const systemId = await verifySystem(req, res);
       if (!systemId) return;
