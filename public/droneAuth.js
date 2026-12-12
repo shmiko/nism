@@ -5,12 +5,15 @@
     return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  try { localStorage.removeItem('nism_auth_token'); } catch (e) { /* older pages kept the token here */ }
+
   async function fetchJson(path, opts) {
     const options = Object.assign({}, opts);
     const headers = Object.assign({}, options.headers || {});
-    const token = localStorage.getItem('nism_auth_token');
-    if (token && !headers['Authorization']) headers['Authorization'] = 'Bearer ' + token;
+    headers['X-NISM-Session'] = 'cookie'; // the session is an HttpOnly cookie (see auth.js)
+    const token = localStorage.getItem('nism_signed_in');
     options.headers = headers;
+    options.credentials = 'same-origin';
 
     const res = await fetch(API_BASE + path, options);
     const text = await res.text();
@@ -19,7 +22,7 @@
       throw new Error(`HTTP ${res.status}: ${text.slice(0, 120) || 'Empty response'}`);
     }
     if (res.status === 401 && token && path.indexOf('/v1/auth/login') !== 0) {
-      localStorage.removeItem('nism_auth_token');
+      localStorage.removeItem('nism_signed_in');
       onSessionExpired();
     }
     if (!res.ok) {
@@ -80,7 +83,7 @@
           return;
         }
         if (res.mfa_required) return renderMfaStep(res.mfa_token);
-        localStorage.setItem('nism_auth_token', res.token);
+        localStorage.setItem('nism_signed_in', '1');
         expiredShown = false;
         await initDroneAuth();
       } catch (err) {
@@ -114,7 +117,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ mfa_token: mfaToken, code: input.value.trim() }),
         });
-        localStorage.setItem('nism_auth_token', res.token);
+        localStorage.setItem('nism_signed_in', '1');
         expiredShown = false;
         await initDroneAuth();
       } catch (err) {
@@ -147,7 +150,7 @@
     `;
     document.getElementById('dLogoutBtn').addEventListener('click', async () => {
       try { await fetchJson('/v1/auth/logout', { method: 'POST' }); } catch (e) {}
-      localStorage.removeItem('nism_auth_token');
+      localStorage.removeItem('nism_signed_in');
       if (window.resetDroneWorkspace) window.resetDroneWorkspace();
       await initDroneAuth();
     });

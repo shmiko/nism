@@ -10,6 +10,9 @@ const {
   generateToken,
   verifyAgainstDummy,
   bearerTokenFrom,
+  wantsSessionCookie,
+  setSessionCookie,
+  clearSessionCookie,
   createSession,
   listUserSessions,
   deleteUserSession,
@@ -101,6 +104,11 @@ async function finishSignIn(req, user, mfaMethod) {
     detail: mfaMethod ? { mfa: mfaMethod } : undefined,
   });
   const result = { token, user: { id: user.id, username: user.username, role: user.role } };
+  // The browser gets the token as an HttpOnly cookie, never in the body (see auth.js).
+  if (wantsSessionCookie(req)) {
+    setSessionCookie(req, req.res, token);
+    delete result.token;
+  }
   // Both are left out when there is nothing to say.
   if (changes.length) result.account_changes = changes;
   if (mustChange) result.password_change_required = true;
@@ -263,10 +271,12 @@ function createAuthRouter() {
       const token = await createSession(result.insertId, req);
       securityLog.record(req, { event: 'auth.setup', outcome: 'success', username, userId: result.insertId });
 
-      res.status(201).json({
-        token,
-        user: { id: result.insertId, username, role: 'admin' },
-      });
+      const body = { token, user: { id: result.insertId, username, role: 'admin' } };
+      if (wantsSessionCookie(req)) {
+        setSessionCookie(req, res, token);
+        delete body.token;
+      }
+      res.status(201).json(body);
     } catch (err) {
       sendInternalError(res, err);
     }
@@ -354,6 +364,7 @@ function createAuthRouter() {
         await deleteSession(token);
         if (user) securityLog.record(req, { event: 'auth.logout', outcome: 'success', username: user.username, userId: user.id });
       }
+      clearSessionCookie(req, res);
       res.json({ status: 'logged_out' });
     } catch (err) {
       sendInternalError(res, err);
@@ -484,6 +495,7 @@ function createAuthRouter() {
       // actor_id stays null in the row once the account is gone; username and user_id keep the record.
       securityLog.record(req, { event: 'account.deleted', outcome: 'success' });
       res.setHeader('Cache-Control', 'no-store');
+      clearSessionCookie(req, res);
       res.json({ status: 'deleted', deleted });
     } catch (err) {
       if (err instanceof AccountDeletionError) {

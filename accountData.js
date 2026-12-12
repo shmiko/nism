@@ -186,7 +186,7 @@ async function exportUserData(userId) {
       mfa_secret: 'Your authenticator secret and recovery codes are credentials; only whether MFA is on, since when, and how many recovery codes are left are included.',
       shared_drone_controls: 'The built-in drone control library (user_id 0) is shared reference data, not yours.',
       shared_workspace_records: 'Records in workspaces you share with others belong to that workspace; only those you created or last changed are included.',
-      browser_storage: 'Your browser holds nism_auth_token (your session token) and nism_storage_notice in localStorage. The server cannot read them; clear them in your browser or by signing out.',
+      browser_storage: 'Your browser holds the nism_session cookie (your session token, removed when you sign out) and nism_signed_in and nism_storage_notice in localStorage, which hold no personal data.',
     },
   };
 }

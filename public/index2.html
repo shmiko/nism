@@ -1418,15 +1418,20 @@
   </style>
   <section id="storageNotice" role="region" aria-labelledby="storageNoticeTitle" hidden>
     <h2 id="storageNoticeTitle">Cookies &amp; browser storage</h2>
-    <p>This site sets <b>no cookies</b> and uses no analytics, advertising or tracking. If you sign in, your browser keeps a session token so you stay signed in. It is strictly necessary for the sign-in you asked for, so no consent is needed, but you should know it is there.</p>
+    <p>This site uses no analytics, advertising or tracking. If you sign in, it sets <b>one cookie</b>, holding your session token, so you stay signed in. It is strictly necessary for the sign-in you asked for, so no consent is needed, but you should know it is there.</p>
     <div id="storageNoticeDetails" hidden>
       <table>
         <thead><tr><th>Stored in your browser</th><th>Why</th><th>How long</th></tr></thead>
         <tbody>
           <tr>
-            <td><code>nism_auth_token</code><br>(localStorage)</td>
-            <td>Your session token, sent with each request to prove you are signed in. Only set when you sign in. Shared with the Drone workspace page on this site.</td>
+            <td><code>nism_session</code><br>(cookie, HttpOnly, SameSite=Strict)</td>
+            <td>Your session token, sent with each request to prove you are signed in. Only set when you sign in. Scripts on the page cannot read it, and other sites cannot send it. Shared with the Drone workspace page on this site.</td>
             <td>Removed when you sign out. The server stops accepting it after 15 minutes without activity, and 12 hours after sign-in.</td>
+          </tr>
+          <tr>
+            <td><code>nism_signed_in</code><br>(localStorage)</td>
+            <td>Remembers that you signed in, so the page can tell you when your session has ended. Holds no token or personal data.</td>
+            <td>Removed when you sign out or your session ends.</td>
           </tr>
           <tr>
             <td><code>nism_account_changes</code><br>(sessionStorage)</td>

@@ -111,9 +111,59 @@ function sessionMaxSeconds() {
   return Math.max(sessionIdleSeconds(), Math.round(h * 3600));
 }
 
+/**
+ * The browser keeps its session token in an HttpOnly cookie (ASVS 5.0 V3.3.4), out of
+ * reach of any script on the page. API clients keep sending Authorization: Bearer.
+ * Cross-site request forgery: the cookie is SameSite=Strict, and a request that
+ * changes anything is only signed in by the cookie when it also carries the header
+ * X-NISM-Session: cookie. Another site cannot add that header without a CORS
+ * preflight, which only ALLOWED_ORIGINS pass.
+ */
+const SESSION_COOKIE = 'nism_session';
+const SESSION_HEADER = 'x-nism-session';
+const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+
+function cookieValue(req, name) {
+  const header = String(req.headers.cookie || '');
+  for (const part of header.split(';')) {
+    const eq = part.indexOf('=');
+    if (eq > 0 && part.slice(0, eq).trim() === name) return part.slice(eq + 1).trim();
+  }
+  return '';
+}
+
+/** True when the browser asked for, and signs in with, the session cookie. */
+function wantsSessionCookie(req) {
+  return String(req.headers[SESSION_HEADER] || '').toLowerCase() === 'cookie';
+}
+
+function sessionCookieToken(req) {
+  const token = cookieValue(req, SESSION_COOKIE);
+  if (!/^[0-9a-f]{64}$/.test(token)) return '';
+  if (!SAFE_METHODS.has(String(req.method || 'GET').toUpperCase()) && !wantsSessionCookie(req)) return '';
+  return token;
+}
+
 function bearerTokenFrom(req) {
   const authHeader = String(req.headers['authorization'] || '');
-  return authHeader.toLowerCase().startsWith('bearer ') ? authHeader.slice(7).trim() : '';
+  if (authHeader.toLowerCase().startsWith('bearer ')) return authHeader.slice(7).trim();
+  return sessionCookieToken(req);
+}
+
+function cookieOptions(req) {
+  const secure = Boolean(req.secure || req.headers['x-forwarded-proto'] === 'https');
+  // The app answers at /nism (production) and / (local): scope the cookie to where it was set.
+  const path = String(req.originalUrl || '').startsWith('/nism/') ? '/nism' : '/';
+  return { httpOnly: true, secure, sameSite: 'strict', path };
+}
+
+function setSessionCookie(req, res, token) {
+  res.cookie(SESSION_COOKIE, token, { ...cookieOptions(req), maxAge: sessionMaxSeconds() * 1000 });
+}
+
+function clearSessionCookie(req, res) {
+  if (!cookieValue(req, SESSION_COOKIE)) return;
+  res.clearCookie(SESSION_COOKIE, cookieOptions(req));
 }
 
 /**
@@ -390,6 +440,9 @@ module.exports = {
   sessionIdleSeconds,
   sessionMaxSeconds,
   bearerTokenFrom,
+  wantsSessionCookie,
+  setSessionCookie,
+  clearSessionCookie,
   createSession,
   listUserSessions,
   deleteUserSession,

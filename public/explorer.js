@@ -37,11 +37,13 @@
   async function fetchJson(path, opts) {
     const options = Object.assign({}, opts);
     const headers = Object.assign({}, options.headers || {});
-    const token = localStorage.getItem('nism_auth_token');
-    if (token && !headers['Authorization']) {
-      headers['Authorization'] = 'Bearer ' + token;
-    }
+    // The session token is an HttpOnly cookie the browser sends itself; this header
+    // lets it sign in requests that change data (see auth.js). nism_signed_in only
+    // says whether this browser thinks it is signed in, and holds no secret.
+    headers['X-NISM-Session'] = 'cookie';
+    const token = localStorage.getItem('nism_signed_in');
     options.headers = headers;
+    options.credentials = 'same-origin';
     const method = String(options.method || 'GET').toUpperCase();
     const externalSignal = options.signal || null;
     const maxAttempts = externalSignal ? 1 : (method === 'GET' ? 2 : 1);
@@ -73,7 +75,7 @@
     if (res.status === 401 && token && path.indexOf('/v1/auth/login') !== 0) {
       // The session ran out (15 minutes idle or 12 hours after sign-in) or was signed out elsewhere, e.g. by a
       // password change. authUi.js listens and shows the sign-in prompt.
-      localStorage.removeItem('nism_auth_token');
+      localStorage.removeItem('nism_signed_in');
       window.dispatchEvent(new CustomEvent('nism:session-expired'));
     }
     if (!res.ok) {
