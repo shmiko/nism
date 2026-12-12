@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+# Tests never call the Have I Been Pwned API (passwordPolicy.js); the local list still applies.
+env:
+  PASSWORD_BREACH_CHECK: 'off'
+
 jobs:
   server:
     runs-on: ubuntu-latest

@@ -13,8 +13,8 @@ const { storedSecret, migrateLegacySecrets, resetMigrationState } = require('../
 const securityLog = require('../../securityLog');
 const { withServer } = require('./http');
 
-const ADMIN = { username: 'Admin', password: 'admin-pass-123' };
-const ANALYST = { username: 'analyst', password: 'analyst-pass-123' };
+const ADMIN = { username: 'Admin', password: 'harbour-violet-26-mint' };
+const ANALYST = { username: 'analyst', password: 'orchid-tunnel-58-sky' };
 
 function makeApp() {
   const app = express();

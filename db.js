@@ -584,9 +584,11 @@ async function executeMock(sql, params = []) {
 
   // ---- SESSIONS ----
   if (ql.includes('from grc_sessions s join grc_users u')) {
-    const [token] = params;
+    const [token, maxSeconds] = params;
     const now = Date.now();
-    const s = tables.grc_sessions.find((sess) => sess.token === token && sess.expiresAtMs > now);
+    const oldest = maxSeconds === undefined ? -Infinity : now - Number(maxSeconds) * 1000;
+    const s = tables.grc_sessions.find((sess) => sess.token === token && sess.expiresAtMs > now
+      && (sess.createdAtMs === undefined || sess.createdAtMs > oldest));
     if (!s) return [];
     const u = tables.grc_users.find((usr) => usr.id === s.user_id && usr.is_active === 1);
     if (!u) return [];
@@ -597,11 +599,13 @@ async function executeMock(sql, params = []) {
   }
 
   if (ql.startsWith('insert into grc_sessions')) {
-    const [token, user_id, seconds] = params;
+    const [token, user_id, seconds, createdSecondsAgo] = params;
     tables.grc_sessions.push({
       token,
       user_id: Number(user_id),
       expiresAtMs: Date.now() + Number(seconds) * 1000,
+      // Tests may back-date created_at (… created_at) VALUES (…, DATE_SUB(NOW(), INTERVAL ? SECOND)).
+      createdAtMs: Date.now() - (ql.includes('created_at') ? Number(createdSecondsAgo) * 1000 : 0),
     });
     return { affectedRows: 1 };
   }

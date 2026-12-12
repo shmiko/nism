@@ -22,7 +22,7 @@
           <input type="text" id="setupUser" placeholder="Admin username" style="width:100%;" />
         </div>
         <div class="row">
-          <input type="password" id="setupPass" placeholder="Password (min 8 characters)" style="width:100%;padding:6px 10px;border:1px solid var(--border);border-radius:6px;" />
+          <input type="password" id="setupPass" placeholder="Password (at least 15 characters)" style="width:100%;padding:6px 10px;border:1px solid var(--border);border-radius:6px;" />
         </div>
         ${tokenRequired ? `
         <div class="row">
@@ -77,7 +77,7 @@
           <button id="loginBtn" class="btn primary">Sign In</button>
           <span id="authMsg" class="save-msg"></span>
         </div>
-        <p class="meta-line" style="margin:4px 0 0;">Sessions end after 60 minutes without activity. Repeated failed sign-ins lock the account for a while; an admin can unlock it.</p>
+        <p class="meta-line" style="margin:4px 0 0;">Sessions end after 15 minutes without activity, and 12 hours after sign-in. Repeated failed sign-ins lock the account for a while; an admin can unlock it.</p>
       </fieldset>
     `;
 
@@ -180,7 +180,7 @@
         <div style="padding-top:10px;border-top:1px dashed var(--border);">
           <div class="row">
             <input type="text" id="newUserName" placeholder="New username" style="max-width:180px;" />
-            <input type="password" id="newUserPass" placeholder="Password (min 8 chars)" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;max-width:180px;" />
+            <input type="password" id="newUserPass" placeholder="Password (15+ characters)" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;max-width:180px;" />
             <select id="newUserRole" style="max-width:100px;"><option value="user">user</option><option value="admin">admin</option></select>
             <button id="createUserBtn" class="btn primary">Create User</button>
             <button id="syncIsmBtn" class="btn" title="Check GitHub for new ISM releases">Sync ISM from GitHub</button>
@@ -247,7 +247,7 @@
       }));
 
       box.querySelectorAll('.reset-pw-btn').forEach((btn) => btn.addEventListener('click', async () => {
-        const pw = window.prompt('Enter new password (min 8 characters):');
+        const pw = window.prompt('Enter a new password (at least 15 characters; a few unrelated words work well):');
         if (!pw) return;
         try {
           await fetchJson('/v1/auth/users/' + btn.dataset.uid, {
@@ -287,7 +287,7 @@
         <p class="meta-line" style="margin:6px 0;">You stay signed in here. Every other browser or device signed in to this account is signed out. Your API key does not change.</p>
         <div class="row">
           <input type="password" id="cpCurrent" placeholder="Current password" autocomplete="current-password" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;max-width:200px;" />
-          <input type="password" id="cpNew" placeholder="New password (min 8 chars)" autocomplete="new-password" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;max-width:200px;" />
+          <input type="password" id="cpNew" placeholder="New password (15+ characters)" autocomplete="new-password" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;max-width:200px;" />
           <input type="password" id="cpConfirm" placeholder="Repeat new password" autocomplete="new-password" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;max-width:200px;" />
           <button id="cpGo" class="btn primary">Change Password</button>
           <span id="cpMsg" class="save-msg"></span>
@@ -322,7 +322,7 @@
     });
   }
 
-  // Shown on any tab when a request comes back 401 mid-session (60 minutes idle, or
+  // Shown on any tab when a request comes back 401 mid-session (15 minutes idle, 12 hours after sign-in, or
   // signed out by a password change elsewhere). Sends the user to the sign-in form.
   function hideExpiredBanner() {
     const el = document.getElementById('sessionExpiredBanner');

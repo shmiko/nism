@@ -26,5 +26,5 @@ test('lockout settings come from the environment, with safe defaults', (t) => {
   assert.deepEqual(lockout.lockoutConfig(), { threshold: 5, baseSeconds: 900, maxSeconds: 86400 });
 });
 
-test('60-minute sliding sessions and sign-out on password change (in-memory mock)', runSessionScenario);
+test('15-minute sliding sessions, 12-hour cap and sign-out on password change (in-memory mock)', runSessionScenario);
 test('progressive account lockout and admin unlock (in-memory mock)', { timeout: 60_000 }, runLockoutScenario);

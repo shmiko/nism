@@ -55,15 +55,15 @@ async function runWorkspaceScenario() {
   await withServer(makeApp(), async (baseUrl) => {
     const call = client(baseUrl);
 
-    const setup = await call('POST', '/v1/auth/setup', { body: { username: 'alice', password: 'alice-pass-1' } });
+    const setup = await call('POST', '/v1/auth/setup', { body: { username: 'alice', password: 'granite-swallow-4-dune' } });
     assert.equal(setup.status, 201);
     const alice = setup.json.token;
-    for (const u of ['bob', 'carol']) {
-      const r = await call('POST', '/v1/auth/users', { token: alice, body: { username: u, password: `${u}-pass-12` } });
+    for (const [u, password] of [['bob', 'river-lamp-quiet-7'], ['carol', 'saffron-bridge-33-wave']]) {
+      const r = await call('POST', '/v1/auth/users', { token: alice, body: { username: u, password } });
       assert.equal(r.status, 201);
     }
-    const bob = await signIn(call, 'bob', 'bob-pass-12');
-    const carol = await signIn(call, 'carol', 'carol-pass-12');
+    const bob = await signIn(call, 'bob', 'river-lamp-quiet-7');
+    const carol = await signIn(call, 'carol', 'saffron-bridge-33-wave');
 
     const ws = async (token) => (await call('GET', '/v1/workspaces', { token })).json.workspaces;
     const [wsA] = await ws(alice);
@@ -153,12 +153,12 @@ async function runWorkspaceScenario() {
     // ---- erasure ----
     // bob is the only owner of B once carol joins it: refused.
     await db.query('INSERT INTO grc_workspace_members (workspace_id, user_id, role) VALUES (?, ?, ?)', [wsB.id, carolId, 'viewer']);
-    let del = await call('DELETE', '/v1/auth/account', { token: bob, body: { password: 'bob-pass-12', confirm: 'DELETE' } });
+    let del = await call('DELETE', '/v1/auth/account', { token: bob, body: { password: 'river-lamp-quiet-7', confirm: 'DELETE' } });
     assert.equal(del.status, 409);
     assert.equal(del.json.code, 'last_owner');
 
     // carol leaves: her personal workspace goes, her work in A stays without her name.
-    del = await call('DELETE', '/v1/auth/account', { token: carol, body: { password: 'carol-pass-12', confirm: 'DELETE' } });
+    del = await call('DELETE', '/v1/auth/account', { token: carol, body: { password: 'saffron-bridge-33-wave', confirm: 'DELETE' } });
     assert.equal(del.status, 200);
     assert.equal(del.json.deleted.workspaces, 1);
     const raids = (await call('GET', `/v1/systems/${sys.id}/raid`, { token: alice })).json.items;

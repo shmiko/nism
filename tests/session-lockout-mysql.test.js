@@ -23,6 +23,6 @@ test('session timeout and sign-in lockout against MariaDB', { skip, timeout: 90_
   const { runSessionScenario, runLockoutScenario } = require('./helpers/sessionLockoutScenario');
   await resetDatabase(cfg);
   t.after(() => db.closePool());
-  await t.test('60-minute sliding sessions and sign-out on password change', runSessionScenario);
+  await t.test('15-minute sliding sessions, 12-hour cap and sign-out on password change', runSessionScenario);
   await t.test('progressive account lockout and admin unlock', runLockoutScenario);
 });

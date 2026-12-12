@@ -117,12 +117,12 @@ test('the API key is only sent when asked for, and only accepted in the header',
   app.use(express.json());
   app.use('/v1/auth', createAuthRouter());
   await withServer(app, async (baseUrl) => {
-    const setup = await fetch(`${baseUrl}/v1/auth/setup`, json({ username: 'keyadmin', password: 'a-long-password-1' }));
+    const setup = await fetch(`${baseUrl}/v1/auth/setup`, json({ username: 'keyadmin', password: 'a-long-passphrase-blue-1' }));
     assert.equal(setup.status, 201);
     const setupBody = await setup.json();
     assert.equal('api_key' in setupBody.user, false);
 
-    const login = await fetch(`${baseUrl}/v1/auth/login`, json({ username: 'keyadmin', password: 'a-long-password-1' }));
+    const login = await fetch(`${baseUrl}/v1/auth/login`, json({ username: 'keyadmin', password: 'a-long-passphrase-blue-1' }));
     const loginBody = await login.json();
     assert.equal('api_key' in loginBody.user, false);
     const auth = { authorization: `Bearer ${loginBody.token}` };
