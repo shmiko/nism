@@ -16,7 +16,7 @@
 .asvs-seg.partial { background: var(--updated-fg); }
 .asvs-seg.fail { background: var(--removed-fg); }
 .asvs-seg.na { background: var(--nochange-bg); color: var(--muted); }
-.asvs-seg.n1 { flex: 1; } .asvs-seg.n2 { flex: 2; } .asvs-seg.n3 { flex: 3; } .asvs-seg.n7 { flex: 7; } .asvs-seg.n11 { flex: 11; }
+.asvs-seg.n1 { flex: 1; } .asvs-seg.n2 { flex: 2; } .asvs-seg.n3 { flex: 3; } .asvs-seg.n7 { flex: 7; } .asvs-seg.n11 { flex: 11; } .asvs-seg.n12 { flex: 12; }
 
 .asvs-table td.v { white-space: nowrap; }
 .asvs-table td.id { font-weight: 700; white-space: nowrap; }

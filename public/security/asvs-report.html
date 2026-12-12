@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>OWASP ASVS 5.0 security assessment | GRC Command Center</title>
-  <meta name="description" content="How GRC Command Center measures up against the OWASP Application Security Verification Standard 5.0 at Level 2: no areas fail, seven pass and seven partly meet it (assessed 12 December 2026)." />
+  <meta name="description" content="How GRC Command Center measures up against the OWASP Application Security Verification Standard 5.0 at Level 2: no areas fail, twelve pass and two partly meet it (assessed 12 December 2026)." />
   <link rel="icon" type="image/svg+xml" href="../ui-assets/grccommand.svg" />
   <link rel="stylesheet" href="../ui-assets/styles2.css?v=75" />
   <link rel="stylesheet" href="../ui-assets/security/tls-report.css?v=1" />
@@ -29,8 +29,8 @@
         <p><a class="tls-verify" href="../ui#asvs">Browse the 345 ASVS 5.0 requirements &rarr;</a> <a class="asvs-about" href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener noreferrer">About the OWASP ASVS</a></p>
       </div>
       <div class="asvs-tally" role="list" aria-label="Areas by result">
-        <div class="asvs-count pass" role="listitem"><b>11</b><span>Pass</span></div>
-        <div class="asvs-count partial" role="listitem"><b>3</b><span>Partial</span></div>
+        <div class="asvs-count pass" role="listitem"><b>12</b><span>Pass</span></div>
+        <div class="asvs-count partial" role="listitem"><b>2</b><span>Partial</span></div>
         <div class="asvs-count fail" role="listitem"><b>0</b><span>Fail</span></div>
       </div>
     </section>
@@ -39,12 +39,13 @@
       <h2>Summary</h2>
       <div class="asvs-bars">
         <div class="asvs-bar-row"><span>First assessment</span><div class="asvs-bar" aria-label="2 fail, 11 partial, 1 pass, 3 not applicable"><span class="asvs-seg fail n2">Fail 2</span><span class="asvs-seg partial n11">Partial 11</span><span class="asvs-seg pass n1">1</span><span class="asvs-seg na n3">N/A 3</span></div></div>
-        <div class="asvs-bar-row"><span>Current</span><div class="asvs-bar" aria-label="3 partial, 11 pass, 3 not applicable"><span class="asvs-seg partial n3">Partial 3</span><span class="asvs-seg pass n11">Pass 11</span><span class="asvs-seg na n3">N/A 3</span></div></div>
+        <div class="asvs-bar-row"><span>Current</span><div class="asvs-bar" aria-label="2 partial, 12 pass, 3 not applicable"><span class="asvs-seg partial n2">Partial 2</span><span class="asvs-seg pass n12">Pass 12</span><span class="asvs-seg na n3">N/A 3</span></div></div>
       </div>
       <ul class="tls-notes">
         <li class="note-good">Both areas that failed the first assessment, browser security headers and security event logging, now pass or partly pass.</li>
         <li class="note-good">Multi-factor sign-in, 15-character passwords with a breached-password check, 15-minute idle sessions and hashed secrets at rest have been added.</li>
         <li class="note-good">Since then: a stronger password hash, a session cookie that page scripts cannot read, a list of signed-in sessions users can end, a forced new password after an administrator reset, and notices of account changes. Session management, cryptography, configuration and data protection now pass.</li>
+        <li class="note-good">Authentication now passes: every user signs in with a second factor, and passkeys give a phishing-resistant option.</li>
         <li class="note-info">&ldquo;Partial&rdquo; means most of the area&rsquo;s Level 2 requirements are met and the rest are on the improvement plan. Three areas (JWTs, OAuth and WebRTC) do not apply to this application.</li>
       </ul>
     </section>
@@ -60,7 +61,7 @@
           <tr><td class="id"><a href="../ui?asvs=V3#asvs" title="Browse the V3 requirements">V3</a></td><td>Web frontend security</td><td class="v"><span class="tag tag-bad">Fail</span><span class="arrow" aria-label="to">&rarr;</span><span class="tag tag-warn">Partial</span></td><td>Security headers on every response, including framing protection (clickjacking), nosniff, a referrer policy and a Content-Security-Policy. Pages have no inline scripts, so a strict script policy applies.</td><td>ISM-1424, ISM-1552</td></tr>
           <tr><td class="id"><a href="../ui?asvs=V4#asvs" title="Browse the V4 requirements">V4</a></td><td>API and web service</td><td class="v"><span class="tag tag-warn">Partial</span><span class="arrow" aria-label="to">&rarr;</span><span class="tag tag-good">Pass</span></td><td>API keys are accepted only in a request header, never in the URL, and are shown once when created. Routes are method-specific and JSON-only.</td><td>ISM-1851, ISM-1850</td></tr>
           <tr><td class="id"><a href="../ui?asvs=V5#asvs" title="Browse the V5 requirements">V5</a></td><td>File handling</td><td class="v"><span class="tag tag-good">Pass</span></td><td>No uploaded files are written to disk. Downloads use sanitised file names.</td><td>ISM-0971</td></tr>
-          <tr><td class="id"><a href="../ui?asvs=V6#asvs" title="Browse the V6 requirements">V6</a></td><td>Authentication</td><td class="v"><span class="tag tag-warn">Partial</span></td><td>Passwords of at least 15 characters, checked against common and breached-password lists. Multi-factor sign-in with an authenticator app, required for administrators. Sign-in lockout and equal-cost responses for unknown users. A new password is required after an administrator reset, and users are told of changes to their account.</td><td>ISM-1173, ISM-1504, ISM-0421, ISM-1590, ISM-1682</td></tr>
+          <tr><td class="id"><a href="../ui?asvs=V6#asvs" title="Browse the V6 requirements">V6</a></td><td>Authentication</td><td class="v"><span class="tag tag-warn">Partial</span><span class="arrow" aria-label="to">&rarr;</span><span class="tag tag-good">Pass</span></td><td>Passwords of at least 15 characters, checked against common and breached-password lists. Multi-factor sign-in required for every user, with a passkey (phishing-resistant) or an authenticator app, and one-time recovery codes. Sign-in lockout and equal-cost responses for unknown users. A new password is required after an administrator reset, and users are told of changes to their account.</td><td>ISM-1173, ISM-1504, ISM-1872, ISM-0421, ISM-1590, ISM-1682</td></tr>
           <tr><td class="id"><a href="../ui?asvs=V7#asvs" title="Browse the V7 requirements">V7</a></td><td>Session management</td><td class="v"><span class="tag tag-warn">Partial</span><span class="arrow" aria-label="to">&rarr;</span><span class="tag tag-good">Pass</span></td><td>Random 256-bit session tokens, stored only as hashes and kept by the browser in an HttpOnly, SameSite=Strict cookie. Sessions end after 15 minutes idle and 12 hours after sign-in, and are revoked on sign-out and password change. Users can see their sessions and sign out any of them.</td><td>ISM-0428, ISM-2148</td></tr>
           <tr><td class="id"><a href="../ui?asvs=V8#asvs" title="Browse the V8 requirements">V8</a></td><td>Authorization</td><td class="v"><span class="tag tag-warn">Partial</span><span class="arrow" aria-label="to">&rarr;</span><span class="tag tag-good">Pass</span></td><td>Workspace roles are enforced on every workspace route, with isolation tests. Administrative actions need an administrator&#x27;s signed-in session.</td><td>ISM-2048, ISM-0971</td></tr>
           <tr><td class="id"><a href="../ui?asvs=V9#asvs" title="Browse the V9 requirements">V9</a></td><td>Self-contained tokens</td><td class="v"><span class="tag tag-na">N/A</span></td><td>Not applicable: the app uses server-side session tokens, not JWTs.</td><td>&mdash;</td></tr>
