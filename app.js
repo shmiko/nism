@@ -1,4 +1,5 @@
 const express = require('express');
+const fs = require('fs');
 const path = require('path');
 const { loadStore } = require('./ismStore');
 const { loadPspfStore } = require('./pspfStore');
@@ -103,7 +104,15 @@ api.use('/v1/mappings', createMappingRouter(store, pspfStore, nistStore, e8Store
 api.use('/v1', createSearchRouter());
 
 // ISM Generic Routes
-api.get('/v1/health', (req, res) => res.json({ status: 'healthy' }));
+// Commit SHA written by the deploy workflow; lets the pipeline confirm the new code is the code that is running.
+const DEPLOYED_REVISION = (() => {
+  try {
+    return fs.readFileSync(path.join(__dirname, '.deploy', 'current'), 'utf8').trim() || null;
+  } catch {
+    return null;
+  }
+})();
+api.get('/v1/health', (req, res) => res.json({ status: 'healthy', revision: DEPLOYED_REVISION }));
 api.get('/v1/releases', (req, res) => res.json({ latest: store.latestRelease, count: store.releases.length, releases: store.releases }));
 api.get('/v1/taxonomy', (req, res) => {
   const releaseKey = req.query.release ? String(req.query.release).trim() : store.latestRelease;
