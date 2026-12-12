@@ -18,7 +18,9 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
       await db.query('SELECT 1 AS ok');
       res.json({ status: 'connected' });
     } catch (err) {
-      res.status(500).json({ status: 'error', error: err.message });
+      // The status alone: driver messages can name the database host, user or schema.
+      console.error('[db-health]', err && (err.code || err.message));
+      res.status(500).json({ status: 'error' });
     }
   });
 

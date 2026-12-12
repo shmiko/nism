@@ -13,3 +13,6 @@ data/.cache/
 
 # Deploy bookkeeping written on the server by .github/workflows/deploy.yml
 .deploy/
+
+# Windows download markers (file:Zone.Identifier streams copied as files)
+*Zone.Identifier

@@ -187,3 +187,49 @@ test('switches can be set in ~/.nism/settings.json, and the environment wins', (
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// ---- Re-run fix 2: small configuration leaks (ASVS V13, V14) ----
+
+test('responses to signed-in requests and sign-in routes are never cached', async () => {
+  const app = express();
+  app.use(securityHeaders);
+  app.get('/v1/systems', (_req, res) => res.json({ ok: true }));
+  app.post('/nism/v1/auth/login', (_req, res) => res.json({ token: 'x' }));
+  await withServer(app, async (baseUrl) => {
+    const anon = await fetch(`${baseUrl}/v1/systems`);
+    assert.equal(anon.headers.get('cache-control'), null);
+    const bearer = await fetch(`${baseUrl}/v1/systems`, { headers: { authorization: 'Bearer abc' } });
+    assert.equal(bearer.headers.get('cache-control'), 'no-store');
+    const key = await fetch(`${baseUrl}/v1/systems`, { headers: { 'x-api-key': 'abc' } });
+    assert.equal(key.headers.get('cache-control'), 'no-store');
+    const login = await fetch(`${baseUrl}/nism/v1/auth/login`, json({}));
+    assert.equal(login.headers.get('cache-control'), 'no-store');
+  });
+});
+
+test('/db-health reports only connected or error, never the driver message', async () => {
+  const db = require('../db');
+  const { createGrcRouter } = require('../grcRoutes');
+  const original = db.query;
+  db.query = async () => { throw new Error('Access denied for user nism@db.internal'); };
+  const errors = console.error;
+  console.error = () => {};
+  try {
+    const app = express();
+    app.use('/v1', createGrcRouter({}));
+    await withServer(app, async (baseUrl) => {
+      const r = await fetch(`${baseUrl}/v1/db-health`);
+      assert.equal(r.status, 500);
+      assert.deepEqual(await r.json(), { status: 'error' });
+    });
+  } finally {
+    db.query = original;
+    console.error = errors;
+  }
+});
+
+test('no backup pages or Windows download markers are served from the repository', () => {
+  const { execFileSync } = require('node:child_process');
+  const tracked = execFileSync('git', ['ls-files'], { cwd: require('node:path').join(__dirname, '..'), encoding: 'utf8' }).split('\n');
+  assert.deepEqual(tracked.filter((f) => /Zone\.Identifier|_backup\.html$/i.test(f)), []);
+});
