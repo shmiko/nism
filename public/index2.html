@@ -1426,7 +1426,12 @@
           <tr>
             <td><code>nism_auth_token</code><br>(localStorage)</td>
             <td>Your session token, sent with each request to prove you are signed in. Only set when you sign in. Shared with the Drone workspace page on this site.</td>
-            <td>Removed when you sign out. The server stops accepting it after 7 days.</td>
+            <td>Removed when you sign out. The server stops accepting it after 15 minutes without activity, and 12 hours after sign-in.</td>
+          </tr>
+          <tr>
+            <td><code>nism_account_changes</code><br>(sessionStorage)</td>
+            <td>Holds the list of changes to your account (password, multi-factor, API key) between signing in and showing them to you.</td>
+            <td>Removed as soon as it is shown, and when the tab closes.</td>
           </tr>
           <tr>
             <td><code>nism_storage_notice</code><br>(localStorage)</td>
@@ -1435,7 +1440,9 @@
           </tr>
         </tbody>
       </table>
-      <p>On the server, signing in records a session (your user id, the token and its expiry) and your workspace data (systems, assessments, RAID items, drones, mappings you add). Signed-in users can download all of it or delete their account from the GRC workspace (<b>Export My Data</b>, <b>Delete Account</b>), or through <code>GET /v1/auth/export-my-data</code> and <code>DELETE /v1/auth/account</code>. The OSCAL viewer at <code>/oscal/</code> has its own notice.</p>
+      <p>On the server, signing in records a session (your user id, a scrambled copy of the token, its expiry, and the browser and address it came from) and your workspace data (systems, assessments, RAID items, drones, mappings you add).</p>
+      <p>If you turn on multi-factor sign-in, the server keeps your authenticator secret, encrypted, and your recovery codes, scrambled. A security log records sign-ins and failed sign-ins, password, multi-factor and API-key changes, admin actions on your account and refused access, with the address and browser each came from. It is kept for 365 days, also after an account is deleted, to investigate misuse.</p>
+      <p>Signed-in users can download all of it, their own security log included, or delete their account from the GRC workspace (<b>Export My Data</b>, <b>Delete Account</b>), or through <code>GET /v1/auth/export-my-data</code> and <code>DELETE /v1/auth/account</code>. Deleting an account removes its sessions and multi-factor enrolment. The OSCAL viewer at <code>/oscal/</code> has its own notice.</p>
     </div>
     <div class="sn-actions">
       <button type="button" class="btn" id="storageNoticeMore" aria-expanded="false" aria-controls="storageNoticeDetails">Details</button>
