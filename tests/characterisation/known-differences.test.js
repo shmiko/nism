@@ -9,7 +9,7 @@
 //   - a difference appears that no category explains (new divergence), or
 //   - a category no longer matches anything (divergence fixed: delete it).
 //
-// Caveat: the MariaDB side uses an inferred schema (fixtures/mariadb-schema.sql).
+// The MariaDB side uses the production schema (sql/baseline) plus the sql/ change scripts.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');

@@ -56,13 +56,14 @@ UPDATE_GOLDEN=1 NISM_TEST_DB_HOST=127.0.0.1 ... npm run test:characterisation   
 If you change the flow script, re-record both transcripts, or
 `known-differences.test.js` will report that they no longer line up.
 
-## The MariaDB schema is inferred
+## The MariaDB schema is production's
 
-The repository has no DDL for the nine core tables. `fixtures/mariadb-schema.sql`
-is reconstructed from the SQL in the routes and from the mock, so column types,
-collation and keys are guesses. Once the production schema has been captured
-(roadmap 0.2), replace the fixture with it and re-record `golden/flows/flow.mysql.json`.
-Some known differences below (KD-3, KD-4, KD-5) depend on those guesses.
+The MariaDB run builds its database the way production is built: the captured production
+schema (`sql/baseline/production-schema-2026-12-12.sql`, MariaDB 10.3.39), then every dated
+change script in `sql/` in name order, i.e. the same scripts run in phpMyAdmin before a
+deploy. CI uses `mariadb:10.3.39`, the production version, so SQL that needs a newer server
+fails here first. When production changes outside those scripts, capture it again
+(`mysqldump --no-data`), replace the baseline and re-record `golden/flows/flow.mysql.json`.
 
 ## Known differences: mock vs MariaDB
 

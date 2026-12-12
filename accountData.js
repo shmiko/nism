@@ -2,23 +2,30 @@
  * Personal data held for one account: export (GDPR Art. 15 access, Art. 20 portability)
  * and erasure (Art. 17).
  *
- * What belongs to a user:
- *   grc_users          the account row itself
- *   grc_sessions       sign-in sessions (user_id)
- *   grc_systems        systems (user_id)
- *   grc_assessments    control assessments, through the user's systems
- *   grc_raid_items     RAID items (user_id, or on one of the user's systems)
- *   drone_assets       drones (user_id)
- *   drone_assessments  drone assessments, through the user's drones or custom controls
- *   drone_controls     custom drone controls (user_id = the user; user_id = 0 is the shared
- *                      built-in library and is never exported as personal data or deleted)
- *   grc_mappings       crosswalk mappings the user contributed (created_by)
+ * Records belong to workspaces (see workspaces.js), not to people. What counts as one
+ * person's data:
+ *   grc_users / grc_sessions        the account and its sign-in sessions
+ *   grc_workspace_members           which workspaces they belong to, and their role
+ *   a workspace where they are the  everything in it: systems, assessments, RAID items,
+ *   only member ("sole")            drones, drone assessments, custom drone controls
+ *   any other workspace             only what they authored: systems and drones they
+ *                                   created (user_id), RAID items they raised or last
+ *                                   changed, assessments they last changed (updated_by)
+ *   grc_mappings                    crosswalk mappings they contributed (created_by)
+ * Rows from before workspaces existed (workspace_id NULL) count by user_id, as before.
  *
- * grc_mappings is one shared, global crosswalk that every user reads. A mapping is
- * framework-to-framework reference data, not data about the person, and other users'
- * SoAs rely on it, so erasure anonymises it (created_by = NULL) instead of deleting it.
- * The only personal datum in a mapping row is the link to the author, and that link
- * is what erasure removes.
+ * Erasure deletes the account, its sole workspaces and everything in them, and its
+ * pre-workspace rows. In shared workspaces the company's records stay and only the
+ * links to the person are cleared (user_id / updated_by set to NULL). It is refused
+ * while the person is the last owner of a workspace that has other members, and while
+ * they are the last active instance admin.
+ *
+ * grc_mappings is one shared, global crosswalk that every user reads, so erasure
+ * anonymises it (created_by = NULL) instead of deleting it. Custom drone controls in a
+ * shared workspace stay with the workspace and keep their user_id (the column is part
+ * of a unique key); without the account row it identifies no one.
+ * user_id 0 marks the shared built-in drone control library, which is never exported
+ * as personal data or deleted.
  *
  * Never exported: password_hash, session tokens, api_key.
  */
@@ -35,6 +42,36 @@ function toNumberId(userId) {
   return uid;
 }
 
+// Workspaces the user belongs to, with whether they are its only member.
+async function workspacesOf(q, uid) {
+  const rows = await q(`
+    SELECT w.id, w.name, m.role, (w.personal_for = ?) AS personal,
+      (SELECT COUNT(*) FROM grc_workspace_members m2 WHERE m2.workspace_id = w.id) AS member_count,
+      (SELECT COUNT(*) FROM grc_workspace_members m3 WHERE m3.workspace_id = w.id AND m3.role = 'owner') AS owner_count
+    FROM grc_workspace_members m
+    JOIN grc_workspaces w ON w.id = m.workspace_id
+    WHERE m.user_id = ?
+    ORDER BY w.id ASC
+  `, [uid, uid]);
+  return rows.map((w) => ({
+    id: Number(w.id),
+    name: w.name,
+    role: w.role,
+    personal: Boolean(Number(w.personal)),
+    member_count: Number(w.member_count),
+    owner_count: Number(w.owner_count),
+  }));
+}
+
+// Rows from several queries, each row once, in id order.
+async function union(queries) {
+  const byId = new Map();
+  for (const [sql, params] of queries) {
+    for (const row of await db.query(sql, params)) byId.set(Number(row.id), row);
+  }
+  return [...byId.values()].sort((x, y) => Number(x.id) - Number(y.id));
+}
+
 async function exportUserData(userId) {
   const uid = toNumberId(userId);
 
@@ -48,30 +85,37 @@ async function exportUserData(userId) {
     'SELECT expires_at FROM grc_sessions WHERE user_id = ? ORDER BY expires_at ASC',
     [uid]
   );
-  const systems = await db.query(
-    'SELECT * FROM grc_systems WHERE user_id = ? ORDER BY id ASC',
-    [uid]
-  );
-  const assessments = await db.query(
-    'SELECT a.* FROM grc_assessments a JOIN grc_systems s ON s.id = a.system_id WHERE s.user_id = ? ORDER BY a.system_id ASC, a.id ASC',
-    [uid]
-  );
-  const raidItems = await db.query(
-    'SELECT * FROM grc_raid_items WHERE user_id = ? OR system_id IN (SELECT id FROM grc_systems WHERE user_id = ?) ORDER BY id ASC',
-    [uid, uid]
-  );
-  const droneAssets = await db.query(
-    'SELECT * FROM drone_assets WHERE user_id = ? ORDER BY id ASC',
-    [uid]
-  );
-  const droneAssessments = await db.query(
-    'SELECT a.* FROM drone_assessments a JOIN drone_assets d ON d.id = a.drone_id WHERE d.user_id = ? ORDER BY a.drone_id ASC, a.id ASC',
-    [uid]
-  );
-  const droneControls = await db.query(
-    'SELECT * FROM drone_controls WHERE user_id = ? AND user_id <> 0 ORDER BY id ASC',
-    [uid]
-  );
+  const workspaces = await workspacesOf(db.query, uid);
+  const sole = workspaces.filter((w) => w.member_count === 1).map((w) => w.id);
+  const perSole = (sql) => sole.map((ws) => [sql, [ws]]);
+
+  const systems = await union([
+    ['SELECT * FROM grc_systems WHERE user_id = ? ORDER BY id ASC', [uid]],
+    ...perSole('SELECT * FROM grc_systems WHERE workspace_id = ? ORDER BY id ASC'),
+  ]);
+  const assessments = await union([
+    ['SELECT a.* FROM grc_assessments a JOIN grc_systems s ON s.id = a.system_id WHERE s.user_id = ? ORDER BY a.system_id ASC, a.id ASC', [uid]],
+    ['SELECT * FROM grc_assessments WHERE updated_by = ? ORDER BY id ASC', [uid]],
+    ...perSole('SELECT a.* FROM grc_assessments a JOIN grc_systems s ON s.id = a.system_id WHERE s.workspace_id = ? ORDER BY a.id ASC'),
+  ]);
+  const raidItems = await union([
+    ['SELECT * FROM grc_raid_items WHERE user_id = ? OR system_id IN (SELECT id FROM grc_systems WHERE user_id = ?) ORDER BY id ASC', [uid, uid]],
+    ['SELECT * FROM grc_raid_items WHERE updated_by = ? ORDER BY id ASC', [uid]],
+    ...perSole('SELECT * FROM grc_raid_items WHERE system_id IN (SELECT id FROM grc_systems WHERE workspace_id = ?) ORDER BY id ASC'),
+  ]);
+  const droneAssets = await union([
+    ['SELECT * FROM drone_assets WHERE user_id = ? ORDER BY id ASC', [uid]],
+    ...perSole('SELECT * FROM drone_assets WHERE workspace_id = ? ORDER BY id ASC'),
+  ]);
+  const droneAssessments = await union([
+    ['SELECT a.* FROM drone_assessments a JOIN drone_assets d ON d.id = a.drone_id WHERE d.user_id = ? ORDER BY a.drone_id ASC, a.id ASC', [uid]],
+    ['SELECT * FROM drone_assessments WHERE updated_by = ? ORDER BY id ASC', [uid]],
+    ...perSole('SELECT a.* FROM drone_assessments a JOIN drone_assets d ON d.id = a.drone_id WHERE d.workspace_id = ? ORDER BY a.id ASC'),
+  ]);
+  const droneControls = await union([
+    ['SELECT * FROM drone_controls WHERE user_id = ? AND user_id <> 0 ORDER BY id ASC', [uid]],
+    ...perSole('SELECT * FROM drone_controls WHERE workspace_id = ? ORDER BY id ASC'),
+  ]);
   const mappings = await db.query(
     'SELECT * FROM grc_mappings WHERE created_by = ? ORDER BY id ASC',
     [uid]
@@ -87,6 +131,7 @@ async function exportUserData(userId) {
       count: sessions.length,
       expires_at: sessions.map((s) => s.expires_at),
     },
+    workspaces: workspaces.map(({ id, name, role, personal, member_count }) => ({ id, name, role, personal, member_count })),
     systems,
     assessments,
     raid_items: raidItems,
@@ -99,6 +144,7 @@ async function exportUserData(userId) {
       session_tokens: 'Secrets that would let anyone holding this file act as you.',
       api_key: 'A secret credential. You can view it while signed in (Show API Key).',
       shared_drone_controls: 'The built-in drone control library (user_id 0) is shared reference data, not yours.',
+      shared_workspace_records: 'Records in workspaces you share with others belong to that workspace; only those you created or last changed are included.',
       browser_storage: 'Your browser holds nism_auth_token (your session token) and nism_storage_notice in localStorage. The server cannot read them; clear them in your browser or by signing out.',
     },
   };
@@ -139,25 +185,63 @@ async function deleteUserAccount(userId) {
       }
     }
 
-    const counts = {};
+    const workspaces = await workspacesOf(tx.query, uid);
+    const blocked = workspaces.find((w) => w.member_count > 1 && w.role === 'owner' && w.owner_count === 1);
+    if (blocked) {
+      throw new AccountDeletionError(
+        `You are the only owner of the shared workspace "${blocked.name}". Make another member an owner before deleting your account.`,
+        409,
+        'last_owner'
+      );
+    }
+
+    const counts = {
+      drone_assessments: 0, drone_assets: 0, drone_controls: 0, raid_items: 0, assessments: 0, systems: 0,
+      workspaces: 0, authorship_cleared: 0,
+    };
     const run = async (key, sql, params) => {
       const res = await tx.query(sql, params);
-      counts[key] = (res && res.affectedRows) || 0;
+      counts[key] = (counts[key] || 0) + ((res && res.affectedRows) || 0);
     };
 
+    // 1. Workspaces where this user is the only member go, with everything in them.
+    for (const w of workspaces.filter((x) => x.member_count === 1)) {
+      await run('drone_assessments',
+        'DELETE FROM drone_assessments WHERE drone_id IN (SELECT id FROM drone_assets WHERE workspace_id = ?) OR control_id IN (SELECT id FROM drone_controls WHERE workspace_id = ?)',
+        [w.id, w.id]);
+      await run('drone_assets', 'DELETE FROM drone_assets WHERE workspace_id = ?', [w.id]);
+      await run('drone_controls', 'DELETE FROM drone_controls WHERE workspace_id = ?', [w.id]);
+      await run('raid_items', 'DELETE FROM grc_raid_items WHERE system_id IN (SELECT id FROM grc_systems WHERE workspace_id = ?)', [w.id]);
+      await run('assessments', 'DELETE FROM grc_assessments WHERE system_id IN (SELECT id FROM grc_systems WHERE workspace_id = ?)', [w.id]);
+      await run('systems', 'DELETE FROM grc_systems WHERE workspace_id = ?', [w.id]);
+      await tx.query('DELETE FROM grc_workspace_members WHERE workspace_id = ?', [w.id]);
+      await run('workspaces', 'DELETE FROM grc_workspaces WHERE id = ?', [w.id]);
+    }
+
+    // 2. Rows from before workspaces existed (no workspace_id) still go by user_id.
     await run('drone_assessments',
-      'DELETE FROM drone_assessments WHERE drone_id IN (SELECT id FROM drone_assets WHERE user_id = ?) OR control_id IN (SELECT id FROM drone_controls WHERE user_id = ? AND user_id <> 0)',
+      'DELETE FROM drone_assessments WHERE drone_id IN (SELECT id FROM drone_assets WHERE user_id = ? AND workspace_id IS NULL) OR control_id IN (SELECT id FROM drone_controls WHERE user_id = ? AND user_id <> 0 AND workspace_id IS NULL)',
       [uid, uid]);
-    await run('drone_assets', 'DELETE FROM drone_assets WHERE user_id = ?', [uid]);
-    await run('drone_controls', 'DELETE FROM drone_controls WHERE user_id = ? AND user_id <> 0', [uid]);
+    await run('drone_assets', 'DELETE FROM drone_assets WHERE user_id = ? AND workspace_id IS NULL', [uid]);
+    await run('drone_controls', 'DELETE FROM drone_controls WHERE user_id = ? AND user_id <> 0 AND workspace_id IS NULL', [uid]);
     await run('raid_items',
-      'DELETE FROM grc_raid_items WHERE user_id = ? OR system_id IN (SELECT id FROM grc_systems WHERE user_id = ?)',
-      [uid, uid]);
-    await run('assessments',
-      'DELETE FROM grc_assessments WHERE system_id IN (SELECT id FROM grc_systems WHERE user_id = ?)',
+      'DELETE FROM grc_raid_items WHERE system_id IN (SELECT id FROM grc_systems WHERE user_id = ? AND workspace_id IS NULL)',
       [uid]);
-    await run('systems', 'DELETE FROM grc_systems WHERE user_id = ?', [uid]);
+    await run('assessments',
+      'DELETE FROM grc_assessments WHERE system_id IN (SELECT id FROM grc_systems WHERE user_id = ? AND workspace_id IS NULL)',
+      [uid]);
+    await run('systems', 'DELETE FROM grc_systems WHERE user_id = ? AND workspace_id IS NULL', [uid]);
+
+    // 3. In shared workspaces the records stay; only the links to this person go.
+    await run('authorship_cleared', 'UPDATE grc_systems SET user_id = NULL WHERE user_id = ?', [uid]);
+    await run('authorship_cleared', 'UPDATE grc_raid_items SET user_id = NULL WHERE user_id = ?', [uid]);
+    await run('authorship_cleared', 'UPDATE grc_raid_items SET updated_by = NULL WHERE updated_by = ?', [uid]);
+    await run('authorship_cleared', 'UPDATE grc_assessments SET updated_by = NULL WHERE updated_by = ?', [uid]);
+    await run('authorship_cleared', 'UPDATE drone_assets SET user_id = NULL WHERE user_id = ?', [uid]);
+    await run('authorship_cleared', 'UPDATE drone_assessments SET updated_by = NULL WHERE updated_by = ?', [uid]);
+
     await run('mappings_anonymised', 'UPDATE grc_mappings SET created_by = NULL WHERE created_by = ?', [uid]);
+    await run('memberships', 'DELETE FROM grc_workspace_members WHERE user_id = ?', [uid]);
     await run('sessions', 'DELETE FROM grc_sessions WHERE user_id = ?', [uid]);
     await run('account', 'DELETE FROM grc_users WHERE id = ?', [uid]);
 

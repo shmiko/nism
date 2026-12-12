@@ -44,7 +44,7 @@ async function seedWorkspace(uid, tag) {
   );
   const ctrl = await db.query(
     'INSERT INTO drone_controls (user_id, control_code, source, category, title, description, guidance) VALUES (?, ?, ?, ?, ?, ?, ?)',
-    [uid, `${tag}-C1`, 'Custom', 'Cat', `${tag} control`, 'desc', null]
+    [uid, `${tag}-C1`, 'CASA / Custom', 'Cat', `${tag} control`, 'desc', null]
   );
   await db.query(
     'INSERT INTO drone_assessments (drone_id, control_id, status, risk_rating, owner, evidence_ref, notes) VALUES (?, ?, ?, ?, ?, ?, ?)',
@@ -79,7 +79,7 @@ async function runAccountScenario() {
     // Shared built-in drone control (user_id 0): never exported as bob's, never deleted.
     await db.query(
       'INSERT INTO drone_controls (user_id, control_code, source, category, title, description, guidance) VALUES (?, ?, ?, ?, ?, ?, ?)',
-      [0, 'SHARED-1', 'CASA', 'Cat', 'shared control', 'desc', null]
+      [0, 'SHARED-1', 'CASA / Custom', 'Cat', 'shared control', 'desc', null]
     );
 
     // ---- export ----
@@ -130,6 +130,7 @@ async function runAccountScenario() {
     del = await call(baseUrl, 'DELETE', '/v1/auth/account', { token: bobToken, body: { password: 'bob-pass-12', confirm: 'DELETE' } });
     assert.equal(del.status, 200);
     assert.equal(del.json.status, 'deleted');
+    // bob's personal workspace (starter system) plus the rows seeded without a workspace.
     assert.deepEqual(del.json.deleted, {
       drone_assessments: 1,
       drone_assets: 1,
@@ -137,7 +138,10 @@ async function runAccountScenario() {
       raid_items: 1,
       assessments: 1,
       systems: 2,
+      workspaces: 1,
+      authorship_cleared: 0,
       mappings_anonymised: 1,
+      memberships: 0,
       sessions: 1,
       account: 1,
     });

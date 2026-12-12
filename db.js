@@ -101,6 +101,8 @@ let tables = {
   drone_assessments: [],
   grc_catalog_stats: [],
   grc_glossary_terms: [],
+  grc_workspaces: [],
+  grc_workspace_members: [],
 };
 
 let nextIds = {
@@ -112,10 +114,221 @@ let nextIds = {
   drone_assets: 1,
   drone_controls: 1,
   drone_assessments: 1,
+  grc_workspaces: 1,
 };
+
+// drone_controls.source is an ENUM in production, and MariaDB sorts an ENUM by its
+// position in the definition, not alphabetically.
+const DRONE_SOURCE_ORDER = ['ISO 21384-3', 'Drone Cyber', 'CASA / Custom'];
+function droneSourceRank(source) {
+  const i = DRONE_SOURCE_ORDER.indexOf(source);
+  return i === -1 ? DRONE_SOURCE_ORDER.length : i;
+}
 
 function nowIso() {
   return new Date().toISOString().slice(0, 19).replace('T', ' ');
+}
+
+// Column names of "INSERT INTO t (a, b, c) VALUES ...", lower case.
+function insertColumns(ql) {
+  const m = ql.match(/^insert (?:ignore )?into \w+ \(([^)]*)\)/);
+  return m ? m[1].split(',').map((c) => c.trim()) : [];
+}
+
+function rowFromInsert(ql, params) {
+  const row = {};
+  insertColumns(ql).forEach((c, i) => { row[c] = params[i]; });
+  return row;
+}
+
+const num = (v) => (v === null || v === undefined ? null : Number(v));
+const byId = (a, b) => a.id - b.id;
+const copy = (r) => Object.assign({}, r);
+
+function droneControlOrder(a, b) {
+  return droneSourceRank(a.source) - droneSourceRank(b.source) ||
+    String(a.category).localeCompare(String(b.category)) ||
+    String(a.control_code).localeCompare(String(b.control_code));
+}
+
+function removeWhere(table, pred) {
+  const before = tables[table].length;
+  tables[table] = tables[table].filter((r) => !pred(r));
+  return { affectedRows: before - tables[table].length };
+}
+
+// Workspaces (workspaces.js, accountData.js). Checked before the older handlers,
+// some of which match these statements by prefix.
+function executeWorkspaceMock(ql, params) {
+  const sysIdsWhere = (pred) => new Set(tables.grc_systems.filter(pred).map((x) => x.id));
+
+  if (ql.startsWith('select id from grc_workspaces where personal_for = ?')) {
+    return tables.grc_workspaces.filter((w) => w.personal_for === Number(params[0])).map((w) => ({ id: w.id }));
+  }
+  if (ql.startsWith('insert into grc_workspaces')) {
+    const r = rowFromInsert(ql, params);
+    if (r.personal_for != null && tables.grc_workspaces.some((w) => w.personal_for === Number(r.personal_for))) {
+      const err = new Error("Duplicate entry for key 'uq_ws_personal'");
+      err.code = 'ER_DUP_ENTRY';
+      throw err;
+    }
+    const id = nextIds.grc_workspaces++;
+    tables.grc_workspaces.push({ id, name: r.name, personal_for: num(r.personal_for), created_by: num(r.created_by), created_at: nowIso() });
+    return { insertId: id, affectedRows: 1 };
+  }
+  if (ql.startsWith('insert ignore into grc_workspace_members')) {
+    const [wsId, uid] = params;
+    if (tables.grc_workspace_members.some((m) => m.workspace_id === Number(wsId) && m.user_id === Number(uid))) {
+      return { affectedRows: 0 };
+    }
+    tables.grc_workspace_members.push({ workspace_id: Number(wsId), user_id: Number(uid), role: 'owner', created_at: nowIso() });
+    return { affectedRows: 1 };
+  }
+  if (ql.startsWith('insert into grc_workspace_members (workspace_id, user_id, role) values (?, ?, ?)')) {
+    const [wsId, uid, role] = params;
+    if (tables.grc_workspace_members.some((m) => m.workspace_id === Number(wsId) && m.user_id === Number(uid))) {
+      const err = new Error("Duplicate entry for key 'PRIMARY'");
+      err.code = 'ER_DUP_ENTRY';
+      throw err;
+    }
+    tables.grc_workspace_members.push({ workspace_id: Number(wsId), user_id: Number(uid), role, created_at: nowIso() });
+    return { affectedRows: 1 };
+  }
+  if (ql.startsWith('select workspace_id, role from grc_workspace_members where workspace_id = ? and user_id = ?')) {
+    const [wsId, uid] = params;
+    return tables.grc_workspace_members
+      .filter((m) => m.workspace_id === Number(wsId) && m.user_id === Number(uid))
+      .map((m) => ({ workspace_id: m.workspace_id, role: m.role }));
+  }
+  if (ql.startsWith('select w.id, w.name, m.role, (w.personal_for = ?) as personal')) {
+    const uid = Number(params[0]);
+    const rows = tables.grc_workspace_members
+      .filter((m) => m.user_id === uid)
+      .map((m) => {
+        const w = tables.grc_workspaces.find((x) => x.id === m.workspace_id);
+        const members = tables.grc_workspace_members.filter((x) => x.workspace_id === w.id);
+        return {
+          id: w.id,
+          name: w.name,
+          role: m.role,
+          personal: w.personal_for === uid ? 1 : 0,
+          member_count: members.length,
+          owner_count: members.filter((x) => x.role === 'owner').length,
+        };
+      });
+    if (ql.includes('member_count')) return rows.sort(byId);
+    return rows
+      .map(({ id, name, role, personal }) => ({ id, name, role, personal }))
+      .sort((a, b) => b.personal - a.personal || a.id - b.id);
+  }
+  if (ql.startsWith('delete from grc_workspace_members where workspace_id = ?')) {
+    return removeWhere('grc_workspace_members', (m) => m.workspace_id === Number(params[0]));
+  }
+  if (ql.startsWith('delete from grc_workspace_members where user_id = ?')) {
+    return removeWhere('grc_workspace_members', (m) => m.user_id === Number(params[0]));
+  }
+  if (ql.startsWith('delete from grc_workspaces where id = ?')) {
+    return removeWhere('grc_workspaces', (w) => w.id === Number(params[0]));
+  }
+
+  // Records in one workspace
+  if (ql.startsWith('select * from grc_systems where id = ? and workspace_id = ?')) {
+    return tables.grc_systems.filter((x) => x.id === Number(params[0]) && x.workspace_id === Number(params[1])).map(copy);
+  }
+  if (ql.startsWith('select * from drone_assets where id = ? and workspace_id = ?')) {
+    return tables.drone_assets.filter((x) => x.id === Number(params[0]) && x.workspace_id === Number(params[1])).map(copy);
+  }
+  if (ql.startsWith('delete from drone_assets where id = ? and workspace_id = ?')) {
+    return removeWhere('drone_assets', (x) => x.id === Number(params[0]) && x.workspace_id === Number(params[1]));
+  }
+  if (ql.startsWith('select * from drone_controls where (user_id = 0 and workspace_id is null) or workspace_id = ?')) {
+    const ws = Number(params[0]);
+    return tables.drone_controls
+      .filter((c) => (c.user_id === 0 && c.workspace_id == null) || c.workspace_id === ws)
+      .sort(droneControlOrder)
+      .map(copy);
+  }
+  if (ql.startsWith('select id from drone_controls where id = ? and ((user_id = 0 and workspace_id is null) or workspace_id = ?)')) {
+    const [cid, ws] = params;
+    return tables.drone_controls
+      .filter((c) => c.id === Number(cid) && ((c.user_id === 0 && c.workspace_id == null) || c.workspace_id === Number(ws)))
+      .map((c) => ({ id: c.id }));
+  }
+  if (ql.startsWith('update grc_systems set user_id = ?, workspace_id = ? where user_id is null and workspace_id is null')) {
+    let count = 0;
+    for (const x of tables.grc_systems) {
+      if (x.user_id == null && x.workspace_id == null) {
+        x.user_id = Number(params[0]);
+        x.workspace_id = Number(params[1]);
+        count++;
+      }
+    }
+    return { affectedRows: count };
+  }
+
+  // Account export: whole workspace, or what one user last changed
+  let m = ql.match(/^select \* from (grc_systems|drone_assets|drone_controls) where workspace_id = \?/);
+  if (m) return tables[m[1]].filter((x) => x.workspace_id === Number(params[0])).sort(byId).map(copy);
+  m = ql.match(/^select \* from (grc_assessments|grc_raid_items|drone_assessments) where updated_by = \?/);
+  if (m) return tables[m[1]].filter((x) => x.updated_by === Number(params[0])).sort(byId).map(copy);
+  if (ql.startsWith('select a.* from grc_assessments a join grc_systems s on s.id = a.system_id where s.workspace_id = ?')) {
+    const ids = sysIdsWhere((x) => x.workspace_id === Number(params[0]));
+    return tables.grc_assessments.filter((a) => ids.has(a.system_id)).sort(byId).map(copy);
+  }
+  if (ql.startsWith('select * from grc_raid_items where system_id in (select id from grc_systems where workspace_id = ?)')) {
+    const ids = sysIdsWhere((x) => x.workspace_id === Number(params[0]));
+    return tables.grc_raid_items.filter((r) => ids.has(r.system_id)).sort(byId).map(copy);
+  }
+  if (ql.startsWith('select a.* from drone_assessments a join drone_assets d on d.id = a.drone_id where d.workspace_id = ?')) {
+    const ids = new Set(tables.drone_assets.filter((d) => d.workspace_id === Number(params[0])).map((d) => d.id));
+    return tables.drone_assessments.filter((a) => ids.has(a.drone_id)).sort(byId).map(copy);
+  }
+
+  // Account erasure: one workspace
+  if (ql.startsWith('delete from drone_assessments where drone_id in (select id from drone_assets where workspace_id = ?)')) {
+    const ws = Number(params[0]);
+    const drones = new Set(tables.drone_assets.filter((d) => d.workspace_id === ws).map((d) => d.id));
+    const ctrls = new Set(tables.drone_controls.filter((c) => c.workspace_id === ws).map((c) => c.id));
+    return removeWhere('drone_assessments', (a) => drones.has(a.drone_id) || ctrls.has(a.control_id));
+  }
+  m = ql.match(/^delete from (grc_raid_items|grc_assessments) where system_id in \(select id from grc_systems where workspace_id = \?\)/);
+  if (m) {
+    const ids = sysIdsWhere((x) => x.workspace_id === Number(params[0]));
+    return removeWhere(m[1], (r) => ids.has(r.system_id));
+  }
+  m = ql.match(/^delete from (grc_systems|drone_assets|drone_controls) where workspace_id = \?/);
+  if (m) return removeWhere(m[1], (x) => x.workspace_id === Number(params[0]));
+
+  // Account erasure: rows from before workspaces (workspace_id NULL)
+  if (ql.startsWith('delete from drone_assessments where drone_id in (select id from drone_assets where user_id = ? and workspace_id is null)')) {
+    const [u1, u2] = params.map(Number);
+    const drones = new Set(tables.drone_assets.filter((d) => d.user_id === u1 && d.workspace_id == null).map((d) => d.id));
+    const ctrls = new Set(tables.drone_controls.filter((c) => c.user_id === u2 && c.user_id !== 0 && c.workspace_id == null).map((c) => c.id));
+    return removeWhere('drone_assessments', (a) => drones.has(a.drone_id) || ctrls.has(a.control_id));
+  }
+  m = ql.match(/^delete from (grc_raid_items|grc_assessments) where system_id in \(select id from grc_systems where user_id = \? and workspace_id is null\)/);
+  if (m) {
+    const ids = sysIdsWhere((x) => x.user_id === Number(params[0]) && x.workspace_id == null);
+    return removeWhere(m[1], (r) => ids.has(r.system_id));
+  }
+  m = ql.match(/^delete from (grc_systems|drone_assets|drone_controls) where user_id = \?( and user_id <> 0)? and workspace_id is null/);
+  if (m) return removeWhere(m[1], (x) => x.user_id === Number(params[0]) && x.user_id !== 0 && x.workspace_id == null);
+
+  if (ql === 'delete from grc_systems where user_id = ?') {
+    return removeWhere('grc_systems', (x) => x.user_id === Number(params[0]));
+  }
+
+  // Account erasure: clear authorship left in shared workspaces
+  m = ql.match(/^update (grc_systems|grc_raid_items|grc_assessments|drone_assets|drone_assessments) set (user_id|updated_by) = null where (user_id|updated_by) = \?$/);
+  if (m && m[2] === m[3]) {
+    let count = 0;
+    for (const r of tables[m[1]]) {
+      if (r[m[2]] === Number(params[0])) { r[m[2]] = null; count++; }
+    }
+    return { affectedRows: count };
+  }
+
+  return undefined;
 }
 
 function normSql(sql) {
@@ -129,6 +342,9 @@ async function executeMock(sql, params = []) {
   if (ql === 'select 1 as ok') {
     return [{ ok: 1 }];
   }
+
+  const wsResult = executeWorkspaceMock(ql, params);
+  if (wsResult !== undefined) return wsResult;
 
   // ---- AUTH & USERS ----
   if (ql.includes('select count(*) as cnt from grc_users')) {
@@ -262,52 +478,6 @@ async function executeMock(sql, params = []) {
   if (ql.startsWith('select * from grc_mappings where created_by = ?')) {
     const [uid] = params;
     return tables.grc_mappings.filter((m) => m.created_by === Number(uid)).sort((a, b) => a.id - b.id).map((m) => Object.assign({}, m));
-  }
-
-  if (ql.startsWith('delete from drone_assessments where drone_id in (select id from drone_assets where user_id = ?)')) {
-    const [uid1, uid2] = params;
-    const droneIds = new Set(tables.drone_assets.filter((d) => d.user_id === Number(uid1)).map((d) => d.id));
-    const ctrlIds = new Set(tables.drone_controls.filter((c) => c.user_id !== 0 && c.user_id === Number(uid2)).map((c) => c.id));
-    const before = tables.drone_assessments.length;
-    tables.drone_assessments = tables.drone_assessments.filter((a) => !droneIds.has(a.drone_id) && !ctrlIds.has(a.control_id));
-    return { affectedRows: before - tables.drone_assessments.length };
-  }
-
-  if (ql.startsWith('delete from drone_assets where user_id = ?')) {
-    const [uid] = params;
-    const before = tables.drone_assets.length;
-    tables.drone_assets = tables.drone_assets.filter((d) => d.user_id !== Number(uid));
-    return { affectedRows: before - tables.drone_assets.length };
-  }
-
-  if (ql.startsWith('delete from drone_controls where user_id = ? and user_id <> 0')) {
-    const [uid] = params;
-    const before = tables.drone_controls.length;
-    tables.drone_controls = tables.drone_controls.filter((c) => c.user_id === 0 || c.user_id !== Number(uid));
-    return { affectedRows: before - tables.drone_controls.length };
-  }
-
-  if (ql.startsWith('delete from grc_raid_items where user_id = ? or system_id in')) {
-    const [uid] = params;
-    const sysIds = new Set(tables.grc_systems.filter((s) => s.user_id === Number(uid)).map((s) => s.id));
-    const before = tables.grc_raid_items.length;
-    tables.grc_raid_items = tables.grc_raid_items.filter((r) => r.user_id !== Number(uid) && !sysIds.has(r.system_id));
-    return { affectedRows: before - tables.grc_raid_items.length };
-  }
-
-  if (ql.startsWith('delete from grc_assessments where system_id in (select id from grc_systems where user_id = ?)')) {
-    const [uid] = params;
-    const sysIds = new Set(tables.grc_systems.filter((s) => s.user_id === Number(uid)).map((s) => s.id));
-    const before = tables.grc_assessments.length;
-    tables.grc_assessments = tables.grc_assessments.filter((a) => !sysIds.has(a.system_id));
-    return { affectedRows: before - tables.grc_assessments.length };
-  }
-
-  if (ql.startsWith('delete from grc_systems where user_id = ?')) {
-    const [uid] = params;
-    const before = tables.grc_systems.length;
-    tables.grc_systems = tables.grc_systems.filter((s) => s.user_id !== Number(uid));
-    return { affectedRows: before - tables.grc_systems.length };
   }
 
   if (ql.startsWith('update grc_mappings set created_by = null where created_by = ?')) {
@@ -472,9 +642,9 @@ async function executeMock(sql, params = []) {
   }
 
   if (ql.includes('from grc_systems s left join grc_assessments a')) {
-    const [uid] = params;
+    const [wsId] = params;
     return tables.grc_systems
-      .filter((s) => s.user_id === Number(uid))
+      .filter((s) => s.workspace_id === Number(wsId))
       .sort((a, b) => a.id - b.id)
       .map((s) => {
         const assess = tables.grc_assessments.filter((a) => a.system_id === s.id);
@@ -489,11 +659,12 @@ async function executeMock(sql, params = []) {
   }
 
   if (ql.startsWith('insert into grc_systems')) {
-    const [user_id, name, classification, description] = params;
+    const { user_id, workspace_id, name, classification, description } = rowFromInsert(ql, params);
     const id = nextIds.grc_systems++;
     tables.grc_systems.push({
       id,
-      user_id: Number(user_id),
+      user_id: num(user_id),
+      workspace_id: num(workspace_id),
       name,
       classification,
       description: description || null,
@@ -538,7 +709,8 @@ async function executeMock(sql, params = []) {
   }
 
   if (ql.startsWith('insert into grc_assessments')) {
-    const [system_id, framework, control_id, status, assessed_revision, owner, risk_rating, notes, evidence_ref] = params;
+    const { system_id, framework, control_id, status, assessed_revision, owner, risk_rating, notes, evidence_ref } = rowFromInsert(ql, params);
+    const updated_by = num(rowFromInsert(ql, params).updated_by);
     const existing = tables.grc_assessments.find(
       (a) => a.system_id === Number(system_id) && a.framework === framework && a.control_id === control_id
     );
@@ -550,6 +722,7 @@ async function executeMock(sql, params = []) {
         risk_rating,
         notes,
         evidence_ref,
+        updated_by,
         updated_at: nowIso(),
       });
       return { insertId: existing.id, affectedRows: 1 };
@@ -566,6 +739,7 @@ async function executeMock(sql, params = []) {
       risk_rating,
       notes,
       evidence_ref,
+      updated_by,
       updated_at: nowIso(),
     });
     return { insertId: id, affectedRows: 1 };
@@ -667,7 +841,7 @@ async function executeMock(sql, params = []) {
     tables.grc_raid_items.push({
       id,
       system_id: Number(system_id),
-      user_id: Number(user_id),
+      user_id: num(user_id),
       raid_type,
       framework,
       control_id,
@@ -678,16 +852,18 @@ async function executeMock(sql, params = []) {
       owner,
       due_date,
       mitigation,
+      updated_by: null,
       created_at: nowIso(),
+      updated_at: nowIso(),
     });
     return { insertId: id, affectedRows: 1 };
   }
 
   if (ql.startsWith('update grc_raid_items')) {
-    const [raid_type, title, description, severity, status, owner, due_date, mitigation, raidId, systemId] = params;
+    const [raid_type, title, description, severity, status, owner, due_date, mitigation, updated_by, raidId, systemId] = params;
     const item = tables.grc_raid_items.find((r) => r.id === Number(raidId) && r.system_id === Number(systemId));
     if (item) {
-      Object.assign(item, { raid_type, title, description, severity, status, owner, due_date, mitigation });
+      Object.assign(item, { raid_type, title, description, severity, status, owner, due_date, mitigation, updated_by: num(updated_by), updated_at: nowIso() });
     }
     return { affectedRows: item ? 1 : 0 };
   }
@@ -701,9 +877,9 @@ async function executeMock(sql, params = []) {
 
   // ---- DRONE ASSETS, CONTROLS, ASSESSMENTS ----
   if (ql.includes('from drone_assets d left join drone_assessments a')) {
-    const [uid] = params;
+    const [wsId] = params;
     return tables.drone_assets
-      .filter((d) => d.user_id === Number(uid))
+      .filter((d) => d.workspace_id === Number(wsId))
       .sort((a, b) => a.id - b.id)
       .map((d) => {
         const assess = tables.drone_assessments.filter((a) => a.drone_id === d.id);
@@ -718,11 +894,12 @@ async function executeMock(sql, params = []) {
   }
 
   if (ql.startsWith('insert into drone_assets')) {
-    const [user_id, name, registration_id, manufacturer_model, gcs_type, c2_encryption, firmware_version, op_category, notes] = params;
+    const { user_id, workspace_id, name, registration_id, manufacturer_model, gcs_type, c2_encryption, firmware_version, op_category, notes } = rowFromInsert(ql, params);
     const id = nextIds.drone_assets++;
     tables.drone_assets.push({
       id,
-      user_id: Number(user_id),
+      user_id: num(user_id),
+      workspace_id: num(workspace_id),
       name,
       registration_id,
       manufacturer_model,
@@ -763,7 +940,7 @@ async function executeMock(sql, params = []) {
     return tables.drone_controls
       .filter((c) => c.user_id === 0 || c.user_id === Number(uid))
       .sort((a, b) =>
-        String(a.source).localeCompare(String(b.source)) ||
+        droneSourceRank(a.source) - droneSourceRank(b.source) ||
         String(a.category).localeCompare(String(b.category)) ||
         String(a.control_code).localeCompare(String(b.control_code))
       );
@@ -782,9 +959,11 @@ async function executeMock(sql, params = []) {
   }
 
   if (ql.startsWith('insert into drone_controls')) {
-    const [user_id, control_code, source, category, title, description, guidance] = params;
+    const { user_id, workspace_id, control_code, source, category, title, description, guidance } = rowFromInsert(ql, params);
+    // Two unique keys: (user_id, control_code) and (workspace_id, control_code).
     const existing = tables.drone_controls.find(
-      (c) => c.user_id === Number(user_id) && c.control_code === control_code
+      (c) => c.control_code === control_code && (c.user_id === Number(user_id)
+        || (workspace_id != null && c.workspace_id === Number(workspace_id)))
     );
     if (existing) {
       Object.assign(existing, { source, category, title, description, guidance });
@@ -794,12 +973,14 @@ async function executeMock(sql, params = []) {
     tables.drone_controls.push({
       id,
       user_id: Number(user_id),
+      workspace_id: num(workspace_id),
       control_code,
       source,
       category,
       title,
       description,
       guidance,
+      created_at: nowIso(),
     });
     return { insertId: id, affectedRows: 1 };
   }
@@ -822,12 +1003,13 @@ async function executeMock(sql, params = []) {
   }
 
   if (ql.startsWith('insert into drone_assessments')) {
-    const [drone_id, control_id, status, risk_rating, owner, evidence_ref, notes] = params;
+    const { drone_id, control_id, status, risk_rating, owner, evidence_ref, notes } = rowFromInsert(ql, params);
+    const updated_by = num(rowFromInsert(ql, params).updated_by);
     const existing = tables.drone_assessments.find(
       (a) => a.drone_id === Number(drone_id) && a.control_id === Number(control_id)
     );
     if (existing) {
-      Object.assign(existing, { status, risk_rating, owner, evidence_ref, notes, updated_at: nowIso() });
+      Object.assign(existing, { status, risk_rating, owner, evidence_ref, notes, updated_by, updated_at: nowIso() });
       return { insertId: existing.id, affectedRows: 1 };
     }
     const id = nextIds.drone_assessments++;
@@ -840,6 +1022,7 @@ async function executeMock(sql, params = []) {
       owner,
       evidence_ref,
       notes,
+      updated_by,
       updated_at: nowIso(),
     });
     return { insertId: id, affectedRows: 1 };
