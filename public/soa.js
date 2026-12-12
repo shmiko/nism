@@ -322,13 +322,12 @@
     }
     try {
       const params = buildSoaQueryParams({ forExport: true });
-      const headers = {};
-      const token = localStorage.getItem('nism_auth_token');
-      if (token) headers['Authorization'] = 'Bearer ' + token;
+      const headers = { 'X-NISM-Session': 'cookie' };
+      const token = localStorage.getItem('nism_signed_in');
 
-      const res = await fetch(`${API_BASE}/v1/systems/${encodeURIComponent(soa.systemId)}/soa/export.csv?${params.toString()}`, { headers });
+      const res = await fetch(`${API_BASE}/v1/systems/${encodeURIComponent(soa.systemId)}/soa/export.csv?${params.toString()}`, { headers, credentials: 'same-origin' });
       if (res.status === 401 && token) {
-        localStorage.removeItem('nism_auth_token');
+        localStorage.removeItem('nism_signed_in');
         window.dispatchEvent(new CustomEvent('nism:session-expired'));
       }
       if (!res.ok) {

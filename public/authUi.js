@@ -3,10 +3,14 @@
   let currentUser = null;
   let showUsersPanel = false;
 
-  function setToken(token) {
-    if (token) localStorage.setItem('nism_auth_token', token);
-    else localStorage.removeItem('nism_auth_token');
+  // The session token itself is an HttpOnly cookie the page cannot read. This flag only
+  // tells the page it signed in, so a later 401 can say the session expired.
+  function setToken(signedIn) {
+    if (signedIn) localStorage.setItem('nism_signed_in', '1');
+    else localStorage.removeItem('nism_signed_in');
   }
+  // Tokens kept by older versions of the page are no longer used: drop them.
+  try { localStorage.removeItem('nism_auth_token'); } catch (e) { /* storage unavailable */ }
 
   // Changes made to the account since the user last signed in (password, MFA, API key),
   // kept from the sign-in answer until the signed-in bar can show them.
@@ -104,7 +108,7 @@
             setupToken: tokenRequired ? document.getElementById('setupToken').value.trim() : undefined,
           }),
         });
-        setToken(res.token);
+        setToken(true);
         await window.initAuthAndSoa();
       } catch (err) {
         msg.textContent = err.message;
@@ -153,7 +157,7 @@
         if (res.mfa_required) return renderMfaCodeCard(res.mfa_token);
         if (res.mfa_enrolment_required) return renderMfaEnrolmentCard(res.mfa_token);
         keepAccountChanges(res);
-        setToken(res.token);
+        setToken(true);
         await window.initAuthAndSoa();
       } catch (err) {
         msg.textContent = err.message;
@@ -257,7 +261,7 @@
           body: JSON.stringify({ mfa_token: mfaToken, code: input.value.trim() }),
         });
         keepAccountChanges(res);
-        setToken(res.token);
+        setToken(true);
         await window.initAuthAndSoa();
       } catch (err) {
         if (err.data && err.data.code === 'mfa_expired') return backToSignIn(err.message);
@@ -284,7 +288,7 @@
     `;
     document.getElementById('mfaCancelBtn').addEventListener('click', () => renderLoginCard());
     startMfaEnrolment(document.getElementById('mfaEnrolBox'), mfaToken, async (res) => {
-      setToken(res.token);
+      setToken(true);
       await window.initAuthAndSoa();
     });
   }

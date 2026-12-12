@@ -141,14 +141,6 @@ function isCrossOrigin(url: string): boolean {
   }
 }
 
-function readNismSessionToken(): string | null {
-  try {
-    return window.localStorage.getItem("nism_auth_token");
-  } catch {
-    return null;
-  }
-}
-
 function proxyFetch(
   url: string,
   headers: Record<string, string>,
@@ -156,11 +148,12 @@ function proxyFetch(
   timeoutMs?: number,
 ): Promise<Response> {
   const proxyUrl = `${getOscalMountBase()}/__proxy`;
-  // The NISM proxy only serves signed-in users: send the NISM session token
-  // (the one the main app keeps) so the server can check it.
-  const proxyHeaders: Record<string, string> = { "Content-Type": "application/json" };
-  const nismToken = readNismSessionToken();
-  if (nismToken) proxyHeaders.Authorization = `Bearer ${nismToken}`;
+  // The NISM proxy only serves signed-in users. The main app's session is an
+  // HttpOnly cookie the browser sends itself; this header lets it sign in a POST.
+  const proxyHeaders: Record<string, string> = {
+    "Content-Type": "application/json",
+    "X-NISM-Session": "cookie",
+  };
   return fetch(proxyUrl, {
     credentials: "include",
     method: "POST",
