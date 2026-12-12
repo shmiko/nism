@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const express = require('express');
 const db = require('./db');
 const { createRateLimiter } = require('./security');
@@ -10,9 +11,29 @@ const {
   requireAdmin,
 } = require('./auth');
 
+/**
+ * First-run admin setup policy.
+ * - SETUP_TOKEN set: the caller must send it (body.setupToken or X-Setup-Token).
+ * - NODE_ENV=production and no SETUP_TOKEN: setup is disabled.
+ * - Otherwise (local dev/tests): open, as before.
+ */
+function setupPolicy() {
+  const token = String(process.env.SETUP_TOKEN || '');
+  if (token) return { mode: 'token', token };
+  if (process.env.NODE_ENV === 'production') return { mode: 'disabled' };
+  return { mode: 'open' };
+}
+
+function safeEqual(a, b) {
+  const ha = crypto.createHash('sha256').update(String(a)).digest();
+  const hb = crypto.createHash('sha256').update(String(b)).digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
+
 function createAuthRouter() {
   const router = express.Router();
   const authAttemptLimiter = createRateLimiter({
+    name: 'auth',
     windowMs: 15 * 60 * 1000,
     max: 10,
     message: 'Too many authentication attempts. Please try again later.',
@@ -23,7 +44,13 @@ function createAuthRouter() {
       const cntRows = await db.query('SELECT COUNT(*) AS cnt FROM grc_users');
       const needsSetup = cntRows[0].cnt === 0;
       const user = needsSetup ? null : await resolveUserFromRequest(req);
-      res.json({ needsSetup, authenticated: Boolean(user), user });
+      const policy = setupPolicy();
+      res.json({
+        needsSetup,
+        setupTokenRequired: policy.mode !== 'open',
+        authenticated: Boolean(user),
+        user,
+      });
     } catch (err) {
       res.status(500).json({ error: err.message });
     }
@@ -35,6 +62,17 @@ function createAuthRouter() {
       const cntRows = await db.query('SELECT COUNT(*) AS cnt FROM grc_users');
       if (cntRows[0].cnt > 0) {
         return res.status(403).json({ error: 'Initial admin setup already completed.' });
+      }
+
+      const policy = setupPolicy();
+      if (policy.mode === 'disabled') {
+        return res.status(403).json({ error: 'Initial admin setup is disabled. Set the SETUP_TOKEN environment variable on the server to enable it.' });
+      }
+      if (policy.mode === 'token') {
+        const supplied = String((req.body && req.body.setupToken) || req.headers['x-setup-token'] || '');
+        if (!supplied || !safeEqual(supplied, policy.token)) {
+          return res.status(403).json({ error: 'A valid setup token is required.' });
+        }
       }
 
       const username = String((req.body && req.body.username) || '').trim();

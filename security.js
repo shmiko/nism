@@ -25,10 +25,27 @@ function securityHeaders(req, res, next) {
   next();
 }
 
+let warnedSharedBucket = false;
+
+function isLoopback(ip) {
+  return ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1';
+}
+
+/**
+ * In-memory, per-process, fixed-window rate limiter keyed on req.ip.
+ *
+ * opts.name   optional; lets RATE_LIMIT_<NAME>_MAX and RATE_LIMIT_<NAME>_WINDOW_MS
+ *             override the limit without a code change (set MAX very high to
+ *             effectively switch a limiter off).
+ */
 function createRateLimiter(opts) {
-  const windowMs = (opts && opts.windowMs) || 15 * 60 * 1000;
-  const max = (opts && opts.max) || 10;
-  const message = (opts && opts.message) || 'Too many requests. Please try again later.';
+  const o = opts || {};
+  const envKey = o.name ? String(o.name).toUpperCase().replace(/[^A-Z0-9]+/g, '_') : '';
+  const envMax = envKey ? parseInt(process.env[`RATE_LIMIT_${envKey}_MAX`], 10) : NaN;
+  const envWindow = envKey ? parseInt(process.env[`RATE_LIMIT_${envKey}_WINDOW_MS`], 10) : NaN;
+  const windowMs = envWindow > 0 ? envWindow : (o.windowMs || 15 * 60 * 1000);
+  const max = envMax > 0 ? envMax : (o.max || 10);
+  const message = o.message || 'Too many requests. Please try again later.';
   const hits = new Map();
 
   return function rateLimit(req, res, next) {
@@ -40,6 +57,16 @@ function createRateLimiter(opts) {
     }
 
     const key = req.ip || 'unknown';
+    // Behind cPanel/Passenger, req.ip is only the real client when the proxy
+    // sends X-Forwarded-For and 'trust proxy' is right. If every request looks
+    // like it comes from loopback, all visitors share one bucket. Say so once.
+    if (!warnedSharedBucket && process.env.NODE_ENV === 'production'
+      && isLoopback(key) && !req.headers['x-forwarded-for']) {
+      warnedSharedBucket = true;
+      console.warn('[security] Rate limiter sees a loopback client IP with no X-Forwarded-For header; '
+        + 'all visitors may share one rate-limit bucket. Check the proxy chain and app "trust proxy".');
+    }
+
     let entry = hits.get(key);
     if (!entry || entry.resetAt <= now) {
       entry = { count: 0, resetAt: now + windowMs };

@@ -2,6 +2,15 @@
   const API_BASE = window.API_BASE || '';
   const { escapeHtml, highlightText, fetchJson, renderPagination } = window.NismHelpers;
 
+  // Adding terms and the AI tools need a signed-in user; reading stays public.
+  function glossaryErrorText(err) {
+    const msg = String((err && err.message) || err || '');
+    if (/^Authentication required/i.test(msg)) {
+      return 'Please sign in (GRC Workspace tab) to use the AI tools or add terms to the glossary.';
+    }
+    return msg;
+  }
+
   const glossaryState = {
     initialized: false,
     listenersBound: false,
@@ -434,7 +443,7 @@
             await loadGlossaryData();
           } catch (e) {
             b.textContent = 'Failed';
-            alert(`Could not save term: ${e.message}`);
+            alert(`Could not save term: ${glossaryErrorText(e)}`);
           }
         });
       });
@@ -463,7 +472,7 @@
         });
       }
     } catch (err) {
-      if (statusEl) statusEl.textContent = `Error: ${err.message}`;
+      if (statusEl) statusEl.textContent = `Error: ${glossaryErrorText(err)}`;
     } finally {
       if (btn) btn.disabled = false;
     }
@@ -570,12 +579,12 @@
             }, 1000);
           } catch (e) {
             saveBtn.textContent = 'Save Failed';
-            alert(`Error saving term: ${e.message}`);
+            alert(`Error saving term: ${glossaryErrorText(e)}`);
           }
         });
       }
     } catch (err) {
-      if (statusEl) statusEl.textContent = `Error: ${err.message}`;
+      if (statusEl) statusEl.textContent = `Error: ${glossaryErrorText(err)}`;
     } finally {
       if (btn) btn.disabled = false;
     }

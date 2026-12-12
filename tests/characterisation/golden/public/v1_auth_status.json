@@ -3,6 +3,7 @@
   "contentType": "application/json; charset=utf-8",
   "body": {
     "needsSetup": true,
+    "setupTokenRequired": false,
     "authenticated": false,
     "user": null
   }
