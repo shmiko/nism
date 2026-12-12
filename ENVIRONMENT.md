@@ -1,0 +1,45 @@
+# Server environment variables: security settings
+
+These are read from the environment (in cPanel: **Setup Node.js App → Environment variables**, then restart the app). All are optional; the defaults are safe.
+
+## First-run admin setup (`/v1/auth/setup`)
+
+| Variable | Default | What it does |
+|---|---|---|
+| `NODE_ENV` | unset | When `production` (cPanel's "Production" application mode sets this), the first-run admin setup is **disabled** unless `SETUP_TOKEN` is set. |
+| `SETUP_TOKEN` | unset | One-time secret. When set, `/v1/auth/setup` only works if the caller sends it (the setup form shows a "Setup token" box). Setup also stops working once any user exists. |
+
+**Normal production:** leave `SETUP_TOKEN` unset. The admin account already exists, so setup is never needed.
+**Fresh install:** set `SETUP_TOKEN` to a long random value (for example the output of `openssl rand -hex 32`), restart, create the admin, then **remove `SETUP_TOKEN` and restart again**.
+
+Outside production with no `SETUP_TOKEN` (local development, tests), setup stays open as before.
+
+## Glossary
+
+| Variable | Default | What it does |
+|---|---|---|
+| `GLOSSARY_AUTH` | on | Reading the glossary is always public. Adding or deleting terms and the AI detect/define tools need a signed-in user. `GLOSSARY_AUTH=off` restores anonymous writes; it is a rollback switch only. |
+
+## Rate limits
+
+Limits are per client IP, per app process, in a fixed window. Each can be changed with `RATE_LIMIT_<NAME>_MAX` (requests per window) and `RATE_LIMIT_<NAME>_WINDOW_MS`. Setting `_MAX` very high effectively turns a limiter off.
+
+| Name | Routes | Default |
+|---|---|---|
+| `AUTH` | `POST /v1/auth/login`, `POST /v1/auth/setup` (shared) | 10 per 15 min |
+| `GLOSSARY_AI` | `POST /v1/glossary/detect`, `POST /v1/glossary/define` (and `/api/glossary/...`) | 20 per 15 min |
+| `GLOSSARY_WRITE` | `POST /v1/glossary/terms`, `DELETE /v1/glossary/terms/:id` | 120 per 15 min |
+| `OSCAL_PROXY` | `POST /oscal/__proxy` | 120 per 15 min |
+| `CATALOG_VIEW` | `POST /v1/search/catalogs/view` | 60 per 15 min |
+
+Example: `RATE_LIMIT_GLOSSARY_AI_MAX=50`.
+
+### Check that client IPs are real
+
+The app uses `trust proxy = 1`, so the client IP comes from the `X-Forwarded-For` header added by the proxy in front of Node. If that header is missing, every visitor appears to come from `127.0.0.1` and shares one bucket, so ten logins in 15 minutes from anyone would lock everyone out. In production the app writes this line to `stderr.log` once if it detects that case:
+
+```
+[security] Rate limiter sees a loopback client IP with no X-Forwarded-For header; ...
+```
+
+If you see it, raise the limits (for example `RATE_LIMIT_...` above) until the proxy setup is fixed.

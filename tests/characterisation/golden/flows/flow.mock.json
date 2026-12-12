@@ -8,6 +8,7 @@
     "status": 200,
     "body": {
       "needsSetup": true,
+      "setupTokenRequired": false,
       "authenticated": false,
       "user": null
     }
@@ -72,6 +73,7 @@
     "status": 200,
     "body": {
       "needsSetup": false,
+      "setupTokenRequired": false,
       "authenticated": true,
       "user": {
         "id": 1,
@@ -4671,6 +4673,54 @@
         ]
       }
     },
+    "status": 401,
+    "body": {
+      "error": "Authentication required. Please log in or provide X-API-Key."
+    }
+  },
+  {
+    "step": "glossary AI define (unauthenticated)",
+    "request": {
+      "method": "POST",
+      "path": "/v1/glossary/define",
+      "body": {
+        "term": "MFA"
+      }
+    },
+    "status": 401,
+    "body": {
+      "error": "Authentication required. Please log in or provide X-API-Key."
+    }
+  },
+  {
+    "step": "glossary AI detect (unauthenticated)",
+    "request": {
+      "method": "POST",
+      "path": "/v1/glossary/detect",
+      "body": {
+        "text": "MFA"
+      }
+    },
+    "status": 401,
+    "body": {
+      "error": "Authentication required. Please log in or provide X-API-Key."
+    }
+  },
+  {
+    "step": "glossary add term (signed in)",
+    "request": {
+      "method": "POST",
+      "path": "/v1/glossary/terms",
+      "body": {
+        "term": "ZZTEST",
+        "expansion": "Characterisation Test Term",
+        "category": "Testing",
+        "definition": "Used by the golden-master tests.",
+        "frameworks": [
+          "ISM"
+        ]
+      }
+    },
     "status": 201,
     "body": {
       "id": "ZZTEST",
@@ -4730,6 +4780,17 @@
   },
   {
     "step": "glossary delete term (unauthenticated)",
+    "request": {
+      "method": "DELETE",
+      "path": "/v1/glossary/terms/ZZTEST"
+    },
+    "status": 401,
+    "body": {
+      "error": "Authentication required. Please log in or provide X-API-Key."
+    }
+  },
+  {
+    "step": "glossary delete term (signed in)",
     "request": {
       "method": "DELETE",
       "path": "/v1/glossary/terms/ZZTEST"
@@ -5117,6 +5178,7 @@
     "status": 200,
     "body": {
       "needsSetup": false,
+      "setupTokenRequired": false,
       "authenticated": false,
       "user": null
     }

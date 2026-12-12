@@ -93,8 +93,10 @@ api.use('/v1/soc2', createSoc2Router(soc2Store));
 api.use('/v1/cps234', createCps234Router(cps234Store));
 api.use('/v1/iso', createIsoRouter(isoStore));
 api.use('/v1/zta', createZtaRouter(ztaStore));
-api.use('/v1/glossary', createGlossaryRouter(glossaryStore, { store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore }));
-api.use('/api/glossary', createGlossaryRouter(glossaryStore, { store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore }));
+// One router for both mounts, so its rate limiter is shared between them.
+const glossaryRouter = createGlossaryRouter(glossaryStore, { store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore });
+api.use('/v1/glossary', glossaryRouter);
+api.use('/api/glossary', glossaryRouter);
 api.get('/v1/disp/releases', (req, res) => res.json({ latest: dispStore.metadata.release, count: 1, releases: [dispStore.metadata] }));
 api.get('/v1/disp/requirements', (req, res) => {
   const results = dispStore.search(req.query);
