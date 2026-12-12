@@ -6,6 +6,7 @@
     "dev": "node app.js",
     "start": "node app.js",
     "build": "node --check app.js oscalRoutes.js scripts/buildOscal.js && node scripts/buildOscal.js",
+    "build:oscal": "node scripts/buildOscal.js --force",
     "lint": "node --check app.js oscalRoutes.js scripts/buildOscal.js",
     "build-index": "node searchIndexBuilder.js --force"
   },
