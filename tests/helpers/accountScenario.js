@@ -44,7 +44,7 @@ async function seedWorkspace(uid, tag) {
   );
   const ctrl = await db.query(
     'INSERT INTO drone_controls (user_id, control_code, source, category, title, description, guidance) VALUES (?, ?, ?, ?, ?, ?, ?)',
-    [uid, `${tag}-C1`, 'Custom', 'Cat', `${tag} control`, 'desc', null]
+    [uid, `${tag}-C1`, 'CASA / Custom', 'Cat', `${tag} control`, 'desc', null]
   );
   await db.query(
     'INSERT INTO drone_assessments (drone_id, control_id, status, risk_rating, owner, evidence_ref, notes) VALUES (?, ?, ?, ?, ?, ?, ?)',
@@ -79,7 +79,7 @@ async function runAccountScenario() {
     // Shared built-in drone control (user_id 0): never exported as bob's, never deleted.
     await db.query(
       'INSERT INTO drone_controls (user_id, control_code, source, category, title, description, guidance) VALUES (?, ?, ?, ?, ?, ?, ?)',
-      [0, 'SHARED-1', 'CASA', 'Cat', 'shared control', 'desc', null]
+      [0, 'SHARED-1', 'CASA / Custom', 'Cat', 'shared control', 'desc', null]
     );
 
     // ---- export ----

@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       mariadb:
-        image: mariadb:11.4
+        image: mariadb:10.3.39  # same version as production (10.3.39-MariaDB-cll-lve)
         env:
           MARIADB_ROOT_PASSWORD: root
           MARIADB_DATABASE: nism_test
@@ -40,7 +40,7 @@ jobs:
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
           --health-interval=5s
           --health-timeout=5s
           --health-retries=20

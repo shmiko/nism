@@ -3498,7 +3498,8 @@
       "owner": "Ops",
       "due_date": null,
       "mitigation": "Patch monthly",
-      "created_at": "<datetime:iso>"
+      "created_at": "<datetime:iso>",
+      "updated_at": "<datetime:iso>"
     }
   },
   {
@@ -3529,7 +3530,8 @@
       "owner": null,
       "due_date": "2027-03-31T00:00:00.000Z",
       "mitigation": null,
-      "created_at": "<datetime:iso>"
+      "created_at": "<datetime:iso>",
+      "updated_at": "<datetime:iso>"
     }
   },
   {
@@ -3560,7 +3562,8 @@
       "owner": null,
       "due_date": null,
       "mitigation": null,
-      "created_at": "<datetime:iso>"
+      "created_at": "<datetime:iso>",
+      "updated_at": "<datetime:iso>"
     }
   },
   {
@@ -3597,7 +3600,8 @@
           "owner": null,
           "due_date": null,
           "mitigation": null,
-          "created_at": "<datetime:iso>"
+          "created_at": "<datetime:iso>",
+          "updated_at": "<datetime:iso>"
         },
         {
           "id": 1,
@@ -3613,7 +3617,8 @@
           "owner": "Ops",
           "due_date": null,
           "mitigation": "Patch monthly",
-          "created_at": "<datetime:iso>"
+          "created_at": "<datetime:iso>",
+          "updated_at": "<datetime:iso>"
         },
         {
           "id": 2,
@@ -3629,7 +3634,8 @@
           "owner": null,
           "due_date": "2027-03-31T00:00:00.000Z",
           "mitigation": null,
-          "created_at": "<datetime:iso>"
+          "created_at": "<datetime:iso>",
+          "updated_at": "<datetime:iso>"
         }
       ]
     }
@@ -3659,7 +3665,8 @@
       "owner": null,
       "due_date": null,
       "mitigation": "Patch monthly",
-      "created_at": "<datetime:iso>"
+      "created_at": "<datetime:iso>",
+      "updated_at": "<datetime:iso>"
     }
   },
   {
@@ -3724,7 +3731,8 @@
           "owner": null,
           "due_date": null,
           "mitigation": "Patch monthly",
-          "created_at": "<datetime:iso>"
+          "created_at": "<datetime:iso>",
+          "updated_at": "<datetime:iso>"
         }
       ]
     }
@@ -3763,7 +3771,8 @@
           "owner": null,
           "due_date": null,
           "mitigation": "Patch monthly",
-          "created_at": "<datetime:iso>"
+          "created_at": "<datetime:iso>",
+          "updated_at": "<datetime:iso>"
         }
       ]
     }
@@ -4642,16 +4651,6 @@
       "count": 2,
       "controls": [
         {
-          "id": 1,
-          "user_id": 0,
-          "control_code": "DC-02",
-          "source": "Drone Cyber",
-          "category": "C2 Link",
-          "title": "Encrypt C2 (v2)",
-          "description": "Updated",
-          "guidance": null
-        },
-        {
           "id": 2,
           "user_id": 0,
           "control_code": "ISO-01",
@@ -4659,7 +4658,19 @@
           "category": "Operational Procedures",
           "title": "Ops manual",
           "description": "Maintain an operations manual",
-          "guidance": null
+          "guidance": null,
+          "created_at": "<datetime:iso>"
+        },
+        {
+          "id": 1,
+          "user_id": 0,
+          "control_code": "DC-02",
+          "source": "Drone Cyber",
+          "category": "C2 Link",
+          "title": "Encrypt C2 (v2)",
+          "description": "Updated",
+          "guidance": null,
+          "created_at": "<datetime:iso>"
         }
       ]
     }
@@ -4695,12 +4706,12 @@
       },
       "results": [
         {
-          "id": 1,
-          "control_code": "DC-02",
-          "source": "Drone Cyber",
-          "category": "C2 Link",
-          "title": "Encrypt C2 (v2)",
-          "description": "Updated",
+          "id": 2,
+          "control_code": "ISO-01",
+          "source": "ISO 21384-3",
+          "category": "Operational Procedures",
+          "title": "Ops manual",
+          "description": "Maintain an operations manual",
           "guidance": null,
           "isShared": true,
           "assessment": {
@@ -4713,12 +4724,12 @@
           }
         },
         {
-          "id": 2,
-          "control_code": "ISO-01",
-          "source": "ISO 21384-3",
-          "category": "Operational Procedures",
-          "title": "Ops manual",
-          "description": "Maintain an operations manual",
+          "id": 1,
+          "control_code": "DC-02",
+          "source": "Drone Cyber",
+          "category": "C2 Link",
+          "title": "Encrypt C2 (v2)",
+          "description": "Updated",
           "guidance": null,
           "isShared": true,
           "assessment": {
@@ -4737,7 +4748,7 @@
     "step": "drone assess control",
     "request": {
       "method": "PUT",
-      "path": "/v1/drone/assets/1/assessments/1",
+      "path": "/v1/drone/assets/1/assessments/2",
       "body": {
         "status": "Compliant",
         "risk_rating": "Low",
@@ -4749,7 +4760,7 @@
     "body": {
       "id": 1,
       "drone_id": 1,
-      "control_id": 1,
+      "control_id": 2,
       "status": "Compliant",
       "risk_rating": "Low",
       "owner": "Pilot",
@@ -4762,7 +4773,7 @@
     "step": "drone re-assess (upsert)",
     "request": {
       "method": "PUT",
-      "path": "/v1/drone/assets/1/assessments/1",
+      "path": "/v1/drone/assets/1/assessments/2",
       "body": {
         "status": "Non-Compliant"
       }
@@ -4771,7 +4782,7 @@
     "body": {
       "id": 1,
       "drone_id": 1,
-      "control_id": 1,
+      "control_id": 2,
       "status": "Non-Compliant",
       "risk_rating": null,
       "owner": null,
@@ -4784,7 +4795,7 @@
     "step": "drone assess invalid status",
     "request": {
       "method": "PUT",
-      "path": "/v1/drone/assets/1/assessments/1",
+      "path": "/v1/drone/assets/1/assessments/2",
       "body": {
         "status": "Bad"
       }
@@ -4839,12 +4850,12 @@
       },
       "results": [
         {
-          "id": 1,
-          "control_code": "DC-02",
-          "source": "Drone Cyber",
-          "category": "C2 Link",
-          "title": "Encrypt C2 (v2)",
-          "description": "Updated",
+          "id": 2,
+          "control_code": "ISO-01",
+          "source": "ISO 21384-3",
+          "category": "Operational Procedures",
+          "title": "Ops manual",
+          "description": "Maintain an operations manual",
           "guidance": null,
           "isShared": true,
           "assessment": {
@@ -4857,12 +4868,12 @@
           }
         },
         {
-          "id": 2,
-          "control_code": "ISO-01",
-          "source": "ISO 21384-3",
-          "category": "Operational Procedures",
-          "title": "Ops manual",
-          "description": "Maintain an operations manual",
+          "id": 1,
+          "control_code": "DC-02",
+          "source": "Drone Cyber",
+          "category": "C2 Link",
+          "title": "Encrypt C2 (v2)",
+          "description": "Updated",
           "guidance": null,
           "isShared": true,
           "assessment": {
@@ -4911,11 +4922,11 @@
     "step": "drone delete control",
     "request": {
       "method": "DELETE",
-      "path": "/v1/drone/controls/1"
+      "path": "/v1/drone/controls/2"
     },
     "status": 200,
     "body": {
-      "deleted": 1
+      "deleted": 2
     }
   },
   {

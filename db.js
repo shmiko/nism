@@ -114,6 +114,14 @@ let nextIds = {
   drone_assessments: 1,
 };
 
+// drone_controls.source is an ENUM in production, and MariaDB sorts an ENUM by its
+// position in the definition, not alphabetically.
+const DRONE_SOURCE_ORDER = ['ISO 21384-3', 'Drone Cyber', 'CASA / Custom'];
+function droneSourceRank(source) {
+  const i = DRONE_SOURCE_ORDER.indexOf(source);
+  return i === -1 ? DRONE_SOURCE_ORDER.length : i;
+}
+
 function nowIso() {
   return new Date().toISOString().slice(0, 19).replace('T', ' ');
 }
@@ -670,6 +678,7 @@ async function executeMock(sql, params = []) {
       due_date,
       mitigation,
       created_at: nowIso(),
+      updated_at: nowIso(),
     });
     return { insertId: id, affectedRows: 1 };
   }
@@ -678,7 +687,7 @@ async function executeMock(sql, params = []) {
     const [raid_type, title, description, severity, status, owner, due_date, mitigation, raidId, systemId] = params;
     const item = tables.grc_raid_items.find((r) => r.id === Number(raidId) && r.system_id === Number(systemId));
     if (item) {
-      Object.assign(item, { raid_type, title, description, severity, status, owner, due_date, mitigation });
+      Object.assign(item, { raid_type, title, description, severity, status, owner, due_date, mitigation, updated_at: nowIso() });
     }
     return { affectedRows: item ? 1 : 0 };
   }
@@ -754,7 +763,7 @@ async function executeMock(sql, params = []) {
     return tables.drone_controls
       .filter((c) => c.user_id === 0 || c.user_id === Number(uid))
       .sort((a, b) =>
-        String(a.source).localeCompare(String(b.source)) ||
+        droneSourceRank(a.source) - droneSourceRank(b.source) ||
         String(a.category).localeCompare(String(b.category)) ||
         String(a.control_code).localeCompare(String(b.control_code))
       );
@@ -791,6 +800,7 @@ async function executeMock(sql, params = []) {
       title,
       description,
       guidance,
+      created_at: nowIso(),
     });
     return { insertId: id, affectedRows: 1 };
   }

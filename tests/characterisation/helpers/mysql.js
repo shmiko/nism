@@ -32,15 +32,32 @@ function mysqlConfigFromEnv() {
   return cfg;
 }
 
+// The test database is built the way production is: the captured production schema
+// (sql/baseline), then every dated change script under sql/ in name order, i.e. the
+// same scripts that are run in phpMyAdmin before a deploy.
+const SQL_DIR = path.join(__dirname, '..', '..', '..', 'sql');
+const BASELINE = path.join(SQL_DIR, 'baseline', 'production-schema-2026-12-12.sql');
+
+function changeScripts() {
+  return fs.readdirSync(SQL_DIR)
+    .filter((f) => /^\d{4}-\d{2}.*\.sql$/.test(f))
+    .sort()
+    .map((f) => path.join(SQL_DIR, f));
+}
+
 async function resetDatabase(cfg) {
   const conn = await mysql.createConnection({ ...cfg, multipleStatements: true });
   try {
+    await conn.query('SET FOREIGN_KEY_CHECKS = 0');
     await conn.query(`DROP TABLE IF EXISTS ${TABLES.join(', ')}`);
-    const ddl = fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'mariadb-schema.sql'), 'utf8');
-    await conn.query(ddl);
+    await conn.query('SET FOREIGN_KEY_CHECKS = 1');
+    await conn.query(fs.readFileSync(BASELINE, 'utf8'));
+    for (const file of changeScripts()) {
+      await conn.query(fs.readFileSync(file, 'utf8'));
+    }
   } finally {
     await conn.end();
   }
 }
 
-module.exports = { mysqlConfigFromEnv, resetDatabase };
+module.exports = { mysqlConfigFromEnv, resetDatabase, changeScripts, BASELINE };
