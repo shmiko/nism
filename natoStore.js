@@ -3,10 +3,7 @@ const path = require('path');
 
 const NATO_DIR = path.join(__dirname, 'data', 'nato');
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 function buildNatoCsv(rows) {
   const headers = ['ID', 'Standard', 'Category', 'Section', 'Levels', 'Title', 'Description', 'Guidance', 'References'];

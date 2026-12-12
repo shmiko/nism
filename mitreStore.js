@@ -3,10 +3,7 @@ const path = require('path');
 
 const MITRE_DIR = path.join(__dirname, 'data', 'mitre');
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 function buildMitreCsv(rows) {
   const headers = ['ID', 'Tactic', 'Category', 'Section', 'Levels', 'Title', 'Description', 'Guidance', 'References'];

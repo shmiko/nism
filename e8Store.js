@@ -3,10 +3,7 @@ const path = require('path');
 
 const E8_DIR = path.join(__dirname, 'data', 'e8');
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 function buildE8Csv(rows, frameworkType) {
   const isEssentials = frameworkType === 'ASD_ESSENTIALS' || (rows.length && rows[0].frameworkType === 'ASD_ESSENTIALS');

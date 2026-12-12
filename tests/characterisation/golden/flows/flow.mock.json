@@ -44,8 +44,7 @@
       "user": {
         "id": 1,
         "username": "Admin",
-        "role": "admin",
-        "api_key": "<hex64>"
+        "role": "admin"
       }
     }
   },
@@ -79,9 +78,19 @@
         "id": 1,
         "username": "Admin",
         "role": "admin",
-        "api_key": "<hex64>",
         "is_active": 1
       }
+    }
+  },
+  {
+    "step": "api key without credentials",
+    "request": {
+      "method": "GET",
+      "path": "/v1/auth/api-key"
+    },
+    "status": 401,
+    "body": {
+      "error": "Authentication required. Please log in or provide X-API-Key."
     }
   },
   {
@@ -152,8 +161,7 @@
       "user": {
         "id": 1,
         "username": "Admin",
-        "role": "admin",
-        "api_key": "<hex64>"
+        "role": "admin"
       }
     }
   },
@@ -169,14 +177,14 @@
     }
   },
   {
-    "step": "systems via api_key query",
+    "step": "systems via api_key query is refused",
     "request": {
       "method": "GET",
       "path": "/v1/systems?api_key=<api_key>"
     },
-    "status": 200,
+    "status": 401,
     "body": {
-      "systems": []
+      "error": "Authentication required. Please log in or provide X-API-Key."
     }
   },
   {
@@ -4386,8 +4394,7 @@
       "user": {
         "id": 2,
         "username": "analyst",
-        "role": "user",
-        "api_key": "<hex64>"
+        "role": "user"
       }
     }
   },

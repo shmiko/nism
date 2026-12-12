@@ -3,10 +3,7 @@ const path = require('path');
 
 const IRAP_DIR = path.join(__dirname, 'data', 'irap');
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 function buildIrapCsv(rows) {
   const headers = ['ID', 'Stage', 'Category', 'Section', 'Levels', 'Title', 'Description', 'Guidance', 'References'];

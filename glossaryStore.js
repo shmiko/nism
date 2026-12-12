@@ -472,10 +472,7 @@ try {
   GoogleGenAI = null;
 }
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 class GlossaryStore {
   constructor() {

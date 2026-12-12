@@ -3,10 +3,7 @@ const path = require('path');
 
 const CPS234_DIR = path.join(__dirname, 'data', 'cps234');
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 function buildCps234Csv(rows) {
   const headers = ['ID', 'Part', 'Category', 'Section', 'ObligationScopes', 'Title', 'Description', 'Guidance', 'References'];

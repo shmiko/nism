@@ -3,10 +3,7 @@ const path = require('path');
 
 const SOC2_DIR = path.join(__dirname, 'data', 'soc2');
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 function buildSoc2Csv(rows) {
   const headers = ['ID', 'Series', 'Category', 'Section', 'TrustServicesCategories', 'Title', 'Description', 'Guidance', 'References'];

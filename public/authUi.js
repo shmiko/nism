@@ -405,7 +405,7 @@
             Signed in as <b>${escapeHtml(user.username)}</b>
             <span class="badge original">${escapeHtml(user.role)}</span>
             <button id="toggleApiKeyBtn" class="btn" style="margin-left:8px;">Show API Key</button>
-            <code id="apiKeyVal" style="display:none;margin-left:6px;font-size:0.8rem;">${escapeHtml(user.api_key || '')}</code>
+            <code id="apiKeyVal" style="display:none;margin-left:6px;font-size:0.8rem;"></code>
           </div>
           <div>
             ${user.role === 'admin' ? '<button id="manageUsersBtn" class="btn">Manage Users</button>' : ''}
@@ -422,9 +422,28 @@
       </fieldset>
     `;
 
-    document.getElementById('toggleApiKeyBtn').addEventListener('click', () => {
+    document.getElementById('toggleApiKeyBtn').addEventListener('click', async () => {
       const el = document.getElementById('apiKeyVal');
-      el.style.display = el.style.display === 'none' ? 'inline' : 'none';
+      const btn = document.getElementById('toggleApiKeyBtn');
+      if (el.style.display !== 'none') {
+        el.style.display = 'none';
+        el.textContent = '';
+        btn.textContent = 'Show API Key';
+        return;
+      }
+      // Fetched on demand and dropped again on hide, so the key is not kept in the page.
+      try {
+        const data = await fetchJson('/v1/auth/api-key');
+        el.textContent = data.api_key || '';
+        el.style.display = 'inline';
+        btn.textContent = 'Hide API Key';
+      } catch (err) {
+        const msg = document.getElementById('accountMsg');
+        if (msg) {
+          msg.textContent = err.message || 'Could not load the API key.';
+          msg.style.color = '#a40e26';
+        }
+      }
     });
 
     if (user.role === 'admin') {

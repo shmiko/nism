@@ -376,11 +376,19 @@ async function executeMock(sql, params = []) {
     return tables.grc_users.filter((u) => u.username === username).slice(0, 1);
   }
 
-  if (ql.startsWith('select id, username, role, api_key, is_active from grc_users where api_key = ?')) {
+  if (ql.startsWith('select id, username, role, is_active from grc_users where api_key = ?')) {
     const [apiKey] = params;
     return tables.grc_users
       .filter((u) => u.api_key === apiKey && u.is_active === 1)
-      .map(({ id, username, role, api_key, is_active }) => ({ id, username, role, api_key, is_active }))
+      .map(({ id, username, role, is_active }) => ({ id, username, role, is_active }))
+      .slice(0, 1);
+  }
+
+  if (ql.startsWith('select id, api_key from grc_users where id = ? and is_active = 1')) {
+    const [uid] = params;
+    return tables.grc_users
+      .filter((u) => u.id === Number(uid) && u.is_active === 1)
+      .map(({ id, api_key }) => ({ id, api_key }))
       .slice(0, 1);
   }
 
@@ -508,7 +516,7 @@ async function executeMock(sql, params = []) {
     const u = tables.grc_users.find((usr) => usr.id === s.user_id && usr.is_active === 1);
     if (!u) return [];
     return [{
-      id: u.id, username: u.username, role: u.role, api_key: u.api_key, is_active: u.is_active,
+      id: u.id, username: u.username, role: u.role, is_active: u.is_active,
       session_ttl: Math.floor((s.expiresAtMs - now) / 1000),
     }];
   }

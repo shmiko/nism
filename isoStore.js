@@ -3,10 +3,7 @@ const path = require('path');
 
 const ISO_DIR = path.join(__dirname, 'data', 'iso');
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 function buildIsoCsv(rows) {
   const headers = ['ID', 'Standard', 'Category', 'Section', 'Attributes', 'Title', 'Description', 'Guidance', 'References'];

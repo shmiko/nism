@@ -119,10 +119,7 @@ function extractBaselineIds(json, filename) {
   return { name, ids };
 }
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 function buildNistCsv(rows) {
   const headers = ['ID', 'Label', 'Title', 'Family', 'Baselines', 'Description'];

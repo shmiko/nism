@@ -3,10 +3,7 @@ const path = require('path');
 
 const AESCSF_DIR = path.join(__dirname, 'data', 'aescsf');
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 function buildAescsfCsv(rows) {
   const headers = ['ID', 'Domain', 'DomainName', 'Type', 'Objective', 'MIL', 'SecurityProfiles', 'Title', 'Description', 'Guidance', 'References'];
