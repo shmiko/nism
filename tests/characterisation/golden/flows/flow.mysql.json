@@ -4313,7 +4313,8 @@
           "is_active": 1,
           "created_at": "<datetime:iso>",
           "locked": false,
-          "locked_minutes_left": 0
+          "locked_minutes_left": 0,
+          "mfa_enabled": false
         }
       ]
     }

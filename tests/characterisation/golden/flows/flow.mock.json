@@ -4308,7 +4308,8 @@
           "is_active": 1,
           "created_at": "<datetime:sql>",
           "locked": false,
-          "locked_minutes_left": 0
+          "locked_minutes_left": 0,
+          "mfa_enabled": false
         }
       ]
     }

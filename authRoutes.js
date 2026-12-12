@@ -21,6 +21,7 @@ const { exportUserData, deleteUserAccount, AccountDeletionError } = require('./a
 const { storedSecret } = require('./secretsAtRest');
 const securityLog = require('./securityLog');
 const { checkNewPassword } = require('./passwordPolicy');
+const mfa = require('./mfa');
 
 /**
  * First-run admin setup policy.
@@ -54,6 +55,77 @@ async function lockoutSafely(label, fn, fallback) {
 }
 
 const INVALID_LOGIN = 'Invalid username or password.';
+
+const MFA_EXPIRED = 'Your sign-in has expired. Please sign in again.';
+const INVALID_CODE = 'That code is not valid. Check the time on your phone and try again.';
+
+async function userById(id) {
+  const rows = await db.query('SELECT * FROM grc_users WHERE id = ? LIMIT 1', [Number(id)]);
+  return rows[0] || null;
+}
+
+/**
+ * After a correct password: the answer that asks for a second factor, or null when
+ * none is needed. If the MFA table cannot be read (e.g. the database user may not
+ * create it), sign-in carries on without it and the failure is logged, as for the
+ * lockout, so a permission problem cannot lock the admin out.
+ */
+async function secondFactorStep(req, user) {
+  let row;
+  try {
+    row = await mfa.getRow(user.id);
+  } catch (err) {
+    console.error('[auth] Multi-factor sign-in unavailable:', err && (err.code || err.message));
+    securityLog.record(req, { event: 'auth.mfa', outcome: 'failure', username: user.username, userId: user.id, detail: { reason: 'storage_unavailable' } });
+    return null;
+  }
+  if (mfa.isEnabledRow(row)) return { mfa_required: true, mfa_token: mfa.issueChallenge(user, 'verify') };
+  if (mfa.isRequiredFor(user)) return { mfa_enrolment_required: true, mfa_token: mfa.issueChallenge(user, 'enrol') };
+  return null;
+}
+
+async function finishSignIn(req, user, mfaMethod) {
+  await lockoutSafely('clear', () => lockout.clearFailures(user.username), null);
+  await db.query('DELETE FROM grc_sessions WHERE expires_at <= NOW()');
+  await lockoutSafely('prune', () => lockout.pruneStale(), null);
+  const token = await createSession(user.id);
+  securityLog.record(req, {
+    event: 'auth.login', outcome: 'success', username: user.username, userId: user.id,
+    detail: mfaMethod ? { mfa: mfaMethod } : undefined,
+  });
+  return { token, user: { id: user.id, username: user.username, role: user.role } };
+}
+
+// A wrong second-factor code counts towards the same lockout as a wrong password.
+async function recordSecondFactorFailure(req, user, reason) {
+  securityLog.record(req, { event: 'auth.mfa', outcome: 'failure', username: user.username, userId: user.id, detail: { reason } });
+  const failure = await lockoutSafely('record', () => lockout.recordFailure(user.username), null);
+  if (failure && failure.lockedNow) {
+    securityLog.record(req, {
+      event: 'auth.lockout', outcome: 'success', username: lockout.lockKey(user.username),
+      detail: { minutes: Math.round(failure.lockSeconds / 60), failed_attempts: failure.failedCount, step: 'mfa' },
+    });
+  }
+}
+
+/**
+ * Who is managing MFA: a signed-in user (browser session, not an API key), or a user
+ * part-way through sign-in who must set MFA up first (body.mfa_token, purpose "enrol").
+ */
+async function mfaCaller(req) {
+  const tokenText = req.body && req.body.mfa_token;
+  if (tokenText) {
+    const challenge = mfa.readChallenge(tokenText);
+    if (!challenge || challenge.purpose !== 'enrol') return null;
+    const user = await userById(challenge.userId);
+    if (!user || !user.is_active || !mfa.challengeMatchesUser(challenge, user)) return null;
+    return { user, duringSignIn: true };
+  }
+  const user = await resolveUserFromRequest(req);
+  if (!user || req.authMethod !== 'session') return null;
+  req.user = user;
+  return { user, duringSignIn: false };
+}
 
 function createAuthRouter() {
   const router = express.Router();
@@ -206,16 +278,34 @@ function createAuthRouter() {
       }
 
       const user = rows[0];
-      await lockoutSafely('clear', () => lockout.clearFailures(username), null);
-      await db.query('DELETE FROM grc_sessions WHERE expires_at <= NOW()');
-      await lockoutSafely('prune', () => lockout.pruneStale(), null);
-      const token = await createSession(user.id);
-      securityLog.record(req, { event: 'auth.login', outcome: 'success', username: user.username, userId: user.id });
+      // The failure counter is cleared only once sign-in completes, so a correct
+      // password cannot be used to reset it between guesses at the second factor.
+      const second = await secondFactorStep(req, user);
+      if (second) return res.json(second);
+      res.json(await finishSignIn(req, user, null));
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
 
-      res.json({
-        token,
-        user: { id: user.id, username: user.username, role: user.role },
-      });
+  // Second sign-in step: the 6-digit code from the authenticator app, or a recovery code.
+  router.post('/login/mfa', authAttemptLimiter, async (req, res) => {
+    try {
+      const code = String((req.body && req.body.code) || '').trim();
+      const challenge = mfa.readChallenge(req.body && req.body.mfa_token);
+      const user = challenge && challenge.purpose === 'verify' ? await userById(challenge.userId) : null;
+      if (!user || !user.is_active || !mfa.challengeMatchesUser(challenge, user)) {
+        return res.status(401).json({ error: MFA_EXPIRED, code: 'mfa_expired' });
+      }
+      if (!code) return res.status(400).json({ error: 'Enter the code from your authenticator app.' });
+
+      const lock = await lockoutSafely('check', () => lockout.getLockStatus(user.username), { locked: false });
+      const method = lock.locked ? null : await mfa.verifyCode(user.id, code);
+      if (!method) {
+        await recordSecondFactorFailure(req, user, lock.locked ? 'locked' : 'bad_code');
+        return res.status(401).json({ error: INVALID_CODE });
+      }
+      res.json(await finishSignIn(req, user, method));
     } catch (err) {
       sendInternalError(res, err);
     }
@@ -319,6 +409,7 @@ function createAuthRouter() {
       }
 
       const deleted = await deleteUserAccount(req.user.id);
+      await mfa.removeForUser(req.user.id).catch((err) => console.error('[auth] Could not remove MFA enrolment:', err && (err.code || err.message)));
       // actor_id stays null in the row once the account is gone; username and user_id keep the record.
       securityLog.record(req, { event: 'account.deleted', outcome: 'success' });
       res.setHeader('Cache-Control', 'no-store');
@@ -331,16 +422,125 @@ function createAuthRouter() {
     }
   });
 
+  // ---- Multi-factor sign-in (mfa.js) ----
+  const mfaLimiter = createRateLimiter({
+    name: 'mfa',
+    windowMs: 15 * 60 * 1000,
+    max: 20,
+    message: 'Too many multi-factor requests. Please try again later.',
+  });
+  const MFA_SIGN_IN_AGAIN = 'Please sign in again to manage multi-factor sign-in.';
+
+  router.get('/mfa', requireAuth, async (req, res) => {
+    try {
+      res.json(await mfa.status(req.user));
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // Step 1 of enrolment: a new secret for the authenticator app. Shown only here.
+  router.post('/mfa/setup', mfaLimiter, async (req, res) => {
+    try {
+      const caller = await mfaCaller(req);
+      if (!caller) return res.status(401).json({ error: MFA_SIGN_IN_AGAIN, code: 'mfa_expired' });
+      const row = await mfa.getRow(caller.user.id);
+      if (mfa.isEnabledRow(row)) {
+        return res.status(409).json({ error: 'Multi-factor sign-in is already on. Turn it off first to move it to a new device.' });
+      }
+      const enrolment = await mfa.beginEnrolment(caller.user);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ ...enrolment, username: caller.user.username });
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // Step 2: confirm with a code from the app. Returns the recovery codes, once; during
+  // sign-in it also completes the sign-in.
+  router.post('/mfa/enable', mfaLimiter, async (req, res) => {
+    try {
+      const caller = await mfaCaller(req);
+      if (!caller) return res.status(401).json({ error: MFA_SIGN_IN_AGAIN, code: 'mfa_expired' });
+      const codes = await mfa.completeEnrolment(caller.user, req.body && req.body.code);
+      if (!codes) {
+        if (caller.duringSignIn) await recordSecondFactorFailure(req, caller.user, 'bad_enrolment_code');
+        else securityLog.record(req, { event: 'auth.mfa_enabled', outcome: 'failure', detail: { reason: 'bad_code' } });
+        return res.status(400).json({ error: 'That code did not match. Make sure you scanned the latest code and try again.' });
+      }
+      securityLog.record(req, {
+        event: 'auth.mfa_enabled', outcome: 'success', username: caller.user.username, userId: caller.user.id,
+        detail: { during_sign_in: caller.duringSignIn },
+      });
+      res.setHeader('Cache-Control', 'no-store');
+      const body = { status: 'mfa_enabled', recovery_codes: codes };
+      if (caller.duringSignIn) Object.assign(body, await finishSignIn(req, caller.user, 'enrolment'));
+      res.json(body);
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // Turn MFA off: needs the password and a current code (or recovery code).
+  // Refused for users MFA_REQUIRED covers.
+  router.post('/mfa/disable', mfaLimiter, requireAuth, async (req, res) => {
+    try {
+      if (req.authMethod !== 'session') return res.status(403).json({ error: MFA_SIGN_IN_AGAIN });
+      if (mfa.isRequiredFor(req.user)) {
+        return res.status(403).json({ error: 'Multi-factor sign-in is required for your account and cannot be turned off.' });
+      }
+      const user = await userById(req.user.id);
+      if (!user || !verifyPassword(String((req.body && req.body.password) || ''), user.password_hash)) {
+        securityLog.record(req, { event: 'auth.mfa_disabled', outcome: 'failure', detail: { reason: 'wrong_password' } });
+        return res.status(403).json({ error: 'Password is incorrect.' });
+      }
+      if (!(await mfa.verifyCode(user.id, req.body && req.body.code))) {
+        securityLog.record(req, { event: 'auth.mfa_disabled', outcome: 'failure', detail: { reason: 'bad_code' } });
+        return res.status(403).json({ error: INVALID_CODE });
+      }
+      await mfa.removeForUser(user.id);
+      securityLog.record(req, { event: 'auth.mfa_disabled', outcome: 'success' });
+      res.json({ status: 'mfa_disabled' });
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // New recovery codes, replacing the old ones. Needs a current authenticator code.
+  router.post('/mfa/recovery-codes', mfaLimiter, requireAuth, async (req, res) => {
+    try {
+      if (req.authMethod !== 'session') return res.status(403).json({ error: MFA_SIGN_IN_AGAIN });
+      const code = String((req.body && req.body.code) || '').trim();
+      if (!/^\d{6}$/.test(code.replace(/\s/g, '')) || (await mfa.verifyCode(req.user.id, code)) !== 'totp') {
+        securityLog.record(req, { event: 'auth.mfa_recovery_codes', outcome: 'failure', detail: { reason: 'bad_code' } });
+        return res.status(403).json({ error: INVALID_CODE });
+      }
+      const codes = await mfa.regenerateRecoveryCodes(req.user.id);
+      if (!codes) return res.status(409).json({ error: 'Multi-factor sign-in is not on.' });
+      securityLog.record(req, { event: 'auth.mfa_recovery_codes', outcome: 'success' });
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ recovery_codes: codes });
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
   router.get('/users', requireAuth, requireAdmin, async (req, res) => {
     try {
       const users = await db.query(
         'SELECT id, username, role, is_active, created_at FROM grc_users ORDER BY id ASC'
       );
       const locked = await lockoutSafely('list', () => lockout.listLocked(), new Map());
+      const withMfa = await mfa.enabledUserIds().catch(() => new Set());
       res.json({
         users: users.map((u) => {
           const left = locked.get(lockout.lockKey(u.username));
-          return { ...u, locked: Boolean(left), locked_minutes_left: left ? Math.ceil(left / 60) : 0 };
+          return {
+            ...u,
+            locked: Boolean(left),
+            locked_minutes_left: left ? Math.ceil(left / 60) : 0,
+            mfa_enabled: withMfa.has(Number(u.id)),
+          };
         }),
       });
     } catch (err) {
@@ -444,6 +644,23 @@ function createAuthRouter() {
       await lockout.clearFailures(rows[0].username);
       securityLog.record(req, { event: 'admin.user_unlocked', outcome: 'success', username: rows[0].username, userId: uid });
       res.json({ status: 'unlocked', id: uid, username: rows[0].username });
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // For a user who lost their authenticator and recovery codes. Their sessions are
+  // signed out; if MFA_REQUIRED covers them they set it up again at next sign-in.
+  router.post('/users/:id/mfa-reset', requireAuth, requireAdmin, async (req, res) => {
+    try {
+      const uid = parseInt(req.params.id, 10);
+      if (isNaN(uid)) return res.status(400).json({ error: 'Invalid user ID' });
+      const rows = await db.query('SELECT id, username, role, is_active, created_at FROM grc_users WHERE id = ?', [uid]);
+      if (!rows.length) return res.status(404).json({ error: 'User not found' });
+      const removed = await mfa.removeForUser(uid);
+      if (removed && uid !== Number(req.user.id)) await revokeUserSessions(uid);
+      securityLog.record(req, { event: 'admin.mfa_reset', outcome: 'success', username: rows[0].username, userId: uid, detail: { had_mfa: removed } });
+      res.json({ status: 'mfa_reset', id: uid, username: rows[0].username, had_mfa: removed });
     } catch (err) {
       sendInternalError(res, err);
     }

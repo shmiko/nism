@@ -16,6 +16,6 @@ module.exports = defineConfig({
     url: 'http://127.0.0.1:3000/nism/v1/health',
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
-    env: { ...process.env, USE_MOCK_DB: 'true' },
+    env: { MFA_REQUIRED: 'off', MFA_KEY: '00000000000000000000000000000000000000000000000000000000000000aa', ...process.env, USE_MOCK_DB: 'true' },
   },
 });

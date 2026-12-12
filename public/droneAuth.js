@@ -22,11 +22,16 @@
       localStorage.removeItem('nism_auth_token');
       onSessionExpired();
     }
-    if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    if (!res.ok) {
+      const err = new Error(data.error || ('HTTP ' + res.status));
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
     return data;
   }
 
-  // The session ran out (60 minutes idle) or was signed out elsewhere: go back to the
+  // The session ran out (15 minutes idle or 12 hours after sign-in) or was signed out elsewhere: go back to the
   // sign-in form once, with a message, instead of leaving a workspace that only errors.
   let expiredShown = false;
   function onSessionExpired() {
@@ -65,6 +70,16 @@
             password: document.getElementById('dLoginPass').value,
           }),
         });
+        if (res.mfa_enrolment_required) {
+          msg.textContent = 'Your account needs multi-factor sign-in. Set it up on the ';
+          const link = document.createElement('a');
+          link.href = API_BASE + '/ui';
+          link.textContent = 'main GRC page';
+          msg.append(link, ' first.');
+          msg.style.color = '#9a6700';
+          return;
+        }
+        if (res.mfa_required) return renderMfaStep(res.mfa_token);
         localStorage.setItem('nism_auth_token', res.token);
         expiredShown = false;
         await initDroneAuth();
@@ -75,6 +90,48 @@
     };
     document.getElementById('dLoginBtn').addEventListener('click', submit);
     document.getElementById('dLoginPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+  }
+
+  // Second sign-in step: a code from the authenticator app, or a recovery code.
+  function renderMfaStep(mfaToken) {
+    const area = document.getElementById('droneAuthArea');
+    area.innerHTML = `
+      <fieldset style="max-width:440px;">
+        <legend>Multi-factor sign-in</legend>
+        <p class="meta-line" style="margin-top:0;">Enter the 6-digit code from your authenticator app, or one of your recovery codes.</p>
+        <div class="row"><input type="text" id="dMfaCode" placeholder="123456" inputmode="numeric" autocomplete="one-time-code" maxlength="20" style="width:100%;padding:6px 10px;border:1px solid var(--border);border-radius:6px;" /></div>
+        <div class="row"><button id="dMfaBtn" class="btn primary">Verify</button><button id="dMfaCancel" class="btn">Cancel</button><span id="dAuthMsg" class="save-msg"></span></div>
+      </fieldset>
+    `;
+    const input = document.getElementById('dMfaCode');
+    input.focus();
+    const verify = async () => {
+      const msg = document.getElementById('dAuthMsg');
+      msg.textContent = 'Checking...';
+      try {
+        const res = await fetchJson('/v1/auth/login/mfa', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mfa_token: mfaToken, code: input.value.trim() }),
+        });
+        localStorage.setItem('nism_auth_token', res.token);
+        expiredShown = false;
+        await initDroneAuth();
+      } catch (err) {
+        if (err.data && err.data.code === 'mfa_expired') {
+          renderLogin();
+          const m = document.getElementById('dAuthMsg');
+          m.textContent = err.message;
+          m.style.color = '#cf222e';
+          return;
+        }
+        msg.textContent = err.message;
+        msg.style.color = '#cf222e';
+      }
+    };
+    document.getElementById('dMfaBtn').addEventListener('click', verify);
+    document.getElementById('dMfaCancel').addEventListener('click', renderLogin);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') verify(); });
   }
 
   function renderUserBar(user) {

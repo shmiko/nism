@@ -93,6 +93,7 @@ let tables = {
   grc_users: [],
   grc_sessions: [],
   grc_login_attempts: [],
+  grc_user_mfa: [],
   grc_security_events: [],
   grc_systems: [],
   grc_assessments: [],
@@ -444,6 +445,64 @@ async function executeMock(sql, params = []) {
       created_at: nowIso(),
     });
     return { insertId: id, affectedRows: 1 };
+  }
+
+  if (ql.startsWith('select * from grc_users where id = ? limit 1')) {
+    return tables.grc_users.filter((u) => u.id === Number(params[0])).slice(0, 1);
+  }
+
+  // ---- MULTI-FACTOR SIGN-IN (mfa.js) ----
+  if (ql.startsWith('create table if not exists grc_user_mfa')) {
+    return { affectedRows: 0 };
+  }
+  if (ql.startsWith('select user_id, secret, pending_secret, timestampdiff(second, pending_at, now()) as pending_age')) {
+    const m = tables.grc_user_mfa.find((r) => r.user_id === Number(params[0]));
+    if (!m) return [];
+    return [{
+      user_id: m.user_id, secret: m.secret, pending_secret: m.pending_secret,
+      pending_age: m.pendingAtMs == null ? null : Math.floor((Date.now() - m.pendingAtMs) / 1000),
+      enabled_at: m.enabled_at, last_step: m.last_step, recovery_codes: m.recovery_codes,
+    }];
+  }
+  if (ql.startsWith('insert into grc_user_mfa (user_id, pending_secret, pending_at)')) {
+    const [uid, pending] = params;
+    let m = tables.grc_user_mfa.find((r) => r.user_id === Number(uid));
+    if (!m) {
+      m = { user_id: Number(uid), secret: null, enabled_at: null, last_step: null, recovery_codes: null };
+      tables.grc_user_mfa.push(m);
+    }
+    m.pending_secret = pending;
+    m.pendingAtMs = Date.now();
+    return { affectedRows: 1 };
+  }
+  if (ql.startsWith('update grc_user_mfa set secret = pending_secret')) {
+    const [step, codes, uid, pending] = params;
+    const m = tables.grc_user_mfa.find((r) => r.user_id === Number(uid) && r.pending_secret === pending);
+    if (!m) return { affectedRows: 0 };
+    Object.assign(m, { secret: m.pending_secret, pending_secret: null, pendingAtMs: null, enabled_at: nowIso(), last_step: step, recovery_codes: codes });
+    return { affectedRows: 1 };
+  }
+  if (ql.startsWith('update grc_user_mfa set last_step = ?')) {
+    const [step, uid] = params;
+    const m = tables.grc_user_mfa.find((r) => r.user_id === Number(uid) && (r.last_step == null || r.last_step < step));
+    if (!m) return { affectedRows: 0 };
+    m.last_step = step;
+    return { affectedRows: 1 };
+  }
+  if (ql.startsWith('update grc_user_mfa set recovery_codes = ?')) {
+    const [codes, uid, prev] = params;
+    const m = tables.grc_user_mfa.find((r) => r.user_id === Number(uid) && r.recovery_codes === prev);
+    if (!m) return { affectedRows: 0 };
+    m.recovery_codes = codes;
+    return { affectedRows: 1 };
+  }
+  if (ql.startsWith('delete from grc_user_mfa where user_id = ?')) {
+    const before = tables.grc_user_mfa.length;
+    tables.grc_user_mfa = tables.grc_user_mfa.filter((r) => r.user_id !== Number(params[0]));
+    return { affectedRows: before - tables.grc_user_mfa.length };
+  }
+  if (ql.startsWith('select user_id from grc_user_mfa where enabled_at is not null')) {
+    return tables.grc_user_mfa.filter((r) => r.enabled_at).map((r) => ({ user_id: r.user_id }));
   }
 
   if (ql.startsWith('select * from grc_users where username = ?')) {
