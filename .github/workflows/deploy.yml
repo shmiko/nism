@@ -72,6 +72,34 @@ jobs:
               exit 1
             fi
 
+            # --- Database credentials: one-time move out of the repository -------------
+            # dbConfig.json used to be tracked. It is now deleted from the repo and the app reads
+            # ~/.nism/dbConfig.json instead, so the update below would delete the server's copy.
+            # Save it to the new place first (unless one is already there), then discard the local
+            # edit so the tree is clean. Nothing happens here once dbConfig.json is no longer tracked.
+            DB_CFG_TARGET="$HOME/.nism/dbConfig.json"
+            if git ls-files --error-unmatch -- dbConfig.json >/dev/null 2>&1; then
+              DB_CFG_EDITED="$(git status --porcelain -- dbConfig.json)"
+              if [ -s "$DB_CFG_TARGET" ]; then
+                echo "Database config: using existing $DB_CFG_TARGET."
+                if [ -f dbConfig.json ] && ! cmp -s dbConfig.json "$DB_CFG_TARGET"; then
+                  echo "::warning::dbConfig.json in the app folder differs from $DB_CFG_TARGET. Keeping $DB_CFG_TARGET."
+                fi
+              elif [ -n "$DB_CFG_EDITED" ] && [ -f dbConfig.json ]; then
+                mkdir -p "$(dirname "$DB_CFG_TARGET")"
+                chmod 700 "$(dirname "$DB_CFG_TARGET")"
+                (umask 077 && cp dbConfig.json "$DB_CFG_TARGET")
+                chmod 600 "$DB_CFG_TARGET"
+                echo "Database config: copied the server's dbConfig.json to $DB_CFG_TARGET."
+              else
+                echo "::error::Deployment stopped: $DB_CFG_TARGET does not exist and the server has no edited dbConfig.json to copy there. Create it first (see dbConfig.example.json). Nothing was changed."
+                exit 1
+              fi
+              if [ -n "$DB_CFG_EDITED" ]; then
+                git checkout -- dbConfig.json
+              fi
+            fi
+
             # --- Runtime-written files ------------------------------------------------
             # data/.cache/ and stderr.log are written by the running app. They used to be
             # tracked, which made the tree dirty and blocked every deploy. Keep the server's

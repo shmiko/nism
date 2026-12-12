@@ -43,3 +43,21 @@ The app uses `trust proxy = 1`, so the client IP comes from the `X-Forwarded-For
 ```
 
 If you see it, raise the limits (for example `RATE_LIMIT_...` above) until the proxy setup is fixed.
+
+## Database connection
+
+Credentials are never kept in the repository. `db.js` takes each setting from the first of:
+
+1. `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME` environment variables (each one overrides the file);
+2. a JSON file outside the app folder: `~/.nism/dbConfig.json` for the user the app runs as, or the path in `NISM_DB_CONFIG`. The format is in [dbConfig.example.json](dbConfig.example.json).
+
+On the cPanel server, environment variables set in **Setup Node.js App** have not reached the app, so use the file:
+
+```sh
+mkdir -p ~/.nism && chmod 700 ~/.nism
+nano ~/.nism/dbConfig.json        # host, user, password, database
+chmod 600 ~/.nism/dbConfig.json
+touch ~/calmapit/nism/tmp/restart.txt   # or the app folder's tmp/restart.txt
+```
+
+The file lives outside the repository so `git pull`, `git reset --hard`, `git clean` or a fresh clone can never overwrite, delete or commit it, and no web route can serve it. If neither source gives a user and database, every database call fails with a message that names the file it looked for (visible at `/v1/db-health`). `USE_MOCK_DB=true` runs with the in-memory database instead. A `dbConfig.json` in the app folder is ignored by git and no longer read.

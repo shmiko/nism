@@ -1,4 +1,5 @@
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const mysql = require('mysql2/promise');
 
@@ -16,13 +17,54 @@ let realPool = null;
 let mode = null; // null | 'mysql' | 'mock'
 let initPromise = null;
 
-function getConfig() {
-  let fileCfg = {};
-  const cfgPath = path.join(__dirname, 'dbConfig.json');
-  if (fs.existsSync(cfgPath)) {
-    fileCfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+// Database credentials never live in the repository. They come from, in order of priority:
+//   1. DB_HOST / DB_USER / DB_PASS / DB_NAME environment variables (each one overrides the file);
+//   2. a JSON file outside the repository: $NISM_DB_CONFIG if set, otherwise ~/.nism/dbConfig.json.
+// Keeping the file outside the app folder means git (pull, reset --hard, clean) and a fresh
+// clone can never overwrite, delete or commit it, and no static route can ever serve it.
+// See dbConfig.example.json for the format.
+const LEGACY_REPO_CONFIG = path.join(__dirname, 'dbConfig.json');
+
+function dbConfigPath() {
+  const fromEnv = String(process.env.NISM_DB_CONFIG || '').trim();
+  if (fromEnv) return { file: path.resolve(fromEnv), explicit: true };
+  return { file: path.join(os.homedir(), '.nism', 'dbConfig.json'), explicit: false };
+}
+
+let warnedPerms = false;
+
+function readConfigFile() {
+  const { file, explicit } = dbConfigPath();
+  if (!fs.existsSync(file)) {
+    if (explicit) {
+      throw new Error(`[db] NISM_DB_CONFIG points to ${file}, but that file does not exist.`);
+    }
+    return { file, cfg: null };
   }
-  return {
+  let cfg;
+  try {
+    cfg = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (err) {
+    throw new Error(`[db] Could not read database config ${file}: ${err.message}`);
+  }
+  if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) {
+    throw new Error(`[db] Database config ${file} must be a JSON object with host, user, password and database.`);
+  }
+  if (!warnedPerms && process.platform !== 'win32') {
+    try {
+      if (fs.statSync(file).mode & 0o077) {
+        warnedPerms = true;
+        console.warn(`[db] ${file} can be read by other users on this server. Run: chmod 600 ${file}`);
+      }
+    } catch (_) { /* best effort */ }
+  }
+  return { file, cfg };
+}
+
+function getConfig() {
+  const { file, cfg } = readConfigFile();
+  const fileCfg = cfg || {};
+  const config = {
     host: process.env.DB_HOST || fileCfg.host || 'localhost',
     user: process.env.DB_USER || fileCfg.user || '',
     password: process.env.DB_PASS || fileCfg.password || '',
@@ -32,6 +74,17 @@ function getConfig() {
     queueLimit: 0,
     connectTimeout: 2000,
   };
+  if (!config.user || !config.database) {
+    const missing = [!config.user && 'user (DB_USER)', !config.database && 'database (DB_NAME)'].filter(Boolean).join(' and ');
+    let msg = `[db] No database ${missing} configured. Set the DB_* environment variables, or create ${file} ` +
+      '(format: dbConfig.example.json; chmod 600). Set USE_MOCK_DB=true to run without MySQL.';
+    if (!cfg) msg += ` ${file} was not found.`;
+    if (fs.existsSync(LEGACY_REPO_CONFIG)) {
+      msg += ` A dbConfig.json was found in the app folder; it is no longer read. Move it to ${file}.`;
+    }
+    throw new Error(msg);
+  }
+  return config;
 }
 
 // ---- IN-MEMORY MOCK STORE (used only when USE_MOCK_DB=true or MySQL is unreachable) ----
@@ -721,7 +774,15 @@ async function resolveMode() {
       return mode;
     }
 
-    const cfg = getConfig();
+    let cfg;
+    try {
+      cfg = getConfig();
+    } catch (err) {
+      // Not cached: the next query retries, so creating the file fixes it without a restart.
+      console.error(err.message);
+      initPromise = null;
+      throw err;
+    }
     realPool = mysql.createPool(cfg);
     realPool.on('error', (err) => {
       console.error('[db] MySQL pool error:', err && (err.code || err.message));

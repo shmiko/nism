@@ -1,6 +1,12 @@
 node_modules/
 .env
 
+# Database credentials: never commit. The app reads ~/.nism/dbConfig.json (outside the repo);
+# see dbConfig.example.json. These patterns stop a stray copy in the app folder being committed.
+/dbConfig.json
+/dbConfig.*.json
+!/dbConfig.example.json
+
 # Written by the app at runtime; must not make the server's checkout dirty
 data/.cache/
 *.log

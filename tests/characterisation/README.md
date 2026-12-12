@@ -14,8 +14,8 @@ whether the behaviour is right. Nothing in production code was changed to add th
 
 The app is started as a real child process (`node app.js`) from a temporary copy of
 the repository, so the tests exercise exactly what production runs and never touch
-tracked files (start-up rewrites `data/.cache/`). `dbConfig.json` is removed from
-the copy so a test can never fall back to real credentials.
+tracked files (start-up rewrites `data/.cache/`). Any stray `dbConfig.json` is left out
+of the copy, and the mock run sets `USE_MOCK_DB=true`, so a test never reaches real credentials.
 
 Values that change on every run (tokens, API keys, `created_at`, `updated_at`, …)
 are replaced with a placeholder that keeps their **shape**, such as
