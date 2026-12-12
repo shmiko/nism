@@ -4079,7 +4079,7 @@
         "relationship": "Bogus"
       }
     },
-    "status": 201,
+    "status": 200,
     "body": {
       "id": 1,
       "source_framework": "NIST",
@@ -4437,6 +4437,25 @@
     "status": 404,
     "body": {
       "error": "System not found"
+    }
+  },
+  {
+    "step": "analyst cannot overwrite admin mapping",
+    "request": {
+      "method": "POST",
+      "path": "/v1/mappings",
+      "body": {
+        "source_framework": "NIST",
+        "source_id": "AC-1",
+        "target_framework": "PSPF",
+        "target_id": "GOV-001",
+        "relationship": "Equivalent",
+        "notes": "overwritten"
+      }
+    },
+    "status": 403,
+    "body": {
+      "error": "This mapping already exists. Only its creator or an admin can change it."
     }
   },
   {

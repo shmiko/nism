@@ -6,6 +6,14 @@ const { parseFramework, findFrameworkControl } = require('./soaFrameworkHelper')
 
 const VALID_RELS = ['Equivalent', 'Supports', 'Partial', 'Related'];
 
+// The author of a mapping, or any admin. A mapping with no author (anonymised when its
+// author erased their account, or created before authors were recorded) is admin-only.
+function canChangeMapping(user, mapping) {
+  if (!user) return false;
+  if (user.role === 'admin') return true;
+  return mapping.created_by !== null && mapping.created_by !== undefined && Number(mapping.created_by) === Number(user.id);
+}
+
 function createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore) {
   const router = express.Router();
 
@@ -85,17 +93,44 @@ function createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fi
       const rel = VALID_RELS.indexOf(b.relationship) !== -1 ? b.relationship : 'Related';
       const notes = b.notes ? String(b.notes).trim().slice(0, 500) : null;
 
-      await db.query(`
-        INSERT INTO grc_mappings (source_framework, source_id, target_framework, target_id, relationship, notes, created_by)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
-        ON DUPLICATE KEY UPDATE relationship = VALUES(relationship), notes = VALUES(notes)
-      `, [srcFw, srcFound.control.id, tgtFw, tgtFound.control.id, rel, notes, req.user.id]);
+      const keyParams = [srcFw, srcFound.control.id, tgtFw, tgtFound.control.id];
+      const existing = await db.query(
+        'SELECT * FROM grc_mappings WHERE source_framework = ? AND source_id = ? AND target_framework = ? AND target_id = ?',
+        keyParams
+      );
+
+      let status = 201;
+      if (existing.length) {
+        // The crosswalk is shared by every user, so only the author or an admin may change
+        // an existing mapping. Anonymised mappings (created_by NULL) are admin-only.
+        if (!canChangeMapping(req.user, existing[0])) {
+          return res.status(403).json({ error: 'This mapping already exists. Only its creator or an admin can change it.' });
+        }
+        await db.query(
+          'UPDATE grc_mappings SET relationship = ?, notes = ? WHERE id = ?',
+          [rel, notes, existing[0].id]
+        );
+        status = 200;
+      } else {
+        try {
+          await db.query(
+            'INSERT INTO grc_mappings (source_framework, source_id, target_framework, target_id, relationship, notes, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            [...keyParams, rel, notes, req.user.id]
+          );
+        } catch (err) {
+          // Someone else created the same mapping between the lookup and the insert.
+          if (err && err.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({ error: 'This mapping was just created by someone else. Reload and try again.' });
+          }
+          throw err;
+        }
+      }
 
       const saved = await db.query(
         'SELECT * FROM grc_mappings WHERE source_framework = ? AND source_id = ? AND target_framework = ? AND target_id = ?',
-        [srcFw, srcFound.control.id, tgtFw, tgtFound.control.id]
+        keyParams
       );
-      res.status(201).json(saved[0]);
+      res.status(status).json(saved[0]);
     } catch (err) {
       sendInternalError(res, err);
     }
@@ -109,7 +144,7 @@ function createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fi
       const rows = await db.query('SELECT * FROM grc_mappings WHERE id = ?', [id]);
       if (!rows.length) return res.status(404).json({ error: 'Mapping not found' });
 
-      if (req.user.role !== 'admin' && rows[0].created_by && rows[0].created_by !== req.user.id) {
+      if (!canChangeMapping(req.user, rows[0])) {
         return res.status(403).json({ error: 'Only the creator or an admin can delete this mapping.' });
       }
       await db.query('DELETE FROM grc_mappings WHERE id = ?', [id]);
