@@ -109,7 +109,7 @@ async function runAccountScenario() {
     assert.ok(!/"password_hash"\s*:/.test(exportedText), 'no password_hash field');
     assert.ok(!/"api_key"\s*:/.test(exportedText), 'no api_key field');
     assert.ok(!/"token"\s*:/.test(exportedText), 'no token field');
-    assert.ok(!exp.text.includes(bobRow.password_hash.split(':')[1]), 'no password hash value');
+    assert.ok(!exp.text.includes(bobRow.password_hash.split(/[:$]/).pop()), 'no password hash value');
     assert.ok(!exp.text.includes(bobToken), 'no session token');
     assert.ok(!exp.text.includes(bobApiKey), 'no api key');
 
