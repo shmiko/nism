@@ -26,6 +26,7 @@ const CATALOGUES = [
   ['cps234', 'standards', 'CPS234-01'],
   ['iso', 'standards', 'ISO-4.1'],
   ['zta', 'standards', 'ZTA-T1'],
+  ['asvs', 'standards', 'V6.2.1'],
 ];
 
 const JSON_ROUTES = [

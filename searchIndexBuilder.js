@@ -14,12 +14,13 @@ const { loadSoc2Store } = require('./soc2Store');
 const { loadCps234Store } = require('./cps234Store');
 const { loadIsoStore } = require('./isoStore');
 const { loadZtaStore } = require('./ztaStore');
+const { loadAsvsStore } = require('./asvsStore');
 const { loadFrameworkItems } = require('./soaFrameworkHelper');
 
 const DATA_DIR = path.resolve(__dirname, 'data');
 const CACHE_DIR = path.join(DATA_DIR, '.cache');
 const SEARCH_INDEX_PATH = path.join(CACHE_DIR, 'search-index.json');
-const INDEX_VERSION = 2;
+const INDEX_VERSION = 3;
 
 const FRAMEWORK_DEFS = [
   { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, sourceFramework: 'ISM', addedOrder: 1, defaultAddedAt: '2025-01-15 00:00:00' },
@@ -37,6 +38,7 @@ const FRAMEWORK_DEFS = [
   { key: 'CPS234', label: 'APRA CPS 234', kind: 'Standard', tab: 'cps234', release: null, sourceFramework: 'CPS234', addedOrder: 13, defaultAddedAt: '2026-12-10 02:30:00' },
   { key: 'ISO', label: 'ISO 27001 / 27002', kind: 'Standard', tab: 'iso', release: null, sourceFramework: 'ISO', addedOrder: 14, defaultAddedAt: '2026-12-10 12:00:00' },
   { key: 'ZTA', label: 'NIST 800-207 (ZTA)', kind: 'Standard', tab: 'zta', release: null, sourceFramework: 'ZTA', addedOrder: 15, defaultAddedAt: '2026-12-11 01:05:00' },
+  { key: 'ASVS', label: 'OWASP ASVS 5.0', kind: 'Standard', tab: 'asvs', release: null, sourceFramework: 'ASVS', addedOrder: 16, defaultAddedAt: '2026-12-12 12:30:00' },
 ];
 
 function computeDataFingerprint() {
@@ -90,6 +92,7 @@ function loadStoreForFramework(fw) {
   if (fw === 'CPS234') return { cps234Store: loadCps234Store() };
   if (fw === 'ISO') return { isoStore: loadIsoStore() };
   if (fw === 'ZTA') return { ztaStore: loadZtaStore() };
+  if (fw === 'ASVS') return { asvsStore: loadAsvsStore() };
   return {};
 }
 
@@ -136,7 +139,8 @@ function buildCompactSearchIndex(fingerprint) {
       s.soc2Store,
       s.cps234Store,
       s.isoStore,
-      s.ztaStore
+      s.ztaStore,
+      s.asvsStore
     );
     if (!loaded || loaded.error || !Array.isArray(loaded.items)) continue;
 
@@ -170,6 +174,9 @@ function buildCompactSearchIndex(fingerprint) {
       if (rel && rel.byId) rawMap = rel.byId;
     } else if (fw === 'ZTA' && s.ztaStore && s.ztaStore.getRelease) {
       const rel = s.ztaStore.getRelease(def.release);
+      if (rel && rel.byId) rawMap = rel.byId;
+    } else if (fw === 'ASVS' && s.asvsStore && s.asvsStore.getRelease) {
+      const rel = s.asvsStore.getRelease(def.release);
       if (rel && rel.byId) rawMap = rel.byId;
     }
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center</title>
-  <meta name="description" content="Multi-framework cybersecurity compliance and Statement of Applicability platform supporting ISM, PSPF, NIST 800-53, NIST 800-207 (ZTA), E8, DISP, FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, APRA CPS 234, and ISO 27001/27002." />
+  <meta name="description" content="Multi-framework cybersecurity compliance and Statement of Applicability platform supporting ISM, PSPF, NIST 800-53, NIST 800-207 (ZTA), OWASP ASVS 5.0, E8, DISP, FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, APRA CPS 234, and ISO 27001/27002." />
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
   <link id="mainStylesLink" rel="stylesheet" href="ui-assets/styles2.css?v=75" />
   <script src="ui-assets/pages/base.js?v=1"></script>
@@ -394,6 +394,26 @@
           <article class="intro-card">
             <div class="intro-card-body">
               <div class="intro-card-top">
+                <span class="intro-tag purple">Application Security</span>
+                <span class="meta-line">ASVS 5.0.0 &bull; 345 Requirements</span>
+              </div>
+              <h3>OWASP ASVS 5.0</h3>
+              <p>The OWASP Application Security Verification Standard: testable security requirements for web applications and services, in 17 chapters at three levels. ISM-0971 names it for web application development.</p>
+              <ul class="intro-list">
+                <li>Level 1, 2 and 3 filters (levels are cumulative)</li>
+                <li>Encoding, authentication, sessions, cryptography, logging and more</li>
+                <li>Statement of Applicability, mappings &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="asvs">Open ASVS &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-card-body">
+              <div class="intro-card-top">
                 <span class="intro-tag" style="background:#fdf4ff;color:#a21caf;">AI Powered</span>
                 <span class="meta-line">Curated Terms &bull; Multi-Framework</span>
               </div>
@@ -726,6 +746,7 @@
                   <option value="CPS234">APRA CPS 234 (InfoSec)</option>
                   <option value="ISO">ISO 27001 &amp; 27002 (ISMS)</option>
                   <option value="ZTA">NIST SP 800-207 (Zero Trust)</option>
+                  <option value="ASVS">OWASP ASVS 5.0</option>
                   <option value="DISP">DISP</option>
                 </select>
               </div>
@@ -1196,6 +1217,43 @@
       </div>
     </div>
 
+    <!-- TAB 12C: OWASP APPLICATION SECURITY VERIFICATION STANDARD -->
+    <div id="tab-asvs" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">OWASP ASVS Version</div>
+            <div class="row"><select id="asvsRelease"></select></div>
+            <div class="meta-line" id="asvsDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="asvsSearch" placeholder="Search session, CSP, password, V6.3.1..." style="margin-bottom:6px;" />
+            <div class="row"><select id="asvsStandardFilter"><option value="">All ASVS Chapters</option></select></div>
+            <div class="row"><select id="asvsCategoryFilter"><option value="">All Categories</option></select></div>
+            <label class="inline">Verification Level</label>
+            <div class="check-group" id="asvsLevelGroup" style="margin-bottom:6px;"></div>
+            <a id="asvsExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export OWASP ASVS CSV</a>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">About this standard</div>
+            <div class="meta-line">OWASP Application Security Verification Standard 5.0.0 (May 2025), &copy; OWASP Foundation, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Requirement text is unchanged. <a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener noreferrer">OWASP ASVS project</a> &middot; <a href="security/asvs">How this app measures up</a></div>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="asvsOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="asvsMatchCount">Loading OWASP ASVS...</div>
+              <div id="asvsApiLink"></div>
+            </div>
+          </div>
+          <div id="asvsList"></div>
+          <div id="asvsPager" class="pager-host" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+
     <!-- TAB 13: CYBERSECURITY & GRC GLOSSARY (AI POWERED) -->
     <div id="tab-glossary" class="tab-panel">
       <div style="max-width:1200px;margin:0 auto;padding:0 8px;">
@@ -1387,6 +1445,6 @@
   <script src="ui-assets/pages/ui-storage-notice.js?v=1"></script>
 
  
-  <script src="ui-assets/pages/ui-main.js?v=2"></script>
+  <script src="ui-assets/pages/ui-main.js?v=3"></script>
 </body>
 </html>

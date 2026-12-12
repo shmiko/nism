@@ -13,6 +13,7 @@
     { listId: 'cps234List', framework: 'CPS234', releaseId: 'cps234Release', allowSoa: true },
     { listId: 'isoList', framework: 'ISO', releaseId: 'isoRelease', allowSoa: true },
     { listId: 'ztaList', framework: 'ZTA', releaseId: 'ztaRelease', allowSoa: true },
+    { listId: 'asvsList', framework: 'ASVS', releaseId: 'asvsRelease', allowSoa: true },
     { listId: 'soaList', framework: null, releaseId: null, allowSoa: false },
     { listId: 'droneList', framework: null, releaseId: null, allowSoa: false },
   ];

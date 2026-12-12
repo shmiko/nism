@@ -20,7 +20,8 @@
       "SOC2": 0,
       "CPS234": 0,
       "ISO": 0,
-      "ZTA": 0
+      "ZTA": 0,
+      "ASVS": 0
     },
     "frameworks": [
       {
@@ -111,6 +112,12 @@
         "key": "ZTA",
         "label": "NIST 800-207 (ZTA)",
         "tab": "zta",
+        "count": 0
+      },
+      {
+        "key": "ASVS",
+        "label": "OWASP ASVS 5.0",
+        "tab": "asvs",
         "count": 0
       }
     ],

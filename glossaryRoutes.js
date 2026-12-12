@@ -175,6 +175,11 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
             if (rel && rel.controls) {
               sampleControls.push(...rel.controls.slice(0, 12).map((c) => ({ framework: 'ZTA', id: c.id, title: c.title, description: c.description })));
             }
+          } else if (fw === 'ASVS' && frameworkStores.asvsStore) {
+            const rel = frameworkStores.asvsStore.getRelease();
+            if (rel && rel.controls) {
+              sampleControls.push(...rel.controls.slice(0, 12).map((c) => ({ framework: 'ASVS', id: c.id, title: c.title, description: c.description })));
+            }
           }
         }
       }

@@ -1,0 +1,171 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "5.0.0",
+    "total": 47,
+    "limit": 10,
+    "offset": 0,
+    "count": 10,
+    "results": [
+      {
+        "id": "V2.3.5",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Business Logic Security",
+        "section": "V2.3",
+        "title": "Business Logic Security",
+        "level": "L3",
+        "levels": [
+          "L3"
+        ],
+        "description": "Verify that high-value business logic flows require multi-user approval to prevent unauthorized or accidental actions. This could include but is not limited to large monetary transfers, contract approvals, access to classified information, or safety overrides in manufacturing.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.3.5"
+      },
+      {
+        "id": "V3.1.1",
+        "standard": "V3",
+        "standardName": "Web Frontend Security",
+        "category": "Web Frontend Security Documentation",
+        "section": "V3.1",
+        "title": "Web Frontend Security Documentation",
+        "level": "L3",
+        "levels": [
+          "L3"
+        ],
+        "description": "Verify that application documentation states the expected security features that browsers using the application must support (such as HTTPS, HTTP Strict Transport Security (HSTS), Content Security Policy (CSP), and other relevant HTTP security mechanisms). It must also define how the application must behave when some of these features are not available (such as warning the user or blocking access).",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V3.1.1"
+      },
+      {
+        "id": "V3.3.4",
+        "standard": "V3",
+        "standardName": "Web Frontend Security",
+        "category": "Cookie Setup",
+        "section": "V3.3",
+        "title": "Cookie Setup",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that if the value of a cookie is not meant to be accessible to client-side scripts (such as a session token), the cookie must have the 'HttpOnly' attribute set and the same value (e. g. session token) must only be transferred to the client via the 'Set-Cookie' header field.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V3.3.4"
+      },
+      {
+        "id": "V3.4.2",
+        "standard": "V3",
+        "standardName": "Web Frontend Security",
+        "category": "Browser Security Mechanism Headers",
+        "section": "V3.4",
+        "title": "Browser Security Mechanism Headers",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the Cross-Origin Resource Sharing (CORS) Access-Control-Allow-Origin header field is a fixed value by the application, or if the Origin HTTP request header field value is used, it is validated against an allowlist of trusted origins. When 'Access-Control-Allow-Origin: *' needs to be used, verify that the response does not include any sensitive information.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V3.4.2"
+      },
+      {
+        "id": "V3.4.8",
+        "standard": "V3",
+        "standardName": "Web Frontend Security",
+        "category": "Browser Security Mechanism Headers",
+        "section": "V3.4",
+        "title": "Browser Security Mechanism Headers",
+        "level": "L3",
+        "levels": [
+          "L3"
+        ],
+        "description": "Verify that all HTTP responses that initiate a document rendering (such as responses with Content-Type text/html), include the Cross‑Origin‑Opener‑Policy header field with the same-origin directive or the same-origin-allow-popups directive as required. This prevents attacks that abuse shared access to Window objects, such as tabnabbing and frame counting.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V3.4.8"
+      },
+      {
+        "id": "V3.7.5",
+        "standard": "V3",
+        "standardName": "Web Frontend Security",
+        "category": "Other Browser Security Considerations",
+        "section": "V3.7",
+        "title": "Other Browser Security Considerations",
+        "level": "L3",
+        "levels": [
+          "L3"
+        ],
+        "description": "Verify that the application behaves as documented (such as warning the user or blocking access) if the browser used to access the application does not support the expected security features.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V3.7.5"
+      },
+      {
+        "id": "V4.1.2",
+        "standard": "V4",
+        "standardName": "API and Web Service",
+        "category": "Generic Web Service Security",
+        "section": "V4.1",
+        "title": "Generic Web Service Security",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that only user-facing endpoints (intended for manual web-browser access) automatically redirect from HTTP to HTTPS, while other services or endpoints do not implement transparent redirects. This is to avoid a situation where a client is erroneously sending unencrypted HTTP requests, but since the requests are being automatically redirected to HTTPS, the leakage of sensitive data goes undiscovered.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V4.1.2"
+      },
+      {
+        "id": "V5.3.1",
+        "standard": "V5",
+        "standardName": "File Handling",
+        "category": "File Storage",
+        "section": "V5.3",
+        "title": "File Storage",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that files uploaded or generated by untrusted input and stored in a public folder, are not executed as server-side program code when accessed directly with an HTTP request.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V5.3.1"
+      },
+      {
+        "id": "V6.3.3",
+        "standard": "V6",
+        "standardName": "Authentication",
+        "category": "General Authentication Security",
+        "section": "V6.3",
+        "title": "General Authentication Security",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that either a multi-factor authentication mechanism or a combination of single-factor authentication mechanisms, must be used in order to access the application. For L3, one of the factors must be a hardware-based authentication mechanism which provides compromise and impersonation resistance against phishing attacks while verifying the intent to authenticate by requiring a user-initiated action (such as a button press on a FIDO hardware key or a mobile phone). Relaxing any of the considerations in this requirement requires a fully documented rationale and a comprehensive set of mitigating controls.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V6.3.3"
+      },
+      {
+        "id": "V7.4.4",
+        "standard": "V7",
+        "standardName": "Session Management",
+        "category": "Session Termination",
+        "section": "V7.4",
+        "title": "Session Termination",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that all pages that require authentication have easy and visible access to logout functionality.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V7.4.4"
+      }
+    ]
+  }
+}

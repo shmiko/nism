@@ -54,7 +54,7 @@
             { id: 'asd-ism', name: 'ASD ISM', kind: 'Framework', status: 'live', tab: 'explorer', region: 'AU', badge: 'Live' },
             { id: 'fips-suite', name: 'FIPS Suite (140-3 / 199 / 200 / 201-3)', kind: 'Standard', status: 'live', tab: 'fips', region: 'US / Global', badge: 'Live' },
             { id: 'csa-ccm', name: 'CSA CCM (Cloud)', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://cloudsecurityalliance.org/research/cloud-controls-matrix', desc: 'Cloud Security Alliance Cloud Controls Matrix spanning 17 cloud security domains.', relatedTabs: ['e8', 'nist'], searchHint: 'cloud' },
-            { id: 'owasp-asvs', name: 'OWASP ASVS / SAMM', kind: 'Standard', status: 'planned', region: 'Global', authUrl: 'https://owasp.org/www-project-application-security-verification-standard/', desc: 'Application Security Verification Standard (ASVS) and Software Assurance Maturity Model (SAMM).', relatedTabs: ['explorer'], searchHint: 'application' },
+            { id: 'owasp-asvs', name: 'OWASP ASVS 5.0', kind: 'Standard', status: 'live', tab: 'asvs', region: 'Global', badge: 'Live' },
             { id: 'nato-dcs', name: 'NATO DCS (STANAG 4774 / 4778 / 5678)', kind: 'Standard', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
             { id: 'nato-nisp', name: 'NATO NISP & FMN (STANAG 5524 / ADatP-34)', kind: 'Standard', status: 'live', tab: 'nato', region: 'NATO / Global', badge: 'Live' },
           ],
@@ -162,7 +162,7 @@
     },
   ];
 
-  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre', 'irap', 'soc2', 'cps234', 'iso', 'zta', 'glossary']);
+  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre', 'irap', 'soc2', 'cps234', 'iso', 'zta', 'asvs', 'glossary']);
   const AU_CORE_TABS = new Set(['explorer', 'e8', 'pspf', 'disp', 'aescsf', 'irap', 'cps234']);
   const AU_CORE_CONFIG = {
     live: [
@@ -194,6 +194,7 @@
     cps234: 'APRA CPS 234',
     iso: 'ISO 27001 / 27002',
     zta: 'NIST 800-207 (ZTA)',
+    asvs: 'OWASP ASVS 5.0',
     glossary: 'Glossary',
     soa: 'GRC Workspace',
     reports: 'Reports',
@@ -604,6 +605,7 @@
           <button type="button" class="mega-quick-chip" data-quick-tab="cps234">APRA CPS 234</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="iso">ISO 27001 / 27002</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="zta">NIST 800-207 (ZTA)</button>
+          <button type="button" class="mega-quick-chip" data-quick-tab="asvs">OWASP ASVS 5.0</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="glossary">AI Glossary</button>
           <a id="megaDroneQuickLink" class="mega-quick-chip ext" href="${escapeHtml(apiBase() + '/drone')}">Drone Fleet &rarr;</a>
         </div>

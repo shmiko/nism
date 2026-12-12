@@ -1,0 +1,532 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "latest": "5.0.0",
+    "count": 1,
+    "releases": [
+      {
+        "release": "5.0.0",
+        "title": "OWASP ASVS 5.0.0 — Application Security Verification Standard",
+        "filename": "asvs_5.0.0.json",
+        "totalControls": 345,
+        "standards": [
+          {
+            "code": "V1",
+            "name": "Encoding and Sanitization",
+            "summary": "30 requirements. Level 1: 8; Level 2: 27; Level 3: all 30.",
+            "count": 30
+          },
+          {
+            "code": "V2",
+            "name": "Validation and Business Logic",
+            "summary": "13 requirements. Level 1: 4; Level 2: 11; Level 3: all 13.",
+            "count": 13
+          },
+          {
+            "code": "V3",
+            "name": "Web Frontend Security",
+            "summary": "31 requirements. Level 1: 8; Level 2: 19; Level 3: all 31.",
+            "count": 31
+          },
+          {
+            "code": "V4",
+            "name": "API and Web Service",
+            "summary": "16 requirements. Level 1: 2; Level 2: 10; Level 3: all 16.",
+            "count": 16
+          },
+          {
+            "code": "V5",
+            "name": "File Handling",
+            "summary": "13 requirements. Level 1: 4; Level 2: 9; Level 3: all 13.",
+            "count": 13
+          },
+          {
+            "code": "V6",
+            "name": "Authentication",
+            "summary": "47 requirements. Level 1: 13; Level 2: 35; Level 3: all 47.",
+            "count": 47
+          },
+          {
+            "code": "V7",
+            "name": "Session Management",
+            "summary": "19 requirements. Level 1: 6; Level 2: 18; Level 3: all 19.",
+            "count": 19
+          },
+          {
+            "code": "V8",
+            "name": "Authorization",
+            "summary": "13 requirements. Level 1: 4; Level 2: 7; Level 3: all 13.",
+            "count": 13
+          },
+          {
+            "code": "V9",
+            "name": "Self-contained Tokens",
+            "summary": "7 requirements. Level 1: 4; Level 2: 7; Level 3: all 7.",
+            "count": 7
+          },
+          {
+            "code": "V10",
+            "name": "OAuth and OIDC",
+            "summary": "36 requirements. Level 1: 5; Level 2: 29; Level 3: all 36.",
+            "count": 36
+          },
+          {
+            "code": "V11",
+            "name": "Cryptography",
+            "summary": "24 requirements. Level 1: 3; Level 2: 14; Level 3: all 24.",
+            "count": 24
+          },
+          {
+            "code": "V12",
+            "name": "Secure Communication",
+            "summary": "12 requirements. Level 1: 3; Level 2: 9; Level 3: all 12.",
+            "count": 12
+          },
+          {
+            "code": "V13",
+            "name": "Configuration",
+            "summary": "21 requirements. Level 1: 1; Level 2: 13; Level 3: all 21.",
+            "count": 21
+          },
+          {
+            "code": "V14",
+            "name": "Data Protection",
+            "summary": "13 requirements. Level 1: 2; Level 2: 9; Level 3: all 13.",
+            "count": 13
+          },
+          {
+            "code": "V15",
+            "name": "Secure Coding and Architecture",
+            "summary": "21 requirements. Level 1: 3; Level 2: 13; Level 3: all 21.",
+            "count": 21
+          },
+          {
+            "code": "V16",
+            "name": "Security Logging and Error Handling",
+            "summary": "17 requirements. Level 1: 0; Level 2: 16; Level 3: all 17.",
+            "count": 17
+          },
+          {
+            "code": "V17",
+            "name": "WebRTC",
+            "summary": "12 requirements. Level 1: 0; Level 2: 7; Level 3: all 12.",
+            "count": 12
+          }
+        ],
+        "categories": [
+          {
+            "category": "Encoding and Sanitization Architecture",
+            "standard": "V1",
+            "count": 2
+          },
+          {
+            "category": "Injection Prevention",
+            "standard": "V1",
+            "count": 10
+          },
+          {
+            "category": "Sanitization",
+            "standard": "V1",
+            "count": 12
+          },
+          {
+            "category": "Memory, String, and Unmanaged Code",
+            "standard": "V1",
+            "count": 3
+          },
+          {
+            "category": "Safe Deserialization",
+            "standard": "V1",
+            "count": 3
+          },
+          {
+            "category": "Validation and Business Logic Documentation",
+            "standard": "V2",
+            "count": 3
+          },
+          {
+            "category": "Input Validation",
+            "standard": "V2",
+            "count": 3
+          },
+          {
+            "category": "Business Logic Security",
+            "standard": "V2",
+            "count": 5
+          },
+          {
+            "category": "Anti-automation",
+            "standard": "V2",
+            "count": 2
+          },
+          {
+            "category": "Web Frontend Security Documentation",
+            "standard": "V3",
+            "count": 1
+          },
+          {
+            "category": "Unintended Content Interpretation",
+            "standard": "V3",
+            "count": 3
+          },
+          {
+            "category": "Cookie Setup",
+            "standard": "V3",
+            "count": 5
+          },
+          {
+            "category": "Browser Security Mechanism Headers",
+            "standard": "V3",
+            "count": 8
+          },
+          {
+            "category": "Browser Origin Separation",
+            "standard": "V3",
+            "count": 8
+          },
+          {
+            "category": "External Resource Integrity",
+            "standard": "V3",
+            "count": 1
+          },
+          {
+            "category": "Other Browser Security Considerations",
+            "standard": "V3",
+            "count": 5
+          },
+          {
+            "category": "Generic Web Service Security",
+            "standard": "V4",
+            "count": 5
+          },
+          {
+            "category": "HTTP Message Structure Validation",
+            "standard": "V4",
+            "count": 5
+          },
+          {
+            "category": "GraphQL",
+            "standard": "V4",
+            "count": 2
+          },
+          {
+            "category": "WebSocket",
+            "standard": "V4",
+            "count": 4
+          },
+          {
+            "category": "File Handling Documentation",
+            "standard": "V5",
+            "count": 1
+          },
+          {
+            "category": "File Upload and Content",
+            "standard": "V5",
+            "count": 6
+          },
+          {
+            "category": "File Storage",
+            "standard": "V5",
+            "count": 3
+          },
+          {
+            "category": "File Download",
+            "standard": "V5",
+            "count": 3
+          },
+          {
+            "category": "Authentication Documentation",
+            "standard": "V6",
+            "count": 3
+          },
+          {
+            "category": "Password Security",
+            "standard": "V6",
+            "count": 12
+          },
+          {
+            "category": "General Authentication Security",
+            "standard": "V6",
+            "count": 8
+          },
+          {
+            "category": "Authentication Factor Lifecycle and Recovery",
+            "standard": "V6",
+            "count": 6
+          },
+          {
+            "category": "General Multi-factor authentication requirements",
+            "standard": "V6",
+            "count": 8
+          },
+          {
+            "category": "Out-of-Band authentication mechanisms",
+            "standard": "V6",
+            "count": 4
+          },
+          {
+            "category": "Cryptographic authentication mechanism",
+            "standard": "V6",
+            "count": 2
+          },
+          {
+            "category": "Authentication with an Identity Provider",
+            "standard": "V6",
+            "count": 4
+          },
+          {
+            "category": "Session Management Documentation",
+            "standard": "V7",
+            "count": 3
+          },
+          {
+            "category": "Fundamental Session Management Security",
+            "standard": "V7",
+            "count": 4
+          },
+          {
+            "category": "Session Timeout",
+            "standard": "V7",
+            "count": 2
+          },
+          {
+            "category": "Session Termination",
+            "standard": "V7",
+            "count": 5
+          },
+          {
+            "category": "Defenses Against Session Abuse",
+            "standard": "V7",
+            "count": 3
+          },
+          {
+            "category": "Federated Re-authentication",
+            "standard": "V7",
+            "count": 2
+          },
+          {
+            "category": "Authorization Documentation",
+            "standard": "V8",
+            "count": 4
+          },
+          {
+            "category": "General Authorization Design",
+            "standard": "V8",
+            "count": 4
+          },
+          {
+            "category": "Operation Level Authorization",
+            "standard": "V8",
+            "count": 3
+          },
+          {
+            "category": "Other Authorization Considerations",
+            "standard": "V8",
+            "count": 2
+          },
+          {
+            "category": "Token source and integrity",
+            "standard": "V9",
+            "count": 3
+          },
+          {
+            "category": "Token content",
+            "standard": "V9",
+            "count": 4
+          },
+          {
+            "category": "Generic OAuth and OIDC Security",
+            "standard": "V10",
+            "count": 2
+          },
+          {
+            "category": "OAuth Client",
+            "standard": "V10",
+            "count": 3
+          },
+          {
+            "category": "OAuth Resource Server",
+            "standard": "V10",
+            "count": 5
+          },
+          {
+            "category": "OAuth Authorization Server",
+            "standard": "V10",
+            "count": 16
+          },
+          {
+            "category": "OIDC Client",
+            "standard": "V10",
+            "count": 5
+          },
+          {
+            "category": "OpenID Provider",
+            "standard": "V10",
+            "count": 2
+          },
+          {
+            "category": "Consent Management",
+            "standard": "V10",
+            "count": 3
+          },
+          {
+            "category": "Cryptographic Inventory and Documentation",
+            "standard": "V11",
+            "count": 4
+          },
+          {
+            "category": "Secure Cryptography Implementation",
+            "standard": "V11",
+            "count": 5
+          },
+          {
+            "category": "Encryption Algorithms",
+            "standard": "V11",
+            "count": 5
+          },
+          {
+            "category": "Hashing and Hash-based Functions",
+            "standard": "V11",
+            "count": 4
+          },
+          {
+            "category": "Random Values",
+            "standard": "V11",
+            "count": 2
+          },
+          {
+            "category": "Public Key Cryptography",
+            "standard": "V11",
+            "count": 2
+          },
+          {
+            "category": "In-Use Data Cryptography",
+            "standard": "V11",
+            "count": 2
+          },
+          {
+            "category": "General TLS Security Guidance",
+            "standard": "V12",
+            "count": 5
+          },
+          {
+            "category": "HTTPS Communication with External Facing Services",
+            "standard": "V12",
+            "count": 2
+          },
+          {
+            "category": "General Service to Service Communication Security",
+            "standard": "V12",
+            "count": 5
+          },
+          {
+            "category": "Configuration Documentation",
+            "standard": "V13",
+            "count": 4
+          },
+          {
+            "category": "Backend Communication Configuration",
+            "standard": "V13",
+            "count": 6
+          },
+          {
+            "category": "Secret Management",
+            "standard": "V13",
+            "count": 4
+          },
+          {
+            "category": "Unintended Information Leakage",
+            "standard": "V13",
+            "count": 7
+          },
+          {
+            "category": "Data Protection Documentation",
+            "standard": "V14",
+            "count": 2
+          },
+          {
+            "category": "General Data Protection",
+            "standard": "V14",
+            "count": 8
+          },
+          {
+            "category": "Client-side Data Protection",
+            "standard": "V14",
+            "count": 3
+          },
+          {
+            "category": "Secure Coding and Architecture Documentation",
+            "standard": "V15",
+            "count": 5
+          },
+          {
+            "category": "Security Architecture and Dependencies",
+            "standard": "V15",
+            "count": 5
+          },
+          {
+            "category": "Defensive Coding",
+            "standard": "V15",
+            "count": 7
+          },
+          {
+            "category": "Safe Concurrency",
+            "standard": "V15",
+            "count": 4
+          },
+          {
+            "category": "Security Logging Documentation",
+            "standard": "V16",
+            "count": 1
+          },
+          {
+            "category": "General Logging",
+            "standard": "V16",
+            "count": 5
+          },
+          {
+            "category": "Security Events",
+            "standard": "V16",
+            "count": 4
+          },
+          {
+            "category": "Log Protection",
+            "standard": "V16",
+            "count": 3
+          },
+          {
+            "category": "Error Handling",
+            "standard": "V16",
+            "count": 4
+          },
+          {
+            "category": "TURN Server",
+            "standard": "V17",
+            "count": 2
+          },
+          {
+            "category": "Media",
+            "standard": "V17",
+            "count": 8
+          },
+          {
+            "category": "Signaling",
+            "standard": "V17",
+            "count": 2
+          }
+        ],
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "source": {
+          "url": "https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+          "sha256": "bcdbec214d70abcfad9284a31d4f9e5134305831d628aad3aa85d7e26626cb35",
+          "licence": "CC BY-SA 4.0, OWASP Foundation (https://creativecommons.org/licenses/by-sa/4.0/)"
+        }
+      }
+    ]
+  }
+}
