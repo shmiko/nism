@@ -97,7 +97,13 @@ async function ownSecurityEvents(uid) {
 async function mfaSummary(user) {
   try {
     const st = await mfa.status(user);
-    return { enabled: st.enabled, required: st.required, recovery_codes_left: st.recovery_codes_left };
+    return {
+      enabled: st.enabled,
+      required: st.required,
+      authenticator_app: st.totp,
+      passkeys: (st.passkeys || []).map((p) => ({ name: p.name, created_at: p.created_at, last_used_at: p.last_used_at })),
+      recovery_codes_left: st.recovery_codes_left,
+    };
   } catch (err) {
     if (err && err.code === 'ER_NO_SUCH_TABLE') return { enabled: false };
     throw err;
@@ -183,7 +189,7 @@ async function exportUserData(userId) {
       password_hash: 'A one-way hash of your password. It is a credential, not portable data.',
       session_tokens: 'Secrets that would let anyone holding this file act as you.',
       api_key: 'A secret credential, stored only as a SHA-256 digest. Make a new one while signed in (New API Key).',
-      mfa_secret: 'Your authenticator secret and recovery codes are credentials; only whether MFA is on, since when, and how many recovery codes are left are included.',
+      mfa_secret: 'Your authenticator secret, recovery codes and passkey public keys are credentials; only whether MFA is on, the names and dates of your passkeys, and how many recovery codes are left are included.',
       shared_drone_controls: 'The built-in drone control library (user_id 0) is shared reference data, not yours.',
       shared_workspace_records: 'Records in workspaces you share with others belong to that workspace; only those you created or last changed are included.',
       browser_storage: 'Your browser holds the nism_session cookie (your session token, removed when you sign out) and nism_signed_in and nism_storage_notice in localStorage, which hold no personal data.',

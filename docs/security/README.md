@@ -16,7 +16,7 @@ A governance, risk and compliance workspace: public, read-only browsing of secur
 | Asset | Where | Why it matters |
 |---|---|---|
 | Assessment data: systems, SoA statuses, RAID items, mappings, drone assessments | MariaDB, per workspace | Describes the security posture and weaknesses of real systems. Treat as at least OFFICIAL: Sensitive. |
-| Accounts and credentials: password hashes, session tokens, API keys, MFA secrets and recovery codes | `grc_users`, `grc_sessions`, `grc_user_mfa` | Taking over an account exposes its workspaces; an admin account exposes every user. |
+| Accounts and credentials: password hashes, session tokens, API keys, MFA secrets, recovery codes and passkey public keys | `grc_users`, `grc_sessions`, `grc_user_mfa`, `grc_user_passkeys` | Taking over an account exposes its workspaces; an admin account exposes every user. |
 | Security event log | `grc_security_events`, app log | Evidence for incident response (ISM-0580, ISM-1906). |
 | Server secrets: database password, `MFA_KEY` or `~/.nism/mfa.key`, `GEMINI_API_KEY`, `SETUP_TOKEN` | `~/.nism/` on the host, outside the web root and the repository | Each one opens a layer above. |
 | Framework catalogues | `data/` in the repository | Public data; integrity matters (a tampered control text misleads an assessment). |
@@ -48,7 +48,7 @@ Grouped by STRIDE. "Residual" is what is left after the control.
 | Threat | Control | Residual |
 |---|---|---|
 | **Spoofing:** password guessing or credential stuffing | 15-character minimum, common and breached passwords refused (ISM-0421, ISM-1590); per-username lockout with doubling lock time (5 failures, 15 min first); per-IP rate limits; same answer and timing for unknown users, wrong passwords and locked accounts | A distributed attack on one account is slowed, not stopped: the lock is temporary by design so nobody can lock the admin out forever. |
-| **Spoofing:** stolen password | Multi-factor sign-in (TOTP) required for every user by default (`MFA_REQUIRED=all`, ISM-1173, ISM-1504); a user without it sets it up during their next sign-in, before getting a session; if the MFA table cannot be read, those users are refused rather than let in on a password alone; wrong codes count towards the lockout; each code works once | API keys are single-factor by nature, so admin routes refuse them and need a session (`ADMIN_API_KEYS` is the rollback switch). `MFA_REQUIRED=admins` or `off` weakens this and is a rollback switch only. |
+| **Spoofing:** stolen password | Multi-factor sign-in (passkey or TOTP) required for every user by default (`MFA_REQUIRED=all`, ISM-1173, ISM-1504); a user without it sets it up during their next sign-in, before getting a session; if the MFA table cannot be read, those users are refused rather than let in on a password alone; wrong codes count towards the lockout; each code works once | API keys are single-factor by nature, so admin routes refuse them and need a session (`ADMIN_API_KEYS` is the rollback switch). `MFA_REQUIRED=admins` or `off` weakens this and is a rollback switch only. |
 | **Spoofing:** an admin-set password, or a change the user did not make | After an admin resets someone else's password, that user's session and API key reach only the password and MFA routes until they choose a new one (`grc_users.must_change_password`, ISM-1504); at each sign-in the user is shown the password, MFA and API-key changes made to their account since their last sign-in, from the security event log | A user who ignores the notice is not stopped. |
 | **Spoofing:** stolen session token or API key | Tokens are 256-bit random; only SHA-256 digests are stored; sessions end after 15 minutes idle and 12 hours after sign-in (ISM-0428); sign-out, password change and admin reset revoke sessions; users can list their sessions (browser, address, sign-in and last-active time) and sign out any one, all others, or everywhere; API keys only in a header, never the URL | A token taken from the browser (e.g. by malware on the device) works until it expires. The browser keeps it in an HttpOnly cookie, so script on the page, an XSS bug included, cannot read it. |
 | **Tampering / information disclosure:** cross-site scripting | Text put into HTML goes through `escapeHtml`; no inline scripts or handlers in the pages; `tests/ui-html-safety.test.js` fails on regressions; CSP `script-src 'self'` (report-only until `CSP_ENFORCE=on`) | Until `CSP_ENFORCE=on`, the CSP only reports. `style-src` still allows inline styles. |
@@ -74,6 +74,7 @@ Grouped by STRIDE. "Residual" is what is left after the control.
 | TOTP | HMAC-SHA-1, 6 digits, 30 s (RFC 6238; SHA-1 is what authenticator apps support) | `mfa.js` | 160-bit random secret per user |
 | MFA secret at rest | AES-256-GCM, 96-bit random IV, sub-key by HMAC-SHA-256 | `mfa.js` | `MFA_KEY` or `~/.nism/mfa.key` |
 | MFA challenge tokens (5 min) | HMAC-SHA-256 | `mfa.js` | sub-key of the MFA key |
+| Passkeys (WebAuthn) | ES256 (P-256), EdDSA (Ed25519) or RS256 (2048+ bits) signatures, checked with Node's `crypto`; user verification required; one-time 256-bit challenges (5 min); RP ID hash, origin and signature counter checked | `webauthn.js` | public keys only on the server |
 | Breach check | SHA-1 prefix (HIBP protocol, not storage) | `passwordPolicy.js` | n/a |
 | Constant-time compares | `crypto.timingSafeEqual` | `auth.js`, `authRoutes.js`, `mfa.js` | n/a |
 | TLS | Terminated by LiteSpeed; see `/nism/security/tls` for the last scan | host | host certificate |
@@ -122,4 +123,3 @@ Back up `~/.nism/` with the database. Never commit any of it.
 ## 10. Known gaps and next steps
 
 - `CSP_ENFORCE` is off until the report-only policy has run clean in production for a while.
-- Passkeys (WebAuthn) are not supported yet; TOTP is the only second factor.
