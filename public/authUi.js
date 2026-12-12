@@ -652,6 +652,91 @@
     });
   }
 
+  // Where this account is signed in, with sign-out per session and everywhere (ASVS V7.5.2).
+  function ago(seconds) {
+    const s = Math.max(0, Number(seconds) || 0);
+    if (s < 90) return 'just now';
+    if (s < 5400) return `${Math.round(s / 60)} min ago`;
+    return `${Math.round(s / 3600)} h ago`;
+  }
+
+  function describeAgent(ua) {
+    const text = String(ua || '');
+    if (!text) return 'Unknown browser';
+    const browser = /Edg\//.test(text) ? 'Edge' : /Firefox\//.test(text) ? 'Firefox' : /Chrome\//.test(text) ? 'Chrome'
+      : /Safari\//.test(text) ? 'Safari' : /node|curl|python|PowerShell/i.test(text) ? 'Script or API client' : 'Browser';
+    const os = /Windows/.test(text) ? 'Windows' : /iPhone|iPad/.test(text) ? 'iOS' : /Android/.test(text) ? 'Android'
+      : /Mac OS X|Macintosh/.test(text) ? 'macOS' : /Linux/.test(text) ? 'Linux' : '';
+    return os ? `${browser} on ${os}` : browser;
+  }
+
+  async function toggleSessionsPanel(refresh) {
+    const box = document.getElementById('sessionsBox');
+    if (!box) return;
+    if (!refresh && box.style.display === 'block') { box.style.display = 'none'; box.textContent = ''; return; }
+    box.style.display = 'block';
+    let data;
+    try {
+      data = await fetchJson('/v1/auth/sessions');
+    } catch (err) {
+      box.innerHTML = `<div class="meta-line" style="color:#a40e26;margin-top:10px;">${escapeHtml(err.message)}</div>`;
+      return;
+    }
+    const sessions = Array.isArray(data.sessions) ? data.sessions : [];
+    const others = sessions.filter((x) => !x.current).length;
+    box.innerHTML = `
+      <div style="margin-top:10px;padding:12px;border:1px solid var(--border);border-radius:8px;">
+        <b>Where you are signed in</b>
+        <p class="meta-line" style="margin:6px 0;">Sign out any session you do not recognise, then change your password. API keys are not sessions: make a new key to stop an old one.</p>
+        <table class="table" style="width:100%;font-size:0.85rem;">
+          <thead><tr style="text-align:left;"><th>Device</th><th>Address</th><th>Signed in</th><th>Last active</th><th></th></tr></thead>
+          <tbody>${sessions.map((x) => `
+            <tr>
+              <td>${escapeHtml(describeAgent(x.user_agent))}${x.current ? ' <span class="badge original">This session</span>' : ''}</td>
+              <td>${escapeHtml(x.ip || '')}</td>
+              <td>${escapeHtml(ago(x.signed_in_seconds_ago))}</td>
+              <td>${escapeHtml(ago(x.last_seen_seconds_ago))}</td>
+              <td>${x.current ? '' : `<button class="btn end-session-btn" data-sid="${escapeHtml(x.id)}">Sign out</button>`}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+        <div class="row" style="margin-top:8px;">
+          <button id="endOtherSessionsBtn" class="btn"${others ? '' : ' disabled'}>Sign out all other sessions</button>
+          <button id="endAllSessionsBtn" class="btn">Sign out everywhere</button>
+          <span id="sessionsMsg" class="save-msg"></span>
+        </div>
+      </div>
+    `;
+    const msg = document.getElementById('sessionsMsg');
+    box.querySelectorAll('.end-session-btn').forEach((btn) => btn.addEventListener('click', async () => {
+      try {
+        await fetchJson('/v1/auth/sessions/' + encodeURIComponent(btn.dataset.sid), { method: 'DELETE' });
+        await toggleSessionsPanel(true);
+        setAccountMsg('That session has been signed out.', '#15803d');
+      } catch (err) {
+        showMsg(msg, err.message, '#a40e26');
+      }
+    }));
+    document.getElementById('endOtherSessionsBtn').addEventListener('click', async () => {
+      try {
+        const res = await fetchJson('/v1/auth/sessions/revoke-others', { method: 'POST' });
+        await toggleSessionsPanel(true);
+        const n = Number(res.sessions_signed_out) || 0;
+        setAccountMsg(`${n} other session${n === 1 ? ' was' : 's were'} signed out.`, '#15803d');
+      } catch (err) {
+        showMsg(msg, err.message, '#a40e26');
+      }
+    });
+    document.getElementById('endAllSessionsBtn').addEventListener('click', async () => {
+      try {
+        await fetchJson('/v1/auth/sessions/revoke-others', { method: 'POST' });
+        document.getElementById('logoutBtn').click();
+      } catch (err) {
+        showMsg(msg, err.message, '#a40e26');
+      }
+    });
+  }
+
   // Shown on any tab when a request comes back 401 mid-session (15 minutes idle, 12 hours after sign-in, or
   // signed out by a password change elsewhere). Sends the user to the sign-in form.
   function hideExpiredBanner() {
@@ -802,6 +887,7 @@
             ${user.role === 'admin' ? '<button id="manageUsersBtn" class="btn">Manage Users</button>' : ''}
             <button id="changePasswordBtn" class="btn">Change Password</button>
             <button id="mfaBtn" class="btn" title="A code from an authenticator app at each sign-in">Multi-Factor</button>
+            <button id="sessionsBtn" class="btn" title="Where this account is signed in">Sessions</button>
             <button id="exportDataBtn" class="btn" title="Download everything held about your account (JSON)">Export My Data</button>
             <button id="deleteAccountBtn" class="btn" title="Permanently delete your account and workspace">Delete Account</button>
             <button id="logoutBtn" class="btn">Sign Out</button>
@@ -811,6 +897,7 @@
         <div id="accountNotice" role="status" style="display:none;margin-top:10px;padding:10px 12px;border:1px solid #d4a72c;background:#fff8c5;color:#3d2e00;border-radius:8px;font-size:0.9rem;"></div>
         <div id="changePasswordBox" style="display:none;"></div>
         <div id="mfaBox" style="display:none;"></div>
+        <div id="sessionsBox" style="display:none;"></div>
         <div id="deleteAccountBox" style="display:none;"></div>
         <div id="adminUsersBox" style="display:none;"></div>
       </fieldset>
@@ -855,6 +942,7 @@
 
     document.getElementById('changePasswordBtn').addEventListener('click', () => togglePasswordPanel(false));
     document.getElementById('mfaBtn').addEventListener('click', () => toggleMfaPanel(false));
+    document.getElementById('sessionsBtn').addEventListener('click', () => toggleSessionsPanel(false));
     document.getElementById('exportDataBtn').addEventListener('click', exportMyData);
     document.getElementById('deleteAccountBtn').addEventListener('click', () => toggleDeletePanel(user));
 

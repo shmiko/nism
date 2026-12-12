@@ -11,6 +11,8 @@ const {
   verifyAgainstDummy,
   bearerTokenFrom,
   createSession,
+  listUserSessions,
+  deleteUserSession,
   deleteSession,
   revokeUserSessions,
   resolveUserFromRequest,
@@ -91,7 +93,7 @@ async function finishSignIn(req, user, mfaMethod) {
   await lockoutSafely('clear', () => lockout.clearFailures(user.username), null);
   await db.query('DELETE FROM grc_sessions WHERE expires_at <= NOW()');
   await lockoutSafely('prune', () => lockout.pruneStale(), null);
-  const token = await createSession(user.id);
+  const token = await createSession(user.id, req);
   const changes = await securityLog.accountChangesSince(user.id);
   const mustChange = await passwordChangeRequired(user.id);
   securityLog.record(req, {
@@ -183,6 +185,12 @@ function createAuthRouter() {
     max: 60,
     message: 'Too many security log requests. Please try again later.',
   });
+  const sessionsLimiter = createRateLimiter({
+    name: 'sessions',
+    windowMs: 15 * 60 * 1000,
+    max: 60,
+    message: 'Too many session requests. Please try again later.',
+  });
   const accountDeleteLimiter = createRateLimiter({
     name: 'account_delete',
     windowMs: 15 * 60 * 1000,
@@ -252,7 +260,7 @@ function createAuthRouter() {
         [result.insertId, wsId]
       );
 
-      const token = await createSession(result.insertId);
+      const token = await createSession(result.insertId, req);
       securityLog.record(req, { event: 'auth.setup', outcome: 'success', username, userId: result.insertId });
 
       res.status(201).json({
@@ -382,6 +390,41 @@ function createAuthRouter() {
       });
       res.setHeader('Cache-Control', 'no-store');
       res.json({ status: 'password_changed', other_sessions_signed_out: Number((revoked && revoked.affectedRows) || 0) });
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // The caller's signed-in sessions (ASVS 5.0 V7.5.2, ISM-0428).
+  router.get('/sessions', sessionsLimiter, requireAuth, async (req, res) => {
+    try {
+      res.json({ sessions: await listUserSessions(req.user.id, bearerTokenFrom(req)) });
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // Sign out every session but the one making the request.
+  router.post('/sessions/revoke-others', sessionsLimiter, requireAuth, async (req, res) => {
+    try {
+      const revoked = await revokeUserSessions(req.user.id, bearerTokenFrom(req));
+      const n = Number((revoked && revoked.affectedRows) || 0);
+      securityLog.record(req, { event: 'auth.sessions_revoked', outcome: 'success', detail: { sessions: n } });
+      res.json({ status: 'signed_out', sessions_signed_out: n });
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // Sign out one session, found by the id /sessions gave.
+  router.delete('/sessions/:id', sessionsLimiter, requireAuth, async (req, res) => {
+    try {
+      const id = String(req.params.id || '');
+      if (!/^[0-9a-f]{24}$/.test(id)) return res.status(400).json({ error: 'Invalid session id.' });
+      const found = await deleteUserSession(req.user.id, id);
+      if (!found) return res.status(404).json({ error: 'Session not found. It may have ended already.' });
+      securityLog.record(req, { event: 'auth.session_revoked', outcome: 'success' });
+      res.json({ status: 'signed_out' });
     } catch (err) {
       sendInternalError(res, err);
     }
