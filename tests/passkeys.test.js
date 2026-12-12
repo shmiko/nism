@@ -29,9 +29,12 @@ test('COSE keys: P-256, Ed25519 and RSA 2048+ are accepted; others refused', () 
   const ec = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' }).publicKey.export({ format: 'jwk' });
   const ecCose = new Map([[1, 2], [3, -7], [-1, 1], [-2, Buffer.from(ec.x, 'base64url')], [-3, Buffer.from(ec.y, 'base64url')]]);
   assert.equal(webauthn.coseToPublicKey(ecCose).alg, -7);
-  const rsa = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 }).publicKey.export({ format: 'jwk' });
-  const rsaCose = new Map([[1, 3], [3, -257], [-1, Buffer.from(rsa.n, 'base64url')], [-2, Buffer.from(rsa.e, 'base64url')]]);
-  assert.throws(() => webauthn.coseToPublicKey(rsaCose), /2048/);
+  const rsa = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 }).publicKey.export({ format: 'jwk' });
+  const n = Buffer.from(rsa.n, 'base64url');
+  const e = Buffer.from(rsa.e, 'base64url');
+  assert.equal(webauthn.coseToPublicKey(new Map([[1, 3], [3, -257], [-1, n], [-2, e]])).alg, -257);
+  // A modulus under 2048 bits is refused before any key is built.
+  assert.throws(() => webauthn.coseToPublicKey(new Map([[1, 3], [3, -257], [-1, n.subarray(0, 128)], [-2, e]])), /2048/);
   assert.throws(() => webauthn.coseToPublicKey(new Map([[1, 2], [3, -35], [-1, 2]])), /Unsupported/);
 });
 
