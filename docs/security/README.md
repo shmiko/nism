@@ -123,5 +123,4 @@ Back up `~/.nism/` with the database. Never commit any of it.
 - `CSP_ENFORCE` is off until the report-only policy has run clean in production for a while.
 - `MFA_REQUIRED=admins` leaves ordinary users on a password only; consider `all` (ISM-1504).
 - Passkeys (WebAuthn) are not supported yet; TOTP is the only second factor.
-- The privacy notice and the "Export My Data" file do not yet mention the security log or MFA enrolment.
 - Session tokens are kept in `localStorage`; an HttpOnly cookie would put them out of reach of script, at the cost of CSRF protection work.

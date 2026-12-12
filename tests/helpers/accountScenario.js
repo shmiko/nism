@@ -100,6 +100,10 @@ async function runAccountScenario() {
     assert.deepEqual(data.drone_controls_custom.map((c) => c.control_code), ['bob-C1']);
     assert.deepEqual(data.mappings_contributed.map((m) => m.source_id), ['ISM-bob']);
     assert.ok(!exp.text.includes('alice'), 'another user\'s data must not leak into the export');
+    assert.equal(data.multi_factor.enabled, false);
+    assert.ok(data.security_events.count >= 1, 'bob\'s own sign-in is in the export');
+    assert.ok(data.security_events.events.some((e) => e.event === 'auth.login' && e.outcome === 'success'));
+    assert.ok(data.security_events.events.every((e) => !('actor_id' in e) && !('username' in e)));
 
     // Secrets are never exported.
     const bobRow = (await db.query('SELECT * FROM grc_users WHERE username = ? LIMIT 1', ['bob']))[0];

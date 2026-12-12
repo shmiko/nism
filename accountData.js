@@ -30,6 +30,7 @@
  * Never exported: password_hash, session tokens, api_key.
  */
 const db = require('./db');
+const mfa = require('./mfa');
 
 const EXPORT_FORMAT_VERSION = 1;
 
@@ -70,6 +71,37 @@ async function union(queries) {
     for (const row of await db.query(sql, params)) byId.set(Number(row.id), row);
   }
   return [...byId.values()].sort((x, y) => Number(x.id) - Number(y.id));
+}
+
+const SECURITY_EVENTS_EXPORTED = 1000;
+
+// The user's own security log rows (user_id is the account the event is about). Rows
+// an admin caused about this user are included; the admin's own id is not.
+async function ownSecurityEvents(uid) {
+  try {
+    const rows = await db.query(
+      `SELECT occurred_at, event, outcome, ip, user_agent, detail FROM grc_security_events WHERE user_id = ? ORDER BY id DESC LIMIT ${SECURITY_EVENTS_EXPORTED}`,
+      [uid]
+    );
+    return rows.map((r) => {
+      let detail = null;
+      try { detail = r.detail ? JSON.parse(r.detail) : null; } catch { detail = r.detail; }
+      return { occurred_at: r.occurred_at, event: r.event, outcome: r.outcome, ip: r.ip, user_agent: r.user_agent, detail };
+    });
+  } catch (err) {
+    if (err && err.code === 'ER_NO_SUCH_TABLE') return [];
+    throw err;
+  }
+}
+
+async function mfaSummary(user) {
+  try {
+    const st = await mfa.status(user);
+    return { enabled: st.enabled, required: st.required, recovery_codes_left: st.recovery_codes_left };
+  } catch (err) {
+    if (err && err.code === 'ER_NO_SUCH_TABLE') return { enabled: false };
+    throw err;
+  }
 }
 
 async function exportUserData(userId) {
@@ -120,6 +152,8 @@ async function exportUserData(userId) {
     'SELECT * FROM grc_mappings WHERE created_by = ? ORDER BY id ASC',
     [uid]
   );
+  const securityEvents = await ownSecurityEvents(uid);
+  const mfaEnrolment = await mfaSummary(users[0]);
 
   return {
     export_format_version: EXPORT_FORMAT_VERSION,
@@ -139,10 +173,17 @@ async function exportUserData(userId) {
     drone_assessments: droneAssessments,
     drone_controls_custom: droneControls,
     mappings_contributed: mappings,
+    multi_factor: mfaEnrolment,
+    security_events: {
+      note: 'Security events about your account (sign-ins, failed sign-ins, password, MFA and API-key changes, refused access), newest first, with the address and browser they came from. Kept for 365 days, also after the account is deleted, to investigate misuse (ISM-0585).',
+      count: securityEvents.length,
+      events: securityEvents,
+    },
     not_included: {
       password_hash: 'A one-way hash of your password. It is a credential, not portable data.',
       session_tokens: 'Secrets that would let anyone holding this file act as you.',
       api_key: 'A secret credential, stored only as a SHA-256 digest. Make a new one while signed in (New API Key).',
+      mfa_secret: 'Your authenticator secret and recovery codes are credentials; only whether MFA is on, since when, and how many recovery codes are left are included.',
       shared_drone_controls: 'The built-in drone control library (user_id 0) is shared reference data, not yours.',
       shared_workspace_records: 'Records in workspaces you share with others belong to that workspace; only those you created or last changed are included.',
       browser_storage: 'Your browser holds nism_auth_token (your session token) and nism_storage_notice in localStorage. The server cannot read them; clear them in your browser or by signing out.',

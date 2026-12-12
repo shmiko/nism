@@ -431,6 +431,15 @@ async function executeMock(sql, params = []) {
       .map(({ id, occurred_at, event, user_id, actor_id }) => ({ id, occurred_at, event, user_id, actor_id }));
   }
 
+  if (ql.startsWith('select occurred_at, event, outcome, ip, user_agent, detail from grc_security_events where user_id = ?')) {
+    const m = ql.match(/limit (\d+)/);
+    return tables.grc_security_events
+      .filter((e) => e.user_id === Number(params[0]))
+      .sort((a, b) => b.id - a.id)
+      .slice(0, m ? Number(m[1]) : undefined)
+      .map(({ occurred_at, event, outcome, ip, user_agent, detail }) => ({ occurred_at, event, outcome, ip, user_agent, detail }));
+  }
+
   if (ql === 'select 1 as ok') {
     return [{ ok: 1 }];
   }
