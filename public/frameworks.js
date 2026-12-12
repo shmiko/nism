@@ -17,7 +17,7 @@
         </table>
       `;
     } catch (err) {
-      el.innerHTML = `<div class="empty">Error: ${err.message}</div>`;
+      el.innerHTML = `<div class="empty">Error: ${escapeHtml(err.message)}</div>`;
     }
   };
 })();

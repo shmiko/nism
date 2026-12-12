@@ -53,7 +53,7 @@
     const wasOpen = box.querySelector('details') && box.querySelector('details').open;
 
     const trs = filtered.map((r) => {
-      const tClass = r.raid_type.toLowerCase();
+      const tClass = escapeHtml(String(r.raid_type).toLowerCase());
       const ctrlTag = r.framework && r.control_id ? `<span class="badge original">${escapeHtml(r.framework)} ${escapeHtml(r.control_id)}</span>` : '<span class="meta-line">General</span>';
       return `
         <tr data-rid="${r.id}">
@@ -217,7 +217,7 @@
       }
 
       badgeArea.innerHTML = items.map((r) =>
-        `<span class="raid-badge ${r.raid_type.toLowerCase()}" title="${escapeHtml(r.title)} (${r.status})">${escapeHtml(r.raid_type)}: ${escapeHtml(r.severity)}</span>`
+        `<span class="raid-badge ${escapeHtml(String(r.raid_type).toLowerCase())}" title="${escapeHtml(r.title)} (${escapeHtml(r.status)})">${escapeHtml(r.raid_type)}: ${escapeHtml(r.severity)}</span>`
       ).join('');
 
       let quickBtn = card.querySelector('.btn-quick-raid');

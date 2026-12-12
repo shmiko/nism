@@ -18,7 +18,7 @@ Outside production with no `SETUP_TOKEN` (local development, tests), setup stays
 
 | Variable | Default | What it does |
 |---|---|---|
-| `GLOSSARY_AUTH` | on | Reading the glossary is always public. Adding or deleting terms and the AI detect/define tools need a signed-in user. `GLOSSARY_AUTH=off` restores anonymous writes; it is a rollback switch only. |
+| `GLOSSARY_AUTH` | on | Reading the glossary is always public. Adding terms and the AI detect/define tools need a signed-in user; deleting a term (`DELETE /v1/glossary/terms/:id`) needs an admin, since every user shares the glossary. `GLOSSARY_AUTH=off` restores anonymous writes; it is a rollback switch only. |
 
 ## Where the settings below can be set
 
@@ -32,7 +32,7 @@ On the cPanel host, variables set in "Setup Node.js App" do not reach the app. E
 
 | Variable | Default | What it does |
 |---|---|---|
-| `CSP_ENFORCE` | off | Every response blocks framing (`X-Frame-Options: DENY`, `frame-ancestors 'none'`) and carries a small enforced Content-Security-Policy. The full policy, which allows scripts only from the site's own files, is sent as `Content-Security-Policy-Report-Only`: browsers report what it would block to `POST /v1/csp-report`, which logs a `[csp]` line each, and block nothing. The pages still use inline scripts, so keep this off until those reports stop; then `CSP_ENFORCE=on` enforces the full policy. |
+| `CSP_ENFORCE` | off | Every response blocks framing (`X-Frame-Options: DENY`, `frame-ancestors 'none'`) and carries a small enforced Content-Security-Policy. The full policy, which allows scripts only from the site's own files, is sent as `Content-Security-Policy-Report-Only`: browsers report what it would block to `POST /v1/csp-report`, which logs a `[csp]` line each, and block nothing. The pages no longer use inline scripts or `onclick=` handlers (their start-up code is in `public/pages/`, and `tests/ui-html-safety.test.js` keeps it that way), so once a few days of use log no `[csp]` lines, `CSP_ENFORCE=on` enforces the full policy. |
 
 ## OSCAL viewer proxy (`POST /oscal/__proxy`)
 

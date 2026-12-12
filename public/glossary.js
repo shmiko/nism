@@ -703,4 +703,12 @@
   // Export to window
   window.initGlossaryTab = initGlossaryTab;
   window.loadGlossaryData = loadGlossaryData;
+
+  // Close buttons on the AI modals (no inline onclick, so a strict CSP can apply).
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-close-modal]') : null;
+    if (!btn) return;
+    const modal = document.getElementById(btn.getAttribute('data-close-modal'));
+    if (modal) modal.style.display = 'none';
+  });
 })();

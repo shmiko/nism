@@ -175,7 +175,7 @@
       DISP: 'All Pillars',
     };
     const label = labelMap[soa.framework] || 'All Guidelines';
-    gSel.innerHTML = `<option value="">${label}</option>` + gSet.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+    gSel.innerHTML = `<option value="">${escapeHtml(label)}</option>` + gSet.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
     gSel.value = gSet.includes(prev) ? prev : '';
 
     renderStats();
@@ -222,7 +222,7 @@
           <div class="breadcrumb">${crumb}</div>
           ${titleLine}
           <div class="stmt-text">${highlightText(c.description, q)}</div>
-          <div class="map-strip" data-map-fw="${soa.framework}" data-map-id="${escapeHtml(c.id)}"></div>
+          <div class="map-strip" data-map-fw="${escapeHtml(soa.framework)}" data-map-id="${escapeHtml(c.id)}"></div>
           <div class="soa-form">
             <div class="soa-field"><label>Status</label>
               <select class="f-status">${STATUSES.map((s) => `<option value="${s}" ${a.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>

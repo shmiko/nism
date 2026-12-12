@@ -13,6 +13,10 @@ function fakeRequireAuth(req, res, next) {
     req.user = { id: 1, username: 'tester', role: 'user' };
     return next();
   }
+  if (req.headers.authorization === 'Bearer admin') {
+    req.user = { id: 2, username: 'boss', role: 'admin' };
+    return next();
+  }
   return res.status(401).json({ error: 'Authentication required. Please log in or provide X-API-Key.' });
 }
 
@@ -57,7 +61,7 @@ test('glossary reads stay public', async () => {
   });
 });
 
-test('glossary writes and AI endpoints require login', async () => {
+test('glossary writes and AI endpoints require login, and deletes an admin', async () => {
   await withServer(buildApp(), async (baseUrl) => {
     assert.equal((await post(baseUrl, '/v1/glossary/terms', { term: 'X' })).status, 401);
     assert.equal((await post(baseUrl, '/v1/glossary/terms/MFA', undefined, null, 'DELETE')).status, 401);
@@ -66,7 +70,8 @@ test('glossary writes and AI endpoints require login', async () => {
     assert.equal((await post(baseUrl, '/v1/glossary/terms', { term: 'X' }, 'bad')).status, 401);
 
     assert.equal((await post(baseUrl, '/v1/glossary/terms', { term: 'X' }, 'good')).status, 201);
-    assert.equal((await post(baseUrl, '/v1/glossary/terms/MFA', undefined, 'good', 'DELETE')).status, 200);
+    assert.equal((await post(baseUrl, '/v1/glossary/terms/MFA', undefined, 'good', 'DELETE')).status, 403, 'deleting a shared term needs an admin');
+    assert.equal((await post(baseUrl, '/v1/glossary/terms/MFA', undefined, 'admin', 'DELETE')).status, 200);
     assert.equal((await post(baseUrl, '/v1/glossary/detect', { text: 'MFA' }, 'good')).status, 200);
     assert.equal((await post(baseUrl, '/v1/glossary/define', { term: 'MFA' }, 'good')).status, 200);
   });

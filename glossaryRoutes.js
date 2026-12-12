@@ -1,5 +1,5 @@
 const express = require('express');
-const { requireAuth } = require('./auth');
+const { requireAuth, requireAdmin } = require('./auth');
 const { createRateLimiter, sendInternalError } = require('./security');
 
 const MAX_DETECT_TEXT_CHARS = 20000;
@@ -24,11 +24,13 @@ function glossaryAuthEnabled() {
 }
 
 /**
- * Reads (GET) stay public. Adding/deleting terms and the Gemini-backed
- * detect/define endpoints need a logged-in user (Bearer token or X-API-Key).
+ * Reads (GET) stay public. Adding terms and the Gemini-backed detect/define
+ * endpoints need a logged-in user (Bearer token or X-API-Key); deleting a term
+ * needs an admin, since the glossary is shared by every user.
  * GLOSSARY_AUTH=off restores the old anonymous behaviour (rollback switch).
  *
  * options.requireAuth  auth middleware (tests may inject one)
+ * options.requireAdmin admin check run after requireAuth (tests may inject one)
  * options.aiLimiter    rate limiter for detect/define
  * options.writeLimiter rate limiter for adding/deleting terms
  */
@@ -36,6 +38,10 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
   const router = express.Router();
   const authMiddleware = options.requireAuth || requireAuth;
   const requireLogin = (req, res, next) => (glossaryAuthEnabled() ? authMiddleware(req, res, next) : next());
+  const adminMiddleware = options.requireAdmin || requireAdmin;
+  const requireAdminLogin = (req, res, next) => (glossaryAuthEnabled()
+    ? authMiddleware(req, res, () => adminMiddleware(req, res, next))
+    : next());
   const aiLimiter = options.aiLimiter || createRateLimiter({
     name: 'glossary_ai',
     windowMs: 15 * 60 * 1000,
@@ -103,7 +109,7 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
     }
   });
 
-  router.delete('/terms/:id', writeLimiter, requireLogin, async (req, res) => {
+  router.delete('/terms/:id', writeLimiter, requireAdminLogin, async (req, res) => {
     try {
       const deleted = await glossaryStore.deleteTerm(req.params.id);
       if (!deleted) return res.status(404).json({ error: 'Term not found' });
