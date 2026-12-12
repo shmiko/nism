@@ -120,6 +120,7 @@ document.addEventListener('DOMContentLoaded', function () {
     else if (tabName === 'cps234' && window.initCps234Tab) window.initCps234Tab();
     else if (tabName === 'iso' && window.initIsoTab) window.initIsoTab();
     else if (tabName === 'zta' && window.initZtaTab) window.initZtaTab();
+    else if (tabName === 'asvs' && window.initAsvsTab) window.initAsvsTab();
     else if (tabName === 'glossary' && window.initGlossaryTab) window.initGlossaryTab();
     else if (tabName === 'reports' && window.initReportsTab) window.initReportsTab();
 
@@ -178,6 +179,7 @@ document.addEventListener('DOMContentLoaded', function () {
     cps234: 'APRA CPS 234',
     iso: 'ISO 27001 / 27002',
     zta: 'NIST 800-207 (ZTA)',
+    asvs: 'OWASP ASVS 5.0',
     glossary: 'Glossary',
     soa: 'GRC Workspace',
     reports: 'Reports'
@@ -284,7 +286,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // 5. Load script files sequentially (always advance idx to avoid infinite loops)
   var files = [
     'explorer.js', 'megaMenu.js', 'globalSearch.js', 'filterReset.js', 'cardActions.js', 'homeReadiness.js', 'vendor/qrcode.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
-    'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'cps234.js', 'iso.js', 'zta.js', 'glossary.js', 'reports.js'
+    'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'cps234.js', 'iso.js', 'zta.js', 'asvs.js', 'glossary.js', 'reports.js'
   ];
   var loadedFiles = 0;
 
@@ -300,7 +302,7 @@ document.addEventListener('DOMContentLoaded', function () {
   files.forEach(function (file) {
     var script = document.createElement('script');
     script.async = false;
-    script.src = apiBase + '/ui-assets/' + file + '?v=79';
+    script.src = apiBase + '/ui-assets/' + file + '?v=80';
     script.onload = onScriptSettled;
     script.onerror = onScriptSettled;
     document.body.appendChild(script);

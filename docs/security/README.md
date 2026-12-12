@@ -99,6 +99,7 @@ The glossary's **Detect terms** and **Define term** tools send text to Google's 
 
 Server (`package.json`): `express` 4, `mysql2` 3, `@google/genai` 3. Development only: `@playwright/test`. OSCAL viewer (`oscal-viewer/package.json`, built into `public/oscal/`): React 19, react-router, react-markdown, marked, mermaid, DOMPurify, lucide-react. Vendored in `public/vendor/`: `qrcode.js` from qrcode-generator 1.4.4 (MIT), for the MFA setup QR code.
 
+- Framework data under `data/` is public catalogue text. `data/asvs/asvs_5.0.0.json` is converted from OWASP's own JSON export by `scripts/importAsvs.js`, which records the source URL and its SHA-256; the ASVS is CC BY-SA 4.0, and the explorer tab credits it.
 - `npm audit --audit-level=high` runs in CI on every pull request and weekly; CodeQL scans every pull request.
 - Keep the vendored file at a released version and record it here when it changes.
 - Known gap: `oscal-viewer/package-lock.json` is out of step with its `package.json`, so the viewer's CI job fails at `npm ci`. Regenerate the lock file before the next viewer change.

@@ -95,6 +95,12 @@
         "label": "NIST 800-207 (ZTA)",
         "tab": "zta",
         "count": 0
+      },
+      {
+        "key": "ASVS",
+        "label": "OWASP ASVS 5.0",
+        "tab": "asvs",
+        "count": 0
       }
     ],
     "results": []

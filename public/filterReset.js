@@ -99,6 +99,12 @@
       checkboxGroups: [{ containerId: 'ztaLevelGroup', defaultChecked: false }],
     },
     {
+      panelSelector: '#tab-asvs .side-panel',
+      textIds: ['asvsSearch'],
+      selectIds: ['asvsStandardFilter', 'asvsCategoryFilter'],
+      checkboxGroups: [{ containerId: 'asvsLevelGroup', defaultChecked: false }],
+    },
+    {
       panelSelector: '#droneWorkspace .side-panel',
       textIds: ['dSearch'],
       selectIds: ['dSourceFilter', 'dCatFilter', 'dStatusFilter'],

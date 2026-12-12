@@ -17,7 +17,7 @@ function getAllowedOrigins() {
   return set;
 }
 
-const PUBLIC_READ_PATH_REGEX = /^\/(?:nism\/)?(?:v1\/(?:controls|compare|releases|taxonomy|words|maturity|export\.csv|health|db-health|search|pspf|nist|e8|fips|aescsf|nato|mitre|irap|soc2|cps234|iso|zta|disp|glossary)|ui-assets|public)(?:\/|\?|$)/i;
+const PUBLIC_READ_PATH_REGEX = /^\/(?:nism\/)?(?:v1\/(?:controls|compare|releases|taxonomy|words|maturity|export\.csv|health|db-health|search|pspf|nist|e8|fips|aescsf|nato|mitre|irap|soc2|cps234|iso|zta|asvs|disp|glossary)|ui-assets|public)(?:\/|\?|$)/i;
 
 function isPublicReadRoute(req) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return false;

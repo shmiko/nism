@@ -1,0 +1,21 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "V6.2.1",
+    "standard": "V6",
+    "standardName": "Authentication",
+    "category": "Password Security",
+    "section": "V6.2",
+    "title": "Password Security",
+    "level": "L1",
+    "levels": [
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "description": "Verify that user set passwords are at least 8 characters in length although a minimum of 15 characters is strongly recommended.",
+    "guidance": null,
+    "references": "OWASP ASVS 5.0.0 V6.2.1"
+  }
+}

@@ -1,0 +1,821 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "5.0.0",
+    "total": 345,
+    "limit": 50,
+    "offset": 0,
+    "count": 50,
+    "results": [
+      {
+        "id": "V1.1.1",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Encoding and Sanitization Architecture",
+        "section": "V1.1",
+        "title": "Encoding and Sanitization Architecture",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that input is decoded or unescaped into a canonical form only once, it is only decoded when encoded data in that form is expected, and that this is done before processing the input further, for example it is not performed after input validation or sanitization.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.1.1"
+      },
+      {
+        "id": "V1.1.2",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Encoding and Sanitization Architecture",
+        "section": "V1.1",
+        "title": "Encoding and Sanitization Architecture",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application performs output encoding and escaping either as a final step before being used by the interpreter for which it is intended or by the interpreter itself.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.1.2"
+      },
+      {
+        "id": "V1.2.1",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Injection Prevention",
+        "section": "V1.2",
+        "title": "Injection Prevention",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that output encoding for an HTTP response, HTML document, or XML document is relevant for the context required, such as encoding the relevant characters for HTML elements, HTML attributes, HTML comments, CSS, or HTTP header fields, to avoid changing the message or document structure.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.2.1"
+      },
+      {
+        "id": "V1.2.2",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Injection Prevention",
+        "section": "V1.2",
+        "title": "Injection Prevention",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that when dynamically building URLs, untrusted data is encoded according to its context (e.g., URL encoding or base64url encoding for query or path parameters). Ensure that only safe URL protocols are permitted (e.g., disallow javascript: or data:).",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.2.2"
+      },
+      {
+        "id": "V1.2.3",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Injection Prevention",
+        "section": "V1.2",
+        "title": "Injection Prevention",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that output encoding or escaping is used when dynamically building JavaScript content (including JSON), to avoid changing the message or document structure (to avoid JavaScript and JSON injection).",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.2.3"
+      },
+      {
+        "id": "V1.2.4",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Injection Prevention",
+        "section": "V1.2",
+        "title": "Injection Prevention",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that data selection or database queries (e.g., SQL, HQL, NoSQL, Cypher) use parameterized queries, ORMs, entity frameworks, or are otherwise protected from SQL Injection and other database injection attacks. This is also relevant when writing stored procedures.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.2.4"
+      },
+      {
+        "id": "V1.2.5",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Injection Prevention",
+        "section": "V1.2",
+        "title": "Injection Prevention",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application protects against OS command injection and that operating system calls use parameterized OS queries or use contextual command line output encoding.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.2.5"
+      },
+      {
+        "id": "V1.2.6",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Injection Prevention",
+        "section": "V1.2",
+        "title": "Injection Prevention",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application protects against LDAP injection vulnerabilities, or that specific security controls to prevent LDAP injection have been implemented.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.2.6"
+      },
+      {
+        "id": "V1.2.7",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Injection Prevention",
+        "section": "V1.2",
+        "title": "Injection Prevention",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application is protected against XPath injection attacks by using query parameterization or precompiled queries.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.2.7"
+      },
+      {
+        "id": "V1.2.8",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Injection Prevention",
+        "section": "V1.2",
+        "title": "Injection Prevention",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that LaTeX processors are configured securely (such as not using the \"--shell-escape\" flag) and an allowlist of commands is used to prevent LaTeX injection attacks.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.2.8"
+      },
+      {
+        "id": "V1.2.9",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Injection Prevention",
+        "section": "V1.2",
+        "title": "Injection Prevention",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application escapes special characters in regular expressions (typically using a backslash) to prevent them from being misinterpreted as metacharacters.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.2.9"
+      },
+      {
+        "id": "V1.2.10",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Injection Prevention",
+        "section": "V1.2",
+        "title": "Injection Prevention",
+        "level": "L3",
+        "levels": [
+          "L3"
+        ],
+        "description": "Verify that the application is protected against CSV and Formula Injection. The application must follow the escaping rules defined in RFC 4180 sections 2.6 and 2.7 when exporting CSV content. Additionally, when exporting to CSV or other spreadsheet formats (such as XLS, XLSX, or ODF), special characters (including '=', '+', '-', '@', '\\t' (tab), and '\\0' (null character)) must be escaped with a single quote if they appear as the first character in a field value.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.2.10"
+      },
+      {
+        "id": "V1.3.1",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Sanitization",
+        "section": "V1.3",
+        "title": "Sanitization",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that all untrusted HTML input from WYSIWYG editors or similar is sanitized using a well-known and secure HTML sanitization library or framework feature.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.3.1"
+      },
+      {
+        "id": "V1.3.2",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Sanitization",
+        "section": "V1.3",
+        "title": "Sanitization",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application avoids the use of eval() or other dynamic code execution features such as Spring Expression Language (SpEL). Where there is no alternative, any user input being included must be sanitized before being executed.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.3.2"
+      },
+      {
+        "id": "V1.3.3",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Sanitization",
+        "section": "V1.3",
+        "title": "Sanitization",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that data being passed to a potentially dangerous context is sanitized beforehand to enforce safety measures, such as only allowing characters which are safe for this context and trimming input which is too long.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.3.3"
+      },
+      {
+        "id": "V1.3.4",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Sanitization",
+        "section": "V1.3",
+        "title": "Sanitization",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that user-supplied Scalable Vector Graphics (SVG) scriptable content is validated or sanitized to contain only tags and attributes (such as draw graphics) that are safe for the application, e.g., do not contain scripts and foreignObject.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.3.4"
+      },
+      {
+        "id": "V1.3.5",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Sanitization",
+        "section": "V1.3",
+        "title": "Sanitization",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application sanitizes or disables user-supplied scriptable or expression template language content, such as Markdown, CSS or XSL stylesheets, BBCode, or similar.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.3.5"
+      },
+      {
+        "id": "V1.3.6",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Sanitization",
+        "section": "V1.3",
+        "title": "Sanitization",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application protects against Server-side Request Forgery (SSRF) attacks, by validating untrusted data against an allowlist of protocols, domains, paths and ports and sanitizing potentially dangerous characters before using the data to call another service.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.3.6"
+      },
+      {
+        "id": "V1.3.7",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Sanitization",
+        "section": "V1.3",
+        "title": "Sanitization",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application protects against template injection attacks by not allowing templates to be built based on untrusted input. Where there is no alternative, any untrusted input being included dynamically during template creation must be sanitized or strictly validated.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.3.7"
+      },
+      {
+        "id": "V1.3.8",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Sanitization",
+        "section": "V1.3",
+        "title": "Sanitization",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application appropriately sanitizes untrusted input before use in Java Naming and Directory Interface (JNDI) queries and that JNDI is configured securely to prevent JNDI injection attacks.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.3.8"
+      },
+      {
+        "id": "V1.3.9",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Sanitization",
+        "section": "V1.3",
+        "title": "Sanitization",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application sanitizes content before it is sent to memcache to prevent injection attacks.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.3.9"
+      },
+      {
+        "id": "V1.3.10",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Sanitization",
+        "section": "V1.3",
+        "title": "Sanitization",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that format strings which might resolve in an unexpected or malicious way when used are sanitized before being processed.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.3.10"
+      },
+      {
+        "id": "V1.3.11",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Sanitization",
+        "section": "V1.3",
+        "title": "Sanitization",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application sanitizes user input before passing to mail systems to protect against SMTP or IMAP injection.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.3.11"
+      },
+      {
+        "id": "V1.3.12",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Sanitization",
+        "section": "V1.3",
+        "title": "Sanitization",
+        "level": "L3",
+        "levels": [
+          "L3"
+        ],
+        "description": "Verify that regular expressions are free from elements causing exponential backtracking, and ensure untrusted input is sanitized to mitigate ReDoS or Runaway Regex attacks.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.3.12"
+      },
+      {
+        "id": "V1.4.1",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Memory, String, and Unmanaged Code",
+        "section": "V1.4",
+        "title": "Memory, String, and Unmanaged Code",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application uses memory-safe string, safer memory copy and pointer arithmetic to detect or prevent stack, buffer, or heap overflows.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.4.1"
+      },
+      {
+        "id": "V1.4.2",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Memory, String, and Unmanaged Code",
+        "section": "V1.4",
+        "title": "Memory, String, and Unmanaged Code",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that sign, range, and input validation techniques are used to prevent integer overflows.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.4.2"
+      },
+      {
+        "id": "V1.4.3",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Memory, String, and Unmanaged Code",
+        "section": "V1.4",
+        "title": "Memory, String, and Unmanaged Code",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that dynamically allocated memory and resources are released, and that references or pointers to freed memory are removed or set to null to prevent dangling pointers and use-after-free vulnerabilities.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.4.3"
+      },
+      {
+        "id": "V1.5.1",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Safe Deserialization",
+        "section": "V1.5",
+        "title": "Safe Deserialization",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application configures XML parsers to use a restrictive configuration and that unsafe features such as resolving external entities are disabled to prevent XML eXternal Entity (XXE) attacks.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.5.1"
+      },
+      {
+        "id": "V1.5.2",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Safe Deserialization",
+        "section": "V1.5",
+        "title": "Safe Deserialization",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that deserialization of untrusted data enforces safe input handling, such as using an allowlist of object types or restricting client-defined object types, to prevent deserialization attacks. Deserialization mechanisms that are explicitly defined as insecure must not be used with untrusted input.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.5.2"
+      },
+      {
+        "id": "V1.5.3",
+        "standard": "V1",
+        "standardName": "Encoding and Sanitization",
+        "category": "Safe Deserialization",
+        "section": "V1.5",
+        "title": "Safe Deserialization",
+        "level": "L3",
+        "levels": [
+          "L3"
+        ],
+        "description": "Verify that different parsers used in the application for the same data type (e.g., JSON parsers, XML parsers, URL parsers), perform parsing in a consistent way and use the same character encoding mechanism to avoid issues such as JSON Interoperability vulnerabilities or different URI or file parsing behavior being exploited in Remote File Inclusion (RFI) or Server-side Request Forgery (SSRF) attacks.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V1.5.3"
+      },
+      {
+        "id": "V2.1.1",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Validation and Business Logic Documentation",
+        "section": "V2.1",
+        "title": "Validation and Business Logic Documentation",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application's documentation defines input validation rules for how to check the validity of data items against an expected structure. This could be common data formats such as credit card numbers, email addresses, telephone numbers, or it could be an internal data format.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.1.1"
+      },
+      {
+        "id": "V2.1.2",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Validation and Business Logic Documentation",
+        "section": "V2.1",
+        "title": "Validation and Business Logic Documentation",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application's documentation defines how to validate the logical and contextual consistency of combined data items, such as checking that suburb and ZIP code match.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.1.2"
+      },
+      {
+        "id": "V2.1.3",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Validation and Business Logic Documentation",
+        "section": "V2.1",
+        "title": "Validation and Business Logic Documentation",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that expectations for business logic limits and validations are documented, including both per-user and globally across the application.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.1.3"
+      },
+      {
+        "id": "V2.2.1",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Input Validation",
+        "section": "V2.2",
+        "title": "Input Validation",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that input is validated to enforce business or functional expectations for that input. This should either use positive validation against an allow list of values, patterns, and ranges, or be based on comparing the input to an expected structure and logical limits according to predefined rules. For L1, this can focus on input which is used to make specific business or security decisions. For L2 and up, this should apply to all input.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.2.1"
+      },
+      {
+        "id": "V2.2.2",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Input Validation",
+        "section": "V2.2",
+        "title": "Input Validation",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application is designed to enforce input validation at a trusted service layer. While client-side validation improves usability and should be encouraged, it must not be relied upon as a security control.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.2.2"
+      },
+      {
+        "id": "V2.2.3",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Input Validation",
+        "section": "V2.2",
+        "title": "Input Validation",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application ensures that combinations of related data items are reasonable according to the pre-defined rules.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.2.3"
+      },
+      {
+        "id": "V2.3.1",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Business Logic Security",
+        "section": "V2.3",
+        "title": "Business Logic Security",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that the application will only process business logic flows for the same user in the expected sequential step order and without skipping steps.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.3.1"
+      },
+      {
+        "id": "V2.3.2",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Business Logic Security",
+        "section": "V2.3",
+        "title": "Business Logic Security",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that business logic limits are implemented per the application's documentation to avoid business logic flaws being exploited.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.3.2"
+      },
+      {
+        "id": "V2.3.3",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Business Logic Security",
+        "section": "V2.3",
+        "title": "Business Logic Security",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that transactions are being used at the business logic level such that either a business logic operation succeeds in its entirety or it is rolled back to the previous correct state.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.3.3"
+      },
+      {
+        "id": "V2.3.4",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Business Logic Security",
+        "section": "V2.3",
+        "title": "Business Logic Security",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that business logic level locking mechanisms are used to ensure that limited quantity resources (such as theater seats or delivery slots) cannot be double-booked by manipulating the application's logic.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.3.4"
+      },
+      {
+        "id": "V2.3.5",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Business Logic Security",
+        "section": "V2.3",
+        "title": "Business Logic Security",
+        "level": "L3",
+        "levels": [
+          "L3"
+        ],
+        "description": "Verify that high-value business logic flows require multi-user approval to prevent unauthorized or accidental actions. This could include but is not limited to large monetary transfers, contract approvals, access to classified information, or safety overrides in manufacturing.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.3.5"
+      },
+      {
+        "id": "V2.4.1",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Anti-automation",
+        "section": "V2.4",
+        "title": "Anti-automation",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that anti-automation controls are in place to protect against excessive calls to application functions that could lead to data exfiltration, garbage-data creation, quota exhaustion, rate-limit breaches, denial-of-service, or overuse of costly resources.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.4.1"
+      },
+      {
+        "id": "V2.4.2",
+        "standard": "V2",
+        "standardName": "Validation and Business Logic",
+        "category": "Anti-automation",
+        "section": "V2.4",
+        "title": "Anti-automation",
+        "level": "L3",
+        "levels": [
+          "L3"
+        ],
+        "description": "Verify that business logic flows require realistic human timing, preventing excessively rapid transaction submissions.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V2.4.2"
+      },
+      {
+        "id": "V3.1.1",
+        "standard": "V3",
+        "standardName": "Web Frontend Security",
+        "category": "Web Frontend Security Documentation",
+        "section": "V3.1",
+        "title": "Web Frontend Security Documentation",
+        "level": "L3",
+        "levels": [
+          "L3"
+        ],
+        "description": "Verify that application documentation states the expected security features that browsers using the application must support (such as HTTPS, HTTP Strict Transport Security (HSTS), Content Security Policy (CSP), and other relevant HTTP security mechanisms). It must also define how the application must behave when some of these features are not available (such as warning the user or blocking access).",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V3.1.1"
+      },
+      {
+        "id": "V3.2.1",
+        "standard": "V3",
+        "standardName": "Web Frontend Security",
+        "category": "Unintended Content Interpretation",
+        "section": "V3.2",
+        "title": "Unintended Content Interpretation",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that security controls are in place to prevent browsers from rendering content or functionality in HTTP responses in an incorrect context (e.g., when an API, a user-uploaded file or other resource is requested directly). Possible controls could include: not serving the content unless HTTP request header fields (such as Sec-Fetch-\\*) indicate it is the correct context, using the sandbox directive of the Content-Security-Policy header field or using the attachment disposition type in the Content-Disposition header field.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V3.2.1"
+      },
+      {
+        "id": "V3.2.2",
+        "standard": "V3",
+        "standardName": "Web Frontend Security",
+        "category": "Unintended Content Interpretation",
+        "section": "V3.2",
+        "title": "Unintended Content Interpretation",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that content intended to be displayed as text, rather than rendered as HTML, is handled using safe rendering functions (such as createTextNode or textContent) to prevent unintended execution of content such as HTML or JavaScript.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V3.2.2"
+      },
+      {
+        "id": "V3.2.3",
+        "standard": "V3",
+        "standardName": "Web Frontend Security",
+        "category": "Unintended Content Interpretation",
+        "section": "V3.2",
+        "title": "Unintended Content Interpretation",
+        "level": "L3",
+        "levels": [
+          "L3"
+        ],
+        "description": "Verify that the application avoids DOM clobbering when using client-side JavaScript by employing explicit variable declarations, performing strict type checking, avoiding storing global variables on the document object, and implementing namespace isolation.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V3.2.3"
+      },
+      {
+        "id": "V3.3.1",
+        "standard": "V3",
+        "standardName": "Web Frontend Security",
+        "category": "Cookie Setup",
+        "section": "V3.3",
+        "title": "Cookie Setup",
+        "level": "L1",
+        "levels": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that cookies have the 'Secure' attribute set, and if the '\\__Host-' prefix is not used for the cookie name, the '__Secure-' prefix must be used for the cookie name.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V3.3.1"
+      },
+      {
+        "id": "V3.3.2",
+        "standard": "V3",
+        "standardName": "Web Frontend Security",
+        "category": "Cookie Setup",
+        "section": "V3.3",
+        "title": "Cookie Setup",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that each cookie's 'SameSite' attribute value is set according to the purpose of the cookie, to limit exposure to user interface redress attacks and browser-based request forgery attacks, commonly known as cross-site request forgery (CSRF).",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V3.3.2"
+      },
+      {
+        "id": "V3.3.3",
+        "standard": "V3",
+        "standardName": "Web Frontend Security",
+        "category": "Cookie Setup",
+        "section": "V3.3",
+        "title": "Cookie Setup",
+        "level": "L2",
+        "levels": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that cookies have the '__Host-' prefix for the cookie name unless they are explicitly designed to be shared with other hosts.",
+        "guidance": null,
+        "references": "OWASP ASVS 5.0.0 V3.3.3"
+      }
+    ]
+  }
+}

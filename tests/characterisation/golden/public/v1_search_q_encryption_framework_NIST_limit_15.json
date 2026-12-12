@@ -4,7 +4,7 @@
   "body": {
     "query": "encryption",
     "framework": "NIST",
-    "totalMatches": 53,
+    "totalMatches": 64,
     "countsByFramework": {
       "ISM": 27,
       "PSPF": 1,
@@ -20,7 +20,8 @@
       "SOC2": 3,
       "CPS234": 1,
       "ISO": 6,
-      "ZTA": 3
+      "ZTA": 3,
+      "ASVS": 11
     },
     "frameworks": [
       {
@@ -112,6 +113,12 @@
         "label": "NIST 800-207 (ZTA)",
         "tab": "zta",
         "count": 3
+      },
+      {
+        "key": "ASVS",
+        "label": "OWASP ASVS 5.0",
+        "tab": "asvs",
+        "count": 11
       }
     ],
     "results": [

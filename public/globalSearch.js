@@ -62,6 +62,10 @@
       searchId: 'ztaSearch',
       selectIds: ['ztaStandardFilter', 'ztaCategoryFilter'],
     },
+    asvs: {
+      searchId: 'asvsSearch',
+      selectIds: ['asvsStandardFilter', 'asvsCategoryFilter'],
+    },
   };
 
   const state = {
@@ -500,7 +504,7 @@
   }
 
   const FALLBACK_CATALOG_META = {
-    totalCatalogs: 15,
+    totalCatalogs: 16,
     totalControls: null,
     catalogs: [
       { key: 'ISM', label: 'ISM', kind: 'Framework', tab: 'explorer', release: null, count: null, addedOrder: 1, viewCount: 0 },
@@ -518,6 +522,7 @@
       { key: 'CPS234', label: 'APRA CPS 234', kind: 'Standard', tab: 'cps234', release: null, count: null, addedOrder: 13, viewCount: 0 },
       { key: 'ISO', label: 'ISO 27001 / 27002', kind: 'Standard', tab: 'iso', release: null, count: null, addedOrder: 14, viewCount: 0 },
       { key: 'ZTA', label: 'NIST 800-207 (ZTA)', kind: 'Standard', tab: 'zta', release: null, count: null, addedOrder: 15, viewCount: 0 },
+      { key: 'ASVS', label: 'OWASP ASVS 5.0', kind: 'Standard', tab: 'asvs', release: null, count: null, addedOrder: 16, viewCount: 0 },
     ],
   };
 
@@ -540,6 +545,7 @@
       cps234: 'CPS234',
       iso: 'ISO',
       zta: 'ZTA',
+      asvs: 'ASVS',
     };
     if (tab === 'e8') {
       return rel === '2024' ? 'E8' : 'ASD_ESSENTIALS';

@@ -2,10 +2,22 @@
   "status": 200,
   "contentType": "application/json; charset=utf-8",
   "body": {
-    "totalCatalogs": 15,
-    "totalControls": 3107,
+    "totalCatalogs": 16,
+    "totalControls": 3452,
     "statsSource": "database",
     "recent": [
+      {
+        "key": "ASVS",
+        "label": "OWASP ASVS 5.0",
+        "kind": "Standard",
+        "tab": "asvs",
+        "release": null,
+        "count": 345,
+        "addedOrder": 16,
+        "addedAt": "2026-12-12 12:30:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
       {
         "key": "ZTA",
         "label": "NIST 800-207 (ZTA)",
@@ -27,18 +39,6 @@
         "count": 118,
         "addedOrder": 14,
         "addedAt": "2026-12-10 12:00:00",
-        "viewCount": 0,
-        "lastViewedAt": "<null>"
-      },
-      {
-        "key": "CPS234",
-        "label": "APRA CPS 234",
-        "kind": "Standard",
-        "tab": "cps234",
-        "release": null,
-        "count": 28,
-        "addedOrder": 13,
-        "addedAt": "2026-12-10 02:30:00",
         "viewCount": 0,
         "lastViewedAt": "<null>"
       }
@@ -259,6 +259,18 @@
         "count": 49,
         "addedOrder": 15,
         "addedAt": "2026-12-11 01:05:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "ASVS",
+        "label": "OWASP ASVS 5.0",
+        "kind": "Standard",
+        "tab": "asvs",
+        "release": null,
+        "count": 345,
+        "addedOrder": 16,
+        "addedAt": "2026-12-12 12:30:00",
         "viewCount": 0,
         "lastViewedAt": "<null>"
       }

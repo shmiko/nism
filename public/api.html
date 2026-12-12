@@ -167,6 +167,11 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/zta/controls</code></td><td><code>?standard=&amp;category=&amp;level=&amp;q=&amp;limit=200</code> Search 40+ ZTA items.</td><td><a data-href="/v1/zta/controls?standard=ZTA-COMP" target="_blank">ZTA Components</a></td></tr>
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/zta/controls/:id</code></td><td>Lookup single ZTA item (e.g. <code>ZTA-T1</code>, <code>ZTA-C-PEP</code>, <code>ZTA-MIG-1</code>).</td><td><a data-href="/v1/zta/controls/ZTA-C-PEP" target="_blank">ZTA-C-PEP</a></td></tr>
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/zta/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/zta/export.csv" target="_blank">ZTA CSV</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/asvs/releases</code></td><td>List loaded OWASP ASVS versions from <code>data/asvs/</code>.</td><td><a data-href="/v1/asvs/releases" target="_blank">ASVS Releases</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/asvs/standards</code></td><td>List the 17 ASVS chapters (V1 to V17), their sections and levels.</td><td><a data-href="/v1/asvs/standards" target="_blank">ASVS Chapters</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/asvs/controls</code></td><td><code>?standard=V6&amp;category=&amp;level=L2&amp;q=&amp;limit=500</code> Search the 345 ASVS 5.0 requirements. <code>level=L2</code> returns everything required at Level 2 (levels are cumulative).</td><td><a data-href="/v1/asvs/controls?standard=V6&amp;level=L1" target="_blank">ASVS V6 at L1</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/asvs/controls/:id</code></td><td>Lookup one requirement (e.g. <code>V6.2.1</code>; <code>ASVS-V6.2.1</code> and <code>6.2.1</code> also work).</td><td><a data-href="/v1/asvs/controls/V6.2.1" target="_blank">V6.2.1</a></td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/asvs/export.csv</code></td><td><code>?release=&amp;standard=&amp;category=&amp;level=&amp;q=</code> Download CSV.</td><td><a data-href="/v1/asvs/export.csv" target="_blank">ASVS CSV</a></td></tr>
     </table>
 
     <h2>Cybersecurity &amp; GRC Glossary (AI Powered)</h2>

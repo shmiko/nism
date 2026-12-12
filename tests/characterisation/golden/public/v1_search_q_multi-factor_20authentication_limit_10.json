@@ -4,7 +4,7 @@
   "body": {
     "query": "multi-factor authentication",
     "framework": "ALL",
-    "totalMatches": 35,
+    "totalMatches": 48,
     "countsByFramework": {
       "ISM": 23,
       "PSPF": 1,
@@ -20,7 +20,8 @@
       "SOC2": 0,
       "CPS234": 0,
       "ISO": 1,
-      "ZTA": 1
+      "ZTA": 1,
+      "ASVS": 13
     },
     "frameworks": [
       {
@@ -112,6 +113,12 @@
         "label": "NIST 800-207 (ZTA)",
         "tab": "zta",
         "count": 1
+      },
+      {
+        "key": "ASVS",
+        "label": "OWASP ASVS 5.0",
+        "tab": "asvs",
+        "count": 13
       }
     ],
     "results": [
@@ -136,6 +143,25 @@
         ],
         "description": "MFA is required for all users accessing organizational systems remotely (VPNs, web portals, cloud services).",
         "guidance": "Enforce MFA for all remote access, all online services, and all third-party services storing sensitive organizational data; use app-based TOTP, number-matching push, or hardware tokens rather than SMS where possible.",
+        "score": 340
+      },
+      {
+        "framework": "ASVS",
+        "frameworkLabel": "OWASP ASVS 5.0",
+        "tab": "asvs",
+        "release": "5.0.0",
+        "id": "V6.5.1",
+        "label": "V6.5.1",
+        "title": "General Multi-factor authentication requirements",
+        "guideline": "Authentication",
+        "section": "General Multi-factor authentication requirements",
+        "topic": "V6.5",
+        "badges": [
+          "L2",
+          "L3"
+        ],
+        "description": "Verify that lookup secrets, out-of-band authentication requests or codes, and time-based one-time passwords (TOTPs) are only successfully usable once.",
+        "guidance": "",
         "score": 340
       },
       {
@@ -296,29 +322,6 @@
         "description": "Multi-factor authentication mitigation strategy is implemented to Maturity Level Two under ASD’s Essential Eight Maturity Model. (14. Cyber Security Strategies)",
         "guidance": "",
         "score": 0
-      },
-      {
-        "framework": "E8",
-        "frameworkLabel": "Essential Eight (2024)",
-        "tab": "e8",
-        "release": "2024",
-        "id": "E8-MFA-02",
-        "label": "E8-MFA-02",
-        "title": "Multi-Factor Authentication (ML2)",
-        "guideline": "Multi-Factor Authentication",
-        "section": "ML2",
-        "topic": "",
-        "badges": [
-          "ML2",
-          "NC",
-          "OS",
-          "P",
-          "S",
-          "TS"
-        ],
-        "description": "MFA is required for all administrative access and for users processing sensitive information on internal networks.",
-        "guidance": "Require phishing-resistant MFA (FIDO2/WebAuthn security keys, Windows Hello for Business, or smart cards) for all privileged accounts and internet-facing user access; log successful and failed MFA events centrally.",
-        "score": 340
       }
     ]
   }

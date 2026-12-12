@@ -109,6 +109,7 @@
         'CPS234': '/v1/cps234/releases',
         'ISO': '/v1/iso/releases',
         'ZTA': '/v1/zta/releases',
+        'ASVS': '/v1/asvs/releases',
         'ISM': '/v1/releases'
       };
       const endpoint = endpoints[soa.framework] || '/v1/releases';
