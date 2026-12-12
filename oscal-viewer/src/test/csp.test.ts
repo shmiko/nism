@@ -12,14 +12,14 @@ describe("Content-Security-Policy in staticwebapp.config.json", () => {
   const policy: string = config.globalHeaders["Content-Security-Policy"];
   const scriptSrc = policy.split(";").map((d) => d.trim().split(/\s+/)).find((d) => d[0] === "script-src") ?? [];
 
-  it("allows each inline script in index.html by its hash", () => {
+  it("allows each inline script in index.html by its hash, and nothing stale", () => {
     // CI builds and deploys from a Linux checkout, so hash the LF form.
     const html = read("index.html").replace(/\r\n/g, "\n");
     const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-    expect(scripts.length).toBeGreaterThan(0);
-    for (const body of scripts) {
-      expect(scriptSrc).toContain(`'sha256-${createHash("sha256").update(body).digest("base64")}'`);
-    }
+    const expected = scripts.map((body) => `'sha256-${createHash("sha256").update(body).digest("base64")}'`);
+    for (const hash of expected) expect(scriptSrc).toContain(hash);
+    // A hash for an inline script that no longer exists widens the policy for nothing.
+    expect(scriptSrc.filter((s) => s.startsWith("'sha256-"))).toEqual(expected);
   });
 
   it("allows no other inline or eval'd script", () => {
