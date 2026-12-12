@@ -71,6 +71,12 @@ function createAuthRouter() {
     max: 10,
     message: 'Too many password change attempts. Please try again later.',
   });
+  const apiKeyLimiter = createRateLimiter({
+    name: 'api_key_view',
+    windowMs: 15 * 60 * 1000,
+    max: 20,
+    message: 'Too many API key requests. Please try again later.',
+  });
   const accountDeleteLimiter = createRateLimiter({
     name: 'account_delete',
     windowMs: 15 * 60 * 1000,
@@ -138,7 +144,7 @@ function createAuthRouter() {
 
       res.status(201).json({
         token,
-        user: { id: result.insertId, username, role: 'admin', api_key: apiKey },
+        user: { id: result.insertId, username, role: 'admin' },
       });
     } catch (err) {
       sendInternalError(res, err);
@@ -181,7 +187,7 @@ function createAuthRouter() {
 
       res.json({
         token,
-        user: { id: user.id, username: user.username, role: user.role, api_key: user.api_key },
+        user: { id: user.id, username: user.username, role: user.role },
       });
     } catch (err) {
       sendInternalError(res, err);
@@ -218,6 +224,19 @@ function createAuthRouter() {
       const revoked = await revokeUserSessions(req.user.id, bearerTokenFrom(req));
       res.setHeader('Cache-Control', 'no-store');
       res.json({ status: 'password_changed', other_sessions_signed_out: Number((revoked && revoked.affectedRows) || 0) });
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // The caller's own API key, only when asked for (the Show API Key button). Sign-in and
+  // /status no longer return it, so it is not sent to the browser on every page load.
+  router.get('/api-key', apiKeyLimiter, requireAuth, async (req, res) => {
+    try {
+      const rows = await db.query('SELECT id, api_key FROM grc_users WHERE id = ? AND is_active = 1 LIMIT 1', [req.user.id]);
+      if (!rows.length) return res.status(404).json({ error: 'Account not found.' });
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ api_key: rows[0].api_key });
     } catch (err) {
       sendInternalError(res, err);
     }

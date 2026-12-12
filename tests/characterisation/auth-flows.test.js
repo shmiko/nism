@@ -57,8 +57,10 @@ async function runFlows(baseUrl) {
   const setup = await call('setup creates first admin', 'POST', '/v1/auth/setup', { body: ADMIN });
   await call('setup refuses a second admin', 'POST', '/v1/auth/setup', { body: { username: 'other', password: 'another-pass-1' } });
   const setupToken = setup.body.token;
-  const apiKey = setup.body.user.api_key;
   await call('status with setup token', 'GET', '/v1/auth/status', { token: setupToken });
+  // The key is no longer part of setup, login or status responses; it is fetched on request.
+  const apiKey = (await createRecorder(baseUrl).call('api key', 'GET', '/v1/auth/api-key', { token: setupToken })).body.api_key;
+  await call('api key without credentials', 'GET', '/v1/auth/api-key');
   await call('systems without credentials', 'GET', '/v1/systems');
   await call('systems with bad token', 'GET', '/v1/systems', { token: 'f'.repeat(64) });
   await call('login wrong password', 'POST', '/v1/auth/login', { body: { username: ADMIN.username, password: 'wrong-password' } });
@@ -66,7 +68,7 @@ async function runFlows(baseUrl) {
   const login = await call('login as admin', 'POST', '/v1/auth/login', { body: ADMIN });
   const token = login.body.token;
   await call('systems via X-API-Key', 'GET', '/v1/systems', { apiKey });
-  await call('systems via api_key query', 'GET', `/v1/systems?api_key=${apiKey}`);
+  await call('systems via api_key query is refused', 'GET', `/v1/systems?api_key=${apiKey}`);
 
   // ---- Systems ----
   await call('list systems (empty)', 'GET', '/v1/systems', { token });

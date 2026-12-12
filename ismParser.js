@@ -214,10 +214,7 @@ function extractIdsFromResolvedE8Catalog(json, filename) {
   return { level, title: meta.title || level, filename, version: meta.version || null, controlIds: Array.from(idSet) };
 }
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 function buildControlsCsv(rows) {
   const headers = ['ID', 'Revision', 'Updated', 'Guideline', 'Section', 'Topic', 'Applicability', 'MaturityLevels', 'Description'];

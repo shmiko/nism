@@ -3,6 +3,7 @@ const db = require('./db');
 const { requireAuth } = require('./auth');
 const { workspaceLimiter, requireWorkspace, findSystem, ensurePersonalWorkspace, listWorkspaces } = require('./workspaces');
 const { sendInternalError } = require('./security');
+const { csvEscape } = require('./csvSafe');
 const { normalizeClassification } = require('./ismParser');
 const { parseFramework, loadFrameworkItems, findFrameworkControl } = require('./soaFrameworkHelper');
 
@@ -139,11 +140,6 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
       sendInternalError(res, err);
     }
   });
-
-  function csvEscape(val) {
-    if (val === null || val === undefined) return '""';
-    return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-  }
 
   function buildSoaCsv(framework, rows) {
     const headers = [

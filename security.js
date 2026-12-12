@@ -1,3 +1,5 @@
+const { isOn } = require('./serverSettings');
+
 const ALLOWED_ORIGINS = new Set([
   'https://calmapit.com',
   'https://www.calmapit.com',
@@ -22,9 +24,66 @@ function isPublicReadRoute(req) {
   return PUBLIC_READ_PATH_REGEX.test(req.path);
 }
 
+/**
+ * Content-Security-Policy (ISM-1424, OWASP ASVS 5.0 V3.4).
+ *
+ * BASELINE_CSP is enforced now: it blocks framing (clickjacking), plugins, <base>
+ * hijacking and form posts to other sites, none of which the app uses.
+ *
+ * TARGET_CSP is the full policy. The pages still use inline <script> blocks and
+ * inline event handlers, so it is sent as Content-Security-Policy-Report-Only:
+ * browsers report what it would block (to /v1/csp-report) without blocking it.
+ * Once the reports show nothing, set CSP_ENFORCE=on to enforce it.
+ */
+const BASELINE_CSP = [
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
+const TARGET_CSP_DIRECTIVES = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://api.oscal.io https://registry.oscal.io",
+  "frame-src https://embed.diagrams.net https://viewer.diagrams.net",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+];
+
+function cspEnforced() {
+  return isOn('CSP_ENFORCE');
+}
+
+function cspReportPath(req) {
+  const url = String(req.originalUrl || req.url || '');
+  return /^\/nism(?:\/|$)/i.test(url) ? '/nism/v1/csp-report' : '/v1/csp-report';
+}
+
+function setContentSecurityPolicy(req, res) {
+  const target = TARGET_CSP_DIRECTIVES.concat(`report-uri ${cspReportPath(req)}`).join('; ');
+  if (cspEnforced()) {
+    res.setHeader('Content-Security-Policy', target);
+  } else {
+    res.setHeader('Content-Security-Policy', BASELINE_CSP);
+    res.setHeader('Content-Security-Policy-Report-Only', target);
+  }
+}
+
 function securityHeaders(req, res, next) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  // X-Frame-Options for browsers that predate CSP frame-ancestors (ISM-1424 names both).
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+  setContentSecurityPolicy(req, res);
   if (req.secure || req.headers['x-forwarded-proto'] === 'https') {
     res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   }
@@ -121,4 +180,39 @@ function createRateLimiter(opts) {
   };
 }
 
-module.exports = { securityHeaders, createRateLimiter, sendInternalError };
+const MAX_CSP_REPORT_BYTES = 8 * 1024;
+
+/**
+ * Receives CSP violation reports (report-uri, application/csp-report, and the
+ * newer application/reports+json) and logs one line each, so the inline scripts
+ * the target policy would block can be found and moved out before enforcing it.
+ */
+function createCspReportHandler() {
+  const express = require('express');
+  const limiter = createRateLimiter({
+    name: 'csp_report',
+    windowMs: 15 * 60 * 1000,
+    max: 200,
+    message: 'Too many CSP reports.',
+  });
+  const parse = express.json({
+    limit: MAX_CSP_REPORT_BYTES,
+    type: ['application/csp-report', 'application/reports+json', 'application/json'],
+  });
+  const clean = (v) => String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').slice(0, 300);
+  return [limiter, parse, (req, res) => {
+    const body = req.body || {};
+    const reports = Array.isArray(body) ? body.map((r) => r && r.body) : [body['csp-report'] || body];
+    for (const r of reports.slice(0, 10)) {
+      if (!r || typeof r !== 'object') continue;
+      const directive = r['violated-directive'] || r.effectiveDirective || r['effective-directive'];
+      const blocked = r['blocked-uri'] || r.blockedURL;
+      const page = r['document-uri'] || r.documentURL;
+      const line = r['line-number'] || r.lineNumber;
+      console.warn(`[csp] ${clean(directive)} blocked ${clean(blocked)} on ${clean(page)}${line ? `:${clean(line)}` : ''}`);
+    }
+    res.status(204).end();
+  }];
+}
+
+module.exports = { securityHeaders, createRateLimiter, sendInternalError, createCspReportHandler };

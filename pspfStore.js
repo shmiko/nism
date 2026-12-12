@@ -60,10 +60,7 @@ function derivePspfReleaseId(filename, parsedJson) {
   return filename.replace(/\.(json|js)$/i, '');
 }
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 function buildPspfCsv(rows) {
   const headers = ['ID', 'Domain', 'Section', 'Revision', 'Updated', 'Applicability', 'Markings', 'Description'];

@@ -3,10 +3,7 @@ const path = require('path');
 
 const ZTA_DIR = path.join(__dirname, 'data', 'zta');
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 function buildZtaCsv(rows) {
   const headers = ['ID', 'Standard', 'Category', 'Section', 'FocusAreas', 'Title', 'Description', 'Guidance', 'References'];

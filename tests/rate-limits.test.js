@@ -45,7 +45,8 @@ test('catalogue view counter is rate-limited at 60 per window', async () => {
 test('OSCAL proxy is rate-limited at 120 per window', async () => {
   const app = express();
   app.use(express.json());
-  app.use('/oscal', createOscalRouter());
+  // Sign-in is checked after the limiter; let every request through it here.
+  app.use('/oscal', createOscalRouter({ requireAuth: (_req, _res, next) => next() }));
   await withServer(app, async (baseUrl) => {
     const statuses = await hammer(`${baseUrl}/oscal/__proxy`, 121, {});
     assert.ok(statuses.slice(0, 120).every((s) => s === 400));

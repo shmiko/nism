@@ -3,10 +3,7 @@ const path = require('path');
 
 const FIPS_DIR = path.join(__dirname, 'data', 'fips');
 
-function csvEscape(val) {
-  if (val === null || val === undefined) return '""';
-  return '"' + String(val).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
-}
+const { csvEscape } = require('./csvSafe');
 
 function buildFipsCsv(rows) {
   const headers = ['ID', 'Standard', 'Category', 'Section', 'Levels', 'Title', 'Description', 'Guidance', 'References'];

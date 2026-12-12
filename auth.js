@@ -80,12 +80,14 @@ async function touchSession(token, ttlSeconds) {
 }
 
 async function resolveUserFromRequest(req) {
-  const apiKey = String(req.headers['x-api-key'] || req.query.api_key || '').trim();
+  // The API key is read from the X-API-Key header only. A key in the URL (?api_key=)
+  // ends up in proxy and server logs, browser history and Referer headers.
+  const apiKey = String(req.headers['x-api-key'] || '').trim();
   const bearerToken = bearerTokenFrom(req);
 
   if (bearerToken) {
     const rows = await db.query(`
-      SELECT u.id, u.username, u.role, u.api_key, u.is_active,
+      SELECT u.id, u.username, u.role, u.is_active,
         TIMESTAMPDIFF(SECOND, NOW(), s.expires_at) AS session_ttl
       FROM grc_sessions s
       JOIN grc_users u ON u.id = s.user_id
@@ -101,7 +103,7 @@ async function resolveUserFromRequest(req) {
 
   if (apiKey) {
     const rows = await db.query(`
-      SELECT id, username, role, api_key, is_active
+      SELECT id, username, role, is_active
       FROM grc_users
       WHERE api_key = ? AND is_active = 1
       LIMIT 1

@@ -36,7 +36,7 @@ const { createRaidRouter } = require('./raidRoutes');
 const { createDroneRouter } = require('./droneRoutes');
 const { createOscalRouter } = require('./oscalRoutes');
 const { createSearchRouter } = require('./searchRoutes');
-const { securityHeaders } = require('./security');
+const { securityHeaders, createCspReportHandler } = require('./security');
 const { createUiAssetsMiddleware } = require('./uiAssets');
 
 const app = express();
@@ -114,6 +114,7 @@ const DEPLOYED_REVISION = (() => {
     return null;
   }
 })();
+api.post('/v1/csp-report', ...createCspReportHandler());
 api.get('/v1/health', (req, res) => res.json({ status: 'healthy', revision: DEPLOYED_REVISION }));
 api.get('/v1/releases', (req, res) => res.json({ latest: store.latestRelease, count: store.releases.length, releases: store.releases }));
 api.get('/v1/taxonomy', (req, res) => {

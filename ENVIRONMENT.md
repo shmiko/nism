@@ -20,6 +20,27 @@ Outside production with no `SETUP_TOKEN` (local development, tests), setup stays
 |---|---|---|
 | `GLOSSARY_AUTH` | on | Reading the glossary is always public. Adding or deleting terms and the AI detect/define tools need a signed-in user. `GLOSSARY_AUTH=off` restores anonymous writes; it is a rollback switch only. |
 
+## Where the settings below can be set
+
+On the cPanel host, variables set in "Setup Node.js App" do not reach the app. `CSP_ENFORCE`, `OSCAL_PROXY_AUTH` and `OSCAL_PROXY_ALLOW_HTTP` are therefore also read from a JSON file outside the repository, `~/.nism/settings.json` (or the path in `$NISM_SETTINGS`), next to `dbConfig.json`. An environment variable, where one does reach the app, wins over the file. The file is read at start-up, so restart the app after changing it. Example:
+
+```json
+{ "OSCAL_PROXY_AUTH": "off", "CSP_ENFORCE": "off" }
+```
+
+## Browser security headers
+
+| Variable | Default | What it does |
+|---|---|---|
+| `CSP_ENFORCE` | off | Every response blocks framing (`X-Frame-Options: DENY`, `frame-ancestors 'none'`) and carries a small enforced Content-Security-Policy. The full policy, which allows scripts only from the site's own files, is sent as `Content-Security-Policy-Report-Only`: browsers report what it would block to `POST /v1/csp-report`, which logs a `[csp]` line each, and block nothing. The pages still use inline scripts, so keep this off until those reports stop; then `CSP_ENFORCE=on` enforces the full policy. |
+
+## OSCAL viewer proxy (`POST /oscal/__proxy`)
+
+| Variable | Default | What it does |
+|---|---|---|
+| `OSCAL_PROXY_AUTH` | on | The proxy fetches remote OSCAL documents for the viewer, so it needs a signed-in user (the viewer sends the main app's session). Signed-out visitors can still open local files and the bundled samples. `OSCAL_PROXY_AUTH=off` restores anonymous use; it is a rollback switch only. |
+| `OSCAL_PROXY_ALLOW_HTTP` | off | The proxy fetches `https://` URLs only. `on` also allows plain `http://`. |
+
 ## Sessions and sign-in lockout
 
 | Variable | Default | What it does |
@@ -47,6 +68,8 @@ Limits are per client IP, per app process, in a fixed window. Each can be change
 | `GLOSSARY_WRITE` | `POST /v1/glossary/terms`, `DELETE /v1/glossary/terms/:id` | 120 per 15 min |
 | `OSCAL_PROXY` | `POST /oscal/__proxy` | 120 per 15 min |
 | `CATALOG_VIEW` | `POST /v1/search/catalogs/view` | 60 per 15 min |
+| `API_KEY_VIEW` | `GET /v1/auth/api-key` | 20 per 15 min |
+| `CSP_REPORT` | `POST /v1/csp-report` | 200 per 15 min |
 
 Example: `RATE_LIMIT_GLOSSARY_AI_MAX=50`.
 
