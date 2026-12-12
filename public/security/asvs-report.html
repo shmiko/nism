@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OWASP ASVS 5.0 security assessment | GRC Command Center</title>
+  <meta name="description" content="How GRC Command Center measures up against the OWASP Application Security Verification Standard 5.0 at Level 2: no areas fail, seven pass and seven partly meet it (assessed 12 December 2026)." />
+  <link rel="icon" type="image/svg+xml" href="../ui-assets/grccommand.svg" />
+  <link rel="stylesheet" href="../ui-assets/styles2.css?v=75" />
+  <link rel="stylesheet" href="../ui-assets/security/tls-report.css?v=1" />
+  <link rel="stylesheet" href="../ui-assets/security/asvs-report.css?v=1" />
+</head>
+<body>
+  <header class="top-nav">
+    <a href="../ui" class="brand tls-brand">
+      <img src="../ui-assets/grccommand.svg" alt="" width="28" height="28" />
+      <span>GRC Command Center</span>
+    </a>
+    <a class="tab-btn ext-link" href="../ui">&larr; Back to the app</a>
+  </header>
+
+  <main class="tls-page">
+    <section class="tls-hero">
+      <div class="tls-hero-text">
+        <p class="tls-eyebrow">Application security assessment</p>
+        <h1>OWASP ASVS 5.0, Level 2</h1>
+        <p class="tls-source">A code review of this application against the <strong>OWASP Application Security Verification Standard 5.0.0</strong> at Level 2, cross-referenced to the Australian ISM. ISM-0971 names the ASVS for web applications.</p>
+        <p class="tls-source">Assessed on <time datetime="2026-12-12">12 December 2026</time>, after a first assessment the same morning and the fixes that followed.</p>
+        <p><a class="tls-verify" href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener noreferrer">About the OWASP ASVS &rarr;</a></p>
+      </div>
+      <div class="asvs-tally" role="list" aria-label="Areas by result">
+        <div class="asvs-count pass" role="listitem"><b>7</b><span>Pass</span></div>
+        <div class="asvs-count partial" role="listitem"><b>7</b><span>Partial</span></div>
+        <div class="asvs-count fail" role="listitem"><b>0</b><span>Fail</span></div>
+      </div>
+    </section>
+
+    <section class="tls-card">
+      <h2>Summary</h2>
+      <div class="asvs-bars">
+        <div class="asvs-bar-row"><span>First assessment</span><div class="asvs-bar" aria-label="2 fail, 11 partial, 1 pass, 3 not applicable"><span class="asvs-seg fail n2">Fail 2</span><span class="asvs-seg partial n11">Partial 11</span><span class="asvs-seg pass n1">1</span><span class="asvs-seg na n3">N/A 3</span></div></div>
+        <div class="asvs-bar-row"><span>Current</span><div class="asvs-bar" aria-label="7 partial, 7 pass, 3 not applicable"><span class="asvs-seg partial n7">Partial 7</span><span class="asvs-seg pass n7">Pass 7</span><span class="asvs-seg na n3">N/A 3</span></div></div>
+      </div>
+      <ul class="tls-notes">
+        <li class="note-good">Both areas that failed the first assessment, browser security headers and security event logging, now pass or partly pass.</li>
+        <li class="note-good">Multi-factor sign-in, 15-character passwords with a breached-password check, 15-minute idle sessions and hashed secrets at rest have been added.</li>
+        <li class="note-info">&ldquo;Partial&rdquo; means most of the area&rsquo;s Level 2 requirements are met and the rest are on the improvement plan. Three areas (JWTs, OAuth and WebRTC) do not apply to this application.</li>
+      </ul>
+    </section>
+
+    <section class="tls-card">
+      <h2>Results by ASVS area</h2>
+      <table class="tls-table asvs-table">
+        <thead><tr><th scope="col">Area</th><th scope="col">Name</th><th scope="col">Result</th><th scope="col">Controls in place</th><th scope="col">ISM controls</th></tr></thead>
+        <tbody>
+          <tr><td class="id">V1</td><td>Encoding and sanitization</td><td class="v"><span class="tag tag-warn">Partial</span><span class="arrow" aria-label="to">&rarr;</span><span class="tag tag-good">Pass</span></td><td>SQL is parameterised throughout. Text placed into pages is escaped, with an automated test guarding against regressions, and CSV exports neutralise spreadsheet formulas.</td><td>ISM-1241, ISM-0971</td></tr>
+          <tr><td class="id">V2</td><td>Validation and business logic</td><td class="v"><span class="tag tag-warn">Partial</span><span class="arrow" aria-label="to">&rarr;</span><span class="tag tag-good">Pass</span></td><td>Request bodies are size-limited JSON, values are checked against fixed lists, and validation rules are documented. Sensitive routes are rate limited.</td><td>ISM-0971, ISM-2033</td></tr>
+          <tr><td class="id">V3</td><td>Web frontend security</td><td class="v"><span class="tag tag-bad">Fail</span><span class="arrow" aria-label="to">&rarr;</span><span class="tag tag-warn">Partial</span></td><td>Security headers on every response, including framing protection (clickjacking), nosniff, a referrer policy and a Content-Security-Policy. Pages have no inline scripts, so a strict script policy applies.</td><td>ISM-1424, ISM-1552</td></tr>
+          <tr><td class="id">V4</td><td>API and web service</td><td class="v"><span class="tag tag-warn">Partial</span><span class="arrow" aria-label="to">&rarr;</span><span class="tag tag-good">Pass</span></td><td>API keys are accepted only in a request header, never in the URL, and are shown once when created. Routes are method-specific and JSON-only.</td><td>ISM-1851, ISM-1850</td></tr>
+          <tr><td class="id">V5</td><td>File handling</td><td class="v"><span class="tag tag-good">Pass</span></td><td>No uploaded files are written to disk. Downloads use sanitised file names.</td><td>ISM-0971</td></tr>
+          <tr><td class="id">V6</td><td>Authentication</td><td class="v"><span class="tag tag-warn">Partial</span></td><td>Passwords of at least 15 characters, checked against common and breached-password lists. Multi-factor sign-in with an authenticator app, required for administrators. Sign-in lockout and equal-cost responses for unknown users.</td><td>ISM-1173, ISM-1504, ISM-0421, ISM-1590, ISM-1682</td></tr>
+          <tr><td class="id">V7</td><td>Session management</td><td class="v"><span class="tag tag-warn">Partial</span></td><td>Random 256-bit session tokens, stored only as hashes. Sessions end after 15 minutes idle and 12 hours after sign-in, and are revoked on sign-out and password change.</td><td>ISM-0428, ISM-2148</td></tr>
+          <tr><td class="id">V8</td><td>Authorization</td><td class="v"><span class="tag tag-warn">Partial</span><span class="arrow" aria-label="to">&rarr;</span><span class="tag tag-good">Pass</span></td><td>Workspace roles are enforced on every workspace route, with isolation tests. Administrative actions need an administrator&#x27;s signed-in session.</td><td>ISM-2048, ISM-0971</td></tr>
+          <tr><td class="id">V9</td><td>Self-contained tokens</td><td class="v"><span class="tag tag-na">N/A</span></td><td>Not applicable: the app uses server-side session tokens, not JWTs.</td><td>&mdash;</td></tr>
+          <tr><td class="id">V10</td><td>OAuth and OIDC</td><td class="v"><span class="tag tag-na">N/A</span></td><td>Not applicable: no OAuth or OpenID Connect sign-in.</td><td>&mdash;</td></tr>
+          <tr><td class="id">V11</td><td>Cryptography</td><td class="v"><span class="tag tag-warn">Partial</span></td><td>Secrets at rest are hashed or encrypted (AES-256-GCM for authenticator secrets). Randomness comes from the platform&#x27;s cryptographic generator, and a cryptography inventory is kept.</td><td>ISM-2083, ISM-0507</td></tr>
+          <tr><td class="id">V12</td><td>Secure communication</td><td class="v"><span class="tag tag-warn">Partial</span></td><td>TLS is terminated by the web server; see the TLS / SSL scan results. Outbound fetches use https only.</td><td>ISM-1552, ISM-1277</td></tr>
+          <tr><td class="id">V13</td><td>Configuration</td><td class="v"><span class="tag tag-warn">Partial</span></td><td>Server credentials are kept outside the web root and the code repository. Production errors are generic. Dependency audits and code scanning run on every change.</td><td>ISM-0971, ISM-1798</td></tr>
+          <tr><td class="id">V14</td><td>Data protection</td><td class="v"><span class="tag tag-warn">Partial</span></td><td>Privacy notice, self-service data export and account deletion. Sensitive responses are not cached.</td><td>ISM-0971</td></tr>
+          <tr><td class="id">V15</td><td>Secure coding and architecture</td><td class="v"><span class="tag tag-warn">Partial</span><span class="arrow" aria-label="to">&rarr;</span><span class="tag tag-good">Pass</span></td><td>A documented threat model, data-flow and dependency inventory. Automated tests, dependency audit and static analysis run in CI.</td><td>ISM-1238, ISM-2033, ISM-2084</td></tr>
+          <tr><td class="id">V16</td><td>Security logging and error handling</td><td class="v"><span class="tag tag-bad">Fail</span><span class="arrow" aria-label="to">&rarr;</span><span class="tag tag-good">Pass</span></td><td>A security event log records sign-ins, failures, lockouts, multi-factor events, credential changes, administrative actions and refused access, kept for 365 days.</td><td>ISM-1895, ISM-1911, ISM-1405, ISM-0585</td></tr>
+          <tr><td class="id">V17</td><td>WebRTC</td><td class="v"><span class="tag tag-na">N/A</span></td><td>Not applicable: no WebRTC.</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="tls-footer">
+      <p>A code review against OWASP ASVS 5.0.0 Level 2, not a penetration test or a certification. Results reflect the code at the date above; hosting configuration is covered separately by the <a href="tls">TLS / SSL scan results</a>.</p>
+      <p><a href="../ui">Back to GRC Command Center</a></p>
+    </footer>
+  </main>
+</body>
+</html>

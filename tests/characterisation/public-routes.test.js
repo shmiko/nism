@@ -111,7 +111,7 @@ const CSV_ROUTES = [
 ];
 
 // Non-JSON UI routes: pin status, content type and a digest of the body.
-const UI_ROUTES = ['/', '/ui', '/ui-classic', '/drone', '/api', '/security/tls', '/oscal/', '/ui-assets/frameworks.js'];
+const UI_ROUTES = ['/', '/ui', '/ui-classic', '/drone', '/api', '/security/tls', '/security/asvs', '/oscal/', '/ui-assets/frameworks.js'];
 
 function slug(url) {
   return url.replace(/^\//, '').replace(/[^a-zA-Z0-9._-]+/g, '_').replace(/_+$/, '');
