@@ -58,6 +58,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:characterisation
+      - run: node --test tests/account-data-mysql.test.js
 
   oscal-viewer:
     runs-on: ubuntu-latest

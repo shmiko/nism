@@ -6,7 +6,7 @@
   <title>GRC Command Center</title>
   <meta name="description" content="Multi-framework cybersecurity compliance and Statement of Applicability platform supporting ISM, PSPF, NIST 800-53, NIST 800-207 (ZTA), E8, DISP, FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, APRA CPS 234, and ISO 27001/27002." />
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=74" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=74';" />
+  <link id="mainStylesLink" rel="stylesheet" href="/nism/ui-assets/styles2.css?v=75" onerror="this.onerror=null;this.href=(window.API_BASE||'')+'/ui-assets/styles2.css?v=75';" />
   <script>
     (function () {
       var p = window.location.pathname;
@@ -1354,7 +1354,82 @@
 
   <footer style="margin-top:40px;padding:16px 20px;border-top:1px solid var(--border);font-size:0.8rem;color:var(--muted);text-align:center;">
     GRC Command Center tool - Inspired by <b>Joffy's ISM Project</b> (<a href="https://cyber.mouat.au/web/" target="_blank" rel="noopener noreferrer">https://cyber.mouat.au/web/</a>). Independently built using official sources and references by Paul Jones.
+    <div style="margin-top:6px;">
+      <button type="button" id="storageNoticeOpen" class="storage-notice-link">Privacy &amp; browser storage</button>
+    </div>
   </footer>
+
+  <!-- Cookie & storage disclosure (ePrivacy Art. 5(3) / GDPR Art. 13 transparency).
+       Keep this list in step with every localStorage / sessionStorage / cookie the UI uses. -->
+  <style>
+    .storage-notice-link { background:none; border:0; padding:0; color:var(--accent); font:inherit; text-decoration:underline; cursor:pointer; }
+    #storageNotice { position:fixed; left:16px; right:16px; bottom:16px; z-index:9999; max-width:760px; margin:0 auto; background:var(--card); color:var(--text); border:1px solid var(--border-dark); border-radius:10px; box-shadow:0 10px 30px rgba(15,23,42,0.18); padding:14px 16px; font-size:0.85rem; line-height:1.5; max-height:calc(100vh - 32px); overflow:auto; }
+    #storageNotice[hidden] { display:none; }
+    #storageNotice h2 { font-size:0.95rem; margin:0 0 4px; }
+    #storageNotice p { margin:0 0 8px; }
+    #storageNotice table { width:100%; border-collapse:collapse; margin:6px 0 10px; font-size:0.8rem; }
+    #storageNotice th, #storageNotice td { text-align:left; vertical-align:top; padding:4px 6px; border-top:1px solid var(--border); }
+    #storageNotice code { font-size:0.78rem; }
+    #storageNotice .sn-actions { display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+  </style>
+  <section id="storageNotice" role="region" aria-labelledby="storageNoticeTitle" hidden>
+    <h2 id="storageNoticeTitle">Cookies &amp; browser storage</h2>
+    <p>This site sets <b>no cookies</b> and uses no analytics, advertising or tracking. If you sign in, your browser keeps a session token so you stay signed in. It is strictly necessary for the sign-in you asked for, so no consent is needed, but you should know it is there.</p>
+    <div id="storageNoticeDetails" hidden>
+      <table>
+        <thead><tr><th>Stored in your browser</th><th>Why</th><th>How long</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>nism_auth_token</code><br>(localStorage)</td>
+            <td>Your session token, sent with each request to prove you are signed in. Only set when you sign in. Shared with the Drone workspace page on this site.</td>
+            <td>Removed when you sign out. The server stops accepting it after 7 days.</td>
+          </tr>
+          <tr>
+            <td><code>nism_storage_notice</code><br>(localStorage)</td>
+            <td>Remembers that you have seen this notice, so it is not shown on every visit. Holds no personal data.</td>
+            <td>Until you clear your browser storage.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>On the server, signing in records a session (your user id, the token and its expiry) and your workspace data (systems, assessments, RAID items, drones, mappings you add). Signed-in users can download all of it or delete their account from the GRC workspace (<b>Export My Data</b>, <b>Delete Account</b>), or through <code>GET /v1/auth/export-my-data</code> and <code>DELETE /v1/auth/account</code>. The OSCAL viewer at <code>/oscal/</code> has its own notice.</p>
+    </div>
+    <div class="sn-actions">
+      <button type="button" class="btn" id="storageNoticeMore" aria-expanded="false" aria-controls="storageNoticeDetails">Details</button>
+      <button type="button" class="btn primary" id="storageNoticeOk">Got it</button>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var KEY = 'nism_storage_notice';
+      var VERSION = '1';
+      var box = document.getElementById('storageNotice');
+      var details = document.getElementById('storageNoticeDetails');
+      var more = document.getElementById('storageNoticeMore');
+      if (!box) return;
+
+      function seen() {
+        try { return window.localStorage.getItem(KEY) === VERSION; } catch (e) { return false; }
+      }
+      function setDetails(open) {
+        details.hidden = !open;
+        more.setAttribute('aria-expanded', open ? 'true' : 'false');
+        more.textContent = open ? 'Hide details' : 'Details';
+      }
+
+      more.addEventListener('click', function () { setDetails(details.hidden); });
+      document.getElementById('storageNoticeOk').addEventListener('click', function () {
+        try { window.localStorage.setItem(KEY, VERSION); } catch (e) { /* storage blocked: show again next visit */ }
+        box.hidden = true;
+      });
+      document.getElementById('storageNoticeOpen').addEventListener('click', function () {
+        setDetails(true);
+        box.hidden = false;
+        document.getElementById('storageNoticeOk').focus();
+      });
+
+      if (!seen()) box.hidden = false;
+    })();
+  </script>
 
  
   <script>
@@ -1653,7 +1728,7 @@
       files.forEach(function (file) {
         var script = document.createElement('script');
         script.async = false;
-        script.src = apiBase + '/ui-assets/' + file + '?v=74';
+        script.src = apiBase + '/ui-assets/' + file + '?v=75';
         script.onload = onScriptSettled;
         script.onerror = onScriptSettled;
         document.body.appendChild(script);

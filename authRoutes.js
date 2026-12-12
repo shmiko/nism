@@ -10,6 +10,7 @@ const {
   requireAuth,
   requireAdmin,
 } = require('./auth');
+const { exportUserData, deleteUserAccount, AccountDeletionError } = require('./accountData');
 
 /**
  * First-run admin setup policy.
@@ -37,6 +38,18 @@ function createAuthRouter() {
     windowMs: 15 * 60 * 1000,
     max: 10,
     message: 'Too many authentication attempts. Please try again later.',
+  });
+  const exportLimiter = createRateLimiter({
+    name: 'data_export',
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    message: 'Too many data export requests. Please try again later.',
+  });
+  const accountDeleteLimiter = createRateLimiter({
+    name: 'account_delete',
+    windowMs: 15 * 60 * 1000,
+    max: 5,
+    message: 'Too many account deletion attempts. Please try again later.',
   });
 
   router.get('/status', async (req, res) => {
@@ -145,6 +158,49 @@ function createAuthRouter() {
       }
       res.json({ status: 'logged_out' });
     } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // GDPR Art. 15 (access) and Art. 20 (portability): everything held about the caller,
+  // as one machine-readable JSON file. Credentials are never included (see accountData.js).
+  router.get('/export-my-data', exportLimiter, requireAuth, async (req, res) => {
+    try {
+      const data = await exportUserData(req.user.id);
+      if (!data) return res.status(404).json({ error: 'Account not found.' });
+      const safeName = String(req.user.username || 'user').replace(/[^A-Za-z0-9_.-]+/g, '_').slice(0, 60) || 'user';
+      const day = new Date().toISOString().slice(0, 10);
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('Content-Disposition', `attachment; filename="nism-data-export-${safeName}-${day}.json"`);
+      res.json(data);
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // GDPR Art. 17 (erasure): deletes the caller's account and everything it owns, in one
+  // transaction. The caller must re-enter their password and send confirm: "DELETE".
+  router.delete('/account', accountDeleteLimiter, requireAuth, async (req, res) => {
+    try {
+      const password = String((req.body && req.body.password) || '');
+      const confirm = String((req.body && req.body.confirm) || '');
+      if (!password || confirm !== 'DELETE') {
+        return res.status(400).json({ error: 'Send your current password and confirm: "DELETE" to delete your account.' });
+      }
+
+      const rows = await db.query('SELECT * FROM grc_users WHERE username = ? LIMIT 1', [req.user.username]);
+      if (!rows.length || Number(rows[0].id) !== Number(req.user.id) || !verifyPassword(password, rows[0].password_hash)) {
+        // 403, not 401: the UI drops the stored token on any 401, which would sign the user out.
+        return res.status(403).json({ error: 'Password is incorrect.' });
+      }
+
+      const deleted = await deleteUserAccount(req.user.id);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ status: 'deleted', deleted });
+    } catch (err) {
+      if (err instanceof AccountDeletionError) {
+        return res.status(err.status).json({ error: err.message, code: err.code });
+      }
       sendInternalError(res, err);
     }
   });

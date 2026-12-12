@@ -195,6 +195,139 @@ async function executeMock(sql, params = []) {
     return { affectedRows: u ? 1 : 0 };
   }
 
+  // ---- ACCOUNT DATA (export / erasure, see accountData.js) ----
+  if (ql.startsWith('select id, role from grc_users where id = ?')) {
+    const [uid] = params;
+    return tables.grc_users.filter((u) => u.id === Number(uid)).map(({ id, role }) => ({ id, role }));
+  }
+
+  if (ql.startsWith("select id from grc_users where role = 'admin' and is_active = 1")) {
+    return tables.grc_users.filter((u) => u.role === 'admin' && u.is_active === 1).map(({ id }) => ({ id }));
+  }
+
+  if (ql.startsWith('select expires_at from grc_sessions where user_id = ?')) {
+    const [uid] = params;
+    return tables.grc_sessions
+      .filter((s) => s.user_id === Number(uid))
+      .sort((a, b) => a.expiresAtMs - b.expiresAtMs)
+      .map((s) => ({ expires_at: new Date(s.expiresAtMs).toISOString().slice(0, 19).replace('T', ' ') }));
+  }
+
+  if (ql.startsWith('select * from grc_systems where user_id = ?')) {
+    const [uid] = params;
+    return tables.grc_systems.filter((s) => s.user_id === Number(uid)).sort((a, b) => a.id - b.id).map((s) => Object.assign({}, s));
+  }
+
+  if (ql.startsWith('select a.* from grc_assessments a join grc_systems s')) {
+    const [uid] = params;
+    const sysIds = new Set(tables.grc_systems.filter((s) => s.user_id === Number(uid)).map((s) => s.id));
+    return tables.grc_assessments
+      .filter((a) => sysIds.has(a.system_id))
+      .sort((a, b) => a.system_id - b.system_id || a.id - b.id)
+      .map((a) => Object.assign({}, a));
+  }
+
+  if (ql.startsWith('select * from grc_raid_items where user_id = ? or system_id in')) {
+    const [uid] = params;
+    const sysIds = new Set(tables.grc_systems.filter((s) => s.user_id === Number(uid)).map((s) => s.id));
+    return tables.grc_raid_items
+      .filter((r) => r.user_id === Number(uid) || sysIds.has(r.system_id))
+      .sort((a, b) => a.id - b.id)
+      .map((r) => Object.assign({}, r));
+  }
+
+  if (ql.startsWith('select * from drone_assets where user_id = ?')) {
+    const [uid] = params;
+    return tables.drone_assets.filter((d) => d.user_id === Number(uid)).sort((a, b) => a.id - b.id).map((d) => Object.assign({}, d));
+  }
+
+  if (ql.startsWith('select a.* from drone_assessments a join drone_assets d')) {
+    const [uid] = params;
+    const droneIds = new Set(tables.drone_assets.filter((d) => d.user_id === Number(uid)).map((d) => d.id));
+    return tables.drone_assessments
+      .filter((a) => droneIds.has(a.drone_id))
+      .sort((a, b) => a.drone_id - b.drone_id || a.id - b.id)
+      .map((a) => Object.assign({}, a));
+  }
+
+  if (ql.startsWith('select * from drone_controls where user_id = ? and user_id <> 0')) {
+    const [uid] = params;
+    return tables.drone_controls
+      .filter((c) => c.user_id !== 0 && c.user_id === Number(uid))
+      .sort((a, b) => a.id - b.id)
+      .map((c) => Object.assign({}, c));
+  }
+
+  if (ql.startsWith('select * from grc_mappings where created_by = ?')) {
+    const [uid] = params;
+    return tables.grc_mappings.filter((m) => m.created_by === Number(uid)).sort((a, b) => a.id - b.id).map((m) => Object.assign({}, m));
+  }
+
+  if (ql.startsWith('delete from drone_assessments where drone_id in (select id from drone_assets where user_id = ?)')) {
+    const [uid1, uid2] = params;
+    const droneIds = new Set(tables.drone_assets.filter((d) => d.user_id === Number(uid1)).map((d) => d.id));
+    const ctrlIds = new Set(tables.drone_controls.filter((c) => c.user_id !== 0 && c.user_id === Number(uid2)).map((c) => c.id));
+    const before = tables.drone_assessments.length;
+    tables.drone_assessments = tables.drone_assessments.filter((a) => !droneIds.has(a.drone_id) && !ctrlIds.has(a.control_id));
+    return { affectedRows: before - tables.drone_assessments.length };
+  }
+
+  if (ql.startsWith('delete from drone_assets where user_id = ?')) {
+    const [uid] = params;
+    const before = tables.drone_assets.length;
+    tables.drone_assets = tables.drone_assets.filter((d) => d.user_id !== Number(uid));
+    return { affectedRows: before - tables.drone_assets.length };
+  }
+
+  if (ql.startsWith('delete from drone_controls where user_id = ? and user_id <> 0')) {
+    const [uid] = params;
+    const before = tables.drone_controls.length;
+    tables.drone_controls = tables.drone_controls.filter((c) => c.user_id === 0 || c.user_id !== Number(uid));
+    return { affectedRows: before - tables.drone_controls.length };
+  }
+
+  if (ql.startsWith('delete from grc_raid_items where user_id = ? or system_id in')) {
+    const [uid] = params;
+    const sysIds = new Set(tables.grc_systems.filter((s) => s.user_id === Number(uid)).map((s) => s.id));
+    const before = tables.grc_raid_items.length;
+    tables.grc_raid_items = tables.grc_raid_items.filter((r) => r.user_id !== Number(uid) && !sysIds.has(r.system_id));
+    return { affectedRows: before - tables.grc_raid_items.length };
+  }
+
+  if (ql.startsWith('delete from grc_assessments where system_id in (select id from grc_systems where user_id = ?)')) {
+    const [uid] = params;
+    const sysIds = new Set(tables.grc_systems.filter((s) => s.user_id === Number(uid)).map((s) => s.id));
+    const before = tables.grc_assessments.length;
+    tables.grc_assessments = tables.grc_assessments.filter((a) => !sysIds.has(a.system_id));
+    return { affectedRows: before - tables.grc_assessments.length };
+  }
+
+  if (ql.startsWith('delete from grc_systems where user_id = ?')) {
+    const [uid] = params;
+    const before = tables.grc_systems.length;
+    tables.grc_systems = tables.grc_systems.filter((s) => s.user_id !== Number(uid));
+    return { affectedRows: before - tables.grc_systems.length };
+  }
+
+  if (ql.startsWith('update grc_mappings set created_by = null where created_by = ?')) {
+    const [uid] = params;
+    let count = 0;
+    for (const m of tables.grc_mappings) {
+      if (m.created_by === Number(uid)) {
+        m.created_by = null;
+        count++;
+      }
+    }
+    return { affectedRows: count };
+  }
+
+  if (ql.startsWith('delete from grc_users where id = ?')) {
+    const [uid] = params;
+    const before = tables.grc_users.length;
+    tables.grc_users = tables.grc_users.filter((u) => u.id !== Number(uid));
+    return { affectedRows: before - tables.grc_users.length };
+  }
+
   // ---- SESSIONS ----
   if (ql.includes('from grc_sessions s join grc_users u')) {
     const [token] = params;
@@ -838,8 +971,58 @@ async function query(sql, params) {
   return rows;
 }
 
+/**
+ * Run fn(tx) in one transaction; tx.query(sql, params) works like query().
+ * MySQL: one pooled connection, BEGIN ... COMMIT, ROLLBACK if fn throws.
+ * Mock: the in-memory tables are snapshotted and restored if fn throws.
+ */
+async function withTransaction(fn) {
+  const active = await resolveMode();
+  if (active === 'mysql') {
+    const conn = await realPool.getConnection();
+    try {
+      await conn.beginTransaction();
+      const tx = {
+        query: async (sql, params) => {
+          const [rows] = params && params.length ? await conn.execute(sql, params) : await conn.query(sql);
+          return rows;
+        },
+      };
+      const result = await fn(tx);
+      await conn.commit();
+      return result;
+    } catch (err) {
+      try { await conn.rollback(); } catch (_) { /* keep the original error */ }
+      throw err;
+    } finally {
+      conn.release();
+    }
+  }
+
+  const snapshot = { tables: structuredClone(tables), nextIds: Object.assign({}, nextIds) };
+  const tx = { query: (sql, params) => executeMock(sql, params || []) };
+  try {
+    return await fn(tx);
+  } catch (err) {
+    tables = snapshot.tables;
+    nextIds = snapshot.nextIds;
+    throw err;
+  }
+}
+
 function getDbMode() {
   return mode || 'pending';
 }
 
-module.exports = { query, getPool, getDbMode, getConfig };
+// Closes the MySQL pool (tests use it so the process can exit). The next query reconnects.
+async function closePool() {
+  if (realPool) {
+    const p = realPool;
+    realPool = null;
+    mode = null;
+    initPromise = null;
+    await p.end();
+  }
+}
+
+module.exports = { query, getPool, getDbMode, getConfig, withTransaction, closePool };
