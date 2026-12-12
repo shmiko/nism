@@ -218,6 +218,45 @@ async function resolveUserFromRequest(req) {
   return null;
 }
 
+/**
+ * grc_users.must_change_password is set when an admin resets someone else's password
+ * (sql/2026-12-password-change-required.sql). Until that user picks a new password,
+ * their session and API key reach only the routes below. If the column has not been
+ * added yet the check is skipped, with one warning, so the app keeps working.
+ */
+let mustChangeColumn = true;
+function noteMissingColumn(err) {
+  if (!err || err.code !== 'ER_BAD_FIELD_ERROR') return false;
+  if (mustChangeColumn) console.warn('[auth] grc_users.must_change_password is missing: run sql/2026-12-password-change-required.sql and restart.');
+  mustChangeColumn = false;
+  return true;
+}
+
+async function passwordChangeRequired(userId) {
+  if (!mustChangeColumn) return false;
+  try {
+    const rows = await db.query('SELECT must_change_password FROM grc_users WHERE id = ? LIMIT 1', [userId]);
+    return Boolean(rows.length && Number(rows[0].must_change_password));
+  } catch (err) {
+    if (noteMissingColumn(err)) return false;
+    throw err;
+  }
+}
+
+async function setPasswordChangeRequired(userId, required) {
+  if (!mustChangeColumn) return false;
+  try {
+    await db.query('UPDATE grc_users SET must_change_password = ? WHERE id = ?', [required ? 1 : 0, userId]);
+    return true;
+  } catch (err) {
+    if (noteMissingColumn(err)) return false;
+    throw err;
+  }
+}
+
+const PASSWORD_CHANGE_ROUTES = /\/v1\/auth\/(?:password|mfa|status|logout)$/;
+const PASSWORD_CHANGE_REQUIRED = 'An administrator reset your password. Choose a new password to continue.';
+
 async function requireAuth(req, res, next) {
   try {
     const user = await resolveUserFromRequest(req);
@@ -233,6 +272,9 @@ async function requireAuth(req, res, next) {
       return res.status(401).json({ error: 'Authentication required. Please log in or provide X-API-Key.' });
     }
     req.user = user;
+    if (!PASSWORD_CHANGE_ROUTES.test(req.originalUrl.split('?')[0]) && await passwordChangeRequired(user.id)) {
+      return res.status(403).json({ error: PASSWORD_CHANGE_REQUIRED, code: 'password_change_required' });
+    }
     next();
   } catch (err) {
     sendInternalError(res, err);
@@ -285,4 +327,6 @@ module.exports = {
   resolveUserFromRequest,
   requireAuth,
   requireAdmin,
+  passwordChangeRequired,
+  setPasswordChangeRequired,
 };

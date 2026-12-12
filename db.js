@@ -415,6 +415,22 @@ async function executeMock(sql, params = []) {
       .map(({ occurredAtMs, ...r }) => r);
   }
 
+  if (ql.startsWith("select max(id) as last_id from grc_security_events where user_id = ? and event = 'auth.login' and outcome = 'success'")) {
+    const ids = tables.grc_security_events
+      .filter((e) => e.user_id === Number(params[0]) && e.event === 'auth.login' && e.outcome === 'success')
+      .map((e) => e.id);
+    return [{ last_id: ids.length ? Math.max(...ids) : null }];
+  }
+  if (ql.startsWith("select id, occurred_at, event, user_id, actor_id from grc_security_events where user_id = ? and id > ? and outcome = 'success' and event in (")) {
+    const [uid, after, ...events] = params;
+    const m = ql.match(/limit (\d+)/);
+    return tables.grc_security_events
+      .filter((e) => e.user_id === Number(uid) && e.id > Number(after) && e.outcome === 'success' && events.includes(e.event))
+      .sort((a, b) => b.id - a.id)
+      .slice(0, m ? Number(m[1]) : undefined)
+      .map(({ id, occurred_at, event, user_id, actor_id }) => ({ id, occurred_at, event, user_id, actor_id }));
+  }
+
   if (ql === 'select 1 as ok') {
     return [{ ok: 1 }];
   }
@@ -445,6 +461,16 @@ async function executeMock(sql, params = []) {
       created_at: nowIso(),
     });
     return { insertId: id, affectedRows: 1 };
+  }
+
+  if (ql.startsWith('select must_change_password from grc_users where id = ?')) {
+    return tables.grc_users.filter((u) => u.id === Number(params[0])).slice(0, 1)
+      .map((u) => ({ must_change_password: u.must_change_password || 0 }));
+  }
+  if (ql.startsWith('update grc_users set must_change_password = ? where id = ?')) {
+    const u = tables.grc_users.find((x) => x.id === Number(params[1]));
+    if (u) u.must_change_password = Number(params[0]) ? 1 : 0;
+    return { affectedRows: u ? 1 : 0 };
   }
 
   if (ql.startsWith('select * from grc_users where id = ? limit 1')) {

@@ -16,6 +16,8 @@ const {
   resolveUserFromRequest,
   requireAuth,
   requireAdmin,
+  passwordChangeRequired,
+  setPasswordChangeRequired,
 } = require('./auth');
 const lockout = require('./loginLockout');
 const { exportUserData, deleteUserAccount, AccountDeletionError } = require('./accountData');
@@ -90,11 +92,17 @@ async function finishSignIn(req, user, mfaMethod) {
   await db.query('DELETE FROM grc_sessions WHERE expires_at <= NOW()');
   await lockoutSafely('prune', () => lockout.pruneStale(), null);
   const token = await createSession(user.id);
+  const changes = await securityLog.accountChangesSince(user.id);
+  const mustChange = await passwordChangeRequired(user.id);
   securityLog.record(req, {
     event: 'auth.login', outcome: 'success', username: user.username, userId: user.id,
     detail: mfaMethod ? { mfa: mfaMethod } : undefined,
   });
-  return { token, user: { id: user.id, username: user.username, role: user.role } };
+  const result = { token, user: { id: user.id, username: user.username, role: user.role } };
+  // Both are left out when there is nothing to say.
+  if (changes.length) result.account_changes = changes;
+  if (mustChange) result.password_change_required = true;
+  return result;
 }
 
 // A wrong second-factor code counts towards the same lockout as a wrong password.
@@ -188,12 +196,14 @@ function createAuthRouter() {
       const needsSetup = cntRows[0].cnt === 0;
       const user = needsSetup ? null : await resolveUserFromRequest(req);
       const policy = setupPolicy();
-      res.json({
+      const body = {
         needsSetup,
         setupTokenRequired: policy.mode !== 'open',
         authenticated: Boolean(user),
         user,
-      });
+      };
+      if (user && await passwordChangeRequired(user.id)) body.password_change_required = true;
+      res.json(body);
     } catch (err) {
       sendInternalError(res, err);
     }
@@ -364,6 +374,7 @@ function createAuthRouter() {
       if (newPassword === currentPassword) return res.status(400).json({ error: 'The new password must be different from the current one.' });
 
       await db.query('UPDATE grc_users SET password_hash = ? WHERE id = ?', [await hashPassword(newPassword), req.user.id]);
+      await setPasswordChangeRequired(req.user.id, false);
       const revoked = await revokeUserSessions(req.user.id, bearerTokenFrom(req));
       securityLog.record(req, {
         event: 'auth.password_change', outcome: 'success',
@@ -629,7 +640,13 @@ function createAuthRouter() {
         await revokeUserSessions(uid, uid === Number(req.user.id) ? bearerTokenFrom(req) : '');
         const target = await db.query('SELECT id, username, role, is_active, created_at FROM grc_users WHERE id = ?', [uid]);
         if (target.length) await lockoutSafely('clear', () => lockout.clearFailures(target[0].username), null);
-        securityLog.record(req, { event: 'admin.password_reset', outcome: 'success', username: target.length ? target[0].username : null, userId: uid });
+        // Someone else's reset password is known to the admin, so the user must replace
+        // it at their next sign-in (ASVS 5.0 V6.4.1). An admin resetting their own does not.
+        const mustChange = uid !== Number(req.user.id) && await setPasswordChangeRequired(uid, true);
+        securityLog.record(req, {
+          event: 'admin.password_reset', outcome: 'success', username: target.length ? target[0].username : null, userId: uid,
+          detail: { must_change: Boolean(mustChange) },
+        });
       }
 
       const rows = await db.query('SELECT id, username, role, is_active, created_at FROM grc_users WHERE id = ?', [uid]);

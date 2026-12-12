@@ -8,6 +8,62 @@
     else localStorage.removeItem('nism_auth_token');
   }
 
+  // Changes made to the account since the user last signed in (password, MFA, API key),
+  // kept from the sign-in answer until the signed-in bar can show them.
+  const ACCOUNT_CHANGE_TEXT = {
+    'auth.password_change': 'Your password was changed',
+    'admin.password_reset': 'Your password was reset',
+    'auth.mfa_enabled': 'Multi-factor sign-in was turned on',
+    'auth.mfa_disabled': 'Multi-factor sign-in was turned off',
+    'auth.mfa_recovery_codes': 'New MFA recovery codes were made',
+    'admin.mfa_reset': 'Your multi-factor sign-in was reset',
+    'auth.api_key_created': 'A new API key was made',
+    'admin.user_enabled': 'Your account was re-enabled',
+  };
+
+  function keepAccountChanges(res) {
+    try {
+      if (res && Array.isArray(res.account_changes) && res.account_changes.length) {
+        sessionStorage.setItem('nism_account_changes', JSON.stringify(res.account_changes));
+      } else {
+        sessionStorage.removeItem('nism_account_changes');
+      }
+    } catch (e) { /* storage unavailable: the notice is skipped */ }
+  }
+
+  function showAccountChanges() {
+    let changes = [];
+    try {
+      changes = JSON.parse(sessionStorage.getItem('nism_account_changes') || '[]');
+      sessionStorage.removeItem('nism_account_changes');
+    } catch (e) { return; }
+    const box = document.getElementById('accountNotice');
+    if (!box || !Array.isArray(changes) || !changes.length) return;
+    box.textContent = '';
+    box.style.display = 'block';
+    const title = document.createElement('b');
+    title.textContent = 'Since you last signed in:';
+    const list = document.createElement('ul');
+    list.style.margin = '6px 0';
+    changes.forEach((c) => {
+      const li = document.createElement('li');
+      const when = new Date(c.at);
+      const text = ACCOUNT_CHANGE_TEXT[c.event] || 'Your account was changed';
+      li.textContent = `${text}${c.by_admin ? ' by an administrator' : ''}${isNaN(when) ? '' : `, ${when.toLocaleString()}`}.`;
+      list.appendChild(li);
+    });
+    const hint = document.createElement('div');
+    hint.className = 'meta-line';
+    hint.textContent = 'If you did not expect a change, change your password and tell your administrator.';
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'btn';
+    close.textContent = 'Dismiss';
+    close.style.marginTop = '6px';
+    close.addEventListener('click', () => { box.style.display = 'none'; box.textContent = ''; });
+    box.append(title, list, hint, close);
+  }
+
   function renderSetupCard(tokenRequired) {
     const ws = document.getElementById('soaWorkspace');
     if (ws) ws.style.display = 'none';
@@ -96,6 +152,7 @@
         });
         if (res.mfa_required) return renderMfaCodeCard(res.mfa_token);
         if (res.mfa_enrolment_required) return renderMfaEnrolmentCard(res.mfa_token);
+        keepAccountChanges(res);
         setToken(res.token);
         await window.initAuthAndSoa();
       } catch (err) {
@@ -199,6 +256,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ mfa_token: mfaToken, code: input.value.trim() }),
         });
+        keepAccountChanges(res);
         setToken(res.token);
         await window.initAuthAndSoa();
       } catch (err) {
@@ -512,7 +570,9 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ password: pw }),
           });
-          window.alert('Password updated. The user has been signed out of all their sessions.');
+          window.alert(Number(btn.dataset.uid) === Number(currentUser && currentUser.id)
+            ? 'Password updated. Your other sessions have been signed out.'
+            : 'Password updated. The user has been signed out of all their sessions, and must choose a new password when they next sign in.');
           await renderAdminUsers();
         } catch (err) {
           window.alert('Error: ' + err.message);
@@ -543,14 +603,16 @@
   }
 
   // Change your own password. The server signs out every other session of the account.
-  function togglePasswordPanel() {
+  // forced: the account must change its password before anything else (after an admin reset).
+  function togglePasswordPanel(forced) {
     const box = document.getElementById('changePasswordBox');
     if (!box) return;
-    if (box.style.display === 'block') { box.style.display = 'none'; box.innerHTML = ''; return; }
+    if (box.style.display === 'block' && !forced) { box.style.display = 'none'; box.innerHTML = ''; return; }
     box.style.display = 'block';
     box.innerHTML = `
       <div style="margin-top:10px;padding:12px;border:1px solid var(--border);border-radius:8px;">
         <b>Change your password</b>
+        ${forced ? '<p style="margin:6px 0;color:#9a6700;">An administrator reset your password. Choose a new one to continue: enter the password they gave you as the current password.</p>' : ''}
         <p class="meta-line" style="margin:6px 0;">You stay signed in here. Every other browser or device signed in to this account is signed out. Your API key does not change.</p>
         <div class="row">
           <input type="password" id="cpCurrent" placeholder="Current password" autocomplete="current-password" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;max-width:200px;" />
@@ -580,6 +642,7 @@
         });
         box.style.display = 'none';
         box.innerHTML = '';
+        if (forced) { await window.initAuthAndSoa(); setAccountMsg('Password changed.', '#15803d'); return; }
         const n = Number(res.other_sessions_signed_out) || 0;
         setAccountMsg(`Password changed.${n ? ` ${n} other session${n === 1 ? ' was' : 's were'} signed out.` : ''}`, '#15803d');
       } catch (err) {
@@ -745,6 +808,7 @@
           </div>
         </div>
         <div id="accountMsg" class="save-msg" style="display:block;"></div>
+        <div id="accountNotice" role="status" style="display:none;margin-top:10px;padding:10px 12px;border:1px solid #d4a72c;background:#fff8c5;color:#3d2e00;border-radius:8px;font-size:0.9rem;"></div>
         <div id="changePasswordBox" style="display:none;"></div>
         <div id="mfaBox" style="display:none;"></div>
         <div id="deleteAccountBox" style="display:none;"></div>
@@ -789,7 +853,7 @@
       });
     }
 
-    document.getElementById('changePasswordBtn').addEventListener('click', togglePasswordPanel);
+    document.getElementById('changePasswordBtn').addEventListener('click', () => togglePasswordPanel(false));
     document.getElementById('mfaBtn').addEventListener('click', () => toggleMfaPanel(false));
     document.getElementById('exportDataBtn').addEventListener('click', exportMyData);
     document.getElementById('deleteAccountBtn').addEventListener('click', () => toggleDeletePanel(user));
@@ -816,6 +880,15 @@
     }
     hideExpiredBanner();
     renderAuthenticatedBar(status.user);
+    showAccountChanges();
+    if (status.password_change_required) {
+      // The server refuses everything else until then, so the workspace is not loaded.
+      if (window.resetSoaWorkspace) window.resetSoaWorkspace();
+      const ws = document.getElementById('soaWorkspace');
+      if (ws) ws.style.display = 'none';
+      togglePasswordPanel(true);
+      return;
+    }
     promptMfaIfRequired();
     if (window.loadSoaWorkspace) await window.loadSoaWorkspace();
   };

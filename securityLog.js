@@ -130,9 +130,47 @@ async function list(filters = {}) {
   });
 }
 
+// Changes to an account that its owner should hear about (ASVS 5.0 V6.3.7, ISM-1504).
+const ACCOUNT_CHANGE_EVENTS = [
+  'auth.password_change', 'admin.password_reset', 'auth.mfa_enabled', 'auth.mfa_disabled',
+  'auth.mfa_recovery_codes', 'admin.mfa_reset', 'auth.api_key_created', 'admin.user_enabled',
+];
+
+/**
+ * Credential and MFA changes made to a user's account since their last successful
+ * sign-in, newest first (at most 20), for the notice shown when they next sign in.
+ * Empty on a user's first sign-in.
+ * Call before recording the new sign-in. Never throws: an empty list on any error.
+ */
+async function accountChangesSince(userId) {
+  try {
+    await ensureTable();
+    const uid = Number(userId);
+    const last = await db.query(
+      "SELECT MAX(id) AS last_id FROM grc_security_events WHERE user_id = ? AND event = 'auth.login' AND outcome = 'success'",
+      [uid]
+    );
+    const lastId = Number((last[0] && last[0].last_id) || 0);
+    // A first sign-in has nothing to compare with: what happened before it was account set-up.
+    if (!lastId) return [];
+    const rows = await db.query(
+      `SELECT id, occurred_at, event, user_id, actor_id FROM grc_security_events WHERE user_id = ? AND id > ? AND outcome = 'success' AND event IN (${ACCOUNT_CHANGE_EVENTS.map(() => '?').join(', ')}) ORDER BY id DESC LIMIT 20`,
+      [uid, lastId, ...ACCOUNT_CHANGE_EVENTS]
+    );
+    return rows.map((r) => ({
+      at: r.occurred_at instanceof Date ? r.occurred_at.toISOString() : r.occurred_at,
+      event: r.event,
+      by_admin: r.actor_id != null && Number(r.actor_id) !== uid,
+    }));
+  } catch (err) {
+    console.error('[security] Could not read account changes:', err && (err.code || err.message));
+    return [];
+  }
+}
+
 /** Tests only: wait for every write started so far. */
 function flush() {
   return Promise.all(Array.from(pending));
 }
 
-module.exports = { record, list, flush, EVENTS, CREATE_TABLE_SQL };
+module.exports = { record, list, accountChangesSince, ACCOUNT_CHANGE_EVENTS, flush, EVENTS, CREATE_TABLE_SQL };
