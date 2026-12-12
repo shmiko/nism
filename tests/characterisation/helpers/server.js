@@ -58,7 +58,13 @@ const BASE_ENV_KEYS = ['PATH', 'HOME', 'SystemRoot', 'TEMP', 'TMP', 'TMPDIR', 'N
 async function startApp(opts = {}) {
   const cwd = prepareAppCopy();
   const port = await freePort();
-  const env = { PORT: String(port), TZ: 'UTC', LANG: 'C', CATALOG_CACHE_MAX: '20' };
+  // PASSWORD_BREACH_CHECK=off: the app never calls the Have I Been Pwned API from tests.
+  // NISM_SETTINGS points nowhere, so a ~/.nism/settings.json on the machine cannot change results.
+  const env = {
+    PORT: String(port), TZ: 'UTC', LANG: 'C', CATALOG_CACHE_MAX: '20',
+    PASSWORD_BREACH_CHECK: 'off',
+    NISM_SETTINGS: path.join(os.tmpdir(), 'nism-characterisation-no-settings.json'),
+  };
   for (const key of BASE_ENV_KEYS) if (process.env[key] !== undefined) env[key] = process.env[key];
 
   if (opts.db === 'mysql') {
