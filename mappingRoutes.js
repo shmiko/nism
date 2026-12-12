@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('./db');
 const { requireAuth } = require('./auth');
+const { sendInternalError } = require('./security');
 const { parseFramework, findFrameworkControl } = require('./soaFrameworkHelper');
 
 const VALID_RELS = ['Equivalent', 'Supports', 'Partial', 'Related'];
@@ -62,7 +63,7 @@ function createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fi
 
       res.json({ count: enriched.length, mappings: enriched });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -96,7 +97,7 @@ function createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fi
       );
       res.status(201).json(saved[0]);
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -114,7 +115,7 @@ function createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fi
       await db.query('DELETE FROM grc_mappings WHERE id = ?', [id]);
       res.json({ deleted: id });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 

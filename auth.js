@@ -1,5 +1,6 @@
 const crypto = require('crypto');
 const db = require('./db');
+const { sendInternalError } = require('./security');
 
 function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -63,7 +64,7 @@ async function requireAuth(req, res, next) {
     req.user = user;
     next();
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    sendInternalError(res, err);
   }
 }
 

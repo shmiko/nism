@@ -4,6 +4,24 @@ const ALLOWED_ORIGINS = new Set([
   'http://localhost:3000',
 ]);
 
+function getAllowedOrigins() {
+  const set = new Set(ALLOWED_ORIGINS);
+  if (process.env.ALLOWED_ORIGINS) {
+    for (const o of process.env.ALLOWED_ORIGINS.split(',')) {
+      const clean = o.trim();
+      if (clean) set.add(clean);
+    }
+  }
+  return set;
+}
+
+const PUBLIC_READ_PATH_REGEX = /^\/(?:nism\/)?(?:v1\/(?:controls|compare|releases|taxonomy|words|maturity|export\.csv|health|db-health|search|pspf|nist|e8|fips|aescsf|nato|mitre|irap|soc2|cps234|iso|zta|disp|glossary)|ui-assets|public)(?:\/|\?|$)/i;
+
+function isPublicReadRoute(req) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return false;
+  return PUBLIC_READ_PATH_REGEX.test(req.path);
+}
+
 function securityHeaders(req, res, next) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -12,17 +30,37 @@ function securityHeaders(req, res, next) {
   }
 
   const origin = req.headers.origin;
-  if (origin && ALLOWED_ORIGINS.has(origin)) {
+  const allowedOrigins = getAllowedOrigins();
+
+  if (origin && allowedOrigins.has(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
-  } else if (!/\/v1\/(systems|auth)/.test(req.path)) {
+  } else if (isPublicReadRoute(req)) {
     res.setHeader('Access-Control-Allow-Origin', '*');
   }
 
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-API-Key');
-  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  if (req.method === 'OPTIONS') {
+    if (!res.getHeader('Access-Control-Allow-Origin') && isPublicReadRoute(req)) {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+    }
+    return res.sendStatus(204);
+  }
   next();
+}
+
+/**
+ * Sanitize error response so internal database error messages, SQL strings,
+ * or server paths are not leaked to clients in production.
+ */
+function sendInternalError(res, err, fallback = 'Internal server error') {
+  if (err) {
+    console.error('[server error]', err && (err.stack || err.message || err));
+  }
+  const isProd = process.env.NODE_ENV === 'production';
+  const message = isProd ? fallback : ((err && err.message) || fallback);
+  return res.status(500).json({ error: message });
 }
 
 let warnedSharedBucket = false;
@@ -83,4 +121,4 @@ function createRateLimiter(opts) {
   };
 }
 
-module.exports = { securityHeaders, createRateLimiter };
+module.exports = { securityHeaders, createRateLimiter, sendInternalError };

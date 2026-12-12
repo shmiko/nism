@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('./db');
 const { requireAuth } = require('./auth');
+const { sendInternalError } = require('./security');
 const { normalizeClassification } = require('./ismParser');
 const { parseFramework, loadFrameworkItems, findFrameworkControl } = require('./soaFrameworkHelper');
 
@@ -36,7 +37,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
       `, [req.user.id]);
       res.json({ systems: rows });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -54,7 +55,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
       const rows = await db.query('SELECT * FROM grc_systems WHERE id = ?', [result.insertId]);
       res.status(201).json(rows[0]);
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -121,7 +122,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
 
       res.json({ system, frameworks, raidSummary });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -282,7 +283,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
         results: result.rows.slice(result.offset, result.offset + result.limit),
       });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -300,7 +301,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
       res.setHeader('Content-Disposition', `attachment; filename="${result.framework.toLowerCase()}-soa-system-${systemId}-${safeRel}.csv"`);
       res.send(csv);
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -347,7 +348,7 @@ function createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsSt
       );
       res.json(saved[0]);
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 

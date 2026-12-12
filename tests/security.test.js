@@ -60,3 +60,64 @@ test('password hashes use unique salts and verify securely', () => {
   assert.equal(verifyPassword('wrong password', first), false);
   assert.equal(verifyPassword('password', 'malformed-hash'), false);
 });
+
+test('inverted CORS blocks wildcard origin on mutations and private routes', async () => {
+  const app = express();
+  app.use(securityHeaders);
+  app.get('/v1/drone/assets', (_req, res) => res.json({ ok: true }));
+  app.get('/v1/systems', (_req, res) => res.json({ ok: true }));
+  app.get('/v1/raid', (_req, res) => res.json({ ok: true }));
+  app.get('/v1/mappings', (_req, res) => res.json({ ok: true }));
+  app.post('/public', (_req, res) => res.json({ ok: true }));
+  app.get('/v1/controls', (_req, res) => res.json({ ok: true }));
+
+  await withServer(app, async (baseUrl) => {
+    // Private routes must NOT get Access-Control-Allow-Origin: * from unknown origins
+    for (const route of ['/v1/drone/assets', '/v1/systems', '/v1/raid', '/v1/mappings']) {
+      const res = await fetch(`${baseUrl}${route}`, { headers: { Origin: 'https://attacker.example' } });
+      assert.equal(res.headers.get('access-control-allow-origin'), null, `Route ${route} should not allow unknown origin`);
+    }
+
+    // Mutations on public routes must NOT get Access-Control-Allow-Origin: * from unknown origins
+    const postRes = await fetch(`${baseUrl}/public`, { method: 'POST', headers: { Origin: 'https://attacker.example' } });
+    assert.equal(postRes.headers.get('access-control-allow-origin'), null);
+
+    // Public catalog GET routes DO allow wildcard reads
+    const controlsRes = await fetch(`${baseUrl}/v1/controls`, { headers: { Origin: 'https://attacker.example' } });
+    assert.equal(controlsRes.headers.get('access-control-allow-origin'), '*');
+  });
+});
+
+test('sendInternalError sanitizes error details in production', async () => {
+  const { sendInternalError } = require('../security');
+  const app = express();
+  app.get('/error-test', (_req, res) => {
+    const err = new Error('Database connection failed: SELECT * FROM secrets at /app/secret.js:12');
+    sendInternalError(res, err, 'An unexpected error occurred. Please try again.');
+  });
+
+  const prevEnv = process.env.NODE_ENV;
+  try {
+    // 1. Under production, internal details must NOT be returned in JSON
+    process.env.NODE_ENV = 'production';
+    await withServer(app, async (baseUrl) => {
+      const res = await fetch(`${baseUrl}/error-test`);
+      assert.equal(res.status, 500);
+      const json = await res.json();
+      assert.equal(json.error, 'An unexpected error occurred. Please try again.');
+      assert.ok(!JSON.stringify(json).includes('Database connection failed'));
+      assert.ok(!JSON.stringify(json).includes('/app/secret.js'));
+    });
+
+    // 2. Outside production, error message is available for debugging
+    process.env.NODE_ENV = 'development';
+    await withServer(app, async (baseUrl) => {
+      const res = await fetch(`${baseUrl}/error-test`);
+      assert.equal(res.status, 500);
+      const json = await res.json();
+      assert.match(json.error, /Database connection failed/);
+    });
+  } finally {
+    process.env.NODE_ENV = prevEnv;
+  }
+});

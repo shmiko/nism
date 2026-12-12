@@ -1,6 +1,6 @@
 const express = require('express');
 const { requireAuth } = require('./auth');
-const { createRateLimiter } = require('./security');
+const { createRateLimiter, sendInternalError } = require('./security');
 
 const MAX_DETECT_TEXT_CHARS = 20000;
 const MAX_TERM_CHARS = 200;
@@ -62,7 +62,7 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
         terms,
       });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -71,7 +71,7 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
       const categories = await glossaryStore.getCategories();
       res.json({ categories });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -80,7 +80,7 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
       const frameworks = await glossaryStore.getFrameworks();
       res.json({ frameworks });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -90,7 +90,7 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
       if (!item) return res.status(404).json({ error: `Term '${req.params.id}' not found` });
       res.json(item);
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -109,7 +109,7 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
       if (!deleted) return res.status(404).json({ error: 'Term not found' });
       res.json({ success: true, deleted: req.params.id });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -121,7 +121,7 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
       res.setHeader('Content-Disposition', 'attachment; filename="cybersecurity-grc-glossary.csv"');
       res.send(csv);
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 

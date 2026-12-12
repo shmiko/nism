@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('./db');
 const { requireAuth } = require('./auth');
+const { sendInternalError } = require('./security');
 
 const VALID_TYPES = ['Risk', 'Assumption', 'Issue', 'Dependency'];
 const VALID_SEVERITIES = ['Low', 'Medium', 'High', 'Extreme'];
@@ -65,7 +66,7 @@ function createRaidRouter() {
 
       res.json({ systemId, summary, count: filtered.length, items: filtered });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -101,7 +102,7 @@ function createRaidRouter() {
       const rows = await db.query('SELECT * FROM grc_raid_items WHERE id = ?', [result.insertId]);
       res.status(201).json(rows[0]);
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -143,7 +144,7 @@ function createRaidRouter() {
       const updated = await db.query('SELECT * FROM grc_raid_items WHERE id = ?', [raidId]);
       res.json(updated[0]);
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -161,7 +162,7 @@ function createRaidRouter() {
       if (!result.affectedRows) return res.status(404).json({ error: 'RAID item not found' });
       res.json({ deleted: raidId });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 

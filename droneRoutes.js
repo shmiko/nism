@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('./db');
 const { requireAuth } = require('./auth');
+const { sendInternalError } = require('./security');
 
 const VALID_STATUSES = ['Not Assessed', 'Compliant', 'Partially Compliant', 'Non-Compliant', 'Not Applicable'];
 const VALID_RATINGS = ['Low', 'Medium', 'High', 'Extreme'];
@@ -26,7 +27,7 @@ function createDroneRouter() {
       `, [req.user.id]);
       res.json({ assets: rows });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -54,7 +55,7 @@ function createDroneRouter() {
       const rows = await db.query('SELECT * FROM drone_assets WHERE id = ?', [result.insertId]);
       res.status(201).json(rows[0]);
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -69,7 +70,7 @@ function createDroneRouter() {
       if (!result.affectedRows) return res.status(404).json({ error: 'Drone asset not found' });
       res.json({ deleted: droneId });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -81,7 +82,7 @@ function createDroneRouter() {
       );
       res.json({ count: rows.length, controls: rows });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -116,7 +117,7 @@ function createDroneRouter() {
 
       res.status(201).json({ imported, sharedWithAllUsers: targetUserId === 0 });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -135,7 +136,7 @@ function createDroneRouter() {
       await db.query('DELETE FROM drone_controls WHERE id = ?', [cid]);
       res.json({ deleted: cid });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -187,7 +188,7 @@ function createDroneRouter() {
 
       res.json({ drone: dRows[0], summary, results });
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
@@ -227,7 +228,7 @@ function createDroneRouter() {
       if (!saved.length) return res.status(500).json({ error: 'Failed to retrieve saved assessment.' });
       res.json(saved[0]);
     } catch (err) {
-      res.status(500).json({ error: err.message });
+      sendInternalError(res, err);
     }
   });
 
