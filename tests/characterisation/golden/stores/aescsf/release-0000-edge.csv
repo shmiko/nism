@@ -1,0 +1,5 @@
+﻿ID,Domain,DomainName,Type,Objective,MIL,SecurityProfiles,Title,Description,Guidance,References
+"X-1","RISK","RISK","Practice","","MIL-1","SP-1","Defaults only","","",""
+"Y-2","RISK","RISK","Approach","Obj","MIL-3","SP-2; SP-3","","Access review","Guide","Refs"
+"Z-3","RISK","RISK","practice","","MIL-1","SP-1","","","",""
+"NC-1","","No code","Practice","","MIL-2","SP-1","","","",""

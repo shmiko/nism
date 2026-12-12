@@ -1,0 +1,8 @@
+﻿ID,Stage,Category,Section,Levels,Title,Description,Guidance,References
+"V9.9.9","std-a","General","","All Classifications","Lower-case id","Plain description","",""
+"A.5.1","std-a","Organisational Controls","5","X; y","","","Some guidance","Ref 1"
+"ZTA-Q1","std-a","Organisational","","All Classifications","","","",""
+"ASVS-V1.2.3","std-a","General","","All Classifications","Prefixed","Access control access","",""
+"ISO-7.7","std-a","General","","Z","Iso prefixed","","",""
+"V2.0.1","std-a","General","","All Classifications","V prefixed","","",""
+"B-1","B","Technical","","All Classifications","Only one","","",""

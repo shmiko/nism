@@ -1,0 +1,8 @@
+﻿ID,Standard,Category,Section,Attributes,Title,Description,Guidance,References
+"V9.9.9","std-a","General","","ISO/IEC 27001:2022","Lower-case id","Plain description","",""
+"A.5.1","std-a","Organisational Controls","5","X; y","","","Some guidance","Ref 1"
+"ZTA-Q1","std-a","Organisational","","ISO/IEC 27001:2022","","","",""
+"ASVS-V1.2.3","std-a","General","","ISO/IEC 27001:2022","Prefixed","Access control access","",""
+"ISO-7.7","std-a","General","","Z","Iso prefixed","","",""
+"V2.0.1","std-a","General","","ISO/IEC 27001:2022","V prefixed","","",""
+"B-1","B","Technical","","ISO/IEC 27001:2022","Only one","","",""

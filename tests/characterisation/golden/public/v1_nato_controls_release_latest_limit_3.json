@@ -1,0 +1,58 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2025",
+    "total": 29,
+    "limit": 3,
+    "offset": 0,
+    "count": 3,
+    "results": [
+      {
+        "id": "NATO-4774-01",
+        "standard": "DCS (STANAG 4774/4778/5678)",
+        "standardName": "NATO Data-Centric Security Trinity (STANAG 4774, 4778 & 5678)",
+        "category": "Confidentiality Labelling",
+        "section": "STANAG 4774 / ADatP-4774 — Label Syntax",
+        "title": "Machine-Readable XML Confidentiality Metadata Label Syntax",
+        "levels": [
+          "All Classifications",
+          "DCS-1 (Labelling)"
+        ],
+        "description": "Attach standardized, machine-readable XML confidentiality labels to all NATO data objects, explicitly declaring the governing security policy identifier (OID), classification level, originator, and releasability caveats.",
+        "guidance": "Enforce validated ADatP-4774 XML schema structure across messages, documents, files, and API payloads. Avoid ambiguous free-text classification strings; use registered NATO/national XML Security Policy Information File (SPIF) policy identifiers so federated Coalition policy engines evaluate labels deterministically.",
+        "references": "STANAG 4774 Ed.1; ADatP-4774; AC/322-D(2004)0021"
+      },
+      {
+        "id": "NATO-4774-02",
+        "standard": "DCS (STANAG 4774/4778/5678)",
+        "standardName": "NATO Data-Centric Security Trinity (STANAG 4774, 4778 & 5678)",
+        "category": "Confidentiality Labelling",
+        "section": "STANAG 4774 / AC/322-D(2004)0022 — Releasability & Marking",
+        "title": "Consistent Releasability Caveats, Privacy Marks & Human-Readable Rendering",
+        "levels": [
+          "NATO RESTRICTED+",
+          "DCS-1 (Labelling)"
+        ],
+        "description": "Encode dissemination caveats (e.g., RELEASABLE TO, NATO EYES ONLY, national caveats) and ensure consistent human-readable banner/portion markings synchronized with underlying electronic metadata labels across C3 systems.",
+        "guidance": "Maintain synchronized visual header/footer classification banners derived directly from the authoritative ADatP-4774 label via SPIF equivalence mappings. Validate caveat precedence when aggregating or fusing multi-source intelligence objects.",
+        "references": "AC/322-D(2004)0022 (INV); STANAG 4774; XML SPIF"
+      },
+      {
+        "id": "NATO-4778-01",
+        "standard": "DCS (STANAG 4774/4778/5678)",
+        "standardName": "NATO Data-Centric Security Trinity (STANAG 4774, 4778 & 5678)",
+        "category": "Metadata Binding",
+        "section": "STANAG 4778 / ADatP-4778 — Binding Mechanism",
+        "title": "Tamper-Evident Binding of Confidentiality Labels to Data Objects",
+        "levels": [
+          "NATO CONFIDENTIAL+",
+          "DCS-2 (ABAC / Binding)"
+        ],
+        "description": "Cryptographically or structurally bind ADatP-4774 confidentiality metadata labels to their associated XML payloads, binary files, emails, or streaming objects so labels cannot be stripped, forged, or altered in transit or at rest.",
+        "guidance": "Implement ADatP-4778.2 binding profiles using enveloped or detached XMLDSig / JWS / CMS cryptographic signatures linking a cryptographic digest of the data object to the label payload. Reject or quarantine objects whose binding verification fails.",
+        "references": "STANAG 4778 Ed.1; ADatP-4778.2; XMLDSig / RFC 7515"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "NATO-4774-01",
+    "standard": "DCS (STANAG 4774/4778/5678)",
+    "standardName": "NATO Data-Centric Security Trinity (STANAG 4774, 4778 & 5678)",
+    "category": "Confidentiality Labelling",
+    "section": "STANAG 4774 / ADatP-4774 — Label Syntax",
+    "title": "Machine-Readable XML Confidentiality Metadata Label Syntax",
+    "levels": [
+      "All Classifications",
+      "DCS-1 (Labelling)"
+    ],
+    "description": "Attach standardized, machine-readable XML confidentiality labels to all NATO data objects, explicitly declaring the governing security policy identifier (OID), classification level, originator, and releasability caveats.",
+    "guidance": "Enforce validated ADatP-4774 XML schema structure across messages, documents, files, and API payloads. Avoid ambiguous free-text classification strings; use registered NATO/national XML Security Policy Information File (SPIF) policy identifiers so federated Coalition policy engines evaluate labels deterministically.",
+    "references": "STANAG 4774 Ed.1; ADatP-4774; AC/322-D(2004)0021"
+  }
+}

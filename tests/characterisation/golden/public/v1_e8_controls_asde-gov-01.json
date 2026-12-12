@@ -1,0 +1,21 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "ASDE-GOV-01",
+    "frameworkType": "ASD_ESSENTIALS",
+    "chapter": "Enterprise IT",
+    "domain": "GOV",
+    "domainName": "Governance and Culture",
+    "phase": "Continuous",
+    "function": "Govern",
+    "principle": "GOV-01: Clear Cyber Security Accountability & Leadership",
+    "strategyId": "GOV",
+    "strategyName": "Governance and Culture",
+    "level": "Continuous",
+    "title": "Assign Executive Ownership & Risk Governance",
+    "description": "Establish clear executive accountability for cyber security risk decisions, endorse security policies, and govern security outcomes across all technology domains.",
+    "guidance": "Designate an accountable executive owner for each ASD Essentials domain, integrate action effectiveness reporting into executive risk committees, and review progress quarterly.",
+    "references": "ASD Essentials (Enterprise IT) GOV-01; ISM-0039, ISM-0714"
+  }
+}
