@@ -5,20 +5,70 @@ const { storedSecret, isLegacyFormat, migrateLegacySecrets } = require('./secret
 const securityLog = require('./securityLog');
 const { getSetting, isOn } = require('./serverSettings');
 
-function hashPassword(password) {
-  const salt = crypto.randomBytes(16).toString('hex');
-  const derived = crypto.scryptSync(String(password), salt, 64).toString('hex');
-  return `${salt}:${derived}`;
+/**
+ * Passwords are hashed with scrypt (ASVS 5.0 V11.4.2, ISM-0507). New hashes use
+ * N=2^17, r=8, p=1 (OWASP's recommended minimum, 128 MiB of work memory) and store
+ * their parameters: "scrypt$17$8$1$<salt hex>$<hash hex>". Hashes written before
+ * this ("<salt hex>:<hash hex>") used Node's default N=2^14 and still verify;
+ * needsRehash() spots them so sign-in can upgrade them in place.
+ * PASSWORD_SCRYPT_LOG_N (environment or ~/.nism/settings.json, 14 to 20) lowers or
+ * raises the cost for a host that cannot spare the memory.
+ * Hashing runs on libuv's thread pool (crypto.scrypt), not the event loop, so one
+ * sign-in does not stall every other request for a third of a second.
+ */
+const SCRYPT_R = 8;
+const SCRYPT_P = 1;
+const SCRYPT_KEYLEN = 64;
+const LEGACY_LOG_N = 14;
+
+function scryptLogN() {
+  const n = Number(getSetting('PASSWORD_SCRYPT_LOG_N'));
+  return Number.isInteger(n) && n >= 14 && n <= 20 ? n : 17;
 }
 
-function verifyPassword(password, storedHash) {
-  const parts = String(storedHash || '').split(':');
-  if (parts.length !== 2) return false;
-  const salt = parts[0];
-  const expected = Buffer.from(parts[1], 'hex');
-  const actual = crypto.scryptSync(String(password), salt, 64);
-  if (expected.length !== actual.length) return false;
+function scryptAsync(password, salt, logN, r, p) {
+  const N = 2 ** logN;
+  // scrypt needs 128 * N * r bytes; allow that plus headroom over Node's 32 MiB default.
+  const maxmem = 128 * N * r * p + 32 * 1024 * 1024;
+  return new Promise((resolve, reject) => {
+    crypto.scrypt(String(password), salt, SCRYPT_KEYLEN, { N, r, p, maxmem }, (err, key) => (err ? reject(err) : resolve(key)));
+  });
+}
+
+function parseHash(storedHash) {
+  const text = String(storedHash || '');
+  if (text.startsWith('scrypt$')) {
+    const [, logN, r, p, salt, hash] = text.split('$');
+    const nums = [logN, r, p].map(Number);
+    if (!nums.every((x) => Number.isInteger(x) && x > 0) || nums[0] > 20 || !salt || !/^[0-9a-f]+$/i.test(hash || '')) return null;
+    return { logN: nums[0], r: nums[1], p: nums[2], salt, hash };
+  }
+  const parts = text.split(':');
+  if (parts.length !== 2 || !parts[0] || !/^[0-9a-f]+$/i.test(parts[1])) return null;
+  return { logN: LEGACY_LOG_N, r: SCRYPT_R, p: SCRYPT_P, salt: parts[0], hash: parts[1], legacy: true };
+}
+
+async function hashPassword(password) {
+  const logN = scryptLogN();
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = await scryptAsync(password, salt, logN, SCRYPT_R, SCRYPT_P);
+  return `scrypt$${logN}$${SCRYPT_R}$${SCRYPT_P}$${salt}$${derived.toString('hex')}`;
+}
+
+async function verifyPassword(password, storedHash) {
+  const parsed = parseHash(storedHash);
+  if (!parsed) return false;
+  const expected = Buffer.from(parsed.hash, 'hex');
+  if (expected.length !== SCRYPT_KEYLEN) return false;
+  const actual = await scryptAsync(password, parsed.salt, parsed.logN, parsed.r, parsed.p);
   return crypto.timingSafeEqual(expected, actual);
+}
+
+/** True when a stored hash uses weaker parameters than new hashes would. */
+function needsRehash(storedHash) {
+  const parsed = parseHash(storedHash);
+  if (!parsed) return false;
+  return Boolean(parsed.legacy) || parsed.logN < scryptLogN() || parsed.r < SCRYPT_R || parsed.p < SCRYPT_P;
 }
 
 function generateToken() {
@@ -28,9 +78,13 @@ function generateToken() {
 // Used when the username does not exist, so a failed sign-in costs the same scrypt
 // work either way and response time does not reveal which usernames exist.
 let dummyHash = null;
-function verifyAgainstDummy(password) {
-  if (!dummyHash) dummyHash = hashPassword(generateToken());
-  verifyPassword(password, dummyHash);
+let dummyLogN = null;
+async function verifyAgainstDummy(password) {
+  if (!dummyHash || dummyLogN !== scryptLogN()) {
+    dummyLogN = scryptLogN();
+    dummyHash = await hashPassword(generateToken());
+  }
+  await verifyPassword(password, dummyHash);
   return false;
 }
 
@@ -219,6 +273,7 @@ function requireAdmin(req, res, next) {
 module.exports = {
   hashPassword,
   verifyPassword,
+  needsRehash,
   generateToken,
   verifyAgainstDummy,
   sessionIdleSeconds,

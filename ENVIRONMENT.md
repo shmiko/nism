@@ -51,6 +51,7 @@ Applied when a password is set: first-run setup, an admin creating a user or res
 |---|---|---|
 | `PASSWORD_MIN_LENGTH` | 15 | Minimum length (ISM-0421 for systems up to PROTECTED; use 17 for SECRET and 20 for TOP SECRET). Never below 8. The maximum is 256. There are no complexity rules (ISM-2080). |
 | `PASSWORD_BREACH_CHECK` | on | Also refuse passwords found in known data breaches, using the Have I Been Pwned range API, which only receives the first 5 characters of the password's SHA-1 hash. If the API cannot be reached the change goes ahead. `off` uses only the built-in list of about 46,000 common passwords (`data/security/common-passwords.txt`), which always applies. |
+| `PASSWORD_SCRYPT_LOG_N` | 17 | Cost of password hashing: scrypt with N=2^this, r=8, p=1. Each sign-in or password change uses about 128 MiB of memory for a third of a second at 17. Lower it to 15 or 16 only if the host's memory limit is hit; 14 to 20 are accepted. Existing hashes made with less are upgraded at each user's next sign-in. |
 
 ## Multi-factor sign-in
 

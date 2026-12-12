@@ -6,6 +6,7 @@ const { createRateLimiter, sendInternalError } = require('./security');
 const {
   hashPassword,
   verifyPassword,
+  needsRehash,
   generateToken,
   verifyAgainstDummy,
   bearerTokenFrom,
@@ -127,6 +128,21 @@ async function mfaCaller(req) {
   return { user, duringSignIn: false };
 }
 
+/**
+ * After a correct password, re-hash a stored hash made with weaker scrypt settings
+ * (see auth.js). Best effort: a failed upgrade is retried at the next sign-in.
+ */
+async function upgradePasswordHash(user, password) {
+  if (!needsRehash(user.password_hash)) return;
+  try {
+    const fresh = await hashPassword(password);
+    await db.query('UPDATE grc_users SET password_hash = ? WHERE id = ?', [fresh, user.id]);
+    user.password_hash = fresh;
+  } catch (err) {
+    console.error('[auth] Could not upgrade a password hash:', err && (err.code || err.message));
+  }
+}
+
 function createAuthRouter() {
   const router = express.Router();
   const authAttemptLimiter = createRateLimiter({
@@ -211,7 +227,7 @@ function createAuthRouter() {
       const weak = await checkNewPassword(password, { username });
       if (weak) return res.status(400).json({ error: weak });
 
-      const passHash = hashPassword(password);
+      const passHash = await hashPassword(password);
       // Only the key's digest is stored; nobody is shown this one. The admin can make a
       // key of their own with "New API Key".
       const [result] = await db.getPool().execute(
@@ -250,15 +266,15 @@ function createAuthRouter() {
       // is still hashed, so neither the body nor the timing says it is locked.
       const lock = await lockoutSafely('check', () => lockout.getLockStatus(username), { locked: false });
       if (lock.locked) {
-        verifyAgainstDummy(password);
+        await verifyAgainstDummy(password);
         securityLog.record(req, { event: 'auth.login', outcome: 'failure', username, detail: { reason: 'locked' } });
         return res.status(401).json({ error: INVALID_LOGIN });
       }
 
       const rows = await db.query('SELECT * FROM grc_users WHERE username = ? LIMIT 1', [username]);
       const passwordOk = rows.length
-        ? verifyPassword(password, rows[0].password_hash)
-        : verifyAgainstDummy(password);
+        ? await verifyPassword(password, rows[0].password_hash)
+        : await verifyAgainstDummy(password);
       if (!rows.length || !rows[0].is_active || !passwordOk) {
         let reason = 'bad_password';
         if (!rows.length) reason = 'unknown_user';
@@ -278,6 +294,7 @@ function createAuthRouter() {
       }
 
       const user = rows[0];
+      await upgradePasswordHash(user, password);
       // The failure counter is cleared only once sign-in completes, so a correct
       // password cannot be used to reset it between guesses at the second factor.
       const second = await secondFactorStep(req, user);
@@ -336,7 +353,7 @@ function createAuthRouter() {
       }
 
       const rows = await db.query('SELECT * FROM grc_users WHERE username = ? LIMIT 1', [req.user.username]);
-      if (!rows.length || Number(rows[0].id) !== Number(req.user.id) || !verifyPassword(currentPassword, rows[0].password_hash)) {
+      if (!rows.length || Number(rows[0].id) !== Number(req.user.id) || !(await verifyPassword(currentPassword, rows[0].password_hash))) {
         // 403, not 401: the UI treats a 401 as an expired session and signs the user out.
         securityLog.record(req, { event: 'auth.password_change', outcome: 'failure', detail: { reason: 'wrong_current_password' } });
         return res.status(403).json({ error: 'Current password is incorrect.' });
@@ -346,7 +363,7 @@ function createAuthRouter() {
       if (weak) return res.status(400).json({ error: weak });
       if (newPassword === currentPassword) return res.status(400).json({ error: 'The new password must be different from the current one.' });
 
-      await db.query('UPDATE grc_users SET password_hash = ? WHERE id = ?', [hashPassword(newPassword), req.user.id]);
+      await db.query('UPDATE grc_users SET password_hash = ? WHERE id = ?', [await hashPassword(newPassword), req.user.id]);
       const revoked = await revokeUserSessions(req.user.id, bearerTokenFrom(req));
       securityLog.record(req, {
         event: 'auth.password_change', outcome: 'success',
@@ -402,7 +419,7 @@ function createAuthRouter() {
       }
 
       const rows = await db.query('SELECT * FROM grc_users WHERE username = ? LIMIT 1', [req.user.username]);
-      if (!rows.length || Number(rows[0].id) !== Number(req.user.id) || !verifyPassword(password, rows[0].password_hash)) {
+      if (!rows.length || Number(rows[0].id) !== Number(req.user.id) || !(await verifyPassword(password, rows[0].password_hash))) {
         // 403, not 401: the UI drops the stored token on any 401, which would sign the user out.
         securityLog.record(req, { event: 'account.deleted', outcome: 'failure', detail: { reason: 'wrong_password' } });
         return res.status(403).json({ error: 'Password is incorrect.' });
@@ -490,7 +507,7 @@ function createAuthRouter() {
         return res.status(403).json({ error: 'Multi-factor sign-in is required for your account and cannot be turned off.' });
       }
       const user = await userById(req.user.id);
-      if (!user || !verifyPassword(String((req.body && req.body.password) || ''), user.password_hash)) {
+      if (!user || !(await verifyPassword(String((req.body && req.body.password) || ''), user.password_hash))) {
         securityLog.record(req, { event: 'auth.mfa_disabled', outcome: 'failure', detail: { reason: 'wrong_password' } });
         return res.status(403).json({ error: 'Password is incorrect.' });
       }
@@ -559,7 +576,7 @@ function createAuthRouter() {
       const weak = await checkNewPassword(password, { username });
       if (weak) return res.status(400).json({ error: weak });
 
-      const passHash = hashPassword(password);
+      const passHash = await hashPassword(password);
       const apiKey = generateToken();
       const [result] = await db.getPool().execute(
         'INSERT INTO grc_users (username, password_hash, role, api_key) VALUES (?, ?, ?, ?)',
@@ -606,7 +623,7 @@ function createAuthRouter() {
         });
       }
       if (req.body && req.body.password) {
-        await db.query('UPDATE grc_users SET password_hash = ? WHERE id = ?', [hashPassword(req.body.password), uid]);
+        await db.query('UPDATE grc_users SET password_hash = ? WHERE id = ?', [await hashPassword(req.body.password), uid]);
         // A reset signs the user out everywhere (an admin resetting their own password
         // keeps the session they are using) and lifts any sign-in lock.
         await revokeUserSessions(uid, uid === Number(req.user.id) ? bearerTokenFrom(req) : '');

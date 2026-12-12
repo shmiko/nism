@@ -66,7 +66,7 @@ Grouped by STRIDE. "Residual" is what is left after the control.
 
 | Use | Algorithm | Where | Key or salt |
 |---|---|---|---|
-| Password storage | scrypt (N=16384, r=8, p=1), 64-byte output | `auth.js` | 16-byte random salt per password |
+| Password storage | scrypt (N=2^17, r=8, p=1; `PASSWORD_SCRYPT_LOG_N`), 64-byte output, parameters stored with each hash; older N=2^14 hashes are re-hashed at the next sign-in | `auth.js` | 16-byte random salt per password |
 | Session tokens, API keys | 32 random bytes (hex); stored as `h$` + base64 SHA-256 | `auth.js`, `secretsAtRest.js` | none needed: high-entropy secrets |
 | Recovery codes | 10 x 50-bit random (base32); stored as SHA-256 digests | `mfa.js` | none needed |
 | TOTP | HMAC-SHA-1, 6 digits, 30 s (RFC 6238; SHA-1 is what authenticator apps support) | `mfa.js` | 160-bit random secret per user |

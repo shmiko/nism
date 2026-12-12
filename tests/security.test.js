@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const express = require('express');
 const { securityHeaders, createRateLimiter } = require('../security');
-const { hashPassword, verifyPassword } = require('../auth');
+const { hashPassword, verifyPassword, needsRehash } = require('../auth');
 const { withServer } = require('./helpers/http');
 
 test('security headers restrict origin reflection and set browser protections', async () => {
@@ -52,13 +52,31 @@ test('rate limiter rejects requests above the configured limit', async () => {
   });
 });
 
-test('password hashes use unique salts and verify securely', () => {
-  const first = hashPassword('correct horse battery staple');
-  const second = hashPassword('correct horse battery staple');
+test('password hashes use unique salts and verify securely', async () => {
+  const first = await hashPassword('correct horse battery staple');
+  const second = await hashPassword('correct horse battery staple');
   assert.notEqual(first, second);
-  assert.equal(verifyPassword('correct horse battery staple', first), true);
-  assert.equal(verifyPassword('wrong password', first), false);
-  assert.equal(verifyPassword('password', 'malformed-hash'), false);
+  assert.equal(await verifyPassword('correct horse battery staple', first), true);
+  assert.equal(await verifyPassword('wrong password', first), false);
+  assert.equal(await verifyPassword('password', 'malformed-hash'), false);
+  assert.equal(await verifyPassword('password', 'scrypt$99$8$1$aa$bb'), false);
+});
+
+test('new password hashes use scrypt N=2^17 and record their parameters (ASVS V11.4.2)', async () => {
+  delete process.env.PASSWORD_SCRYPT_LOG_N;
+  const hash = await hashPassword('correct horse battery staple');
+  assert.match(hash, /^scrypt\$17\$8\$1\$[0-9a-f]{32}\$[0-9a-f]{128}$/);
+  assert.ok(hash.length <= 255, 'fits grc_users.password_hash varchar(255)');
+  assert.equal(needsRehash(hash), false);
+});
+
+test('old N=2^14 hashes still verify and are flagged for rehashing', async () => {
+  const crypto = require('crypto');
+  const salt = 'abcdef0123456789abcdef0123456789';
+  const legacy = `${salt}:${crypto.scryptSync('an old long password', salt, 64).toString('hex')}`;
+  assert.equal(await verifyPassword('an old long password', legacy), true);
+  assert.equal(await verifyPassword('not the password', legacy), false);
+  assert.equal(needsRehash(legacy), true);
 });
 
 test('inverted CORS blocks wildcard origin on mutations and private routes', async () => {
