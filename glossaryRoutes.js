@@ -30,6 +30,7 @@ function glossaryAuthEnabled() {
  *
  * options.requireAuth  auth middleware (tests may inject one)
  * options.aiLimiter    rate limiter for detect/define
+ * options.writeLimiter rate limiter for adding/deleting terms
  */
 function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {}) {
   const router = express.Router();
@@ -40,6 +41,13 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
     windowMs: 15 * 60 * 1000,
     max: 20,
     message: 'Too many AI glossary requests. Please try again later.',
+  });
+  // Writes look up the caller's token in the database, so cap them too.
+  const writeLimiter = options.writeLimiter || createRateLimiter({
+    name: 'glossary_write',
+    windowMs: 15 * 60 * 1000,
+    max: 120,
+    message: 'Too many glossary changes. Please try again later.',
   });
 
   router.get('/terms', async (req, res) => {
@@ -86,7 +94,7 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
     }
   });
 
-  router.post('/terms', requireLogin, async (req, res) => {
+  router.post('/terms', writeLimiter, requireLogin, async (req, res) => {
     try {
       const saved = await glossaryStore.addTerm(req.body);
       res.status(201).json(saved);
@@ -95,7 +103,7 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
     }
   });
 
-  router.delete('/terms/:id', requireLogin, async (req, res) => {
+  router.delete('/terms/:id', writeLimiter, requireLogin, async (req, res) => {
     try {
       const deleted = await glossaryStore.deleteTerm(req.params.id);
       if (!deleted) return res.status(404).json({ error: 'Term not found' });
@@ -121,7 +129,7 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
    * AI Detection Endpoint:
    * Body: { text?: string, frameworks?: string[], count?: number }
    */
-  router.post('/detect', requireLogin, aiLimiter, async (req, res) => {
+  router.post('/detect', aiLimiter, requireLogin, async (req, res) => {
     try {
       const body = req.body || {};
       let text = String(body.text || '').trim();
@@ -186,7 +194,7 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
    * AI Single Term Definition Endpoint:
    * Body: { term: string, context?: string }
    */
-  router.post('/define', requireLogin, aiLimiter, async (req, res) => {
+  router.post('/define', aiLimiter, requireLogin, async (req, res) => {
     try {
       const term = String(req.body && req.body.term || '').trim();
       const context = String(req.body && req.body.context || '').trim();

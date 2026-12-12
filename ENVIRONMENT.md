@@ -28,6 +28,7 @@ Limits are per client IP, per app process, in a fixed window. Each can be change
 |---|---|---|
 | `AUTH` | `POST /v1/auth/login`, `POST /v1/auth/setup` (shared) | 10 per 15 min |
 | `GLOSSARY_AI` | `POST /v1/glossary/detect`, `POST /v1/glossary/define` (and `/api/glossary/...`) | 20 per 15 min |
+| `GLOSSARY_WRITE` | `POST /v1/glossary/terms`, `DELETE /v1/glossary/terms/:id` | 120 per 15 min |
 | `OSCAL_PROXY` | `POST /oscal/__proxy` | 120 per 15 min |
 | `CATALOG_VIEW` | `POST /v1/search/catalogs/view` | 60 per 15 min |
 

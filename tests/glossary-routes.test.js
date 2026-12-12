@@ -113,3 +113,13 @@ test('glossary AI endpoints are rate-limited', async () => {
     assert.equal(limited.body.error, 'slow down');
   });
 });
+
+test('glossary writes are rate-limited before the login check', async () => {
+  const writeLimiter = createRateLimiter({ max: 1, windowMs: 60_000, message: 'too many writes' });
+  await withServer(buildApp({}, { writeLimiter }), async (baseUrl) => {
+    assert.equal((await post(baseUrl, '/v1/glossary/terms', { term: 'X' })).status, 401);
+    const limited = await post(baseUrl, '/v1/glossary/terms', { term: 'X' }, 'good');
+    assert.equal(limited.status, 429);
+    assert.equal(limited.body.error, 'too many writes');
+  });
+});
