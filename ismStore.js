@@ -18,7 +18,7 @@ const {
 const DATA_DIR = path.resolve(__dirname, 'data');
 const CACHE_DIR = path.join(DATA_DIR, '.cache');
 const MANIFEST_PATH = path.join(CACHE_DIR, 'ism-manifest.json');
-const MANIFEST_VERSION = 1;
+const MANIFEST_VERSION = 2; // 2: skip non-catalog JSON (e.g. glossary.json) when discovering releases
 
 function resolveSafeDataFile(filename) {
   const base = path.basename(String(filename || ''));
@@ -238,6 +238,10 @@ function buildIsmManifest(files, fingerprint) {
       if (e8 && e8.controlIds.length > 0) maturityMapByLevel.set(e8.level, e8);
       continue;
     }
+    // Only OSCAL catalogs are ISM releases. Other top-level JSON in data/ (such as
+    // glossary.json) must not be treated as a release, or it can sort first and
+    // become the "latest" release with no controls.
+    if (!json || typeof json !== 'object' || Array.isArray(json) || !json.catalog) continue;
     catalogFilenames.push(f);
   }
 

@@ -2,18 +2,9 @@
   "status": 200,
   "contentType": "application/json; charset=utf-8",
   "body": {
-    "latest": "glossary",
-    "count": 11,
+    "latest": "2026-09-04",
+    "count": 10,
     "releases": [
-      {
-        "release": "glossary",
-        "filename": "glossary.json",
-        "title": "Australian Government Information Security Manual",
-        "version": "glossary",
-        "lastModified": null,
-        "oscalVersion": null,
-        "totalControls": 0
-      },
       {
         "release": "2026-09-04",
         "filename": "ISM_catalog_v2026.09.4.json",

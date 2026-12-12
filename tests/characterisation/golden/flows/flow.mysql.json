@@ -296,9 +296,19 @@
         "status": "Compliant"
       }
     },
-    "status": 404,
+    "status": 200,
     "body": {
-      "error": "ISM control ISM-0123 not found"
+      "id": 1,
+      "system_id": 1,
+      "framework": "ISM",
+      "control_id": "ISM-0123",
+      "status": "Compliant",
+      "assessed_revision": 4,
+      "owner": null,
+      "risk_rating": null,
+      "notes": null,
+      "evidence_ref": null,
+      "updated_at": "<datetime:iso>"
     }
   },
   {
@@ -372,7 +382,7 @@
     },
     "status": 200,
     "body": {
-      "id": 3,
+      "id": 4,
       "system_id": 1,
       "framework": "ISM",
       "control_id": "ISM-0140",
@@ -399,7 +409,7 @@
     },
     "status": 200,
     "body": {
-      "id": 4,
+      "id": 5,
       "system_id": 1,
       "framework": "ISM",
       "control_id": "ISM-1819",
@@ -473,7 +483,7 @@
     },
     "status": 200,
     "body": {
-      "id": 5,
+      "id": 6,
       "system_id": 1,
       "framework": "NIST",
       "control_id": "AC-1",
@@ -498,7 +508,7 @@
     },
     "status": 200,
     "body": {
-      "id": 6,
+      "id": 7,
       "system_id": 1,
       "framework": "PSPF",
       "control_id": "GOV-001",
@@ -523,7 +533,7 @@
     },
     "status": 200,
     "body": {
-      "id": 7,
+      "id": 8,
       "system_id": 1,
       "framework": "E8",
       "control_id": "ASDE-GOV-01",
@@ -622,15 +632,15 @@
       },
       "frameworks": {
         "ISM": {
-          "release": "glossary",
+          "release": "2026-09-04",
           "summary": {
-            "totalControls": 0,
-            "compliant": 0,
-            "partiallyCompliant": 0,
-            "nonCompliant": 0,
+            "totalControls": 1077,
+            "compliant": 1,
+            "partiallyCompliant": 1,
+            "nonCompliant": 1,
             "notApplicable": 0,
-            "notAssessed": 0,
-            "needsReview": 0
+            "notAssessed": 1074,
+            "needsReview": 1
           }
         },
         "E8": {
@@ -817,45 +827,309 @@
         "created_at": "<datetime:iso>"
       },
       "framework": "ISM",
-      "release": "glossary",
+      "release": "2026-09-04",
       "summary": {
-        "totalControls": 0,
-        "compliant": 0,
-        "partiallyCompliant": 0,
-        "nonCompliant": 0,
+        "totalControls": 1192,
+        "compliant": 1,
+        "partiallyCompliant": 1,
+        "nonCompliant": 1,
         "notApplicable": 0,
-        "notAssessed": 0,
-        "needsReview": 0
+        "notAssessed": 1189,
+        "needsReview": 1
       },
-      "guidelines": [],
-      "guidelineBreakdown": [],
+      "guidelines": [
+        "Cyber security principles",
+        "Guidelines for cyber security roles",
+        "Guidelines for cyber security incidents",
+        "Guidelines for procurement and outsourcing",
+        "Guidelines for cyber security documentation",
+        "Guidelines for physical security",
+        "Guidelines for personnel security",
+        "Guidelines for communications infrastructure",
+        "Guidelines for communications systems",
+        "Guidelines for enterprise mobility",
+        "Guidelines for evaluated products",
+        "Guidelines for information technology equipment",
+        "Guidelines for media",
+        "Guidelines for system hardening",
+        "Guidelines for system access",
+        "Guidelines for system management",
+        "Guidelines for security assurance",
+        "Guidelines for software development",
+        "Guidelines for database systems",
+        "Guidelines for email",
+        "Guidelines for networking",
+        "Guidelines for cryptography",
+        "Guidelines for gateways",
+        "Guidelines for data transfers"
+      ],
+      "guidelineBreakdown": [
+        {
+          "name": "Cyber security principles",
+          "total": 49,
+          "compliant": 0,
+          "applicable": 49
+        },
+        {
+          "name": "Guidelines for cyber security roles",
+          "total": 42,
+          "compliant": 0,
+          "applicable": 42
+        },
+        {
+          "name": "Guidelines for cyber security incidents",
+          "total": 21,
+          "compliant": 1,
+          "applicable": 21
+        },
+        {
+          "name": "Guidelines for procurement and outsourcing",
+          "total": 40,
+          "compliant": 0,
+          "applicable": 40
+        },
+        {
+          "name": "Guidelines for cyber security documentation",
+          "total": 11,
+          "compliant": 0,
+          "applicable": 11
+        },
+        {
+          "name": "Guidelines for physical security",
+          "total": 19,
+          "compliant": 0,
+          "applicable": 19
+        },
+        {
+          "name": "Guidelines for personnel security",
+          "total": 17,
+          "compliant": 0,
+          "applicable": 17
+        },
+        {
+          "name": "Guidelines for communications infrastructure",
+          "total": 53,
+          "compliant": 0,
+          "applicable": 53
+        },
+        {
+          "name": "Guidelines for communications systems",
+          "total": 33,
+          "compliant": 0,
+          "applicable": 33
+        },
+        {
+          "name": "Guidelines for enterprise mobility",
+          "total": 51,
+          "compliant": 0,
+          "applicable": 51
+        },
+        {
+          "name": "Guidelines for evaluated products",
+          "total": 5,
+          "compliant": 0,
+          "applicable": 5
+        },
+        {
+          "name": "Guidelines for information technology equipment",
+          "total": 35,
+          "compliant": 0,
+          "applicable": 35
+        },
+        {
+          "name": "Guidelines for media",
+          "total": 56,
+          "compliant": 0,
+          "applicable": 56
+        },
+        {
+          "name": "Guidelines for system hardening",
+          "total": 161,
+          "compliant": 0,
+          "applicable": 161
+        },
+        {
+          "name": "Guidelines for system access",
+          "total": 123,
+          "compliant": 0,
+          "applicable": 123
+        },
+        {
+          "name": "Guidelines for system management",
+          "total": 61,
+          "compliant": 0,
+          "applicable": 61
+        },
+        {
+          "name": "Guidelines for security assurance",
+          "total": 36,
+          "compliant": 0,
+          "applicable": 36
+        },
+        {
+          "name": "Guidelines for software development",
+          "total": 114,
+          "compliant": 0,
+          "applicable": 114
+        },
+        {
+          "name": "Guidelines for database systems",
+          "total": 13,
+          "compliant": 0,
+          "applicable": 13
+        },
+        {
+          "name": "Guidelines for email",
+          "total": 26,
+          "compliant": 0,
+          "applicable": 26
+        },
+        {
+          "name": "Guidelines for networking",
+          "total": 78,
+          "compliant": 0,
+          "applicable": 78
+        },
+        {
+          "name": "Guidelines for cryptography",
+          "total": 71,
+          "compliant": 0,
+          "applicable": 71
+        },
+        {
+          "name": "Guidelines for gateways",
+          "total": 63,
+          "compliant": 0,
+          "applicable": 63
+        },
+        {
+          "name": "Guidelines for data transfers",
+          "total": 14,
+          "compliant": 0,
+          "applicable": 14
+        }
+      ],
       "maturitySummary": {
         "ML1": {
-          "total": 0,
+          "total": 46,
           "compliant": 0,
-          "applicable": 0,
+          "applicable": 46,
           "nonCompliant": 0,
-          "notAssessed": 0
+          "notAssessed": 46
         },
         "ML2": {
-          "total": 0,
-          "compliant": 0,
-          "applicable": 0,
-          "nonCompliant": 0,
-          "notAssessed": 0
+          "total": 87,
+          "compliant": 1,
+          "applicable": 87,
+          "nonCompliant": 1,
+          "notAssessed": 84
         },
         "ML3": {
-          "total": 0,
-          "compliant": 0,
-          "applicable": 0,
-          "nonCompliant": 0,
-          "notAssessed": 0
+          "total": 123,
+          "compliant": 1,
+          "applicable": 123,
+          "nonCompliant": 1,
+          "notAssessed": 120
         }
       },
-      "totalMatched": 0,
+      "totalMatched": 1192,
       "limit": 3,
       "offset": 0,
-      "results": []
+      "results": [
+        {
+          "id": "ISM-PRINCIPLE-GOV-01",
+          "label": "ISM-PRINCIPLE-GOV-01",
+          "title": null,
+          "framework": "ISM",
+          "revision": null,
+          "updated": null,
+          "guideline": "Cyber security principles",
+          "section": "The cyber security principles",
+          "topic": "Govern cyber security principles",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "The board of directors or executive committee is accountable for cyber security.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-PRINCIPLE-GOV-08",
+          "label": "ISM-PRINCIPLE-GOV-08",
+          "title": null,
+          "framework": "ISM",
+          "revision": null,
+          "updated": null,
+          "guideline": "Cyber security principles",
+          "section": "The cyber security principles",
+          "topic": "Govern cyber security principles",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "The board of directors or executive committee is accountable for ensuring that artificial intelligence is secure, controllable, human-supervised and used in an ethical and accountable manner.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-PRINCIPLE-GOV-02",
+          "label": "ISM-PRINCIPLE-GOV-02",
+          "title": null,
+          "framework": "ISM",
+          "revision": null,
+          "updated": null,
+          "guideline": "Cyber security principles",
+          "section": "The cyber security principles",
+          "topic": "Govern cyber security principles",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "A chief information security officer provides leadership and oversight of cyber security activities and delivers regular and timely risk-based reporting to the board of directors or executive committee on their organisation’s cyber security posture, the effectiveness of security controls, current security risks and emerging cyber threats.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        }
+      ]
     }
   },
   {
@@ -3510,15 +3784,15 @@
       },
       "frameworks": {
         "ISM": {
-          "release": "glossary",
+          "release": "2026-09-04",
           "summary": {
-            "totalControls": 0,
-            "compliant": 0,
-            "partiallyCompliant": 0,
-            "nonCompliant": 0,
+            "totalControls": 1077,
+            "compliant": 1,
+            "partiallyCompliant": 1,
+            "nonCompliant": 1,
             "notApplicable": 0,
-            "notAssessed": 0,
-            "needsReview": 0
+            "notAssessed": 1074,
+            "needsReview": 1
           }
         },
         "E8": {
@@ -4803,8 +5077,8 @@
     },
     "status": 200,
     "body": {
-      "totalCatalogs": 14,
-      "totalControls": 1915,
+      "totalCatalogs": 15,
+      "totalControls": 3107,
       "statsSource": "database",
       "recent": [
         {
@@ -4814,7 +5088,7 @@
           "tab": "zta",
           "release": null,
           "count": 49,
-          "addedOrder": 16,
+          "addedOrder": 17,
           "addedAt": "2026-12-11T01:05:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -4826,7 +5100,7 @@
           "tab": "iso",
           "release": null,
           "count": 118,
-          "addedOrder": 15,
+          "addedOrder": 16,
           "addedAt": "2026-12-10T12:00:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -4838,7 +5112,7 @@
           "tab": "cps234",
           "release": null,
           "count": 28,
-          "addedOrder": 14,
+          "addedOrder": 15,
           "addedAt": "2026-12-10T02:30:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -4870,19 +5144,31 @@
           "lastViewedAt": "<datetime:iso>"
         },
         {
-          "key": "PSPF",
-          "label": "PSPF",
-          "kind": "Policy",
-          "tab": "pspf",
+          "key": "ISM",
+          "label": "ISM",
+          "kind": "Framework",
+          "tab": "explorer",
           "release": null,
-          "count": 209,
+          "count": 1192,
           "addedOrder": 5,
-          "addedAt": "2025-02-15T00:00:00.000Z",
+          "addedAt": "2025-01-15T00:00:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
         }
       ],
       "catalogs": [
+        {
+          "key": "ISM",
+          "label": "ISM",
+          "kind": "Framework",
+          "tab": "explorer",
+          "release": null,
+          "count": 1192,
+          "addedOrder": 5,
+          "addedAt": "2025-01-15T00:00:00.000Z",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
         {
           "key": "PSPF",
           "label": "PSPF",
@@ -4890,7 +5176,7 @@
           "tab": "pspf",
           "release": null,
           "count": 209,
-          "addedOrder": 5,
+          "addedOrder": 6,
           "addedAt": "2025-02-15T00:00:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -4926,7 +5212,7 @@
           "tab": "disp",
           "release": null,
           "count": 19,
-          "addedOrder": 6,
+          "addedOrder": 7,
           "addedAt": "2025-05-15T00:00:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -4938,7 +5224,7 @@
           "tab": "fips",
           "release": null,
           "count": 40,
-          "addedOrder": 7,
+          "addedOrder": 8,
           "addedAt": "2025-06-15T00:00:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -4950,7 +5236,7 @@
           "tab": "aescsf",
           "release": null,
           "count": 38,
-          "addedOrder": 8,
+          "addedOrder": 9,
           "addedAt": "2025-07-15T00:00:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -4962,7 +5248,7 @@
           "tab": "e8",
           "release": "2026-essentials",
           "count": 35,
-          "addedOrder": 9,
+          "addedOrder": 10,
           "addedAt": "2026-10-15T00:00:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -4974,7 +5260,7 @@
           "tab": "nato",
           "release": null,
           "count": 29,
-          "addedOrder": 10,
+          "addedOrder": 11,
           "addedAt": "2026-12-01T00:00:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -4986,7 +5272,7 @@
           "tab": "mitre",
           "release": null,
           "count": 25,
-          "addedOrder": 11,
+          "addedOrder": 12,
           "addedAt": "2026-12-09T00:00:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -4998,7 +5284,7 @@
           "tab": "irap",
           "release": null,
           "count": 44,
-          "addedOrder": 12,
+          "addedOrder": 13,
           "addedAt": "2026-12-10T00:00:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -5010,7 +5296,7 @@
           "tab": "soc2",
           "release": null,
           "count": 61,
-          "addedOrder": 13,
+          "addedOrder": 14,
           "addedAt": "2026-12-10T01:00:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -5022,7 +5308,7 @@
           "tab": "cps234",
           "release": null,
           "count": 28,
-          "addedOrder": 14,
+          "addedOrder": 15,
           "addedAt": "2026-12-10T02:30:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -5034,7 +5320,7 @@
           "tab": "iso",
           "release": null,
           "count": 118,
-          "addedOrder": 15,
+          "addedOrder": 16,
           "addedAt": "2026-12-10T12:00:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
@@ -5046,7 +5332,7 @@
           "tab": "zta",
           "release": null,
           "count": 49,
-          "addedOrder": 16,
+          "addedOrder": 17,
           "addedAt": "2026-12-11T01:05:00.000Z",
           "viewCount": 0,
           "lastViewedAt": "<null>"
