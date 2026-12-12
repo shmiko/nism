@@ -21,6 +21,8 @@
     'auth.mfa_disabled': 'Multi-factor sign-in was turned off',
     'auth.mfa_recovery_codes': 'New MFA recovery codes were made',
     'admin.mfa_reset': 'Your multi-factor sign-in was reset',
+    'auth.passkey_added': 'A passkey was added',
+    'auth.passkey_removed': 'A passkey was removed',
     'auth.api_key_created': 'A new API key was made',
     'admin.user_enabled': 'Your account was re-enabled',
   };
@@ -135,6 +137,7 @@
         </div>
         <div class="row">
           <button id="loginBtn" class="btn primary">Sign In</button>
+          ${passkeysSupported() ? '<button id="passkeyLoginBtn" class="btn" title="Use a passkey saved on this device, your phone or a security key">Sign In with a Passkey</button>' : ''}
           <span id="authMsg" class="save-msg"></span>
         </div>
         <p class="meta-line" style="margin:4px 0 0;">Sessions end after 15 minutes without activity, and 12 hours after sign-in. Repeated failed sign-ins lock the account for a while; an admin can unlock it.</p>
@@ -154,7 +157,7 @@
             password: document.getElementById('loginPass').value,
           }),
         });
-        if (res.mfa_required) return renderMfaCodeCard(res.mfa_token);
+        if (res.mfa_required) return renderMfaCodeCard(res.mfa_token, res.mfa_methods);
         if (res.mfa_enrolment_required) return renderMfaEnrolmentCard(res.mfa_token);
         keepAccountChanges(res);
         setToken(true);
@@ -166,6 +169,8 @@
     };
 
     document.getElementById('loginBtn').addEventListener('click', doLogin);
+    const passkeyBtn = document.getElementById('passkeyLoginBtn');
+    if (passkeyBtn) passkeyBtn.addEventListener('click', () => signInWithPasskey(null, document.getElementById('authMsg')));
     document.getElementById('loginPass').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') doLogin();
     });
@@ -231,35 +236,136 @@
     showMsg(document.getElementById('authMsg'), text, '#a40e26');
   }
 
-  // Second sign-in step: a code from the authenticator app, or a recovery code.
-  function renderMfaCodeCard(mfaToken) {
+  // ---- Passkeys (WebAuthn) ----
+  function passkeysSupported() {
+    return Boolean(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
+  }
+
+  function fromB64url(s) {
+    const b64 = String(s).replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+    return out.buffer;
+  }
+
+  function toB64url(buf) {
+    const bytes = new Uint8Array(buf);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function decodeCredentialList(list) {
+    return (list || []).map((c) => ({ ...c, id: fromB64url(c.id) }));
+  }
+
+  async function createPasskey(publicKey) {
+    const cred = await navigator.credentials.create({
+      publicKey: {
+        ...publicKey,
+        challenge: fromB64url(publicKey.challenge),
+        user: { ...publicKey.user, id: fromB64url(publicKey.user.id) },
+        excludeCredentials: decodeCredentialList(publicKey.excludeCredentials),
+      },
+    });
+    return {
+      id: cred.id,
+      rawId: toB64url(cred.rawId),
+      type: cred.type,
+      transports: typeof cred.response.getTransports === 'function' ? cred.response.getTransports() : [],
+      response: {
+        clientDataJSON: toB64url(cred.response.clientDataJSON),
+        attestationObject: toB64url(cred.response.attestationObject),
+      },
+    };
+  }
+
+  async function getPasskey(publicKey) {
+    const opts = { ...publicKey, challenge: fromB64url(publicKey.challenge) };
+    if (publicKey.allowCredentials) opts.allowCredentials = decodeCredentialList(publicKey.allowCredentials);
+    const cred = await navigator.credentials.get({ publicKey: opts });
+    return {
+      id: cred.id,
+      rawId: toB64url(cred.rawId),
+      type: cred.type,
+      response: {
+        clientDataJSON: toB64url(cred.response.clientDataJSON),
+        authenticatorData: toB64url(cred.response.authenticatorData),
+        signature: toB64url(cred.response.signature),
+        userHandle: cred.response.userHandle ? toB64url(cred.response.userHandle) : null,
+      },
+    };
+  }
+
+  // The browser's own errors when the user closes its passkey window are not useful to show.
+  function passkeyErrorText(err) {
+    if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) return 'Passkey cancelled, or it timed out.';
+    if (err && err.name === 'InvalidStateError') return 'This device already has a passkey for your account.';
+    return (err && err.message) || 'The passkey did not work.';
+  }
+
+  function postJson(url, body) {
+    return fetchJson(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+  }
+
+  // Passkey sign-in: with mfaToken it is the second step after the password; without
+  // it, the whole sign-in.
+  async function signInWithPasskey(mfaToken, msg) {
+    showMsg(msg, 'Waiting for your passkey...');
+    try {
+      const tokenBody = mfaToken ? { mfa_token: mfaToken } : {};
+      const opts = await postJson('/v1/auth/login/passkey/options', tokenBody);
+      const credential = await getPasskey(opts.publicKey);
+      showMsg(msg, 'Checking...');
+      const res = await postJson('/v1/auth/login/passkey', { ...tokenBody, credential });
+      keepAccountChanges(res);
+      setToken(true);
+      await window.initAuthAndSoa();
+    } catch (err) {
+      if (err.data && err.data.code === 'mfa_expired') return backToSignIn(err.message);
+      showMsg(msg, passkeyErrorText(err), '#a40e26');
+    }
+  }
+
+  // Second sign-in step: a passkey, a code from the authenticator app, or a recovery code.
+  function renderMfaCodeCard(mfaToken, methods) {
     const area = document.getElementById('soaAuthArea');
     if (!area) return;
+    const m = methods || { totp: true, passkey: false };
+    const withPasskey = m.passkey && passkeysSupported();
+    let intro = 'Enter the 6-digit code from your authenticator app. Lost your phone? Enter one of your recovery codes instead.';
+    if (withPasskey && m.totp) intro = 'Use your passkey, or enter the 6-digit code from your authenticator app. Lost both? Enter one of your recovery codes.';
+    else if (withPasskey) intro = 'Use your passkey to finish signing in. Lost it? Enter one of your recovery codes instead.';
+    else if (m.passkey && !m.totp) intro = 'This browser cannot use passkeys. Enter one of your recovery codes, or sign in from a browser that can.';
     area.innerHTML = `
       <fieldset style="max-width:440px;">
         <legend>Multi-factor sign-in</legend>
-        <p class="meta-line" style="margin-top:0;">Enter the 6-digit code from your authenticator app. Lost your phone? Enter one of your recovery codes instead.</p>
+        <p class="meta-line" style="margin-top:0;">${intro}</p>
+        ${withPasskey ? '<div class="row"><button id="mfaPasskeyBtn" class="btn primary">Use a Passkey</button></div>' : ''}
         <div class="row">
-          <input type="text" id="mfaCode" placeholder="123456" inputmode="numeric" autocomplete="one-time-code" maxlength="20" style="width:100%;${INPUT_STYLE}" />
+          <input type="text" id="mfaCode" placeholder="${m.totp ? '123456' : 'Recovery code'}" ${m.totp ? 'inputmode="numeric" ' : ''}autocomplete="one-time-code" maxlength="20" style="width:100%;${INPUT_STYLE}" />
         </div>
         <div class="row">
-          <button id="mfaVerifyBtn" class="btn primary">Verify</button>
+          <button id="mfaVerifyBtn" class="btn${withPasskey ? '' : ' primary'}">Verify</button>
           <button id="mfaCancelBtn" class="btn">Cancel</button>
           <span id="authMsg" class="save-msg"></span>
         </div>
       </fieldset>
     `;
     const input = document.getElementById('mfaCode');
-    input.focus();
+    const passkeyBtn = document.getElementById('mfaPasskeyBtn');
+    if (passkeyBtn) {
+      passkeyBtn.addEventListener('click', () => signInWithPasskey(mfaToken, document.getElementById('authMsg')));
+      passkeyBtn.focus();
+    } else {
+      input.focus();
+    }
     const verify = async () => {
       const msg = document.getElementById('authMsg');
       showMsg(msg, 'Checking...');
       try {
-        const res = await fetchJson('/v1/auth/login/mfa', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ mfa_token: mfaToken, code: input.value.trim() }),
-        });
+        const res = await postJson('/v1/auth/login/mfa', { mfa_token: mfaToken, code: input.value.trim() });
         keepAccountChanges(res);
         setToken(true);
         await window.initAuthAndSoa();
@@ -274,23 +380,74 @@
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter') verify(); });
   }
 
-  // Sign-in for an account that must use MFA but has not set it up yet.
+  // Adds a passkey: during sign-in (mfaToken) or for a signed-in user (null).
+  // onAdded(res) gets the server's answer, which may carry recovery codes.
+  async function addPasskey(box, mfaToken, onAdded) {
+    const msgEl = document.createElement('span');
+    msgEl.className = 'save-msg';
+    box.appendChild(msgEl);
+    showMsg(msgEl, 'Follow your browser\'s prompts...');
+    try {
+      const tokenBody = mfaToken ? { mfa_token: mfaToken } : {};
+      const opts = await postJson('/v1/auth/passkeys/register/options', tokenBody);
+      const credential = await createPasskey(opts.publicKey);
+      showMsg(msgEl, 'Saving...');
+      const res = await postJson('/v1/auth/passkeys/register', { ...tokenBody, credential, name: defaultPasskeyName() });
+      msgEl.remove();
+      if (res.recovery_codes) return renderRecoveryCodes(box, res.recovery_codes, () => onAdded(res));
+      return onAdded(res);
+    } catch (err) {
+      if (mfaToken && err.data && err.data.code === 'mfa_expired') return backToSignIn(err.message);
+      showMsg(msgEl, passkeyErrorText(err), '#a40e26');
+    }
+  }
+
+  // A name to tell passkeys apart in the list, from the browser and platform.
+  function defaultPasskeyName() {
+    const ua = navigator.userAgent || '';
+    let os = 'this device';
+    if (/iPhone|iPad/.test(ua)) os = 'iPhone or iPad';
+    else if (/Android/.test(ua)) os = 'Android';
+    else if (/Mac OS X/.test(ua)) os = 'Mac';
+    else if (/Windows/.test(ua)) os = 'Windows';
+    else if (/Linux/.test(ua)) os = 'Linux';
+    let browser = 'browser';
+    if (/Edg\//.test(ua)) browser = 'Edge';
+    else if (/Firefox\//.test(ua)) browser = 'Firefox';
+    else if (/Chrome\//.test(ua)) browser = 'Chrome';
+    else if (/Safari\//.test(ua)) browser = 'Safari';
+    return `${browser} on ${os}, added ${new Date().toLocaleDateString()}`;
+  }
+
+  // Sign-in for an account that must use MFA but has not set it up yet: a passkey
+  // (where the browser can make one) or an authenticator app.
   function renderMfaEnrolmentCard(mfaToken) {
     const area = document.getElementById('soaAuthArea');
     if (!area) return;
+    const canPasskey = passkeysSupported();
     area.innerHTML = `
       <fieldset style="max-width:520px;">
         <legend>Set up multi-factor sign-in</legend>
-        <p class="meta-line" style="margin-top:0;">Every account now needs a second sign-in step, so a stolen password is not enough to get in. Set up an authenticator app (such as Microsoft Authenticator, Google Authenticator or 1Password) to finish signing in. It takes about a minute, and you only do it once.</p>
-        <div id="mfaEnrolBox"></div>
+        <p class="meta-line" style="margin-top:0;">Every account now needs a second sign-in step, so a stolen password is not enough to get in. It takes about a minute, and you only do it once.</p>
+        <div id="mfaEnrolBox">
+          ${canPasskey ? `<p style="margin:6px 0;"><b>A passkey</b> is the easiest: your device's fingerprint, face or PIN unlocks it, and it cannot be phished.</p>
+          <div class="row"><button id="mfaChoosePasskeyBtn" class="btn primary">Use a Passkey</button></div>
+          <p style="margin:10px 0 6px;">Or use <b>an authenticator app</b> such as Microsoft Authenticator, Google Authenticator or 1Password.</p>
+          <div class="row"><button id="mfaChooseAppBtn" class="btn">Use an Authenticator App</button></div>` : ''}
+        </div>
         <div class="row"><button id="mfaCancelBtn" class="btn">Cancel</button></div>
       </fieldset>
     `;
     document.getElementById('mfaCancelBtn').addEventListener('click', () => renderLoginCard());
-    startMfaEnrolment(document.getElementById('mfaEnrolBox'), mfaToken, async (res) => {
+    const box = document.getElementById('mfaEnrolBox');
+    const done = async () => {
       setToken(true);
       await window.initAuthAndSoa();
-    });
+    };
+    const useApp = () => startMfaEnrolment(box, mfaToken, done);
+    if (!canPasskey) return useApp();
+    document.getElementById('mfaChooseAppBtn').addEventListener('click', useApp);
+    document.getElementById('mfaChoosePasskeyBtn').addEventListener('click', () => addPasskey(box, mfaToken, done));
   }
 
   function qrImage(text) {
@@ -383,7 +540,7 @@
     input.focus();
   }
 
-  // The signed-in user's own MFA panel: set up, new recovery codes, turn off.
+  // The signed-in user's own MFA panel: passkeys, authenticator app, recovery codes, turn off.
   async function toggleMfaPanel(forceOpen, note) {
     const box = document.getElementById('mfaBox');
     if (!box) return;
@@ -398,59 +555,93 @@
       return setAccountMsg(err.message, '#a40e26');
     }
     const wrap = 'margin-top:10px;padding:12px;border:1px solid var(--border);border-radius:8px;';
-    if (!st.enabled) {
-      box.innerHTML = `
-        <div style="${wrap}">
-          <b>Multi-factor sign-in is off</b>
-          <p class="meta-line" style="margin:6px 0;" id="mfaNote">${st.required ? 'Your account requires it: you will be asked to set it up at your next sign-in.' : 'Add a code from an authenticator app to each sign-in.'}</p>
-          <div id="mfaEnrolBox"><button id="mfaStartBtn" class="btn primary">Set Up</button></div>
-        </div>
-      `;
-      if (note) document.getElementById('mfaNote').textContent = note;
-      document.getElementById('mfaStartBtn').addEventListener('click', () => {
-        startMfaEnrolment(document.getElementById('mfaEnrolBox'), null, () => {
-          box.style.display = 'none';
-          box.innerHTML = '';
-          setAccountMsg('Multi-factor sign-in is on.', '#15803d');
-        });
-      });
-      return;
-    }
+    const passkeys = st.passkeys || [];
+    const canPasskey = passkeysSupported();
+    const when = (v) => {
+      const d = v ? new Date(String(v).replace(' ', 'T')) : null;
+      return d && !isNaN(d) ? d.toLocaleDateString() : 'never';
+    };
+    let intro = 'Add a passkey or an authenticator app to each sign-in.';
+    if (st.enabled) intro = `${Number(st.recovery_codes_left) || 0} recovery code(s) left.${st.required ? ' Your account requires multi-factor sign-in, so it cannot be turned off.' : ''}`;
+    else if (st.required) intro = 'Your account requires it: you will be asked to set it up at your next sign-in.';
+    const passkeyRows = passkeys.map((p) => `
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:4px 8px;">${escapeHtml(p.name)}</td>
+        <td style="padding:4px 8px;">${escapeHtml(when(p.created_at))}</td>
+        <td style="padding:4px 8px;">${escapeHtml(when(p.last_used_at))}</td>
+        <td style="padding:4px 8px;"><button class="btn remove-passkey-btn" data-id="${Number(p.id)}">Remove</button></td>
+      </tr>`).join('');
     box.innerHTML = `
       <div style="${wrap}">
-        <b>Multi-factor sign-in is on</b>
-        <p class="meta-line" style="margin:6px 0;">${Number(st.recovery_codes_left) || 0} recovery code(s) left.${st.required ? ' Your account requires multi-factor sign-in, so it cannot be turned off.' : ''}</p>
+        <b>Multi-factor sign-in is ${st.enabled ? 'on' : 'off'}</b>
+        <p class="meta-line" style="margin:6px 0;" id="mfaNote">${intro}</p>
+
+        <h4 style="margin:12px 0 4px;">Passkeys</h4>
+        ${passkeys.length ? `<table style="border-collapse:collapse;font-size:0.85rem;margin-bottom:6px;">
+          <thead><tr style="text-align:left;border-bottom:1px solid var(--border);"><th style="padding:4px 8px;">Name</th><th style="padding:4px 8px;">Added</th><th style="padding:4px 8px;">Last used</th><th></th></tr></thead>
+          <tbody>${passkeyRows}</tbody></table>` : '<p class="meta-line" style="margin:4px 0;">No passkeys yet. A passkey signs you in with your fingerprint, face or device PIN, and cannot be phished.</p>'}
+        <div id="passkeyAddBox">${canPasskey ? '<button id="passkeyAddBtn" class="btn">Add a Passkey</button>' : '<span class="meta-line">This browser cannot make passkeys.</span>'}</div>
+
+        <h4 style="margin:12px 0 4px;">Authenticator app</h4>
+        <div id="mfaEnrolBox">${st.totp ? '<span class="meta-line">Set up.</span>' : '<button id="mfaStartBtn" class="btn">Set Up Authenticator App</button>'}</div>
+
+        ${st.enabled ? `<h4 style="margin:12px 0 4px;">Recovery codes</h4>
         <div class="row">
-          <input type="text" id="mfaMgmtCode" placeholder="Current 6-digit code" inputmode="numeric" autocomplete="one-time-code" maxlength="20" style="max-width:180px;${INPUT_STYLE}" />
-          <button id="mfaNewCodesBtn" class="btn">New Recovery Codes</button>
-          ${st.required ? '' : `<input type="password" id="mfaOffPass" placeholder="Password" autocomplete="current-password" style="max-width:180px;${INPUT_STYLE}" />
-          <button id="mfaOffBtn" class="btn">Turn Off</button>`}
-          <span id="mfaMgmtMsg" class="save-msg"></span>
+          ${st.totp ? `<input type="text" id="mfaMgmtCode" placeholder="Current 6-digit code" inputmode="numeric" autocomplete="one-time-code" maxlength="20" style="max-width:180px;${INPUT_STYLE}" />` : ''}
+          <button id="mfaNewCodesBtn" class="btn">New Recovery Codes${st.totp ? '' : ' (confirm with a passkey)'}</button>
         </div>
+        ${st.required ? '' : `<h4 style="margin:12px 0 4px;">Turn off</h4>
+        <div class="row">
+          <input type="text" id="mfaOffCode" placeholder="${st.totp ? '6-digit or recovery code' : 'Recovery code'}" autocomplete="one-time-code" maxlength="20" style="max-width:200px;${INPUT_STYLE}" />
+          <input type="password" id="mfaOffPass" placeholder="Password" autocomplete="current-password" style="max-width:180px;${INPUT_STYLE}" />
+          <button id="mfaOffBtn" class="btn">Turn Off</button>
+        </div>`}` : ''}
+        <div class="row"><span id="mfaMgmtMsg" class="save-msg"></span></div>
         <div id="mfaCodesOut"></div>
       </div>
     `;
+    if (note) document.getElementById('mfaNote').textContent = note;
     const msg = document.getElementById('mfaMgmtMsg');
-    document.getElementById('mfaNewCodesBtn').addEventListener('click', async () => {
+    const refresh = (text) => toggleMfaPanel(true).then(() => text && setAccountMsg(text, '#15803d'));
+
+    const addBtn = document.getElementById('passkeyAddBtn');
+    if (addBtn) addBtn.addEventListener('click', () => {
+      addPasskey(document.getElementById('passkeyAddBox'), null, () => refresh('Passkey added.'));
+    });
+    box.querySelectorAll('.remove-passkey-btn').forEach((btn) => btn.addEventListener('click', async () => {
       try {
-        const res = await fetchJson('/v1/auth/mfa/recovery-codes', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ code: document.getElementById('mfaMgmtCode').value.trim() }),
-        });
-        renderRecoveryCodes(document.getElementById('mfaCodesOut'), res.recovery_codes || [], () => toggleMfaPanel(true));
+        await fetchJson(`/v1/auth/passkeys/${encodeURIComponent(btn.dataset.id)}`, { method: 'DELETE' });
+        refresh('Passkey removed. Also delete it from your device or password manager.');
       } catch (err) {
         showMsg(msg, err.message, '#a40e26');
+      }
+    }));
+    const startBtn = document.getElementById('mfaStartBtn');
+    if (startBtn) startBtn.addEventListener('click', () => {
+      startMfaEnrolment(document.getElementById('mfaEnrolBox'), null, () => refresh('Authenticator app set up.'));
+    });
+    const newCodesBtn = document.getElementById('mfaNewCodesBtn');
+    if (newCodesBtn) newCodesBtn.addEventListener('click', async () => {
+      try {
+        let body;
+        if (st.totp) {
+          body = { code: document.getElementById('mfaMgmtCode').value.trim() };
+        } else {
+          showMsg(msg, 'Waiting for your passkey...');
+          const opts = await postJson('/v1/auth/passkeys/reauth/options', {});
+          body = { credential: await getPasskey(opts.publicKey) };
+        }
+        const res = await postJson('/v1/auth/mfa/recovery-codes', body);
+        showMsg(msg, '');
+        renderRecoveryCodes(document.getElementById('mfaCodesOut'), res.recovery_codes || [], () => toggleMfaPanel(true));
+      } catch (err) {
+        showMsg(msg, passkeyErrorText(err), '#a40e26');
       }
     });
     const offBtn = document.getElementById('mfaOffBtn');
     if (offBtn) offBtn.addEventListener('click', async () => {
       try {
-        await fetchJson('/v1/auth/mfa/disable', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ code: document.getElementById('mfaMgmtCode').value.trim(), password: document.getElementById('mfaOffPass').value }),
-        });
+        await postJson('/v1/auth/mfa/disable', { code: document.getElementById('mfaOffCode').value.trim(), password: document.getElementById('mfaOffPass').value });
         box.style.display = 'none';
         box.innerHTML = '';
         setAccountMsg('Multi-factor sign-in is off.', '#9a6700');
@@ -890,7 +1081,7 @@
           <div>
             ${user.role === 'admin' ? '<button id="manageUsersBtn" class="btn">Manage Users</button>' : ''}
             <button id="changePasswordBtn" class="btn">Change Password</button>
-            <button id="mfaBtn" class="btn" title="A code from an authenticator app at each sign-in">Multi-Factor</button>
+            <button id="mfaBtn" class="btn" title="Passkeys, authenticator app and recovery codes">Multi-Factor</button>
             <button id="sessionsBtn" class="btn" title="Where this account is signed in">Sessions</button>
             <button id="exportDataBtn" class="btn" title="Download everything held about your account (JSON)">Export My Data</button>
             <button id="deleteAccountBtn" class="btn" title="Permanently delete your account and workspace">Delete Account</button>

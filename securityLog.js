@@ -20,6 +20,7 @@ const EVENTS = new Set([
   'account.exported', 'account.deleted',
   'auth.session_revoked', 'auth.sessions_revoked',
   'auth.mfa', 'auth.mfa_enabled', 'auth.mfa_disabled', 'auth.mfa_recovery_codes', 'admin.mfa_reset',
+  'auth.passkey_added', 'auth.passkey_removed',
 ]);
 
 const CREATE_TABLE_SQL = `
@@ -135,6 +136,7 @@ async function list(filters = {}) {
 const ACCOUNT_CHANGE_EVENTS = [
   'auth.password_change', 'admin.password_reset', 'auth.mfa_enabled', 'auth.mfa_disabled',
   'auth.mfa_recovery_codes', 'admin.mfa_reset', 'auth.api_key_created', 'admin.user_enabled',
+  'auth.passkey_added', 'auth.passkey_removed',
 ];
 
 /**

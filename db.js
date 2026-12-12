@@ -94,6 +94,8 @@ let tables = {
   grc_sessions: [],
   grc_login_attempts: [],
   grc_user_mfa: [],
+  grc_user_passkeys: [],
+  grc_webauthn_challenges: [],
   grc_security_events: [],
   grc_systems: [],
   grc_assessments: [],
@@ -110,6 +112,7 @@ let tables = {
 
 let nextIds = {
   grc_users: 1,
+  grc_user_passkeys: 1,
   grc_security_events: 1,
   grc_systems: 1,
   grc_assessments: 1,
@@ -484,6 +487,81 @@ async function executeMock(sql, params = []) {
 
   if (ql.startsWith('select * from grc_users where id = ? limit 1')) {
     return tables.grc_users.filter((u) => u.id === Number(params[0])).slice(0, 1);
+  }
+
+  // ---- PASSKEYS (webauthn.js) ----
+  if (ql.startsWith('create table if not exists grc_user_passkeys') || ql.startsWith('create table if not exists grc_webauthn_challenges')) {
+    return { affectedRows: 0 };
+  }
+  if (ql.startsWith('select id, credential_id, transports, name, created_at, last_used_at from grc_user_passkeys where user_id = ?')) {
+    return tables.grc_user_passkeys.filter((p) => p.user_id === Number(params[0])).sort((a, b) => a.id - b.id)
+      .map(({ id, credential_id, transports, name, created_at, last_used_at }) => ({ id, credential_id, transports, name, created_at, last_used_at }));
+  }
+  if (ql.startsWith('select distinct user_id from grc_user_passkeys')) {
+    return [...new Set(tables.grc_user_passkeys.map((p) => p.user_id))].map((user_id) => ({ user_id }));
+  }
+  if (ql.startsWith('delete from grc_user_passkeys where id = ? and user_id = ?')) {
+    const before = tables.grc_user_passkeys.length;
+    tables.grc_user_passkeys = tables.grc_user_passkeys.filter((p) => !(p.id === Number(params[0]) && p.user_id === Number(params[1])));
+    return { affectedRows: before - tables.grc_user_passkeys.length };
+  }
+  if (ql.startsWith('delete from grc_user_passkeys where user_id = ?')) {
+    const before = tables.grc_user_passkeys.length;
+    tables.grc_user_passkeys = tables.grc_user_passkeys.filter((p) => p.user_id !== Number(params[0]));
+    return { affectedRows: before - tables.grc_user_passkeys.length };
+  }
+  if (ql.startsWith('insert into grc_user_passkeys')) {
+    const [user_id, credential_id, credential_hash, public_key, alg, sign_count, transports, name] = params;
+    if (tables.grc_user_passkeys.some((p) => p.credential_hash === credential_hash)) {
+      throw Object.assign(new Error('Duplicate entry'), { code: 'ER_DUP_ENTRY' });
+    }
+    const id = nextIds.grc_user_passkeys++;
+    tables.grc_user_passkeys.push({ id, user_id: Number(user_id), credential_id, credential_hash, public_key, alg, sign_count, transports, name, created_at: nowIso(), last_used_at: null });
+    return { affectedRows: 1, insertId: id };
+  }
+  if (ql.startsWith('select id, user_id, credential_id, public_key, alg, sign_count, name from grc_user_passkeys where credential_hash = ?')) {
+    return tables.grc_user_passkeys.filter((p) => p.credential_hash === params[0]).slice(0, 1).map((p) => ({ ...p }));
+  }
+  if (ql.startsWith('update grc_user_passkeys set sign_count = ?, last_used_at = now() where id = ?')) {
+    const p = tables.grc_user_passkeys.find((x) => x.id === Number(params[1]));
+    if (!p) return { affectedRows: 0 };
+    p.sign_count = params[0];
+    p.last_used_at = nowIso();
+    return { affectedRows: 1 };
+  }
+  if (ql.startsWith('delete from grc_webauthn_challenges where expires_at < now()')) {
+    const now = Date.now();
+    const before = tables.grc_webauthn_challenges.length;
+    tables.grc_webauthn_challenges = tables.grc_webauthn_challenges.filter((c) => c.expiresAtMs >= now);
+    return { affectedRows: before - tables.grc_webauthn_challenges.length };
+  }
+  if (ql.startsWith('insert into grc_webauthn_challenges')) {
+    const [challenge, user_id, purpose, seconds] = params;
+    tables.grc_webauthn_challenges.push({ challenge, user_id, purpose, expiresAtMs: Date.now() + Number(seconds) * 1000 });
+    return { affectedRows: 1 };
+  }
+  if (ql.startsWith('select user_id, purpose from grc_webauthn_challenges where challenge = ?')) {
+    const now = Date.now();
+    return tables.grc_webauthn_challenges.filter((c) => c.challenge === params[0] && c.expiresAtMs >= now).slice(0, 1)
+      .map((c) => ({ user_id: c.user_id, purpose: c.purpose }));
+  }
+  if (ql.startsWith('delete from grc_webauthn_challenges where challenge = ?')) {
+    const before = tables.grc_webauthn_challenges.length;
+    tables.grc_webauthn_challenges = tables.grc_webauthn_challenges.filter((c) => c.challenge !== params[0]);
+    return { affectedRows: before - tables.grc_webauthn_challenges.length };
+  }
+  if (ql.startsWith('insert into grc_user_mfa (user_id, recovery_codes)')) {
+    const [uid, codes] = params;
+    if (tables.grc_user_mfa.some((r) => r.user_id === Number(uid))) throw Object.assign(new Error('Duplicate entry'), { code: 'ER_DUP_ENTRY' });
+    tables.grc_user_mfa.push({ user_id: Number(uid), secret: null, pending_secret: null, enabled_at: null, last_step: null, recovery_codes: codes });
+    return { affectedRows: 1 };
+  }
+  if (ql.startsWith('update grc_user_mfa set recovery_codes = ? where user_id = ? and recovery_codes is null')) {
+    const [codes, uid] = params;
+    const m = tables.grc_user_mfa.find((r) => r.user_id === Number(uid) && r.recovery_codes == null);
+    if (!m) return { affectedRows: 0 };
+    m.recovery_codes = codes;
+    return { affectedRows: 1 };
   }
 
   // ---- MULTI-FACTOR SIGN-IN (mfa.js) ----

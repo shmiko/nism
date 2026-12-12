@@ -30,6 +30,7 @@ const { storedSecret } = require('./secretsAtRest');
 const securityLog = require('./securityLog');
 const { checkNewPassword } = require('./passwordPolicy');
 const mfa = require('./mfa');
+const webauthn = require('./webauthn');
 
 /**
  * First-run admin setup policy.
@@ -82,15 +83,21 @@ async function userById(id) {
 const SIGN_IN_UNAVAILABLE = { unavailable: true };
 
 async function secondFactorStep(req, user) {
-  let row;
+  let f;
   try {
-    row = await mfa.getRow(user.id);
+    f = await mfa.factors(user.id);
   } catch (err) {
     console.error('[auth] Multi-factor sign-in unavailable:', err && (err.code || err.message));
     securityLog.record(req, { event: 'auth.mfa', outcome: 'failure', username: user.username, userId: user.id, detail: { reason: 'storage_unavailable' } });
     return mfa.isRequiredFor(user) ? SIGN_IN_UNAVAILABLE : null;
   }
-  if (mfa.isEnabledRow(row)) return { mfa_required: true, mfa_token: mfa.issueChallenge(user, 'verify') };
+  if (mfa.hasSecondFactor(f)) {
+    return {
+      mfa_required: true,
+      mfa_token: mfa.issueChallenge(user, 'verify'),
+      mfa_methods: { totp: f.totp, passkey: f.passkeys.length > 0 },
+    };
+  }
   if (mfa.isRequiredFor(user)) return { mfa_enrolment_required: true, mfa_token: mfa.issueChallenge(user, 'enrol') };
   return null;
 }
@@ -141,6 +148,8 @@ async function mfaCaller(req) {
     if (!challenge || challenge.purpose !== 'enrol') return null;
     const user = await userById(challenge.userId);
     if (!user || !user.is_active || !mfa.challengeMatchesUser(challenge, user)) return null;
+    // The token only lets someone with no second factor add their first one.
+    if (mfa.hasSecondFactor(await mfa.factors(user.id))) return null;
     return { user, duringSignIn: true };
   }
   const user = await resolveUserFromRequest(req);
@@ -161,6 +170,25 @@ async function upgradePasswordHash(user, password) {
     user.password_hash = fresh;
   } catch (err) {
     console.error('[auth] Could not upgrade a password hash:', err && (err.code || err.message));
+  }
+}
+
+const PASSKEY_FAILED = 'That passkey could not be checked. Try again, or use another way to sign in.';
+
+/** Verifies a passkey assertion; null (and the reason logged by the caller) when it fails. */
+async function passkeyOrNull(req, credential, purpose, userId) {
+  try {
+    return await webauthn.verifyAssertion(req, credential, purpose, userId);
+  } catch (err) {
+    if (err instanceof webauthn.PasskeyError) {
+      req.passkeyFailure = err.message;
+      return null;
+    }
+    if (err && /base64url|CBOR|Authenticator data|credential id/i.test(err.message || '')) {
+      req.passkeyFailure = 'malformed';
+      return null;
+    }
+    throw err;
   }
 }
 
@@ -362,6 +390,58 @@ function createAuthRouter() {
     }
   });
 
+  // Passkey sign-in options. With body.mfa_token (purpose "verify") the passkey is the
+  // second step after the password; without it, it is the whole sign-in.
+  router.post('/login/passkey/options', authAttemptLimiter, async (req, res) => {
+    try {
+      let userId = null;
+      if (req.body && req.body.mfa_token) {
+        const challenge = mfa.readChallenge(req.body.mfa_token);
+        const user = challenge && challenge.purpose === 'verify' ? await userById(challenge.userId) : null;
+        if (!user || !user.is_active || !mfa.challengeMatchesUser(challenge, user)) {
+          return res.status(401).json({ error: MFA_EXPIRED, code: 'mfa_expired' });
+        }
+        userId = user.id;
+      }
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ publicKey: await webauthn.authenticationOptions(req, userId == null ? 'login' : 'verify', userId) });
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  router.post('/login/passkey', authAttemptLimiter, async (req, res) => {
+    try {
+      let expected = null;
+      if (req.body && req.body.mfa_token) {
+        const challenge = mfa.readChallenge(req.body.mfa_token);
+        expected = challenge && challenge.purpose === 'verify' ? await userById(challenge.userId) : null;
+        if (!expected || !expected.is_active || !mfa.challengeMatchesUser(challenge, expected)) {
+          return res.status(401).json({ error: MFA_EXPIRED, code: 'mfa_expired' });
+        }
+      }
+      const credential = req.body && req.body.credential;
+      const result = await passkeyOrNull(req, credential, expected ? 'verify' : 'login', expected ? expected.id : null);
+      const user = expected || (result ? await userById(result.userId) : null);
+      if (!result || !user) {
+        if (user) await recordSecondFactorFailure(req, user, `passkey_${req.passkeyFailure || 'failed'}`);
+        else securityLog.record(req, { event: 'auth.login', outcome: 'failure', detail: { reason: `passkey_${req.passkeyFailure || 'failed'}` } });
+        return res.status(401).json({ error: PASSKEY_FAILED });
+      }
+      const lock = await lockoutSafely('check', () => lockout.getLockStatus(user.username), { locked: false });
+      if (!user.is_active || lock.locked) {
+        securityLog.record(req, {
+          event: 'auth.login', outcome: 'failure', username: user.username, userId: user.id,
+          detail: { reason: user.is_active ? 'locked' : 'disabled', mfa: 'passkey' },
+        });
+        return res.status(401).json({ error: PASSKEY_FAILED });
+      }
+      res.json(await finishSignIn(req, user, 'passkey'));
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
   router.post('/logout', async (req, res) => {
     try {
       const token = bearerTokenFrom(req);
@@ -535,7 +615,7 @@ function createAuthRouter() {
       if (!caller) return res.status(401).json({ error: MFA_SIGN_IN_AGAIN, code: 'mfa_expired' });
       const row = await mfa.getRow(caller.user.id);
       if (mfa.isEnabledRow(row)) {
-        return res.status(409).json({ error: 'Multi-factor sign-in is already on. Turn it off first to move it to a new device.' });
+        return res.status(409).json({ error: 'An authenticator app is already set up. Turn multi-factor sign-in off first to move it to a new device.' });
       }
       const enrolment = await mfa.beginEnrolment(caller.user);
       res.setHeader('Cache-Control', 'no-store');
@@ -570,6 +650,86 @@ function createAuthRouter() {
     }
   });
 
+  // ---- Passkeys (webauthn.js) ----
+  // Options for adding a passkey: a signed-in session, or a user part-way through
+  // sign-in who must set up a second factor (body.mfa_token, purpose "enrol").
+  router.post('/passkeys/register/options', mfaLimiter, async (req, res) => {
+    try {
+      const caller = await mfaCaller(req);
+      if (!caller) return res.status(401).json({ error: MFA_SIGN_IN_AGAIN, code: 'mfa_expired' });
+      const options = await webauthn.registrationOptions(req, caller.user, mfa.subKey);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ publicKey: options });
+    } catch (err) {
+      if (err && err.status === 409) return res.status(409).json({ error: err.message });
+      sendInternalError(res, err);
+    }
+  });
+
+  // Stores the new passkey. A user's first second factor also gets recovery codes
+  // (shown once); during sign-in it completes the sign-in.
+  router.post('/passkeys/register', mfaLimiter, async (req, res) => {
+    try {
+      const caller = await mfaCaller(req);
+      if (!caller) return res.status(401).json({ error: MFA_SIGN_IN_AGAIN, code: 'mfa_expired' });
+      let added;
+      try {
+        added = await webauthn.register(req, caller.user, req.body && req.body.credential, req.body && req.body.name);
+      } catch (err) {
+        const reason = err instanceof webauthn.PasskeyError ? err.message : (/base64url|CBOR|Authenticator data|credential id/i.test((err && err.message) || '') ? 'malformed' : null);
+        if (!reason) throw err;
+        if (caller.duringSignIn) await recordSecondFactorFailure(req, caller.user, `passkey_${reason}`);
+        else securityLog.record(req, { event: 'auth.passkey_added', outcome: 'failure', detail: { reason } });
+        const msg = reason === 'duplicate' ? 'That passkey is already registered.' : 'That passkey could not be added. Try again.';
+        return res.status(400).json({ error: msg, code: `passkey_${reason}` });
+      }
+      securityLog.record(req, {
+        event: 'auth.passkey_added', outcome: 'success', username: caller.user.username, userId: caller.user.id,
+        detail: { name: added.name, during_sign_in: caller.duringSignIn },
+      });
+      const codes = await mfa.ensureRecoveryCodes(caller.user.id);
+      res.setHeader('Cache-Control', 'no-store');
+      const body = { status: 'passkey_added', passkey: added };
+      if (codes) body.recovery_codes = codes;
+      if (caller.duringSignIn) Object.assign(body, await finishSignIn(req, caller.user, 'enrolment'));
+      res.json(body);
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // Options for confirming a sensitive change with one of your passkeys.
+  router.post('/passkeys/reauth/options', mfaLimiter, requireAuth, async (req, res) => {
+    try {
+      if (req.authMethod !== 'session') return res.status(403).json({ error: MFA_SIGN_IN_AGAIN });
+      if (!(await webauthn.countForUser(req.user.id))) return res.status(409).json({ error: 'You have no passkeys.' });
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ publicKey: await webauthn.authenticationOptions(req, 'reauth', req.user.id) });
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
+  // Remove one of your passkeys. Refused when it is the last second factor of an
+  // account MFA_REQUIRED covers.
+  router.delete('/passkeys/:id', mfaLimiter, requireAuth, async (req, res) => {
+    try {
+      if (req.authMethod !== 'session') return res.status(403).json({ error: MFA_SIGN_IN_AGAIN });
+      const id = Number(req.params.id);
+      const f = await mfa.factors(req.user.id);
+      const target = f.passkeys.find((p) => Number(p.id) === id);
+      if (!target) return res.status(404).json({ error: 'Passkey not found.' });
+      if (mfa.isRequiredFor(req.user) && !f.totp && f.passkeys.length === 1) {
+        return res.status(409).json({ error: 'This is your only second factor. Add another passkey or an authenticator app first.' });
+      }
+      await webauthn.removeOne(req.user.id, id);
+      securityLog.record(req, { event: 'auth.passkey_removed', outcome: 'success', detail: { name: target.name } });
+      res.json({ status: 'passkey_removed', id });
+    } catch (err) {
+      sendInternalError(res, err);
+    }
+  });
+
   // Turn MFA off: needs the password and a current code (or recovery code).
   // Refused for users MFA_REQUIRED covers.
   router.post('/mfa/disable', mfaLimiter, requireAuth, async (req, res) => {
@@ -595,14 +755,21 @@ function createAuthRouter() {
     }
   });
 
-  // New recovery codes, replacing the old ones. Needs a current authenticator code.
+  // New recovery codes, replacing the old ones. Needs a current authenticator code,
+  // or a passkey (body.credential, from POST /passkeys/reauth/options).
   router.post('/mfa/recovery-codes', mfaLimiter, requireAuth, async (req, res) => {
     try {
       if (req.authMethod !== 'session') return res.status(403).json({ error: MFA_SIGN_IN_AGAIN });
       const code = String((req.body && req.body.code) || '').trim();
-      if (!/^\d{6}$/.test(code.replace(/\s/g, '')) || (await mfa.verifyCode(req.user.id, code)) !== 'totp') {
+      let confirmed = false;
+      if (req.body && req.body.credential) {
+        confirmed = Boolean(await passkeyOrNull(req, req.body.credential, 'reauth', req.user.id));
+      } else {
+        confirmed = /^\d{6}$/.test(code.replace(/\s/g, '')) && (await mfa.verifyCode(req.user.id, code)) === 'totp';
+      }
+      if (!confirmed) {
         securityLog.record(req, { event: 'auth.mfa_recovery_codes', outcome: 'failure', detail: { reason: 'bad_code' } });
-        return res.status(403).json({ error: INVALID_CODE });
+        return res.status(403).json({ error: req.body && req.body.credential ? PASSKEY_FAILED : INVALID_CODE });
       }
       const codes = await mfa.regenerateRecoveryCodes(req.user.id);
       if (!codes) return res.status(409).json({ error: 'Multi-factor sign-in is not on.' });

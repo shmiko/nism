@@ -27,6 +27,7 @@ const path = require('path');
 const db = require('./db');
 const { getSetting, settingsPath } = require('./serverSettings');
 const { storedSecret } = require('./secretsAtRest');
+const webauthn = require('./webauthn');
 
 const STEP_SECONDS = 30;
 const DIGITS = 6;
@@ -303,13 +304,45 @@ function isEnabledRow(row) {
   return Boolean(row && row.enabled_at && row.secret);
 }
 
+/** The user's second factors: { row, totp, passkeys } (passkeys: the stored rows, no keys). */
+async function factors(userId) {
+  const row = await getRow(userId);
+  const passkeys = await webauthn.listForUser(userId);
+  return { row, totp: isEnabledRow(row), passkeys };
+}
+
+function hasSecondFactor(f) {
+  return Boolean(f && (f.totp || f.passkeys.length));
+}
+
 async function status(user) {
-  const row = await getRow(user.id);
+  const f = await factors(user.id);
   return {
-    enabled: isEnabledRow(row),
+    enabled: hasSecondFactor(f),
     required: isRequiredFor(user),
-    recovery_codes_left: isEnabledRow(row) ? parseDigests(row.recovery_codes).length : 0,
+    totp: f.totp,
+    passkeys: f.passkeys.map((p) => ({ id: Number(p.id), name: p.name, created_at: p.created_at, last_used_at: p.last_used_at || null })),
+    recovery_codes_left: hasSecondFactor(f) && f.row ? parseDigests(f.row.recovery_codes).length : 0,
   };
+}
+
+/**
+ * Gives a user recovery codes if they have none yet (their first factor is a passkey).
+ * Returns the new codes (shown once), or null when they already have codes.
+ */
+async function ensureRecoveryCodes(userId) {
+  const row = await getRow(userId);
+  if (row && row.recovery_codes != null) return null;
+  const codes = newRecoveryCodes();
+  if (!row) {
+    await db.query('INSERT INTO grc_user_mfa (user_id, recovery_codes) VALUES (?, ?)', [Number(userId), recoveryDigests(codes)]);
+    return codes;
+  }
+  const r = await db.query(
+    'UPDATE grc_user_mfa SET recovery_codes = ? WHERE user_id = ? AND recovery_codes IS NULL',
+    [recoveryDigests(codes), Number(userId)]
+  );
+  return r.affectedRows ? codes : null;
 }
 
 /** Starts (or restarts) enrolment: stores a new pending secret and returns it for the app. */
@@ -346,9 +379,10 @@ async function completeEnrolment(user, code) {
  */
 async function verifyCode(userId, code) {
   const row = await getRow(userId);
-  if (!isEnabledRow(row)) return null;
+  if (!row) return null;
   const raw = String(code || '').trim();
   if (/^\d[\d\s]*$/.test(raw)) {
+    if (!isEnabledRow(row)) return null;
     const step = matchStep(decrypt(row.secret), raw);
     if (step === null) return null;
     const r = await db.query(
@@ -357,6 +391,7 @@ async function verifyCode(userId, code) {
     );
     return r.affectedRows ? 'totp' : null;
   }
+  if (row.recovery_codes == null) return null;
   const digest = storedSecret(normaliseRecoveryCode(raw));
   const digests = parseDigests(row.recovery_codes);
   const idx = digests.findIndex((d) => {
@@ -373,10 +408,10 @@ async function verifyCode(userId, code) {
   return r.affectedRows ? 'recovery' : null;
 }
 
-/** Replaces the recovery codes of an enrolled user. Returns the new codes. */
+/** Replaces the recovery codes of a user who has a second factor. Returns the new codes. */
 async function regenerateRecoveryCodes(userId) {
   const row = await getRow(userId);
-  if (!isEnabledRow(row)) return null;
+  if (!row || row.recovery_codes == null) return null;
   const codes = newRecoveryCodes();
   await db.query(
     'UPDATE grc_user_mfa SET recovery_codes = ? WHERE user_id = ? AND recovery_codes = ?',
@@ -385,22 +420,27 @@ async function regenerateRecoveryCodes(userId) {
   return codes;
 }
 
+/** Removes every second factor of a user: the authenticator app, recovery codes and passkeys. */
 async function removeForUser(userId) {
   await ensureTable();
   const r = await db.query('DELETE FROM grc_user_mfa WHERE user_id = ?', [Number(userId)]);
-  return r.affectedRows > 0;
+  const passkeys = await webauthn.removeForUser(userId);
+  return r.affectedRows > 0 || passkeys > 0;
 }
 
 async function enabledUserIds() {
   await ensureTable();
   const rows = await db.query('SELECT user_id FROM grc_user_mfa WHERE enabled_at IS NOT NULL');
-  return new Set(rows.map((r) => Number(r.user_id)));
+  const ids = new Set(rows.map((r) => Number(r.user_id)));
+  for (const id of await webauthn.usersWithPasskeys()) ids.add(id);
+  return ids;
 }
 
 /** Tests only. */
 function resetMfaState() {
   cachedKey = null;
   tablePromise = null;
+  webauthn.resetWebauthnState();
 }
 
 module.exports = {
@@ -418,7 +458,11 @@ module.exports = {
   challengeMatchesUser,
   requiredMode,
   isRequiredFor,
+  subKey,
+  factors,
+  hasSecondFactor,
   status,
+  ensureRecoveryCodes,
   beginEnrolment,
   completeEnrolment,
   verifyCode,

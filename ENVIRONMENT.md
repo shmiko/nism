@@ -55,13 +55,22 @@ Applied when a password is set: first-run setup, an admin creating a user or res
 
 ## Multi-factor sign-in
 
-Users add a 6-digit code from an authenticator app (Microsoft Authenticator, Google Authenticator, 1Password and so on) to each sign-in, set up from **Multi-Factor** in the account bar. Setting it up gives 10 one-time recovery codes for a lost phone. API keys are not affected, but they cannot be used for admin actions (below).
+Users add a second factor to each sign-in, set up from **Multi-Factor** in the account bar: a **passkey** (unlocked with the device's fingerprint, face or PIN; phishing-resistant), a 6-digit code from an **authenticator app** (Microsoft Authenticator, Google Authenticator, 1Password and so on), or both. The first one set up gives 10 one-time recovery codes for a lost device. A user with a passkey can also use **Sign In with a Passkey** and skip the password: the passkey checks the user's fingerprint, face or PIN, so it is two factors on its own. API keys are not affected, but they cannot be used for admin actions (below).
 
 | Variable | Default | What it does |
 |---|---|---|
 | `MFA_REQUIRED` | all | Who must use it. `all`: every user (ISM-1173, ISM-1504). A user without an authenticator is asked to set one up at their next sign-in, before getting a session. `admins`: only admins are forced. `off`: nobody is forced; anyone can still turn it on. Users it covers cannot turn it off. `admins` and `off` are rollback switches only. |
 | `ADMIN_API_KEYS` | off | Admin routes (user management, password and MFA resets, unlocks, the security log, glossary deletes) need a signed-in session, which only exists after the full sign-in with its second factor. An API key, a single factor that does not expire, gets `403` with `code: "admin_session_required"` there, and the refusal is logged as `access.admin_denied` with `reason: "api_key"`. An admin's key still works for their ordinary API calls. `ADMIN_API_KEYS=on` lets keys back onto admin routes; it is a rollback switch only. |
 | `MFA_KEY` | (generated) | Key that encrypts the authenticator secrets in the database: 64 hex characters (`openssl rand -hex 32`). If unset, the app generates one into `~/.nism/mfa.key` (chmod 600) the first time it is needed. **Back up that file with `dbConfig.json`.** If the key is lost, every enrolled user must sign in with a recovery code or have an admin reset their MFA. |
+
+### Passkeys
+
+| Variable | Default | What it does |
+|---|---|---|
+| `WEBAUTHN_RP_ID` | the request's host name | The domain passkeys are bound to. Set it to `calmapit.com` if the app is reached under more than one host name, so a passkey made on one works on all. A passkey only ever works for this domain and its subdomains, which is what makes it phishing-resistant. |
+| `WEBAUTHN_ORIGINS` | `https://` + the request's host | Comma-separated origins allowed to use passkeys, e.g. `https://calmapit.com,https://www.calmapit.com`. `http://` is accepted only for `localhost`. |
+
+Passkeys are stored in `grc_user_passkeys` (public keys only) and their one-time challenges in `grc_webauthn_challenges`. Create both with `sql/2026-12-passkeys.sql`; the app also creates them on first use when its database user may. User verification is always required, attestation is not requested, and a signature counter that goes backwards is refused. An admin's **Reset MFA** removes passkeys too.
 
 A wrong code counts towards the sign-in lockout like a wrong password. An admin can remove a user's authenticator with **Manage Users → Reset MFA** (`POST /v1/auth/users/:id/mfa-reset`); the user is signed out and, if `MFA_REQUIRED` covers them, sets it up again at their next sign-in. Sessions that already exist when this is deployed keep working until they expire (at most 12 hours).
 
