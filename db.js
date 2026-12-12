@@ -607,9 +607,9 @@ async function executeMock(sql, params = []) {
         m.target_id === target_id
     );
     if (existing) {
-      existing.relationship = relationship;
-      existing.notes = notes;
-      return { insertId: existing.id, affectedRows: 1 };
+      const err = new Error("Duplicate entry for key 'uq_mapping'");
+      err.code = 'ER_DUP_ENTRY';
+      throw err;
     }
     const id = nextIds.grc_mappings++;
     tables.grc_mappings.push({
@@ -624,6 +624,15 @@ async function executeMock(sql, params = []) {
       created_at: nowIso(),
     });
     return { insertId: id, affectedRows: 1 };
+  }
+
+  if (ql.startsWith('update grc_mappings set relationship = ?, notes = ? where id = ?')) {
+    const [relationship, notes, id] = params;
+    const row = tables.grc_mappings.find((m) => m.id === Number(id));
+    if (!row) return { affectedRows: 0 };
+    row.relationship = relationship;
+    row.notes = notes;
+    return { affectedRows: 1 };
   }
 
   if (ql.startsWith('delete from grc_mappings where id = ?')) {
