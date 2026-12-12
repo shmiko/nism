@@ -22,6 +22,7 @@
     .m-post { background: #dafbe1; color: #116329; }
     .m-put { background: #fff8c5; color: #7d4e00; }
     .m-patch { background: #fbefff; color: #8250df; }
+    .m-del { background: #ffebe9; color: #cf222e; }
     code { background: #f0f3f6; padding: 1px 5px; border-radius: 4px; font-size: 0.84rem; }
     pre { background: #1f2328; color: #f0f6fc; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 0.84rem; }
     h2 { margin: 22px 0 8px; font-size: 1.15rem; }
@@ -200,6 +201,8 @@
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/auth/status</code></td><td>Check setup state and current user (<a data-href="/v1/auth/status" target="_blank">Status</a>).</td><td>Public</td></tr>
       <tr><td><span class="m m-post">POST</span></td><td><code>/v1/auth/login</code></td><td>Body: <code>{"username":"...","password":"..."}</code> &rarr; returns <code>token</code> &amp; <code>api_key</code>.</td><td>Public</td></tr>
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/auth/users</code></td><td>List users. Also <code>POST /v1/auth/users</code> &amp; <code>PATCH /v1/auth/users/:id</code>.</td><td>Admin</td></tr>
+      <tr><td><span class="m m-get">GET</span></td><td><code>/v1/auth/export-my-data</code></td><td>GDPR Art. 15/20: download everything held about your account as JSON (account, sessions' expiry, systems, assessments, RAID, drones, custom drone controls, mappings you added). Never includes password hash, session tokens or API key.</td><td>User / Key</td></tr>
+      <tr><td><span class="m m-del">DELETE</span></td><td><code>/v1/auth/account</code></td><td>GDPR Art. 17: body <code>{"password":"...","confirm":"DELETE"}</code>. Deletes your account and owned data in one transaction; your shared mappings are kept with the author removed. <code>403</code> wrong password, <code>409</code> last active admin.</td><td>User / Key</td></tr>
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems</code></td><td>List your isolated GRC systems &amp; compliance counts.</td><td>User / Key</td></tr>
       <tr><td><span class="m m-post">POST</span></td><td><code>/v1/systems</code></td><td>Body: <code>{"name":"...","classification":"P","description":"..."}</code>.</td><td>User / Key</td></tr>
       <tr><td><span class="m m-get">GET</span></td><td><code>/v1/systems/:id/soa</code></td><td><code>?framework=ISM|E8|PSPF|NIST|FIPS|AESCSF|NATO|IRAP|SOC2|CPS234|ISO|DISP&amp;release=&amp;scope=system|all&amp;status=&amp;needsReview=true&amp;q=</code></td><td>User / Key</td></tr>

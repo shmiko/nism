@@ -211,6 +211,83 @@
     }
   }
 
+  function setAccountMsg(text, color) {
+    const msg = document.getElementById('accountMsg');
+    if (!msg) return;
+    msg.textContent = text || '';
+    msg.style.color = color || '#656d76';
+  }
+
+  // GDPR Art. 15/20: download everything the server holds about this account as JSON.
+  async function exportMyData() {
+    setAccountMsg('Preparing your data export...');
+    try {
+      const data = await fetchJson('/v1/auth/export-my-data', { timeoutMs: 30000 });
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const safeName = String((data.account && data.account.username) || 'user').replace(/[^A-Za-z0-9_.-]+/g, '_');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `nism-data-export-${safeName}-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      setAccountMsg('Export downloaded. Passwords, session tokens and your API key are never included.', '#15803d');
+    } catch (err) {
+      setAccountMsg('Export failed: ' + err.message, '#a40e26');
+    }
+  }
+
+  // GDPR Art. 17: permanent erasure, confirmed with the current password.
+  function toggleDeletePanel(user) {
+    const box = document.getElementById('deleteAccountBox');
+    if (!box) return;
+    if (box.style.display === 'block') { box.style.display = 'none'; box.innerHTML = ''; return; }
+    box.style.display = 'block';
+    box.innerHTML = `
+      <div style="margin-top:10px;padding:12px;border:1px solid #fecaca;background:#fef2f2;border-radius:8px;">
+        <b style="color:#991b1b;">Delete your account permanently</b>
+        <p class="meta-line" style="margin:6px 0;">This deletes <b>${escapeHtml(user.username)}</b>, your sessions, systems, assessments, RAID items, drones, drone assessments and custom drone controls. Mappings you added to the shared crosswalk stay for other users, with your name removed. This cannot be undone, so export your data first if you want a copy.</p>
+        <div class="row">
+          <input type="password" id="deleteAccountPass" placeholder="Current password" autocomplete="current-password" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;max-width:220px;" />
+          <label style="font-size:0.85rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;"><input type="checkbox" id="deleteAccountConfirm" style="width:auto;margin:0;" /> I understand this is permanent</label>
+          <button id="deleteAccountGo" class="btn" style="background:#b91c1c;color:#fff;border-color:#b91c1c;">Delete My Account</button>
+          <span id="deleteAccountMsg" class="save-msg"></span>
+        </div>
+      </div>
+    `;
+    document.getElementById('deleteAccountGo').addEventListener('click', async () => {
+      const msg = document.getElementById('deleteAccountMsg');
+      const password = document.getElementById('deleteAccountPass').value;
+      if (!document.getElementById('deleteAccountConfirm').checked || !password) {
+        msg.textContent = 'Enter your password and tick the box to confirm.';
+        msg.style.color = '#a40e26';
+        return;
+      }
+      msg.textContent = 'Deleting...';
+      msg.style.color = '#656d76';
+      try {
+        await fetchJson('/v1/auth/account', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password, confirm: 'DELETE' }),
+        });
+        setToken(null);
+        currentUser = null;
+        showUsersPanel = false;
+        if (window.resetSoaWorkspace) window.resetSoaWorkspace();
+        await window.initAuthAndSoa();
+        const authMsg = document.getElementById('authMsg');
+        if (authMsg) {
+          authMsg.textContent = 'Your account and its data have been deleted.';
+          authMsg.style.color = '#15803d';
+        }
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.style.color = '#a40e26';
+      }
+    });
+  }
+
   function renderAuthenticatedBar(user) {
     currentUser = user;
     const ws = document.getElementById('soaWorkspace');
@@ -229,9 +306,13 @@
           </div>
           <div>
             ${user.role === 'admin' ? '<button id="manageUsersBtn" class="btn">Manage Users</button>' : ''}
+            <button id="exportDataBtn" class="btn" title="Download everything held about your account (JSON)">Export My Data</button>
+            <button id="deleteAccountBtn" class="btn" title="Permanently delete your account and workspace">Delete Account</button>
             <button id="logoutBtn" class="btn">Sign Out</button>
           </div>
         </div>
+        <div id="accountMsg" class="save-msg" style="display:block;"></div>
+        <div id="deleteAccountBox" style="display:none;"></div>
         <div id="adminUsersBox" style="display:none;"></div>
       </fieldset>
     `;
@@ -247,6 +328,9 @@
         renderAdminUsers();
       });
     }
+
+    document.getElementById('exportDataBtn').addEventListener('click', exportMyData);
+    document.getElementById('deleteAccountBtn').addEventListener('click', () => toggleDeletePanel(user));
 
     document.getElementById('logoutBtn').addEventListener('click', async () => {
       try { await fetchJson('/v1/auth/logout', { method: 'POST' }); } catch (e) {}
