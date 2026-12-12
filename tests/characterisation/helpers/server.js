@@ -25,8 +25,8 @@ function prepareAppCopy() {
       filter: (src) => !src.includes(`${path.sep}node_modules`) && !src.endsWith('Zone.Identifier'),
     });
   }
-  // dbConfig.json holds real credentials and db.js falls back to it when DB_*
-  // variables are missing. Never let a test reach a real database by accident.
+  // db.js no longer reads dbConfig.json from the app folder, but a stray, git-ignored
+  // copy could hold real credentials: never copy it into the test app.
   fs.rmSync(path.join(dir, 'dbConfig.json'), { force: true });
   fs.symlinkSync(path.join(REPO_ROOT, 'node_modules'), path.join(dir, 'node_modules'), 'dir');
   preparedCopy = dir;
