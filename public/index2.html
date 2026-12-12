@@ -1639,28 +1639,25 @@
         'explorer.js', 'megaMenu.js', 'globalSearch.js', 'filterReset.js', 'cardActions.js', 'homeReadiness.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
         'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'cps234.js', 'iso.js', 'zta.js', 'glossary.js', 'reports.js'
       ];
-      var idx = 0;
+      var loadedFiles = 0;
 
-      function loadNext() {
-        if (idx >= files.length) {
+      function onScriptSettled() {
+        loadedFiles += 1;
+        if (loadedFiles === files.length) {
           if (window.syncMegaMenuActive) window.syncMegaMenuActive(currentActiveTab);
           initTabContent(currentActiveTab);
-          return;
         }
-        var s = document.createElement('script');
-        s.src = apiBase + '/ui-assets/' + files[idx] + '?v=73';
-        s.onload = function () {
-          idx += 1;
-          loadNext();
-        };
-        s.onerror = function () {
-          idx += 1;
-          loadNext();
-        };
-        document.body.appendChild(s);
       }
 
-      loadNext();
+      // Preserve dependency order while allowing the browser to fetch scripts in parallel.
+      files.forEach(function (file) {
+        var script = document.createElement('script');
+        script.async = false;
+        script.src = apiBase + '/ui-assets/' + file + '?v=73';
+        script.onload = onScriptSettled;
+        script.onerror = onScriptSettled;
+        document.body.appendChild(script);
+      });
     });
   </script>
 </body>

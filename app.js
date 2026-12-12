@@ -168,7 +168,15 @@ api.get('/ui-classic', (req, res) => res.sendFile(path.join(__dirname, 'public',
 api.get('/drone', (req, res) => res.sendFile(path.join(__dirname, 'public', 'drone.html')));
 api.use('/oscal', createOscalRouter());
 api.get('/api', (req, res) => res.sendFile(path.join(__dirname, 'public', 'api.html')));
-api.use('/ui-assets', express.static(path.join(__dirname, 'public'), { maxAge: 0 }));
+const publicDir = path.join(__dirname, 'public');
+const serveVersionedAssets = express.static(publicDir, { maxAge: '1y', immutable: true });
+const serveUnversionedAssets = express.static(publicDir, { maxAge: 0 });
+api.use('/ui-assets', (req, res, next) => {
+  if (req.query.v && /\.(?:css|js)$/i.test(req.path)) {
+    return serveVersionedAssets(req, res, next);
+  }
+  return serveUnversionedAssets(req, res, next);
+});
 
 // Final Mount
 app.use('/nism', api);

@@ -168,11 +168,6 @@ export default defineConfig({
   build: {
     outDir: '../public/oscal',
     emptyOutDir: true,
-    rolldownOptions: {
-      output: {
-        codeSplitting: false,
-      },
-    },
   },
   server: {
     port: 5173,
