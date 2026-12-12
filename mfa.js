@@ -12,7 +12,7 @@
  *   enrolment stops working: users then sign in with a recovery code, or an admin
  *   resets their MFA.
  * - 10 recovery codes per enrolment, each usable once, stored as SHA-256 digests.
- * - MFA_REQUIRED: "admins" (default), "all" or "off". A user it covers who has no
+ * - MFA_REQUIRED: "all" (default), "admins" or "off". A user it covers who has no
  *   authenticator yet must set one up during sign-in before getting a session.
  * - Between the password step and the code step the browser holds a signed
  *   challenge token (5 minutes). It names the user and a fingerprint of their
@@ -253,9 +253,10 @@ function parseDigests(json) {
 // ---- policy ----
 function requiredMode() {
   const v = getSetting('MFA_REQUIRED').trim().toLowerCase();
-  if (['all', 'everyone'].includes(v)) return 'all';
+  if (['admins', 'admin'].includes(v)) return 'admins';
   if (['off', 'none', 'no', 'false', '0'].includes(v)) return 'off';
-  return 'admins';
+  // Unset or anything else: every user (ISM-1504, ASVS 5.0 V6.3.3).
+  return 'all';
 }
 
 function isRequiredFor(user) {

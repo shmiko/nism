@@ -74,10 +74,13 @@ async function userById(id) {
 
 /**
  * After a correct password: the answer that asks for a second factor, or null when
- * none is needed. If the MFA table cannot be read (e.g. the database user may not
- * create it), sign-in carries on without it and the failure is logged, as for the
- * lockout, so a permission problem cannot lock the admin out.
+ * none is needed. If the MFA table cannot be read, a user MFA_REQUIRED covers is
+ * refused (SIGN_IN_UNAVAILABLE): a password alone must not be enough for them.
+ * Anyone else carries on with a password, as before. Either way the failure is
+ * logged. MFA_REQUIRED=off is the way back in if the table is broken.
  */
+const SIGN_IN_UNAVAILABLE = { unavailable: true };
+
 async function secondFactorStep(req, user) {
   let row;
   try {
@@ -85,7 +88,7 @@ async function secondFactorStep(req, user) {
   } catch (err) {
     console.error('[auth] Multi-factor sign-in unavailable:', err && (err.code || err.message));
     securityLog.record(req, { event: 'auth.mfa', outcome: 'failure', username: user.username, userId: user.id, detail: { reason: 'storage_unavailable' } });
-    return null;
+    return mfa.isRequiredFor(user) ? SIGN_IN_UNAVAILABLE : null;
   }
   if (mfa.isEnabledRow(row)) return { mfa_required: true, mfa_token: mfa.issueChallenge(user, 'verify') };
   if (mfa.isRequiredFor(user)) return { mfa_enrolment_required: true, mfa_token: mfa.issueChallenge(user, 'enrol') };
@@ -326,6 +329,9 @@ function createAuthRouter() {
       // The failure counter is cleared only once sign-in completes, so a correct
       // password cannot be used to reset it between guesses at the second factor.
       const second = await secondFactorStep(req, user);
+      if (second === SIGN_IN_UNAVAILABLE) {
+        return res.status(503).json({ error: 'Sign-in is unavailable right now. Please try again later or contact your administrator.', code: 'mfa_unavailable' });
+      }
       if (second) return res.json(second);
       res.json(await finishSignIn(req, user, null));
     } catch (err) {
