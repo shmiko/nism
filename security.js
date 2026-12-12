@@ -17,6 +17,7 @@ function getAllowedOrigins() {
   return set;
 }
 
+const AUTH_PATH_REGEX = /^\/(?:nism\/)?v1\/auth(?:\/|$)/i;
 const PUBLIC_READ_PATH_REGEX = /^\/(?:nism\/)?(?:v1\/(?:controls|compare|releases|taxonomy|words|maturity|export\.csv|health|db-health|search|pspf|nist|e8|fips|aescsf|nato|mitre|irap|soc2|cps234|iso|zta|asvs|disp|glossary)|ui-assets|public)(?:\/|\?|$)/i;
 
 function isPublicReadRoute(req) {
@@ -84,6 +85,12 @@ function securityHeaders(req, res, next) {
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
   setContentSecurityPolicy(req, res);
+  // A response to a request that carries a credential is about that user, and the
+  // sign-in routes hand out tokens: keep both out of browser and proxy caches
+  // (ASVS 5.0 V14.3.2). Routes may still set their own.
+  if (req.headers.authorization || req.headers['x-api-key'] || AUTH_PATH_REGEX.test(req.path)) {
+    res.setHeader('Cache-Control', 'no-store');
+  }
   if (req.secure || req.headers['x-forwarded-proto'] === 'https') {
     res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   }
