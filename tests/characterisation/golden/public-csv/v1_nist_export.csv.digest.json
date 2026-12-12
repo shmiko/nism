@@ -1,0 +1,13 @@
+{
+  "digest": "sha256",
+  "sha256": "75071c0ae6c8e7a3322eb14c87a1debf02fa39ed1a0cd78e1098f6486a4829a5",
+  "bytes": 354546,
+  "lines": 1197,
+  "head": [
+    "ID,Label,Title,Family,Baselines,Description",
+    "\"AC-1\",\"AC-01\",\"Policy and Procedures\",\"Access Control\",\"\",\"  a. Develop, document, and disseminate to [Assignment: organization-defined personnel or roles]:     1. [Selection (one or more): organization-level; mission/business process-level; system-level] access control policy that:       (a) Addresses purpose, scope, roles, responsibilities, management commitment, coordination among organization…",
+    "\"AC-2\",\"AC-02\",\"Account Management\",\"Access Control\",\"\",\"  a. Define and document the types of accounts allowed and specifically prohibited for use within the system;   b. Assign account managers;   c. Require [Assignment: prerequisites and criteria] for group and role membership;   d. Specify:     1. Authorized users of the system;     2. Group and role membership; and     3. Access authorization…",
+    "\"AC-2.1\",\"AC-02(01)\",\"Automated System Account Management\",\"Access Control\",\"\",\"Support the management of system accounts using [Assignment: automated mechanisms].\"",
+    "\"AC-2.2\",\"AC-02(02)\",\"Automated Temporary and Emergency Account Management\",\"Access Control\",\"\",\"Automatically [Selection (one): remove; disable] temporary and emergency accounts after [Assignment: time period].\""
+  ]
+}

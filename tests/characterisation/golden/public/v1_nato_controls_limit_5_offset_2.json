@@ -1,0 +1,88 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2025",
+    "total": 29,
+    "limit": 5,
+    "offset": 2,
+    "count": 5,
+    "results": [
+      {
+        "id": "NATO-4778-01",
+        "standard": "DCS (STANAG 4774/4778/5678)",
+        "standardName": "NATO Data-Centric Security Trinity (STANAG 4774, 4778 & 5678)",
+        "category": "Metadata Binding",
+        "section": "STANAG 4778 / ADatP-4778 — Binding Mechanism",
+        "title": "Tamper-Evident Binding of Confidentiality Labels to Data Objects",
+        "levels": [
+          "NATO CONFIDENTIAL+",
+          "DCS-2 (ABAC / Binding)"
+        ],
+        "description": "Cryptographically or structurally bind ADatP-4774 confidentiality metadata labels to their associated XML payloads, binary files, emails, or streaming objects so labels cannot be stripped, forged, or altered in transit or at rest.",
+        "guidance": "Implement ADatP-4778.2 binding profiles using enveloped or detached XMLDSig / JWS / CMS cryptographic signatures linking a cryptographic digest of the data object to the label payload. Reject or quarantine objects whose binding verification fails.",
+        "references": "STANAG 4778 Ed.1; ADatP-4778.2; XMLDSig / RFC 7515"
+      },
+      {
+        "id": "NATO-4778-02",
+        "standard": "DCS (STANAG 4774/4778/5678)",
+        "standardName": "NATO Data-Centric Security Trinity (STANAG 4774, 4778 & 5678)",
+        "category": "Metadata Binding",
+        "section": "STANAG 4778 — Encapsulation & Compound Objects",
+        "title": "Compound Payload, Attachment & Re-Binding Integrity Lifecycle",
+        "levels": [
+          "NATO SECRET+",
+          "DCS-3 (Federated Crypto)"
+        ],
+        "description": "Preserve binding integrity across compound archives, email attachments, and automated format conversions, ensuring derived or downgraded outputs receive newly verified bindings under authorized policy.",
+        "guidance": "For multi-part containers or archival packages, bind labels to each constituent item as well as the parent manifest (least-restrictive never overrides most-restrictive member). Log all authorized re-labelling or sanitization events with signatory identity.",
+        "references": "ADatP-4778; FMN DCS-2 / DCS-3 Profiles"
+      },
+      {
+        "id": "NATO-5678-01",
+        "standard": "DCS (STANAG 4774/4778/5678)",
+        "standardName": "NATO Data-Centric Security Trinity (STANAG 4774, 4778 & 5678)",
+        "category": "Access Control (CMBAC/ABAC)",
+        "section": "STANAG 5678 — Confidentiality Metadata-Based Access Control",
+        "title": "Dynamic Attribute-Based Access Control (ABAC) Evaluation Against Labels",
+        "levels": [
+          "NATO RESTRICTED+",
+          "DCS-2 (ABAC / Binding)"
+        ],
+        "description": "Evaluate ADatP-4774/4778 bound data labels against authenticated subject attributes (nationality, security clearance, mission affiliation, and endpoint trust) at Policy Enforcement Points (PEPs) prior to data release.",
+        "guidance": "Deploy Policy Decision Points (PDPs) implementing STANAG 5678 comparison logic over SPIF clearance hierarchies. Enforce fail-closed defaults when subject clearance attributes or object metadata bindings cannot be cryptographically verified.",
+        "references": "STANAG 5678; NIST SP 800-162 ABAC; FMN DCI"
+      },
+      {
+        "id": "NATO-5636-01",
+        "standard": "Data & NCMS (STANAG 5636/DCRA)",
+        "standardName": "NATO Data Strategy, Core Metadata (STANAG 5636) & DCRA",
+        "category": "Core Metadata (NCMS)",
+        "section": "STANAG 5636 / ADatP-5636 — Mandatory Discovery Elements",
+        "title": "NATO Core Metadata Specification (NCMS) Discovery & Tagging",
+        "levels": [
+          "All Classifications",
+          "DCS-1 (Labelling)"
+        ],
+        "description": "Tag shared information assets with mandatory NATO Core Metadata Specification (NCMS) elements—including identifier, title, creator, creation/modified dates, subject, type, and embedded security layer—for cross-community discovery.",
+        "guidance": "Embed ADatP-5636 XML metadata envelopes in coalition repositories, data lakes, and messaging buses. Pair NCMS discovery metadata with STANAG 4774 security metadata so catalogues only expose discoverable records to cleared users.",
+        "references": "STANAG 5636; ADatP-5636; NATO Discovery Metadata Specification"
+      },
+      {
+        "id": "NATO-5636-02",
+        "standard": "Data & NCMS (STANAG 5636/DCRA)",
+        "standardName": "NATO Data Strategy, Core Metadata (STANAG 5636) & DCRA",
+        "category": "Core Metadata (NCMS)",
+        "section": "STANAG 5636 — Lineage, Provenance & Relation Tracking",
+        "title": "Data Provenance, Source Attribution & Transform Lineage Metadata",
+        "levels": [
+          "All Classifications",
+          "DCS-2 (ABAC / Binding)"
+        ],
+        "description": "Record authoritative provenance, derivation lineage, and relation identifiers within NCMS metadata so downstream analytics, AI/ML pipelines, and C2 consumers can verify data authenticity and chain of custody.",
+        "guidance": "Populate NCMS 'relation' and 'source' attributes automatically at ingestion and ETL/CDC boundaries. Require immutable provenance tags for operational intelligence and AI decision-support training datasets.",
+        "references": "ADatP-5636; NATO Data Strategy (Trusted Data Pillar)"
+      }
+    ]
+  }
+}

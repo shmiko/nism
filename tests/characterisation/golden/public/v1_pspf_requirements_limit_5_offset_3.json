@@ -1,0 +1,113 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2025",
+    "total": 209,
+    "limit": 5,
+    "offset": 3,
+    "count": 5,
+    "results": [
+      {
+        "id": "GOV-004",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "01. WoAG Protective Security Roles",
+        "title": "The Shared Service Provider Entity supplies security services that help relev...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Shared Service Provider Entity supplies security services that help relevant entities achieve and maintain an acceptable level of security. (01. WoAG Protective Security Roles)"
+      },
+      {
+        "id": "GOV-005",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "01. WoAG Protective Security Roles",
+        "title": "The Shared Service Provider Entity develops, implements and maintains documen...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Shared Service Provider Entity develops, implements and maintains documented responsibilities and accountabilities for partnerships or security service arrangements with other entities. (01. WoAG Protective Security Roles)"
+      },
+      {
+        "id": "GOV-006",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "The Accountable Authority is answerable to their minister for the entity's pr...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Accountable Authority is answerable to their minister for the entity's protective security. (02. Entity Protective Security Roles and Responsibilities)"
+      },
+      {
+        "id": "GOV-007",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "The Accountable Authority is responsible for managing the security risks of t...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Accountable Authority is responsible for managing the security risks of their entity. (02. Entity Protective Security Roles and Responsibilities)"
+      },
+      {
+        "id": "GOV-008",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "A Chief Security Officer is appointed and empowered to oversee the entity's p...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "A Chief Security Officer is appointed and empowered to oversee the entity's protective security arrangements. (02. Entity Protective Security Roles and Responsibilities)"
+      }
+    ]
+  }
+}

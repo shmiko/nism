@@ -1,0 +1,21 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "frameworks": [
+      "AESCSF",
+      "CPS234",
+      "DISP",
+      "E8",
+      "FIPS",
+      "IRAP",
+      "ISM",
+      "ISO",
+      "MITRE",
+      "NATO",
+      "NIST",
+      "PSPF",
+      "SOC2"
+    ]
+  }
+}

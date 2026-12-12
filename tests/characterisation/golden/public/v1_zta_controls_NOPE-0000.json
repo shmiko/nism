@@ -1,0 +1,7 @@
+{
+  "status": 404,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "error": "NIST SP 800-207 item NOPE-0000 not found"
+  }
+}

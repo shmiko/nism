@@ -1,0 +1,103 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2026-09-04",
+    "total": 1192,
+    "limit": 5,
+    "offset": 10,
+    "count": 5,
+    "results": [
+      {
+        "id": "ISM-PRINCIPLE-GOV-12",
+        "title": "Personnel suitability assurance",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "Personnel are granted access to systems (infrastructure, operating systems, applications and data) only where their suitability and trustworthiness have been established and are subject to ongoing assurance."
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-13",
+        "title": "Cyber security and safety",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "Security controls for systems (infrastructure, operating systems, applications and data) do not compromise human, physical or environmental safety."
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-14",
+        "title": "Legacy system management",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "Systems (infrastructure, operating systems, applications and data) that are not capable of meeting cyber security requirements are managed using compensating security controls, along with enhanced monitoring and assurance activities, to maintain an acceptable level of residual risk until they can be decommissioned or replaced."
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-07",
+        "title": "Continuous cyber security improvement",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "Security risk management and associated cyber security activities are continually measured and reviewed using cyber threat intelligence and assurance activities, including exercises informed by real-world cyber threats, to identify, prioritise and incorporate improvements in governance arrangements, shared responsibilities and the effectiveness of security controls."
+      },
+      {
+        "id": "ISM-PRINCIPLE-IDE-01",
+        "title": "Asset identification",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Identify cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "Systems (infrastructure, operating systems, applications, identities, credentials and data) are continually and centrally identified and documented."
+      }
+    ]
+  }
+}

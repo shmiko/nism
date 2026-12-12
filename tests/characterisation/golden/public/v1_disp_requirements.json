@@ -1,0 +1,162 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2024",
+    "count": 19,
+    "results": [
+      {
+        "id": "DISP-GOV-01",
+        "pillarCode": "GOV",
+        "pillarName": "Governance & Security Management",
+        "level": "Entry",
+        "title": "Chief Security Officer (CSO) & Security Officer (SO)",
+        "description": "Appoint an Australian citizen as Chief Security Officer (CSO) and a designated Security Officer (SO) responsible for DISP compliance."
+      },
+      {
+        "id": "DISP-GOV-02",
+        "pillarCode": "GOV",
+        "pillarName": "Governance & Security Management",
+        "level": "Entry",
+        "title": "Security Governance & Risk Management",
+        "description": "Develop and maintain an organizational Security Plan, Security Risk Assessment, and annual Defence security reporting procedures."
+      },
+      {
+        "id": "DISP-GOV-03",
+        "pillarCode": "GOV",
+        "pillarName": "Governance & Security Management",
+        "level": "Level 1",
+        "title": "Security Clearance Sponsorship",
+        "description": "Maintain active AGSVA security clearance sponsorship records and notify Defence of any adverse security notifications or clearance changes."
+      },
+      {
+        "id": "DISP-GOV-04",
+        "pillarCode": "GOV",
+        "pillarName": "Governance & Security Management",
+        "level": "Level 2",
+        "title": "Foreign Ownership, Control or Influence (FOCI)",
+        "description": "Implement formal FOCI mitigation and reporting procedures for foreign shareholdings, board appointments, or international financing."
+      },
+      {
+        "id": "DISP-GOV-05",
+        "pillarCode": "GOV",
+        "pillarName": "Governance & Security Management",
+        "level": "Level 3",
+        "title": "Special Access Program Governance",
+        "description": "Enforce specialized compartmented program oversight, dedicated briefing registers, and direct Defence accreditation for top secret operations."
+      },
+      {
+        "id": "DISP-PER-01",
+        "pillarCode": "PER",
+        "pillarName": "Personnel Security",
+        "level": "Entry",
+        "title": "Pre-Employment Screening",
+        "description": "Conduct baseline identity, citizenship/visa, police checks, and reference screening for all personnel engaged on Defence contracts."
+      },
+      {
+        "id": "DISP-PER-02",
+        "pillarCode": "PER",
+        "pillarName": "Personnel Security",
+        "level": "Level 1",
+        "title": "Negative Vetting 1 (NV1) Clearances",
+        "description": "Ensure personnel handling PROTECTED or defence security classified material hold valid NV1 clearances verified through AGSVA."
+      },
+      {
+        "id": "DISP-PER-03",
+        "pillarCode": "PER",
+        "pillarName": "Personnel Security",
+        "level": "Level 2",
+        "title": "Negative Vetting 2 (NV2) Clearances",
+        "description": "Ensure personnel accessing SECRET information or secure Defence networks hold active NV2 security clearances."
+      },
+      {
+        "id": "DISP-PER-04",
+        "pillarCode": "PER",
+        "pillarName": "Personnel Security",
+        "level": "Level 3",
+        "title": "Positive Vetting (PV) Clearances",
+        "description": "Ensure personnel with access to TOP SECRET or compartmented intelligence maintain active Positive Vetting credentials."
+      },
+      {
+        "id": "DISP-PER-05",
+        "pillarCode": "PER",
+        "pillarName": "Personnel Security",
+        "level": "Entry",
+        "title": "Security Awareness Training",
+        "description": "Provide initial security induction and annual refresher training covering espionage, foreign interference, and reporting obligations."
+      },
+      {
+        "id": "DISP-PHYS-01",
+        "pillarCode": "PHYS",
+        "pillarName": "Physical Security",
+        "level": "Entry",
+        "title": "Physical Perimeter & Access Control",
+        "description": "Secure facilities with lockable perimeters, electronic access control or key management, and visitor logging procedures."
+      },
+      {
+        "id": "DISP-PHYS-02",
+        "pillarCode": "PHYS",
+        "pillarName": "Physical Security",
+        "level": "Level 1",
+        "title": "Zone 3 / PROTECTED Storage",
+        "description": "Implement ASIO-T4 certified Zone 3 facility controls or Class B security containers for storing PROTECTED Defence material."
+      },
+      {
+        "id": "DISP-PHYS-03",
+        "pillarCode": "PHYS",
+        "pillarName": "Physical Security",
+        "level": "Level 2",
+        "title": "Zone 4 / SECRET Storage",
+        "description": "Operate certified Zone 4 secure areas with Class A containers, Type 1 security alarm monitoring, and restricted access registers."
+      },
+      {
+        "id": "DISP-PHYS-04",
+        "pillarCode": "PHYS",
+        "pillarName": "Physical Security",
+        "level": "Level 3",
+        "title": "Zone 5 / SCIF Accredited Facilities",
+        "description": "Maintain Defence-accredited Sensitive Compartmented Information Facilities (SCIF) meeting Zone 5 construction and acoustic standards."
+      },
+      {
+        "id": "DISP-CYBER-01",
+        "pillarCode": "CYBER",
+        "pillarName": "Information & Cyber Security",
+        "level": "Entry",
+        "title": "Information Security Manual (ISM) Alignment",
+        "description": "Implement cyber security controls aligned with ASD's Information Security Manual and maintain system authorization documentation."
+      },
+      {
+        "id": "DISP-CYBER-02",
+        "pillarCode": "CYBER",
+        "pillarName": "Information & Cyber Security",
+        "level": "Entry",
+        "title": "Essential Eight Maturity Level 1",
+        "description": "Implement ASD Essential Eight mitigation strategies to at least Maturity Level 1 across systems handling official Defence information."
+      },
+      {
+        "id": "DISP-CYBER-03",
+        "pillarCode": "CYBER",
+        "pillarName": "Information & Cyber Security",
+        "level": "Level 1",
+        "title": "Essential Eight Maturity Level 2 & PROTECTED Networks",
+        "description": "Achieve Essential Eight Maturity Level 2 and enforce PROTECTED cryptographic protections on all systems processing Defence data."
+      },
+      {
+        "id": "DISP-CYBER-04",
+        "pillarCode": "CYBER",
+        "pillarName": "Information & Cyber Security",
+        "level": "Level 2",
+        "title": "Dedicated SECRET Networks & TEMPEST Controls",
+        "description": "Operate isolated air-gapped or Defence-accredited SECRET networks with certified crypto equipment and emission security controls."
+      },
+      {
+        "id": "DISP-CYBER-05",
+        "pillarCode": "CYBER",
+        "pillarName": "Information & Cyber Security",
+        "level": "Entry",
+        "title": "Cyber Incident Notification to Defence",
+        "description": "Notify Defence Security Operations Centre and ACSC within applicable timeframes of any suspected or confirmed cyber security incidents."
+      }
+    ]
+  }
+}

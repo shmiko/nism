@@ -1,0 +1,192 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "query": "encryption",
+    "framework": "NIST",
+    "totalMatches": 26,
+    "countsByFramework": {
+      "ISM": 0,
+      "PSPF": 1,
+      "NIST": 4,
+      "E8": 0,
+      "DISP": 0,
+      "FIPS": 0,
+      "AESCSF": 1,
+      "ASD_ESSENTIALS": 2,
+      "NATO": 2,
+      "MITRE": 1,
+      "IRAP": 2,
+      "SOC2": 3,
+      "CPS234": 1,
+      "ISO": 6,
+      "ZTA": 3
+    },
+    "frameworks": [
+      {
+        "key": "ISM",
+        "label": "ISM",
+        "tab": "explorer",
+        "count": 0
+      },
+      {
+        "key": "PSPF",
+        "label": "PSPF",
+        "tab": "pspf",
+        "count": 1
+      },
+      {
+        "key": "NIST",
+        "label": "NIST 800-53",
+        "tab": "nist",
+        "count": 4
+      },
+      {
+        "key": "E8",
+        "label": "Essential Eight (2024)",
+        "tab": "e8",
+        "count": 0
+      },
+      {
+        "key": "DISP",
+        "label": "DISP",
+        "tab": "disp",
+        "count": 0
+      },
+      {
+        "key": "FIPS",
+        "label": "FIPS",
+        "tab": "fips",
+        "count": 0
+      },
+      {
+        "key": "AESCSF",
+        "label": "AESCSF v2",
+        "tab": "aescsf",
+        "count": 1
+      },
+      {
+        "key": "ASD_ESSENTIALS",
+        "label": "ASD Essentials (2026)",
+        "tab": "e8",
+        "count": 2
+      },
+      {
+        "key": "NATO",
+        "label": "NATO Standards",
+        "tab": "nato",
+        "count": 2
+      },
+      {
+        "key": "MITRE",
+        "label": "MITRE ATT&CK",
+        "tab": "mitre",
+        "count": 1
+      },
+      {
+        "key": "IRAP",
+        "label": "IRAP",
+        "tab": "irap",
+        "count": 2
+      },
+      {
+        "key": "SOC2",
+        "label": "SOC 2",
+        "tab": "soc2",
+        "count": 3
+      },
+      {
+        "key": "CPS234",
+        "label": "APRA CPS 234",
+        "tab": "cps234",
+        "count": 1
+      },
+      {
+        "key": "ISO",
+        "label": "ISO 27001 / 27002",
+        "tab": "iso",
+        "count": 6
+      },
+      {
+        "key": "ZTA",
+        "label": "NIST 800-207 (ZTA)",
+        "tab": "zta",
+        "count": 3
+      }
+    ],
+    "results": [
+      {
+        "framework": "NIST",
+        "frameworkLabel": "NIST 800-53",
+        "tab": "nist",
+        "release": "5.2.0",
+        "id": "AC-17.2",
+        "label": "AC-17(02)",
+        "title": "Protection of Confidentiality and Integrity Using Encryption",
+        "guideline": "Access Control",
+        "section": "Enhancement",
+        "topic": "",
+        "badges": [
+          "ALL"
+        ],
+        "description": "Implement cryptographic mechanisms to protect the confidentiality and integrity of remote access sessions.",
+        "guidance": "",
+        "score": 205
+      },
+      {
+        "framework": "NIST",
+        "frameworkLabel": "NIST 800-53",
+        "tab": "nist",
+        "release": "5.2.0",
+        "id": "AC-18.1",
+        "label": "AC-18(01)",
+        "title": "Authentication and Encryption",
+        "guideline": "Access Control",
+        "section": "Enhancement",
+        "topic": "",
+        "badges": [
+          "ALL"
+        ],
+        "description": "Protect wireless access to the system using authentication of [Selection (one or more): users; devices] and encryption.",
+        "guidance": "",
+        "score": 205
+      },
+      {
+        "framework": "NIST",
+        "frameworkLabel": "NIST 800-53",
+        "tab": "nist",
+        "release": "5.2.0",
+        "id": "AC-19.5",
+        "label": "AC-19(05)",
+        "title": "Full Device or Container-based Encryption",
+        "guideline": "Access Control",
+        "section": "Enhancement",
+        "topic": "",
+        "badges": [
+          "ALL"
+        ],
+        "description": "Employ [Selection (one): full-device encryption; container-based encryption] to protect the confidentiality and integrity of information on [Assignment: mobile devices].",
+        "guidance": "",
+        "score": 205
+      },
+      {
+        "framework": "NIST",
+        "frameworkLabel": "NIST 800-53",
+        "tab": "nist",
+        "release": "5.2.0",
+        "id": "SI-19.4",
+        "label": "SI-19(04)",
+        "title": "Removal, Masking, Encryption, Hashing, or Replacement of Direct Identifiers",
+        "guideline": "System and Information Integrity",
+        "section": "Enhancement",
+        "topic": "",
+        "badges": [
+          "ALL"
+        ],
+        "description": "Remove, mask, encrypt, hash, or replace direct identifiers in a dataset.",
+        "guidance": "",
+        "score": 205
+      }
+    ]
+  }
+}

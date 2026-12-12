@@ -1,0 +1,2 @@
+# Golden files are byte-exact: never let git rewrite line endings (CSV exports use CRLF + BOM).
+* -text

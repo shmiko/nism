@@ -1,0 +1,153 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2022",
+    "total": 15,
+    "limit": 10,
+    "offset": 0,
+    "count": 10,
+    "results": [
+      {
+        "id": "CC6.1",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Logical Access",
+        "section": "CC6.1 — Access Software, Infrastructure & Data",
+        "title": "Restrict Logical Access via Authentication, MFA & Encryption Keys",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet objectives.",
+        "guidance": "Type I/II Evidence: SSO/IdP configuration, phishing-resistant or strong MFA enforcement for all users and production access, password/key strength policies, and KMS encryption-at-rest configs.",
+        "references": "AICPA TSC CC6.1; NIST AC-2 / IA-2"
+      },
+      {
+        "id": "CC6.2",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Access Lifecycle",
+        "section": "CC6.2 — User Registration, Provisioning & Revocation",
+        "title": "Register, Authorise & Promptly Revoke User Access",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "Prior to issuing system credentials and granting system access, the entity registers and authorises new internal and external users and removes access when no longer required.",
+        "guidance": "Type I/II Evidence: Sampled onboarding access request approvals (tickets) and termination deprovisioning logs confirming revocation within SLA (e.g., 24 hours).",
+        "references": "AICPA TSC CC6.2; ISM-0430 / ISM-1402"
+      },
+      {
+        "id": "CC6.3",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Authorisation & Reviews",
+        "section": "CC6.3 — Role-Based Access & Periodic Reviews",
+        "title": "Enforce Least Privilege & Conduct Periodic Access Reviews",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity authorises, modifies, and removes access to data, software, functions, and other protected information assets based on roles, responsibilities, and periodic recertification.",
+        "guidance": "Type I/II Evidence: RBAC group memberships, quarterly/semi-annual user access review tickets with manager sign-off, and proof of revoked excess privileges.",
+        "references": "AICPA TSC CC6.3; NIST AC-6"
+      },
+      {
+        "id": "CC6.4",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Physical Security",
+        "section": "CC6.4 — Physical Access Restrictions",
+        "title": "Restrict Physical Access to Facilities & Protected Assets",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity restricts physical access to facilities and protected information assets (for example, data centre facilities, backup media storage, and other sensitive locations) to authorised personnel.",
+        "guidance": "Type I/II Evidence: Badge/biometric office access controls, visitor logs, CCTV, and reviewed SOC 2 / ISO 27001 reports (carve-out/CUEC) for cloud/colocation data centres.",
+        "references": "AICPA TSC CC6.4; NIST PE-3"
+      },
+      {
+        "id": "CC6.5",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Asset Disposal",
+        "section": "CC6.5 — Discontinue Physical & Logical Protections",
+        "title": "Securely Dispose & Sanitise Assets Containing Protected Data",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity discontinues logical and physical protections over physical assets only after the ability to read or recover data and software from those assets has been diminished and is no longer required.",
+        "guidance": "Type I/II Evidence: NIST SP 800-88 media sanitisation/destruction certificates, encrypted disk crypto-shredding logs, and hardware decommissioning tickets.",
+        "references": "AICPA TSC CC6.5; NIST MP-6"
+      },
+      {
+        "id": "CC6.6",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Network & Transmission",
+        "section": "CC6.6 — External Threats & Boundary Protection",
+        "title": "Protect External Boundaries & Encrypt Data in Transit",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity implements logical access security measures to protect against threats from sources outside its system boundaries.",
+        "guidance": "Type I/II Evidence: WAF, firewalls/security groups, VPC network segmentation, VPN/ZTNA for admin planes, and TLS 1.2+/1.3 enforcement for external transmissions.",
+        "references": "AICPA TSC CC6.6; NIST SC-7 / SC-8"
+      },
+      {
+        "id": "CC6.7",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Data Movement & Endpoint",
+        "section": "CC6.7 — Transmission, Movement & Endpoint Protection",
+        "title": "Restrict & Protect Data Transmission and Removable/Mobile Media",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity restricts the transmission, movement, and removal of information to authorised internal and external users and processes, and protects it during transmission, movement, or removal.",
+        "guidance": "Type I/II Evidence: MDM disk encryption (BitLocker/FileVault), DLP rules, SFTP/TLS encrypted APIs, and USB/removable storage restrictions.",
+        "references": "AICPA TSC CC6.7; NIST SC-8 / MP-5"
+      },
+      {
+        "id": "CC6.8",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Malware Defence",
+        "section": "CC6.8 — Prevent & Detect Unauthorised Software",
+        "title": "Prevent, Detect & Mitigate Malicious or Unauthorised Software",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity implements controls to prevent or detect and act upon the introduction of unauthorised or malicious software to meet the entity's objectives.",
+        "guidance": "Type I/II Evidence: Managed EDR/antivirus fleet deployment coverage, automated signature updates, application allowlisting, and MDM software-installation locks.",
+        "references": "AICPA TSC CC6.8; NIST SI-3"
+      },
+      {
+        "id": "PI1.5",
+        "standard": "PI1",
+        "standardName": "PI1: Processing Integrity Additional Criteria",
+        "category": "Stored Data Integrity",
+        "section": "PI1.5 — Integrity of Stored Processing Artifacts",
+        "title": "Protect Stored Records & Processing Files Against Unauthorised Modification",
+        "levels": [
+          "Processing Integrity"
+        ],
+        "description": "The entity implements policies and procedures to store inputs, items in processing, and outputs completely, accurately, and timely in accordance with system specifications to meet the entity's objectives.",
+        "guidance": "Type I/II Evidence: Database referential integrity constraints, append-only/audit-logged transaction tables, and restricted direct production DB write access.",
+        "references": "AICPA TSC PI1.5"
+      },
+      {
+        "id": "P1.1",
+        "standard": "P-SERIES",
+        "standardName": "P1–P8: Privacy Additional Criteria (Personal Information)",
+        "category": "Notice & Communication",
+        "section": "P1.1 — Privacy Notice",
+        "title": "Provide Clear, Accessible Privacy Notices Before Collection",
+        "levels": [
+          "Privacy"
+        ],
+        "description": "The entity provides notice to data subjects about its privacy practices to meet the entity's objectives related to privacy.",
+        "guidance": "Type I/II Evidence: Publicly posted Privacy Policy specifying collection purposes, lawful basis, third-party disclosures, retention, and DPO/privacy contact details.",
+        "references": "AICPA TSC P1.1; GDPR Art. 13; AU APPs 1 & 5"
+      }
+    ]
+  }
+}

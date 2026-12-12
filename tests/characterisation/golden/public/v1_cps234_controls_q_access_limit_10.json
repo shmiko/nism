@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2019-2025",
+    "total": 0,
+    "limit": 10,
+    "offset": 0,
+    "count": 0,
+    "results": []
+  }
+}

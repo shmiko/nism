@@ -1,0 +1,291 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2022",
+    "standards": [
+      {
+        "code": "CC1",
+        "name": "CC1: Control Environment (COSO Principles 1–5)",
+        "summary": "Commitment to integrity and ethical values, independent board oversight, organisational authority/reporting lines, competence, and accountability.",
+        "count": 5
+      },
+      {
+        "code": "CC2",
+        "name": "CC2: Communication and Information (COSO Principles 13–15)",
+        "summary": "Generating quality control information and communicating security responsibilities internally and to external customers, regulators, and partners.",
+        "count": 3
+      },
+      {
+        "code": "CC3",
+        "name": "CC3: Risk Assessment (COSO Principles 6–9)",
+        "summary": "Specifying objectives, identifying and analysing security and vendor risks, assessing fraud risk, and evaluating significant changes.",
+        "count": 4
+      },
+      {
+        "code": "CC4",
+        "name": "CC4: Monitoring Activities (COSO Principles 16–17)",
+        "summary": "Selecting and performing ongoing/separate evaluations (pen testing, audits, telemetry) and tracking control deficiencies to closure.",
+        "count": 2
+      },
+      {
+        "code": "CC5",
+        "name": "CC5: Control Activities (COSO Principles 10–12)",
+        "summary": "Selecting risk-mitigating control activities, establishing technology general controls, and deploying policies and procedures.",
+        "count": 3
+      },
+      {
+        "code": "CC6",
+        "name": "CC6: Logical and Physical Access Controls",
+        "summary": "Identity, MFA, provisioning/deprovisioning, least privilege, physical security, media disposal, encryption in transit/at rest, and malware defence.",
+        "count": 8
+      },
+      {
+        "code": "CC7",
+        "name": "CC7: System Operations",
+        "summary": "Vulnerability scanning, configuration monitoring, SIEM anomaly detection, incident triage/response, and operational recovery.",
+        "count": 5
+      },
+      {
+        "code": "CC8",
+        "name": "CC8: Change Management",
+        "summary": "Authorising, designing, developing, testing, approving, and migrating software and infrastructure changes with segregation of duties.",
+        "count": 1
+      },
+      {
+        "code": "CC9",
+        "name": "CC9: Risk Mitigation",
+        "summary": "Business disruption mitigation controls and third-party vendor / subservice organisation risk management.",
+        "count": 2
+      },
+      {
+        "code": "A1",
+        "name": "A1: Availability Additional Criteria",
+        "summary": "Capacity management, environmental protections, immutable backups, redundancy, and disaster recovery testing.",
+        "count": 3
+      },
+      {
+        "code": "PI1",
+        "name": "PI1: Processing Integrity Additional Criteria",
+        "summary": "System completeness, validity, accuracy, timeliness, and authorisation across inputs, processing pipelines, outputs, and stored artifacts.",
+        "count": 5
+      },
+      {
+        "code": "C1",
+        "name": "C1: Confidentiality Additional Criteria",
+        "summary": "Identifying, classifying, protecting, retaining, and securely disposing of confidential business and customer information.",
+        "count": 2
+      },
+      {
+        "code": "P-SERIES",
+        "name": "P1–P8: Privacy Additional Criteria (Personal Information)",
+        "summary": "Notice, choice/consent, collection, use/retention/disposal, data subject access, third-party disclosure, data quality, and privacy monitoring.",
+        "count": 18
+      }
+    ],
+    "categories": [
+      {
+        "category": "Control Environment",
+        "standard": "CC1",
+        "count": 5
+      },
+      {
+        "category": "Communication & Information",
+        "standard": "CC2",
+        "count": 3
+      },
+      {
+        "category": "Risk Assessment",
+        "standard": "CC3",
+        "count": 4
+      },
+      {
+        "category": "Monitoring Activities",
+        "standard": "CC4",
+        "count": 2
+      },
+      {
+        "category": "Control Activities",
+        "standard": "CC5",
+        "count": 3
+      },
+      {
+        "category": "Logical Access",
+        "standard": "CC6",
+        "count": 1
+      },
+      {
+        "category": "Access Lifecycle",
+        "standard": "CC6",
+        "count": 1
+      },
+      {
+        "category": "Authorisation & Reviews",
+        "standard": "CC6",
+        "count": 1
+      },
+      {
+        "category": "Physical Security",
+        "standard": "CC6",
+        "count": 1
+      },
+      {
+        "category": "Asset Disposal",
+        "standard": "CC6",
+        "count": 1
+      },
+      {
+        "category": "Network & Transmission",
+        "standard": "CC6",
+        "count": 1
+      },
+      {
+        "category": "Data Movement & Endpoint",
+        "standard": "CC6",
+        "count": 1
+      },
+      {
+        "category": "Malware Defence",
+        "standard": "CC6",
+        "count": 1
+      },
+      {
+        "category": "Vulnerability Management",
+        "standard": "CC7",
+        "count": 1
+      },
+      {
+        "category": "Security Monitoring",
+        "standard": "CC7",
+        "count": 1
+      },
+      {
+        "category": "Incident Triage",
+        "standard": "CC7",
+        "count": 1
+      },
+      {
+        "category": "Incident Response",
+        "standard": "CC7",
+        "count": 1
+      },
+      {
+        "category": "Incident Recovery",
+        "standard": "CC7",
+        "count": 1
+      },
+      {
+        "category": "Change Management",
+        "standard": "CC8",
+        "count": 1
+      },
+      {
+        "category": "Business Continuity Risk",
+        "standard": "CC9",
+        "count": 1
+      },
+      {
+        "category": "Vendor Risk Management",
+        "standard": "CC9",
+        "count": 1
+      },
+      {
+        "category": "Capacity Management",
+        "standard": "A1",
+        "count": 1
+      },
+      {
+        "category": "Backup & Redundancy",
+        "standard": "A1",
+        "count": 1
+      },
+      {
+        "category": "Disaster Recovery Testing",
+        "standard": "A1",
+        "count": 1
+      },
+      {
+        "category": "Integrity Specifications",
+        "standard": "PI1",
+        "count": 1
+      },
+      {
+        "category": "Input Validation",
+        "standard": "PI1",
+        "count": 1
+      },
+      {
+        "category": "Processing Accuracy",
+        "standard": "PI1",
+        "count": 1
+      },
+      {
+        "category": "Output Integrity",
+        "standard": "PI1",
+        "count": 1
+      },
+      {
+        "category": "Stored Data Integrity",
+        "standard": "PI1",
+        "count": 1
+      },
+      {
+        "category": "Confidential Data Protection",
+        "standard": "C1",
+        "count": 1
+      },
+      {
+        "category": "Confidential Disposal",
+        "standard": "C1",
+        "count": 1
+      },
+      {
+        "category": "Notice & Communication",
+        "standard": "P-SERIES",
+        "count": 1
+      },
+      {
+        "category": "Choice & Consent",
+        "standard": "P-SERIES",
+        "count": 1
+      },
+      {
+        "category": "Collection",
+        "standard": "P-SERIES",
+        "count": 2
+      },
+      {
+        "category": "Use, Retention & Disposal",
+        "standard": "P-SERIES",
+        "count": 3
+      },
+      {
+        "category": "Access & Rights",
+        "standard": "P-SERIES",
+        "count": 2
+      },
+      {
+        "category": "Disclosure & Breach",
+        "standard": "P-SERIES",
+        "count": 7
+      },
+      {
+        "category": "Data Quality",
+        "standard": "P-SERIES",
+        "count": 1
+      },
+      {
+        "category": "Privacy Monitoring & Enforcement",
+        "standard": "P-SERIES",
+        "count": 1
+      }
+    ],
+    "levels": [
+      "Security (Common Criteria)",
+      "Availability",
+      "Processing Integrity",
+      "Confidentiality",
+      "Privacy"
+    ]
+  }
+}

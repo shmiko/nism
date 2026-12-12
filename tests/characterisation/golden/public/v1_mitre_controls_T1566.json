@@ -1,0 +1,20 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "T1566",
+    "standard": "TA0001",
+    "standardName": "Initial Access",
+    "category": "Initial Access",
+    "section": "T1566 — Phishing",
+    "title": "Phishing (Spearphishing Link, Attachment & Service)",
+    "levels": [
+      "Enterprise",
+      "Cloud",
+      "ICS"
+    ],
+    "description": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing (email, links, attachments, collaboration services) rely on social engineering to lure users into executing malicious code or disclosing credentials.",
+    "guidance": "Deploy robust email authentication (SPF, DKIM, DMARC), link rewriting/sandbox inspection, user awareness training, and endpoint script execution blocking (AMSI).",
+    "references": "MITRE ATT&CK T1566; NIST SP 800-53 SC-7, SI-8"
+  }
+}

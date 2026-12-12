@@ -1,0 +1,13 @@
+{
+  "digest": "sha256",
+  "sha256": "14259332e3c0d91f2bf20876c2926f4344975f93884bb35f8b0e0e5f6972b236",
+  "bytes": 346848,
+  "lines": 1193,
+  "head": [
+    "ID,Revision,Updated,Guideline,Section,Topic,Applicability,MaturityLevels,Description",
+    "\"ISM-PRINCIPLE-GOV-01\",\"\",\"\",\"Cyber security principles\",\"The cyber security principles\",\"Govern cyber security principles\",\"NC; OS; P; S; TS\",\"\",\"The board of directors or executive committee is accountable for cyber security.\"",
+    "\"ISM-PRINCIPLE-GOV-08\",\"\",\"\",\"Cyber security principles\",\"The cyber security principles\",\"Govern cyber security principles\",\"NC; OS; P; S; TS\",\"\",\"The board of directors or executive committee is accountable for ensuring that artificial intelligence is secure, controllable, human-supervised and used in an ethical and accountable manner.\"",
+    "\"ISM-PRINCIPLE-GOV-02\",\"\",\"\",\"Cyber security principles\",\"The cyber security principles\",\"Govern cyber security principles\",\"NC; OS; P; S; TS\",\"\",\"A chief information security officer provides leadership and oversight of cyber security activities and delivers regular and timely risk-based reporting to the board of directors or executive committee on their organisation’s cyber security posture, the…",
+    "\"ISM-PRINCIPLE-GOV-04\",\"\",\"\",\"Cyber security principles\",\"The cyber security principles\",\"Govern cyber security principles\",\"NC; OS; P; S; TS\",\"\",\"Suitable and sufficient personnel and resources are identified, acquired and maintained in support of cyber security activities.\""
+  ]
+}

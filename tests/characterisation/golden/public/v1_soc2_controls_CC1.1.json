@@ -1,0 +1,18 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "CC1.1",
+    "standard": "CC1",
+    "standardName": "CC1: Control Environment (COSO Principles 1–5)",
+    "category": "Control Environment",
+    "section": "COSO Principle 1 — Integrity & Ethical Values",
+    "title": "Demonstrate Commitment to Integrity & Ethical Values",
+    "levels": [
+      "Security (Common Criteria)"
+    ],
+    "description": "The entity demonstrates a commitment to integrity and ethical values through standards of conduct, leadership tone, and enforcement of disciplinary actions for deviations.",
+    "guidance": "Type I/II Evidence: Signed Code of Conduct / Ethics policies, annual employee acknowledgements, background screening checks, and disciplinary escalation procedures.",
+    "references": "AICPA TSC CC1.1; COSO Principle 1"
+  }
+}

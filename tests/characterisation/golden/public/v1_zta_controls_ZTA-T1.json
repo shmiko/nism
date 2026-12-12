@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "ZTA-T1",
+    "standard": "ZTA-TENETS",
+    "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+    "category": "Zero Trust Tenets",
+    "section": "2.1 Tenet 1 — Resource Definition",
+    "title": "All Data Sources and Computing Services Are Considered Resources",
+    "levels": [
+      "Core Tenet",
+      "Architecture"
+    ],
+    "description": "An enterprise network may include many different classes of devices, SaaS applications, cloud workloads, and small-footprint sensors sending data to storage. Every data source and computing service—whether on-premises, cloud-hosted, or personal BYOD accessing enterprise data—is treated as a protected resource.",
+    "guidance": "Design & Audit Evidence: Comprehensive asset, SaaS, API, and data-source inventory treating endpoints, microservices, storage buckets, and OT/IoT telemetry as discrete protected resources rather than implicitly trusted subnet members.",
+    "references": "NIST SP 800-207 Section 2.1 (Tenet 1)"
+  }
+}

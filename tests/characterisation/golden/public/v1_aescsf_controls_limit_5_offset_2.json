@@ -1,0 +1,93 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "v2",
+    "total": 38,
+    "limit": 5,
+    "offset": 2,
+    "count": 5,
+    "results": [
+      {
+        "id": "AESCSF-RISK-03",
+        "domain": "RISK",
+        "domainName": "Risk Management",
+        "type": "Practice",
+        "objective": "Govern & Review Cyber Risk",
+        "mil": "MIL-3",
+        "profiles": [
+          "SP-3"
+        ],
+        "title": "Continuous Risk Monitoring & Executive Reporting",
+        "description": "Integrate cyber security risk metrics into enterprise risk management, periodically review risk treatments against changing threats, and report to executive leadership and the board.",
+        "guidance": "Review key risk indicators (KRIs) quarterly and re-evaluate critical risk scenarios following major incidents, architecture changes, or threat advisories.",
+        "references": "AESCSF v2 RISK-3a; AESCSF CAT"
+      },
+      {
+        "id": "AESCSF-RISK-AP1",
+        "domain": "RISK",
+        "domainName": "Risk Management",
+        "type": "Anti-Pattern",
+        "objective": "Risk Anti-Pattern",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Anti-Pattern: Unmanaged Risk Register or Compliance-Only Framing",
+        "description": "Treating cyber risk management as a one-off checkbox exercise without assigned owners, treatment deadlines, or OT operational impact analysis.",
+        "guidance": "Eliminate stale risk registers; ensure every high/extreme OT and IT risk has a named accountable owner and funded remediation or formal executive acceptance.",
+        "references": "AESCSF v2 RISK Anti-Patterns"
+      },
+      {
+        "id": "AESCSF-ASSET-01",
+        "domain": "ASSET",
+        "domainName": "Asset, Change, and Configuration Management",
+        "type": "Practice",
+        "objective": "Inventory IT & OT Assets",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Maintain Hardware, Software & OT Device Inventory",
+        "description": "Identify and record IT and OT assets—including SCADA, RTUs, PLCs, IEDs, network devices, and cloud workloads—along with criticality and ownership.",
+        "guidance": "Capture asset owner, physical/logical location, firmware/OS version, network addresses, and criticality classification without disrupting sensitive OT equipment.",
+        "references": "AESCSF v2 ASSET-1a; C2M2 ASSET-1a"
+      },
+      {
+        "id": "AESCSF-ASSET-02",
+        "domain": "ASSET",
+        "domainName": "Asset, Change, and Configuration Management",
+        "type": "Practice",
+        "objective": "Manage Configurations & Changes",
+        "mil": "MIL-2",
+        "profiles": [
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Baseline Configurations & Formal Change Control",
+        "description": "Establish secure baseline configurations for IT/OT assets and enforce a formal change management process (testing, approval, and rollback) before applying changes.",
+        "guidance": "Harden default configurations, disable unused ports/services, and test OT/SCADA firmware or configuration changes in a staging environment prior to production deployment.",
+        "references": "AESCSF v2 ASSET-2a; IEC 62443-2-1"
+      },
+      {
+        "id": "AESCSF-ASSET-03",
+        "domain": "ASSET",
+        "domainName": "Asset, Change, and Configuration Management",
+        "type": "Practice",
+        "objective": "Automate Asset & Drift Detection",
+        "mil": "MIL-3",
+        "profiles": [
+          "SP-3"
+        ],
+        "title": "Continuous Configuration Drift & Rogue Asset Detection",
+        "description": "Continuously monitor IT and OT environments to detect unauthorized hardware connections, unapproved software, and configuration drift from approved baselines.",
+        "guidance": "Use passive OT network discovery tools and automated CMDB reconciliation to alert operations immediately on unauthorized devices or baseline deviations.",
+        "references": "AESCSF v2 ASSET-3a"
+      }
+    ]
+  }
+}

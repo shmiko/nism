@@ -1,0 +1,13 @@
+{
+  "digest": "sha256",
+  "sha256": "2db63a4f7fab00ab5dd79ad9982f6023865514abd3ed91f4d41d420b7a228166",
+  "bytes": 553957,
+  "lines": 1195,
+  "head": [
+    "ID,Status,Guideline,Section,Topic,NewRevision,NewUpdated,NewApplicability,NewDescription,OldRevision,OldUpdated,OldApplicability,OldDescription",
+    "\"ISM-PRINCIPLE-DET-01\",\"original\",\"Cyber security principles\",\"The cyber security principles\",\"Detect cyber security principles\",\"\",\"\",\"NC; OS; P; S; TS\",\"Security-relevant event logs and configuration changes for systems (infrastructure, operating systems, applications and data) are centrally collected, protected against unauthorised modification or deletion, and retained to support effective cyb…",
+    "\"ISM-PRINCIPLE-GOV-01\",\"original\",\"Cyber security principles\",\"The cyber security principles\",\"Govern cyber security principles\",\"\",\"\",\"NC; OS; P; S; TS\",\"The board of directors or executive committee is accountable for cyber security.\",\"\",\"\",\"NC; OS; P; S; TS\",\"The board of directors or executive committee is accountable for cyber security.\"",
+    "\"ISM-PRINCIPLE-IDE-01\",\"original\",\"Cyber security principles\",\"The cyber security principles\",\"Identify cyber security principles\",\"\",\"\",\"NC; OS; P; S; TS\",\"Systems (infrastructure, operating systems, applications, identities, credentials and data) are continually and centrally identified and documented.\",\"\",\"\",\"NC; OS; P; S; TS\",\"Systems (infrastructure, operating systems, applications, identitie…",
+    "\"ISM-PRINCIPLE-PRO-01\",\"original\",\"Cyber security principles\",\"The cyber security principles\",\"Protect cyber security principles\",\"\",\"\",\"NC; OS; P; S; TS\",\"Systems (infrastructure, operating systems and applications) are planned, designed, developed, tested, deployed, maintained and decommissioned according to their business criticality ratings and security and resilience requirements using Secure…"
+  ]
+}

@@ -1,0 +1,1640 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "from": {
+      "release": "2026-06-18",
+      "filename": "ISM_catalog_v2026.06.18.json",
+      "title": "Information security manual",
+      "version": "2026.06.18",
+      "lastModified": "2026-06-18T08:04:29.980978301Z",
+      "oscalVersion": "1.1.2",
+      "totalControls": 1150
+    },
+    "to": {
+      "release": "2026-09-04",
+      "filename": "ISM_catalog_v2026.09.4.json",
+      "title": "Information security manual",
+      "version": "2026.09.4",
+      "lastModified": "2026-09-03T23:10:47.63884244Z",
+      "oscalVersion": "1.1.2",
+      "totalControls": 1192
+    },
+    "stats": {
+      "total": 1194,
+      "delta": 42,
+      "added": 44,
+      "updated": 111,
+      "removed": 2,
+      "original": 448,
+      "nochange": 589,
+      "unchanged": 1037
+    },
+    "totalMatched": 1194,
+    "limit": 50,
+    "offset": 0,
+    "count": 50,
+    "results": [
+      {
+        "id": "ISM-PRINCIPLE-DET-01",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Detect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security-relevant event logs and configuration changes for systems (infrastructure, operating systems, applications and data) are centrally collected, protected against unauthorised modification or deletion, and retained to support effective cyber security event detection and investigation."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security-relevant event logs and configuration changes for systems (infrastructure, operating systems, applications and data) are centrally collected, protected against unauthorised modification or deletion, and retained to support effective cyber security event detection and investigation."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-01",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "The board of directors or executive committee is accountable for cyber security."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "The board of directors or executive committee is accountable for cyber security."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-IDE-01",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Identify cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems, applications, identities, credentials and data) are continually and centrally identified and documented."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems, applications, identities, credentials and data) are continually and centrally identified and documented."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-01",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems and applications) are planned, designed, developed, tested, deployed, maintained and decommissioned according to their business criticality ratings and security and resilience requirements using Secure by Design and Secure by Default principles and practices."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems and applications) are planned, designed, developed, tested, deployed, maintained and decommissioned according to their business criticality ratings and security and resilience requirements using Secure by Design and Secure by Default principles and practices."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-REC-01",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Recover cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Residual security risks for systems (infrastructure, operating systems, applications and data), including inherited and shared security risks, are accepted prior to the resumption of normal business operations following cyber security incidents."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Residual security risks for systems (infrastructure, operating systems, applications and data), including inherited and shared security risks, are accepted prior to the resumption of normal business operations following cyber security incidents."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-RES-01",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Respond cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incident response, business continuity and disaster recovery plans for systems (infrastructure, operating systems, applications and data) support continued business operations during cyber security incidents, and the resumption of normal business operations following cyber security incidents."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incident response, business continuity and disaster recovery plans for systems (infrastructure, operating systems, applications and data) support continued business operations during cyber security incidents, and the resumption of normal business operations following cyber security incidents."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-DET-02",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Detect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Anomalous or unexpected events and behaviours for systems (infrastructure, operating systems, applications and data) are analysed in a timely manner to detect cyber security events."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Anomalous or unexpected events and behaviours for systems (infrastructure, operating systems, applications and data) are analysed in a timely manner to detect cyber security events."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-02",
+        "status": "updated",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "A chief information security officer provides leadership and oversight of cyber security activities and delivers regular and timely risk-based reporting to the board of directors or executive committee on their organisation’s cyber security posture, the effectiveness of security controls, current security risks and emerging cyber threats."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "A chief information security officer provides leadership and oversight of cyber security activities and delivers regular and timely risk-based reporting to the board of directors or executive committee on their organisation’s cyber security posture, the effectiveness of controls, current security risks and emerging cyber threats."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-IDE-02",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Identify cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Business criticality ratings for systems (infrastructure, operating systems, applications and data) are identified and documented."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Business criticality ratings for systems (infrastructure, operating systems, applications and data) are identified and documented."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-REC-02",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Recover cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Following cyber security incidents, systems (infrastructure, operating systems, applications and data) are verified through assurance activities to ensure they are secure and capable of supporting the resumption of normal business operations."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Following cyber security incidents, systems (infrastructure, operating systems, applications and data) are verified through assurance activities to ensure they are secure and capable of supporting the resumption of normal business operations."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-RES-02",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Respond cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incidents, including associated response and recovery activities, are reported internally and externally to relevant bodies and stakeholders in a timely manner."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incidents, including associated response and recovery activities, are reported internally and externally to relevant bodies and stakeholders in a timely manner."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-DET-03",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Detect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security events are analysed in a timely manner to identify cyber security incidents."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security events are analysed in a timely manner to identify cyber security incidents."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-03",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security risk management activities for an organisation and their systems (infrastructure, operating systems, applications and data) are embedded into organisational risk management frameworks and subject to ongoing monitoring and assurance activities by the board of directors or executive committee."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security risk management activities for an organisation and their systems (infrastructure, operating systems, applications and data) are embedded into organisational risk management frameworks and subject to ongoing monitoring and assurance activities by the board of directors or executive committee."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-IDE-03",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Identify cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security requirements for systems (infrastructure, operating systems, applications and data) are identified and documented."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security requirements for systems (infrastructure, operating systems, applications and data) are identified and documented."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-RES-03",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Respond cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incidents are contained, eradicated and recovered from in a timely manner."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incidents are contained, eradicated and recovered from in a timely manner."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-DET-04",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Detect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Baseline patterns of identity and credential access activities, privileged access activities, and remote access activities are established and maintained for systems (infrastructure, operating systems, applications and data) to enable the detection of anomalous or unexpected behaviour."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Baseline patterns of identity and credential access activities, privileged access activities, and remote access activities are established and maintained for systems (infrastructure, operating systems, applications and data) to enable the detection of anomalous or unexpected behaviour."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-04",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Suitable and sufficient personnel and resources are identified, acquired and maintained in support of cyber security activities."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Suitable and sufficient personnel and resources are identified, acquired and maintained in support of cyber security activities."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-IDE-04",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Identify cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security risks for an organisation and their systems (infrastructure, operating systems, applications and data) are identified, including by using current strategic and sector-specific cyber threat intelligence and threat modelling, and are documented along with any associated risk management decisions."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security risks for an organisation and their systems (infrastructure, operating systems, applications and data) are identified, including by using current strategic and sector-specific cyber threat intelligence and threat modelling, and are documented along with any associated risk management decisions."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-04",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems and applications) are securely configured to approved and maintained baselines, including by reducing attack surfaces and attack paths, with configurations continually monitored and consistently enforced."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems and applications) are securely configured to approved and maintained baselines, including by reducing attack surfaces and attack paths, with configurations continually monitored and consistently enforced."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-RES-04",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Respond cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Lessons learnt from cyber security incidents are captured, and areas for improvement are identified, prioritised and actioned in a timely manner."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Lessons learnt from cyber security incidents are captured, and areas for improvement are identified, prioritised and actioned in a timely manner."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-DET-05",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Detect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security event detection capabilities are regularly evaluated for effectiveness and continuously refined, including by using current strategic and sector-specific cyber threat intelligence, to improve the detection of cyber security events."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security event detection capabilities are regularly evaluated for effectiveness and continuously refined, including by using current strategic and sector-specific cyber threat intelligence, to improve the detection of cyber security events."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-05",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Residual security risks for systems (infrastructure, operating systems, applications and data), including inherited and shared security risks, are accepted before they are authorised for use and continuously monitored and managed throughout their operational life."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Residual security risks for systems (infrastructure, operating systems, applications and data), including inherited and shared security risks, are accepted before they are authorised for use and continuously monitored and managed throughout their operational life."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-IDE-05",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Identify cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Interdependencies between systems (infrastructure, operating systems, applications and data) are continually and centrally identified and documented, including how the compromise of one system could affect the security or business operations of other dependent systems."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Interdependencies between systems (infrastructure, operating systems, applications and data) are continually and centrally identified and documented, including how the compromise of one system could affect the security or business operations of other dependent systems."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-05",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems, applications and data) are administered in a secure, accountable and auditable manner."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems, applications and data) are administered in a secure, accountable and auditable manner."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-RES-05",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Respond cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incident roles and responsibilities are defined, documented and exercised to support the internal and external coordination and management of cyber security incidents, including responsibilities for declaring cyber security incidents and undertaking pre-approved response and recovery activities."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incident roles and responsibilities are defined, documented and exercised to support the internal and external coordination and management of cyber security incidents, including responsibilities for declaring cyber security incidents and undertaking pre-approved response and recovery activities."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-06",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Residual security risks for systems (infrastructure, operating systems, applications and data), including inherited and shared security risks, are transparently and mutually communicated with stakeholders."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Residual security risks for systems (infrastructure, operating systems, applications and data), including inherited and shared security risks, are transparently and mutually communicated with stakeholders."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-IDE-06",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Identify cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Resilience requirements for systems (infrastructure, operating systems, applications and data) are identified and documented."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Resilience requirements for systems (infrastructure, operating systems, applications and data) are identified and documented."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-06",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Vulnerabilities in systems (infrastructure, operating systems, applications and data) are identified, documented, validated and prioritised for remediation or mitigation in a timely manner, with all remediation and mitigation actions verified for effectiveness."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Vulnerabilities in systems (infrastructure, operating systems, applications and data) are identified, documented, validated and prioritised for remediation or mitigation in a timely manner, with all remediation and mitigation actions verified for effectiveness."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-07",
+        "status": "updated",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security risk management and associated cyber security activities are continually measured and reviewed using cyber threat intelligence and assurance activities, including exercises informed by real-world cyber threats, to identify, prioritise and incorporate improvements in governance arrangements, shared responsibilities and the effectiveness of security controls."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security risk management and associated cyber security activities are continually measured and reviewed using cyber threat intelligence and assurance activities, including exercises informed by real-world cyber threats, to identify, prioritise and incorporate improvements in governance arrangements, shared responsibilities and the effectiveness of controls."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-07",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (operating systems and applications) only permit the execution of software that is supported, verified and authorised."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (operating systems and applications) only permit the execution of software that is supported, verified and authorised."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-08",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "The board of directors or executive committee is accountable for ensuring that artificial intelligence is secure, controllable, human-supervised and used in an ethical and accountable manner."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "The board of directors or executive committee is accountable for ensuring that artificial intelligence is secure, controllable, human-supervised and used in an ethical and accountable manner."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-08",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Data is encrypted and authenticated at rest and in transit using ASD-approved cryptography to protect its confidentiality and integrity."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Data is encrypted and authenticated at rest and in transit using ASD-approved cryptography to protect its confidentiality and integrity."
+        }
+      },
+      {
+        "id": "ISM-0009",
+        "status": "updated",
+        "guideline": "Guidelines for cyber security roles",
+        "section": "System owners",
+        "topic": "Protecting systems and their resources",
+        "maturityLevels": [],
+        "new": {
+          "revision": 5,
+          "updated": "Sep-26",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "System owners, in consultation with each system’s authorising officer, identify any supplementary security controls required based upon the unique nature of each system, its operating environment and the organisation’s risk tolerances."
+        },
+        "old": {
+          "revision": 4,
+          "updated": "Jun-25",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "System owners, in consultation with each system’s authorising officer, identify any supplementary controls required based upon the unique nature of each system, its operating environment and the organisation’s risk tolerances."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-09",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security risk management responsibilities for an organisation and their suppliers, partners and customers, including any shared responsibilities, are documented and communicated to all relevant parties with accountability arrangements in place to ensure their effective implementation."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security risk management responsibilities for an organisation and their suppliers, partners and customers, including any shared responsibilities, are documented and communicated to all relevant parties with accountability arrangements in place to ensure their effective implementation."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-09",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Data communicated between different security domains for systems (infrastructure and applications) is controlled and subject to inspection and verification."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Data communicated between different security domains for systems (infrastructure and applications) is controlled and subject to inspection and verification."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-10",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Information about the design, configuration and operation of systems (infrastructure, operating systems, applications and data) is not publicly disclosed or shared externally unless necessary for commercial, legal, regulatory or security purposes, with any disclosure minimised, controlled and logged."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Information about the design, configuration and operation of systems (infrastructure, operating systems, applications and data) is not publicly disclosed or shared externally unless necessary for commercial, legal, regulatory or security purposes, with any disclosure minimised, controlled and logged."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-10",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems, applications and data) are regularly backed up in a secure and proven manner, including through the validation of restoration capabilities."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems, applications and data) are regularly backed up in a secure and proven manner, including through the validation of restoration capabilities."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-11",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems, applications and data) are delivered and supported by trustworthy suppliers whose cyber security practices are regularly independently verified or otherwise risk-assessed."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems, applications and data) are delivered and supported by trustworthy suppliers whose cyber security practices are regularly independently verified or otherwise risk-assessed."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-12",
+        "status": "updated",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Personnel are granted access to systems (infrastructure, operating systems, applications and data) only where their suitability and trustworthiness have been established and are subject to ongoing assurance."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Only personnel whose suitability and trustworthiness have been established, and are subject to ongoing assurance, are granted access to systems (infrastructure, operating systems, applications and data)."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-12",
+        "status": "updated",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Users are granted the minimum access to systems (infrastructure, operating systems, applications and data) required to undertake their duties or functions."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Personnel and services are granted the minimum access to systems (infrastructure, operating systems, applications and data) required to undertake their duties."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-13",
+        "status": "updated",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security controls for systems (infrastructure, operating systems, applications and data) do not compromise human, physical or environmental safety."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Controls for systems (infrastructure, operating systems, applications and data) do not compromise human, physical or environmental safety."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-13",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Robust and secure identity, credential and access management is used to establish, maintain and control access to systems (infrastructure, operating systems, applications and data) and to support effective detection of identity and credential misuse."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Robust and secure identity, credential and access management is used to establish, maintain and control access to systems (infrastructure, operating systems, applications and data) and to support effective detection of identity and credential misuse."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-14",
+        "status": "updated",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems, applications and data) that are not capable of meeting cyber security requirements are managed using compensating security controls, along with enhanced monitoring and assurance activities, to maintain an acceptable level of residual risk until they can be decommissioned or replaced."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems, applications and data) that are not capable of meeting cyber security requirements are managed using compensating controls, along with enhanced monitoring and assurance activities, to maintain an acceptable level of residual risk until they can be decommissioned or replaced."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-14",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Personnel are provided with ongoing cyber security awareness training, including operational security considerations, tailored to their duties, access levels and current cyber threats."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Personnel are provided with ongoing cyber security awareness training, including operational security considerations, tailored to their duties, access levels and current cyber threats."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-15",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Physical access to facilities and systems (infrastructure and data) is restricted to authorised personnel and monitored for unusual activities."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Physical access to facilities and systems (infrastructure and data) is restricted to authorised personnel and monitored for unusual activities."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-16",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber supply chains supporting systems (infrastructure, operating systems, applications and data) are secure, resilient and support effective and coordinated cyber security incident response."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber supply chains supporting systems (infrastructure, operating systems, applications and data) are secure, resilient and support effective and coordinated cyber security incident response."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-17",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems and applications) are designed, configured and managed to support timely, prioritised and orderly changes to cryptography, including post-quantum cryptography."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems and applications) are designed, configured and managed to support timely, prioritised and orderly changes to cryptography, including post-quantum cryptography."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-18",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems and applications) are segmented into network zones based on business criticality and trust levels, with only authorised, controlled and monitored inbound and outbound communication paths between network zones permitted."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Systems (infrastructure, operating systems and applications) are segmented into network zones based on business criticality and trust levels, with only authorised, controlled and monitored inbound and outbound communication paths between network zones permitted."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-19",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Operational technology systems (infrastructure) are logically and physically isolated from information technology systems (infrastructure) and all external infrastructure, with only authorised, controlled and monitored communication paths between systems permitted."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Operational technology systems (infrastructure) are logically and physically isolated from information technology systems (infrastructure) and all external infrastructure, with only authorised, controlled and monitored communication paths between systems permitted."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-PRO-20",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Protect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Access to operational technology systems (infrastructure, operating systems, applications and data) over untrusted infrastructure is authorised, controlled and monitored."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Access to operational technology systems (infrastructure, operating systems, applications and data) over untrusted infrastructure is authorised, controlled and monitored."
+        }
+      }
+    ]
+  }
+}

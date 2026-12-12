@@ -1,0 +1,101 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "latest": "5.2.0",
+    "count": 1,
+    "releases": [
+      {
+        "release": "5.2.0",
+        "title": "Electronic (OSCAL) Version of NIST SP 800-53 Rev 5.2.0 Controls and SP 800-53A Rev 5.2.0 Assessment Procedures",
+        "version": "5.2.0",
+        "lastModified": "2026-10-22T11:30:00.00000-00:00",
+        "filename": "NIST_SP-800-53_rev5_catalog.json",
+        "totalControls": 1196,
+        "hasBaselines": false,
+        "families": [
+          {
+            "family": "Access Control",
+            "count": 147
+          },
+          {
+            "family": "Awareness and Training",
+            "count": 17
+          },
+          {
+            "family": "Audit and Accountability",
+            "count": 69
+          },
+          {
+            "family": "Assessment, Authorization, and Monitoring",
+            "count": 32
+          },
+          {
+            "family": "Configuration Management",
+            "count": 66
+          },
+          {
+            "family": "Contingency Planning",
+            "count": 56
+          },
+          {
+            "family": "Identification and Authentication",
+            "count": 74
+          },
+          {
+            "family": "Incident Response",
+            "count": 42
+          },
+          {
+            "family": "Maintenance",
+            "count": 30
+          },
+          {
+            "family": "Media Protection",
+            "count": 30
+          },
+          {
+            "family": "Physical and Environmental Protection",
+            "count": 59
+          },
+          {
+            "family": "Planning",
+            "count": 17
+          },
+          {
+            "family": "Program Management",
+            "count": 37
+          },
+          {
+            "family": "Personnel Security",
+            "count": 18
+          },
+          {
+            "family": "Personally Identifiable Information Processing and Transparency",
+            "count": 21
+          },
+          {
+            "family": "Risk Assessment",
+            "count": 26
+          },
+          {
+            "family": "System and Services Acquisition",
+            "count": 147
+          },
+          {
+            "family": "System and Communications Protection",
+            "count": 162
+          },
+          {
+            "family": "System and Information Integrity",
+            "count": 119
+          },
+          {
+            "family": "Supply Chain Risk Management",
+            "count": 27
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "IRAP-GOV-01",
+    "standard": "IRAP-GOV",
+    "standardName": "Program Governance, Ethics & Assessor Obligations",
+    "category": "Endorsement & Eligibility",
+    "section": "ASD IRAP Policy — Assessor Qualification",
+    "title": "Verify Active ASD IRAP Endorsement & Currency",
+    "levels": [
+      "OFFICIAL: Sensitive",
+      "PROTECTED",
+      "SECRET+"
+    ],
+    "description": "Confirm the lead assessor holds an active, non-suspended ASD IRAP endorsement listed on cyber.gov.au before commencing an official IRAP security assessment.",
+    "guidance": "Check the assessor's endorsement number, expiration date, and ongoing ASD continuing professional development (CPD) / recertification standing prior to engagement kick-off.",
+    "references": "ASD IRAP Policy; cyber.gov.au IRAP Directory"
+  }
+}

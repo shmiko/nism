@@ -1,0 +1,146 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "v14.1",
+    "total": 9,
+    "limit": 10,
+    "offset": 0,
+    "count": 9,
+    "results": [
+      {
+        "id": "T1566",
+        "standard": "TA0001",
+        "standardName": "Initial Access",
+        "category": "Initial Access",
+        "section": "T1566 — Phishing",
+        "title": "Phishing (Spearphishing Link, Attachment & Service)",
+        "levels": [
+          "Enterprise",
+          "Cloud",
+          "ICS"
+        ],
+        "description": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing (email, links, attachments, collaboration services) rely on social engineering to lure users into executing malicious code or disclosing credentials.",
+        "guidance": "Deploy robust email authentication (SPF, DKIM, DMARC), link rewriting/sandbox inspection, user awareness training, and endpoint script execution blocking (AMSI).",
+        "references": "MITRE ATT&CK T1566; NIST SP 800-53 SC-7, SI-8"
+      },
+      {
+        "id": "T1190",
+        "standard": "TA0001",
+        "standardName": "Initial Access",
+        "category": "Initial Access",
+        "section": "T1190 — Exploit Public-Facing Application",
+        "title": "Exploit Public-Facing Application",
+        "levels": [
+          "Enterprise",
+          "Cloud"
+        ],
+        "description": "Adversaries may attempt to exploit a weakness in an Internet-facing computer or program (e.g., software vulnerabilities, improper access control) to gain initial access.",
+        "guidance": "Implement Web Application Firewalls (WAF), automated vulnerability scanning, secure CI/CD patch management pipelines, and strict input validation.",
+        "references": "MITRE ATT&CK T1190; CIS Control 7"
+      },
+      {
+        "id": "T1078",
+        "standard": "TA0001",
+        "standardName": "Initial Access",
+        "category": "Initial Access",
+        "section": "T1078 — Valid Accounts",
+        "title": "Valid Accounts (Default, Local & Domain Accounts)",
+        "levels": [
+          "Enterprise",
+          "Cloud"
+        ],
+        "description": "Adversaries may steal or abuse credentials of existing accounts (local, domain, cloud service accounts) to bypass access controls and blend in with normal administrative activity.",
+        "guidance": "Enforce mandatory Phishing-Resistant MFA, disable default/dormant accounts, monitor anomalous login locations/times, and implement PAM (Privileged Access Management).",
+        "references": "MITRE ATT&CK T1078; Essential Eight MFA"
+      },
+      {
+        "id": "T1548",
+        "standard": "TA0004",
+        "standardName": "Privilege Escalation",
+        "category": "Privilege Escalation",
+        "section": "T1548 — Abuse Elevation Control Mechanism",
+        "title": "Abuse Elevation Control Mechanism (sudo, UAC Bypass, SUID/SGID)",
+        "levels": [
+          "Enterprise"
+        ],
+        "description": "Adversaries may circumvent mechanisms designed to control elevate privileges (e.g., Windows User Account Control [UAC], Linux sudo/suid) to run tasks with administrative rights.",
+        "guidance": "Configure UAC to prompt for credentials on elevation, restrict sudoers file access, and monitor process creation spawned by low-integrity processes.",
+        "references": "MITRE ATT&CK T1548; NIST AC-6"
+      },
+      {
+        "id": "T1055",
+        "standard": "TA0004",
+        "standardName": "Privilege Escalation",
+        "category": "Privilege Escalation",
+        "section": "T1055 — Process Injection",
+        "title": "Process Injection (DLL Injection, Thread Execution, Hollow Process)",
+        "levels": [
+          "Enterprise"
+        ],
+        "description": "Adversaries may inject code into processes in order to evade defensive mechanisms and gain elevated privileges or access memory space of other tasks.",
+        "guidance": "Deploy advanced EDR with behavioral memory scanning, enable Exploit Protection (ASLR/DEP/CFG), and monitor cross-process API calls (`CreateRemoteThread`, `VirtualAllocEx`).",
+        "references": "MITRE ATT&CK T1055; NIST SI-4"
+      },
+      {
+        "id": "T1003",
+        "standard": "TA0006",
+        "standardName": "Credential Access",
+        "category": "Credential Access",
+        "section": "T1003 — OS Credential Dumping",
+        "title": "OS Credential Dumping (LSASS Memory, SAM Database, DCSync)",
+        "levels": [
+          "Enterprise"
+        ],
+        "description": "Adversaries may attempt to dump credentials from the operating system and software (e.g. reading LSASS process memory, accessing SAM/SYSTEM hives, or performing DCSync attacks against Active Directory).",
+        "guidance": "Enable Windows Defender Credential Guard, enforce LSASS Protected Process Light (PPL), and monitor Directory Service replication requests.",
+        "references": "MITRE ATT&CK T1003; Essential Eight MFA & Hardening"
+      },
+      {
+        "id": "T1110",
+        "standard": "TA0006",
+        "standardName": "Credential Access",
+        "category": "Credential Access",
+        "section": "T1110 — Brute Force",
+        "title": "Brute Force (Password Guessing, Password Spraying, Credential Stuffing)",
+        "levels": [
+          "Enterprise",
+          "Cloud"
+        ],
+        "description": "Adversaries may use brute force techniques to attempt guessing passwords for accounts across services like RDP, SSH, SMB, or cloud login Portals.",
+        "guidance": "Implement account lockout thresholds, adaptive MFA challenges for suspicious IP/device geolocations, and rate-limiting on authentication gateways.",
+        "references": "MITRE ATT&CK T1110; NIST AC-7"
+      },
+      {
+        "id": "T1567",
+        "standard": "TA0010",
+        "standardName": "Exfiltration",
+        "category": "Exfiltration",
+        "section": "T1567 — Exfiltration Over Web Service",
+        "title": "Exfiltration Over Web Service (Cloud Storage, Git, Pastebin)",
+        "levels": [
+          "Enterprise",
+          "Cloud"
+        ],
+        "description": "Adversaries may use legitimate web-based services (e.g., OneDrive, Dropbox, AWS S3, GitHub) to stage and exfiltrate stolen data.",
+        "guidance": "Implement Cloud Access Security Broker (CASB) controls, restrict unsanctioned shadow IT cloud storage apps, and monitor external data transfers.",
+        "references": "MITRE ATT&CK T1567; NIST AC-20"
+      },
+      {
+        "id": "T1485",
+        "standard": "TA0040",
+        "standardName": "Impact",
+        "category": "Impact",
+        "section": "T1485 — Data Destruction",
+        "title": "Data Destruction (Wiping Master Boot Record or Storage Volumes)",
+        "levels": [
+          "Enterprise",
+          "ICS"
+        ],
+        "description": "Adversaries may destroy data and files on specific systems or across networks to disrupt operations, cover tracks, or cause maximum damage (wiper malware).",
+        "guidance": "Enforce strict least-privilege disk management rights, monitor raw disk access (`\\Device\\Harddisk0`), and implement rapid incident response containment playbooks.",
+        "references": "MITRE ATT&CK T1485; NIST CP-9"
+      }
+    ]
+  }
+}
