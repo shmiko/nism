@@ -11,7 +11,7 @@ const path = require('node:path');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
 const SCRIPT_DIRS = [PUBLIC, path.join(PUBLIC, 'pages')];
-const PAGES = ['index2.html', 'drone.html', 'api.html'];
+const PAGES = ['index2.html', 'drone.html', 'api.html', 'security/tls-report.html', 'security/asvs-report.html'];
 
 // Fields that hold free text from the API or a user.
 const TEXT_FIELD = /(?:^|[.\s(])(?:message|name|title|description|desc|notes?|owner|username|label|term|definition|expansion|context|guidance|mitigation|summary|status|role|classification|raid_type|severity|framework|control_id|detail|error|text)\s*\)?$/;

@@ -1,6 +1,6 @@
 # NISM security model
 
-What NISM protects, from whom, and how. Written for whoever runs, assesses or changes the app. Assessed against OWASP ASVS 5.0 Level 2 and cross-referenced to the ISM (ISM-0971 asks for ASVS on web applications). Update this file in the same pull request as any change to authentication, sessions, cryptography, external calls or stored data (ISM-1238, ISM-2033).
+What NISM protects, from whom, and how. Written for whoever runs, assesses or changes the app. Assessed against OWASP ASVS 5.0 Level 2 and cross-referenced to the ISM (ISM-0971 asks for ASVS on web applications). A public summary of the latest assessment, without the open items, is served at `/nism/security/asvs` (`public/security/asvs-report.html`); update it when an assessment is re-run. Update this file in the same pull request as any change to authentication, sessions, cryptography, external calls or stored data (ISM-1238, ISM-2033).
 
 Settings named here are described in [`ENVIRONMENT.md`](../../ENVIRONMENT.md).
 

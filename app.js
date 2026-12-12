@@ -190,6 +190,9 @@ api.get('/api', (req, res) => res.sendFile(path.join(__dirname, 'public', 'api.h
 // Static TLS scan results page, read once at startup so requests never touch the disk.
 const tlsReportHtml = fs.readFileSync(path.join(__dirname, 'public', 'security', 'tls-report.html'), 'utf8');
 api.get('/security/tls', (req, res) => res.type('html').send(tlsReportHtml));
+// Public summary of the OWASP ASVS 5.0 assessment, also read once at startup.
+const asvsReportHtml = fs.readFileSync(path.join(__dirname, 'public', 'security', 'asvs-report.html'), 'utf8');
+api.get('/security/asvs', (req, res) => res.type('html').send(asvsReportHtml));
 api.use('/ui-assets', createUiAssetsMiddleware(path.join(__dirname, 'public')));
 
 // Final Mount
