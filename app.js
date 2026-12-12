@@ -36,7 +36,7 @@ const { createRaidRouter } = require('./raidRoutes');
 const { createDroneRouter } = require('./droneRoutes');
 const { createOscalRouter } = require('./oscalRoutes');
 const { createSearchRouter } = require('./searchRoutes');
-const { securityHeaders, createRateLimiter } = require('./security');
+const { securityHeaders } = require('./security');
 const { createUiAssetsMiddleware } = require('./uiAssets');
 
 const app = express();
@@ -180,9 +180,9 @@ api.get('/ui-classic', (req, res) => res.sendFile(path.join(__dirname, 'public',
 api.get('/drone', (req, res) => res.sendFile(path.join(__dirname, 'public', 'drone.html')));
 api.use('/oscal', createOscalRouter());
 api.get('/api', (req, res) => res.sendFile(path.join(__dirname, 'public', 'api.html')));
-// Static TLS scan results page. Rate-limited because it reads from disk.
-const tlsReportLimiter = createRateLimiter({ name: 'tls_report', windowMs: 60 * 1000, max: 60 });
-api.get('/security/tls', tlsReportLimiter, (req, res) => res.sendFile(path.join(__dirname, 'public', 'security', 'tls-report.html')));
+// Static TLS scan results page, read once at startup so requests never touch the disk.
+const tlsReportHtml = fs.readFileSync(path.join(__dirname, 'public', 'security', 'tls-report.html'), 'utf8');
+api.get('/security/tls', (req, res) => res.type('html').send(tlsReportHtml));
 api.use('/ui-assets', createUiAssetsMiddleware(path.join(__dirname, 'public')));
 
 // Final Mount
