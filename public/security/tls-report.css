@@ -1,0 +1,69 @@
+/* TLS / SSL scan results page. Builds on styles2.css variables. No inline styles, so it fits a strict CSP. */
+.tls-brand { text-decoration: none; color: inherit; }
+.tls-page { max-width: 1040px; margin: 0 auto; padding: 24px 20px 40px; }
+.tls-page h1 { font-size: 1.6rem; line-height: 1.25; margin: 4px 0 10px; }
+.tls-page h2 { font-size: 1.15rem; margin: 0 0 12px; }
+.tls-page h3 { font-size: 0.95rem; margin: 22px 0 8px; color: var(--text); }
+.tls-host { color: var(--accent); }
+.tls-eyebrow { margin: 0; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+.tls-source { margin: 0 0 8px; color: var(--muted); }
+.tls-source strong { color: var(--text); }
+.muted { color: var(--muted); }
+.tls-small { font-size: 0.8rem; margin: 10px 0 0; }
+
+.tls-hero { display: flex; gap: 24px; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin-bottom: 18px; }
+.tls-verify { display: inline-block; margin-top: 4px; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+.tls-verify:hover, .tls-verify:focus-visible { background: var(--accent-hover); }
+.tls-grade { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tls-grade-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.tls-grade-letter { width: 110px; height: 110px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: var(--added-fg); color: #fff; font-size: 4rem; font-weight: 800; line-height: 1; }
+
+.tls-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 18px; }
+.tls-card p { margin: 0 0 8px; }
+
+.tls-scores { display: grid; gap: 10px; max-width: 640px; }
+.tls-score { display: grid; grid-template-columns: 140px 1fr 40px; align-items: center; gap: 12px; }
+.tls-score-label { font-weight: 600; }
+.tls-score-val { font-variant-numeric: tabular-nums; text-align: right; font-weight: 700; }
+.tls-bar { height: 14px; background: var(--nochange-bg); border-radius: 7px; overflow: hidden; }
+.tls-fill { display: block; height: 100%; background: var(--added-fg); border-radius: 7px; }
+.tls-fill.w-100 { width: 100%; }
+.tls-fill.w-90 { width: 90%; }
+
+.tls-notes { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.tls-notes li { padding: 9px 12px 9px 14px; border-radius: 8px; border-left: 4px solid; }
+.tls-notes li.note-good { background: var(--added-bg); border-color: var(--added-fg); }
+.tls-notes li.note-info { background: var(--original-bg); border-color: var(--original-fg); }
+.tls-notes li.note-warn { background: var(--updated-bg); border-color: var(--updated-fg); }
+
+.tls-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.tls-table th, .tls-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.tls-table thead th { background: var(--nochange-bg); font-weight: 700; }
+.tls-table tr:last-child th, .tls-table tr:last-child td { border-bottom: 0; }
+.tls-table.kv th[scope="row"] { width: 260px; font-weight: 600; color: var(--muted); background: #fbfcfe; }
+.tls-table.narrow { max-width: 560px; }
+.tls-table tr.sep th { background: var(--nochange-bg); color: var(--text); font-weight: 700; }
+.tls-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.tls-table code { font-size: 0.8rem; word-break: break-all; }
+.fp { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; color: var(--muted); word-break: break-all; }
+.ref { text-decoration: none; font-size: 0.7rem; font-weight: 700; color: var(--added-fg); }
+
+.tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+.tag-good { background: var(--added-bg); color: var(--added-fg); }
+.tag-warn { background: var(--updated-bg); color: var(--updated-fg); }
+.tag-bad { background: var(--removed-bg); color: var(--removed-fg); }
+
+.tls-details { margin-top: 6px; }
+.tls-details summary { cursor: pointer; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+.tls-footnotes { margin: 10px 0 0; padding-left: 18px; font-size: 0.78rem; color: var(--muted); }
+
+.tls-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); text-align: center; }
+.tls-footer p { margin: 0 0 6px; }
+
+@media (max-width: 480px) { .tls-brand span { display: none; } }
+@media (max-width: 720px) {
+  .tls-hero { flex-direction: column-reverse; align-items: flex-start; }
+  .tls-table.kv th[scope="row"] { width: auto; }
+  .tls-score { grid-template-columns: 110px 1fr 34px; }
+  .tls-table { display: block; overflow-x: auto; }
+}

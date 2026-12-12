@@ -180,6 +180,7 @@ api.get('/ui-classic', (req, res) => res.sendFile(path.join(__dirname, 'public',
 api.get('/drone', (req, res) => res.sendFile(path.join(__dirname, 'public', 'drone.html')));
 api.use('/oscal', createOscalRouter());
 api.get('/api', (req, res) => res.sendFile(path.join(__dirname, 'public', 'api.html')));
+api.get('/security/tls', (req, res) => res.sendFile(path.join(__dirname, 'public', 'security', 'tls-report.html')));
 api.use('/ui-assets', createUiAssetsMiddleware(path.join(__dirname, 'public')));
 
 // Final Mount

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TLS / SSL scan results for calmapit.com | GRC Command Center</title>
+  <meta name="description" content="TLS and certificate configuration of calmapit.com, from the Qualys SSL Labs SSL Server Test run on 12 December 2026 (overall grade A)." />
+  <link rel="icon" type="image/svg+xml" href="../ui-assets/grccommand.svg" />
+  <link rel="stylesheet" href="../ui-assets/styles2.css?v=75" />
+  <link rel="stylesheet" href="../ui-assets/security/tls-report.css?v=1" />
+</head>
+<body>
+  <header class="top-nav">
+    <a href="../ui" class="brand tls-brand">
+      <img src="../ui-assets/grccommand.svg" alt="" width="28" height="28" />
+      <span>GRC Command Center</span>
+    </a>
+    <a class="tab-btn ext-link" href="../ui">&larr; Back to the app</a>
+  </header>
+
+  <main class="tls-page">
+    <section class="tls-hero">
+      <div class="tls-hero-text">
+        <p class="tls-eyebrow">Transport security verification</p>
+        <h1>TLS / SSL scan results for <span class="tls-host">calmapit.com</span></h1>
+        <p class="tls-source">Results from <strong>Qualys SSL Labs SSL Server Test</strong>, assessed on
+          <time datetime="2026-12-12T09:30:47Z">Sat, 12 Dec 2026 09:30:47 UTC</time> against 198.251.89.144.</p>
+        <p class="tls-source">This page is a static copy of that scan, kept here as a record. Run the test yourself to check the current state of the server:</p>
+        <p><a class="tls-verify" href="https://www.ssllabs.com/ssltest/analyze.html?d=calmapit.com" target="_blank" rel="noopener noreferrer">View the live report on SSL Labs &rarr;</a></p>
+      </div>
+      <div class="tls-grade" aria-label="Overall rating A">
+        <span class="tls-grade-label">Overall rating</span>
+        <span class="tls-grade-letter">A</span>
+      </div>
+    </section>
+
+    <section class="tls-card">
+      <h2>Summary</h2>
+      <div class="tls-scores" role="list">
+        <div class="tls-score" role="listitem"><span class="tls-score-label">Certificate</span><span class="tls-bar"><span class="tls-fill w-100"></span></span><span class="tls-score-val">100</span></div>
+        <div class="tls-score" role="listitem"><span class="tls-score-label">Protocol support</span><span class="tls-bar"><span class="tls-fill w-100"></span></span><span class="tls-score-val">100</span></div>
+        <div class="tls-score" role="listitem"><span class="tls-score-label">Key exchange</span><span class="tls-bar"><span class="tls-fill w-90"></span></span><span class="tls-score-val">90</span></div>
+        <div class="tls-score" role="listitem"><span class="tls-score-label">Cipher strength</span><span class="tls-bar"><span class="tls-fill w-90"></span></span><span class="tls-score-val">90</span></div>
+      </div>
+      <p class="muted tls-small">Scores are read from the SSL Labs summary chart (scale 0 to 100).</p>
+      <ul class="tls-notes">
+        <li class="note-good">The server supports TLS 1.3.</li>
+        <li class="note-good">The server supports post-quantum (PQC) key exchange: X25519MLKEM768.</li>
+        <li class="note-info">The site works only in browsers with SNI (Server Name Indication) support.</li>
+      </ul>
+    </section>
+
+    <section class="tls-card tls-review">
+      <h2>Items to watch</h2>
+      <p class="muted">None of these lower the grade, but the scan flags them.</p>
+      <ul class="tls-notes">
+        <li class="note-warn"><strong>No DNS CAA record.</strong> A CAA record in DNS would limit which certificate authorities may issue certificates for calmapit.com (for example, only Let&rsquo;s Encrypt).</li>
+        <li class="note-warn"><strong>Certificate expires Fri, 26 Feb 2027.</strong> It is a 90-day Let&rsquo;s Encrypt certificate (issued 28 Nov 2026), so renewal needs to keep running automatically.</li>
+        <li class="note-warn"><strong>No HSTS header at the site root.</strong> The scan of https://calmapit.com/ saw no Strict-Transport-Security header, and the domain is not on the HSTS preload lists.</li>
+        <li class="note-info"><strong>No OCSP stapling.</strong> Revocation is still published by CRL, and the certificate was reported as not revoked.</li>
+      </ul>
+    </section>
+
+    <section class="tls-card">
+      <h2>Certificate #1: RSA 4096 bits (SHA256withRSA)</h2>
+      <h3>Server key and certificate</h3>
+      <table class="tls-table kv">
+        <tbody>
+          <tr><th scope="row">Subject</th><td>*.calmapit.com<br /><span class="fp">Fingerprint SHA256: debe7cd103a6d67f7414cb2ea339671afef6c1fb22dcf39907707601ef700d63</span><br /><span class="fp">Pin SHA256: 7uZHg5cerzVkDavJUI40z5lAzhSmHxA6TIM57b81Nfo=</span></td></tr>
+          <tr><th scope="row">Common names</th><td>*.calmapit.com</td></tr>
+          <tr><th scope="row">Alternative names</th><td>*.calmapit.com, calmapit.com</td></tr>
+          <tr><th scope="row">Serial number</th><td><span class="fp">06b4103eb9e24bf7bcadd7c906a4a42c6e59</span></td></tr>
+          <tr><th scope="row">Valid from</th><td>Sat, 28 Nov 2026 06:25:17 UTC</td></tr>
+          <tr><th scope="row">Valid until</th><td>Fri, 26 Feb 2027 06:25:16 UTC <span class="muted">(expires in 2 months and 13 days at scan time)</span></td></tr>
+          <tr><th scope="row">Key</th><td>RSA 4096 bits (e 65537)</td></tr>
+          <tr><th scope="row">Weak key (Debian)</th><td><span class="tag tag-good">No</span></td></tr>
+          <tr><th scope="row">Issuer</th><td>YR2 (Let&rsquo;s Encrypt)<br /><span class="muted">AIA: http://yr2.i.lencr.org/</span></td></tr>
+          <tr><th scope="row">Signature algorithm</th><td>SHA256withRSA</td></tr>
+          <tr><th scope="row">Extended Validation</th><td>No</td></tr>
+          <tr><th scope="row">Certificate Transparency</th><td><span class="tag tag-good">Yes</span> (certificate)</td></tr>
+          <tr><th scope="row">OCSP Must Staple</th><td>No</td></tr>
+          <tr><th scope="row">Revocation information</th><td>CRL: http://yr2.c.lencr.org/90.crl</td></tr>
+          <tr><th scope="row">Revocation status</th><td><span class="tag tag-good">Good (not revoked)</span></td></tr>
+          <tr><th scope="row">DNS CAA</th><td><span class="tag tag-warn">No</span></td></tr>
+          <tr><th scope="row">Trusted</th><td><span class="tag tag-good">Yes</span> Mozilla, Apple, Android, Java, Windows</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Additional certificates (if supplied)</h3>
+      <table class="tls-table kv">
+        <tbody>
+          <tr><th scope="row">Certificates provided</th><td>3 (4319 bytes)</td></tr>
+          <tr><th scope="row">Chain issues</th><td><span class="tag tag-good">None</span></td></tr>
+          <tr class="sep"><th colspan="2">#2</th></tr>
+          <tr><th scope="row">Subject</th><td>YR2<br /><span class="fp">Fingerprint SHA256: 238b85a0099c65b970477d5724f1a1d475ce5058cffe4efa8733899bdb863c47</span><br /><span class="fp">Pin SHA256: nWN7PSep5XDQdge5zK24CnCRXHr3KvzhKEGxsdqCX9E=</span></td></tr>
+          <tr><th scope="row">Valid until</th><td>Sat, 02 Sep 2028 23:59:59 UTC</td></tr>
+          <tr><th scope="row">Key</th><td>RSA 2048 bits (e 65537)</td></tr>
+          <tr><th scope="row">Issuer</th><td>Root YR</td></tr>
+          <tr><th scope="row">Signature algorithm</th><td>SHA256withRSA</td></tr>
+          <tr class="sep"><th colspan="2">#3</th></tr>
+          <tr><th scope="row">Subject</th><td>Root YR<br /><span class="fp">Fingerprint SHA256: 072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76</span><br /><span class="fp">Pin SHA256: fk6IOKit1ild5647BH06ujSIq5XbCgqlbYl6ANhhi88=</span></td></tr>
+          <tr><th scope="row">Valid until</th><td>Thu, 02 Sep 2032 23:59:59 UTC</td></tr>
+          <tr><th scope="row">Key</th><td>RSA 4096 bits (e 65537)</td></tr>
+          <tr><th scope="row">Issuer</th><td>ISRG Root X1</td></tr>
+          <tr><th scope="row">Signature algorithm</th><td>SHA256withRSA</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Certification path</h3>
+      <p class="muted">The same trusted path was found in all five trust stores tested: Mozilla, Apple, Android, Java and Windows.</p>
+      <table class="tls-table">
+        <thead><tr><th>#</th><th>Source</th><th>Certificate</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Sent by server</td><td>*.calmapit.com<br /><span class="fp">SHA256: debe7cd103a6d67f7414cb2ea339671afef6c1fb22dcf39907707601ef700d63</span><br /><span class="muted">RSA 4096 bits (e 65537) / SHA256withRSA</span></td></tr>
+          <tr><td>2</td><td>Sent by server</td><td>YR2<br /><span class="fp">SHA256: 238b85a0099c65b970477d5724f1a1d475ce5058cffe4efa8733899bdb863c47</span><br /><span class="muted">RSA 2048 bits (e 65537) / SHA256withRSA</span></td></tr>
+          <tr><td>3</td><td>Sent by server</td><td>Root YR<br /><span class="fp">SHA256: 072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76</span><br /><span class="muted">RSA 4096 bits (e 65537) / SHA256withRSA</span></td></tr>
+          <tr><td>4</td><td>In trust store</td><td>ISRG Root X1 (self-signed)<br /><span class="fp">SHA256: 96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6</span><br /><span class="muted">RSA 4096 bits (e 65537) / SHA256withRSA</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="tls-card">
+      <h2>Certificate #2: served to clients without SNI</h2>
+      <p>Clients that do not send SNI receive the hosting server&rsquo;s default certificate (RSA 4096 bits, issued by YR2, valid until 21 Feb 2027). It does not name calmapit.com, so SSL Labs marks it as a name mismatch and not trusted for this site. This is expected on shared hosting and does not affect the grade, because every modern browser sends SNI.</p>
+    </section>
+
+    <section class="tls-card">
+      <h2>Configuration</h2>
+      <h3>Protocols</h3>
+      <table class="tls-table kv narrow">
+        <tbody>
+          <tr><th scope="row">TLS 1.3</th><td><span class="tag tag-good">Yes</span></td></tr>
+          <tr><th scope="row">TLS 1.2</th><td><span class="tag tag-good">Yes</span> <span class="muted">*</span></td></tr>
+          <tr><th scope="row">TLS 1.1</th><td>No</td></tr>
+          <tr><th scope="row">TLS 1.0</th><td>No</td></tr>
+          <tr><th scope="row">SSL 3</th><td>No</td></tr>
+          <tr><th scope="row">SSL 2</th><td>No</td></tr>
+        </tbody>
+      </table>
+      <p class="muted tls-small">(*) Experimental: server negotiated using No-SNI.</p>
+
+      <h3>Cipher suites</h3>
+      <table class="tls-table">
+        <thead><tr><th>Suite</th><th>Key exchange</th><th class="num">Bits</th></tr></thead>
+        <tbody>
+          <tr class="sep"><th colspan="3">TLS 1.3 (server has no preference)</th></tr>
+          <tr><td><code>TLS_AES_128_GCM_SHA256</code> <span class="muted">(0x1301)</span></td><td>X25519MLKEM768 (eq. 3072 bits RSA), FS</td><td class="num">128</td></tr>
+          <tr><td><code>TLS_AES_256_GCM_SHA384</code> <span class="muted">(0x1302)</span></td><td>X25519MLKEM768 (eq. 3072 bits RSA), FS</td><td class="num">256</td></tr>
+          <tr><td><code>TLS_CHACHA20_POLY1305_SHA256</code> <span class="muted">(0x1303)</span></td><td>X25519MLKEM768 (eq. 3072 bits RSA), FS</td><td class="num">256</td></tr>
+          <tr class="sep"><th colspan="3">TLS 1.2 (suites in server-preferred order)</th></tr>
+          <tr><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">(0xc02f)</span></td><td>ECDH x25519 (eq. 3072 bits RSA), FS</td><td class="num">128</td></tr>
+          <tr><td><code>TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384</code> <span class="muted">(0xc030)</span></td><td>ECDH x25519 (eq. 3072 bits RSA), FS</td><td class="num">256</td></tr>
+          <tr><td><code>TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256</code> <span class="muted">(0xcca8)</span></td><td>ECDH x25519 (eq. 3072 bits RSA), FS</td><td class="num">256</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Handshake simulation</h3>
+      <p class="muted">52 clients simulated: 43 connected with forward secrecy over TLS 1.2 or 1.3. 9 legacy clients (IE 11 on Windows 7, 8.1 and Phone 8.1; Safari 6 to 8) could not connect, because they support only older cipher suites that the server no longer offers.</p>
+      <details class="tls-details">
+        <summary>Show all simulated clients</summary>
+        <table class="tls-table">
+          <thead><tr><th>Client</th><th>Certificate</th><th>Protocol</th><th>Cipher suite</th></tr></thead>
+          <tbody>
+          <tr><td>Android 4.4.2</td><td>RSA 4096 (SHA256)</td><td>TLS 1.2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Android 5.0.0</td><td>RSA 4096 (SHA256)</td><td>TLS 1.2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Android 6.0</td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; http/1.1</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Android 7.0</td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Android 8.0</td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Android 8.1</td><td>-</td><td>TLS 1.3</td><td><code>TLS_CHACHA20_POLY1305_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Android 9.0</td><td>-</td><td>TLS 1.3</td><td><code>TLS_CHACHA20_POLY1305_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>BingPreview Jan 2015</td><td>RSA 4096 (SHA256)</td><td>TLS 1.2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Chrome 49 / XP SP3</td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Chrome 69 / Win 7 <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Chrome 70 / Win 10</td><td>-</td><td>TLS 1.3</td><td><code>TLS_AES_128_GCM_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Chrome 80 / Win 10 <abbr class="ref" title="Reference client">R</abbr></td><td>-</td><td>TLS 1.3</td><td><code>TLS_AES_128_GCM_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Chrome 131 / Win 10 <abbr class="ref" title="Reference client">R</abbr></td><td>-</td><td>TLS 1.3</td><td><code>TLS_AES_128_GCM_SHA256</code> <span class="muted">PQC X25519MLKEM768 FS</span></td></tr>
+          <tr><td>Firefox 31.3.0 ESR / Win 7</td><td>RSA 4096 (SHA256)</td><td>TLS 1.2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Firefox 47 / Win 7 <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Firefox 49 / XP SP3</td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Firefox 62 / Win 7 <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Firefox 73 / Win 10 <abbr class="ref" title="Reference client">R</abbr></td><td>-</td><td>TLS 1.3</td><td><code>TLS_AES_128_GCM_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Firefox 135 / Win 10 <abbr class="ref" title="Reference client">R</abbr></td><td>-</td><td>TLS 1.3</td><td><code>TLS_AES_128_GCM_SHA256</code> <span class="muted">PQC X25519MLKEM768 FS</span></td></tr>
+          <tr><td>Googlebot Feb 2018</td><td>RSA 4096 (SHA256)</td><td>TLS 1.2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>IE 11 / Win 7 <abbr class="ref" title="Reference client">R</abbr></td><td colspan="3"><span class="tag tag-bad">Handshake failure</span> <span class="muted">Server sent fatal alert: handshake_failure</span></td></tr>
+          <tr><td>IE 11 / Win 8.1 <abbr class="ref" title="Reference client">R</abbr></td><td colspan="3"><span class="tag tag-bad">Handshake failure</span> <span class="muted">Server sent fatal alert: handshake_failure</span></td></tr>
+          <tr><td>IE 11 / Win Phone 8.1 <abbr class="ref" title="Reference client">R</abbr></td><td colspan="3"><span class="tag tag-bad">Handshake failure</span> <span class="muted">Server sent fatal alert: handshake_failure</span></td></tr>
+          <tr><td>IE 11 / Win Phone 8.1 Update <abbr class="ref" title="Reference client">R</abbr></td><td colspan="3"><span class="tag tag-bad">Handshake failure</span> <span class="muted">Server sent fatal alert: handshake_failure</span></td></tr>
+          <tr><td>IE 11 / Win 10 <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Edge 15 / Win 10 <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Edge 16 / Win 10 <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Edge 18 / Win 10 <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Edge 131 / Win 10 <abbr class="ref" title="Reference client">R</abbr></td><td>-</td><td>TLS 1.3</td><td><code>TLS_AES_128_GCM_SHA256</code> <span class="muted">PQC X25519MLKEM768 FS</span></td></tr>
+          <tr><td>Edge 13 / Win Phone 10 <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Java 8u161</td><td>RSA 4096 (SHA256)</td><td>TLS 1.2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Java 11.0.3</td><td>-</td><td>TLS 1.3</td><td><code>TLS_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Java 12.0.1</td><td>-</td><td>TLS 1.3</td><td><code>TLS_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>OpenSSL 1.0.1l <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>OpenSSL 1.0.2s <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>OpenSSL 1.1.0k <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>OpenSSL 1.1.1c <abbr class="ref" title="Reference client">R</abbr></td><td>-</td><td>TLS 1.3</td><td><code>TLS_AES_256_GCM_SHA384</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Opera 117 / Win 10 <abbr class="ref" title="Reference client">R</abbr></td><td>-</td><td>TLS 1.3</td><td><code>TLS_AES_128_GCM_SHA256</code> <span class="muted">PQC X25519MLKEM768 FS</span></td></tr>
+          <tr><td>Safari 6 / iOS 6.0.1</td><td colspan="3"><span class="tag tag-bad">Handshake failure</span> <span class="muted">Server sent fatal alert: handshake_failure</span></td></tr>
+          <tr><td>Safari 7 / iOS 7.1 <abbr class="ref" title="Reference client">R</abbr></td><td colspan="3"><span class="tag tag-bad">Handshake failure</span> <span class="muted">Server sent fatal alert: handshake_failure</span></td></tr>
+          <tr><td>Safari 7 / OS X 10.9 <abbr class="ref" title="Reference client">R</abbr></td><td colspan="3"><span class="tag tag-bad">Handshake failure</span> <span class="muted">Server sent fatal alert: handshake_failure</span></td></tr>
+          <tr><td>Safari 8 / iOS 8.4 <abbr class="ref" title="Reference client">R</abbr></td><td colspan="3"><span class="tag tag-bad">Handshake failure</span> <span class="muted">Server sent fatal alert: handshake_failure</span></td></tr>
+          <tr><td>Safari 8 / OS X 10.10 <abbr class="ref" title="Reference client">R</abbr></td><td colspan="3"><span class="tag tag-bad">Handshake failure</span> <span class="muted">Server sent fatal alert: handshake_failure</span></td></tr>
+          <tr><td>Safari 9 / iOS 9 <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Safari 9 / OS X 10.11 <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Safari 10 / iOS 10 <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Safari 10 / OS X 10.12 <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Safari 12.1.2 / MacOS 10.14.6 Beta <abbr class="ref" title="Reference client">R</abbr></td><td>-</td><td>TLS 1.3</td><td><code>TLS_CHACHA20_POLY1305_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Safari 12.1.1 / iOS 12.3.1 <abbr class="ref" title="Reference client">R</abbr></td><td>-</td><td>TLS 1.3</td><td><code>TLS_CHACHA20_POLY1305_SHA256</code> <span class="muted">ECDH x25519 FS</span></td></tr>
+          <tr><td>Apple ATS 9 / iOS 9 <abbr class="ref" title="Reference client">R</abbr></td><td>RSA 4096 (SHA256)</td><td>TLS 1.2 &gt; h2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>Yahoo Slurp Jan 2015</td><td>RSA 4096 (SHA256)</td><td>TLS 1.2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+          <tr><td>YandexBot Jan 2015</td><td>RSA 4096 (SHA256)</td><td>TLS 1.2</td><td><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> <span class="muted">ECDH secp256r1 FS</span></td></tr>
+            <tr class="sep"><th colspan="4">Not simulated clients (protocol mismatch)</th></tr>
+          <tr><td>Android 2.3.7 No SNI 2</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>Android 4.0.4</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>Android 4.1.1</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>Android 4.2.2</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>Android 4.3</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>Baidu Jan 2015</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>IE 6 / XP No FS 1 No SNI 2</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>IE 7 / Vista</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>IE 8 / XP No FS 1 No SNI 2</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>IE 8-10 / Win 7 <abbr class="ref" title="Reference client">R</abbr></td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>IE 10 / Win Phone 8.0</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>Java 6u45 No SNI 2</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>Java 7u25</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>OpenSSL 0.9.8y</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>Safari 5.1.9 / OS X 10.6.8</td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          <tr><td>Safari 6.0.4 / OS X 10.8.4 <abbr class="ref" title="Reference client">R</abbr></td><td colspan="3" class="muted">Protocol mismatch (not simulated)</td></tr>
+          </tbody>
+        </table>
+        <ul class="tls-footnotes">
+          <li>(1) Clients that do not support Forward Secrecy (FS) are excluded when determining support for it.</li>
+          <li>(2) No support for virtual SSL hosting (SNI). Connects to the default site if the server uses SNI.</li>
+          <li>(R) A reference browser or client, with which better effective security is expected.</li>
+          <li>Only the first connection attempt is simulated, with default client settings. Certificate trust is not checked in handshake simulation.</li>
+        </ul>
+      </details>
+
+      <h3>Protocol details</h3>
+      <table class="tls-table kv">
+        <tbody>
+          <tr><th scope="row">Secure Renegotiation</th><td><span class="tag tag-good">Supported</span></td></tr>
+          <tr><th scope="row">Secure Client-Initiated Renegotiation</th><td>No</td></tr>
+          <tr><th scope="row">Insecure Client-Initiated Renegotiation</th><td>No</td></tr>
+          <tr><th scope="row">BEAST attack</th><td>Mitigated server-side</td></tr>
+          <tr><th scope="row">POODLE (SSLv3)</th><td>No, SSL 3 not supported</td></tr>
+          <tr><th scope="row">POODLE (TLS)</th><td>No</td></tr>
+          <tr><th scope="row">Zombie POODLE</th><td>No</td></tr>
+          <tr><th scope="row">GOLDENDOODLE</th><td>No</td></tr>
+          <tr><th scope="row">OpenSSL 0-Length</th><td>No</td></tr>
+          <tr><th scope="row">Sleeping POODLE</th><td>No</td></tr>
+          <tr><th scope="row">Downgrade attack prevention</th><td><span class="tag tag-good">Yes</span>, TLS_FALLBACK_SCSV supported</td></tr>
+          <tr><th scope="row">SSL/TLS compression</th><td>No</td></tr>
+          <tr><th scope="row">RC4</th><td>No</td></tr>
+          <tr><th scope="row">Heartbeat (extension)</th><td>No</td></tr>
+          <tr><th scope="row">Heartbleed (vulnerability)</th><td>No</td></tr>
+          <tr><th scope="row">Ticketbleed (vulnerability)</th><td>No</td></tr>
+          <tr><th scope="row">OpenSSL CCS vuln. (CVE-2014-0224)</th><td>No</td></tr>
+          <tr><th scope="row">OpenSSL Padding Oracle vuln. (CVE-2016-2107)</th><td>No</td></tr>
+          <tr><th scope="row">ROBOT (vulnerability)</th><td>No</td></tr>
+          <tr><th scope="row">Forward Secrecy</th><td><span class="tag tag-good">Yes</span> (with most browsers), robust</td></tr>
+          <tr><th scope="row">ALPN</th><td>Yes: h2, http/1.1</td></tr>
+          <tr><th scope="row">NPN</th><td>No</td></tr>
+          <tr><th scope="row">Session resumption (caching)</th><td>No (IDs assigned but not accepted)</td></tr>
+          <tr><th scope="row">Session resumption (tickets)</th><td>Yes</td></tr>
+          <tr><th scope="row">OCSP stapling</th><td><span class="tag tag-warn">No</span></td></tr>
+          <tr><th scope="row">Strict Transport Security (HSTS)</th><td><span class="tag tag-warn">No</span></td></tr>
+          <tr><th scope="row">HSTS Preloading</th><td>Not in: Chrome, Edge, Firefox, IE</td></tr>
+          <tr><th scope="row">Public Key Pinning (HPKP)</th><td>No</td></tr>
+          <tr><th scope="row">Public Key Pinning Report-Only</th><td>No</td></tr>
+          <tr><th scope="row">Public Key Pinning (Static)</th><td>No</td></tr>
+          <tr><th scope="row">Long handshake intolerance</th><td>No</td></tr>
+          <tr><th scope="row">TLS extension intolerance</th><td>No</td></tr>
+          <tr><th scope="row">TLS version intolerance</th><td>No</td></tr>
+          <tr><th scope="row">Incorrect SNI alerts</th><td>No</td></tr>
+          <tr><th scope="row">Uses common DH primes</th><td>No, DHE suites not supported</td></tr>
+          <tr><th scope="row">DH public server param (Ys) reuse</th><td>No, DHE suites not supported</td></tr>
+          <tr><th scope="row">ECDH public server param reuse</th><td>No</td></tr>
+          <tr><th scope="row">Supported Named Groups</th><td>X25519MLKEM768, x25519, secp256r1, secp384r1 (server preferred order)</td></tr>
+          <tr><th scope="row">PQC Key Exchange</th><td><span class="tag tag-good">Supported</span></td></tr>
+          <tr><th scope="row">Supported PQC Groups</th><td>X25519MLKEM768</td></tr>
+          <tr><th scope="row">SSL 2 handshake compatibility</th><td>No</td></tr>
+          <tr><th scope="row">0-RTT enabled</th><td>No</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="tls-card">
+      <h2>Miscellaneous</h2>
+      <table class="tls-table kv narrow">
+        <tbody>
+          <tr><th scope="row">Test date</th><td>Sat, 12 Dec 2026 09:29:13 UTC</td></tr>
+          <tr><th scope="row">Test duration</th><td>94.192 seconds</td></tr>
+          <tr><th scope="row">HTTP status code</th><td>200</td></tr>
+          <tr><th scope="row">HTTP server signature</th><td>LiteSpeed</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="tls-footer">
+      <p>Results from Qualys SSL Labs SSL Server Test (SSL Report v2.4.3), copied on 12 December 2026 and reformatted for this site. This is not an SSL Labs page. To check the server as it is today, <a href="https://www.ssllabs.com/ssltest/analyze.html?d=calmapit.com" target="_blank" rel="noopener noreferrer">run the live test on SSL Labs</a>.</p>
+      <p><a href="../ui">Back to GRC Command Center</a></p>
+    </footer>
+  </main>
+</body>
+</html>
