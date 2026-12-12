@@ -56,7 +56,7 @@
 
     const eEl = document.getElementById('pspfEntityGroup');
     eEl.innerHTML = ENTITIES.map((ent) =>
-      `<label class="check-chip" title="${ent.label}"><input type="checkbox" data-pentity="${ent.code}" ${pspf.entities[ent.code] ? 'checked' : ''}> ${ent.code}</label>`
+      `<label class="check-chip" title="${escapeHtml(ent.label)}"><input type="checkbox" data-pentity="${escapeHtml(ent.code)}" ${pspf.entities[ent.code] ? 'checked' : ''}> ${escapeHtml(ent.code)}</label>`
     ).join('');
     eEl.querySelectorAll('input').forEach((cb) => cb.addEventListener('change', (e) => {
       pspf.entities[e.target.dataset.pentity] = e.target.checked;
@@ -163,10 +163,10 @@
     }
 
     listEl.innerHTML = filtered.slice(0, pspf.renderLimit).map((r, idx) => {
-      const badge = r.status !== 'single' ? `<span class="badge ${r.status}">${r.status}</span>` : '';
+      const badge = r.status !== 'single' ? `<span class="badge ${escapeHtml(r.status)}">${escapeHtml(r.status)}</span>` : '';
       const nb = r.new ? `<div class="stmt-block"><div class="stmt-meta">Revision: ${escapeHtml(r.new.revision)} &bull; Updated: ${escapeHtml(r.new.updated)} &bull; Applicability: ${escapeHtml((r.new.applicability || []).join(', '))} &bull; Marking: ${escapeHtml((r.new.markings || []).join(', '))}</div><div class="stmt-text">${highlightText(r.new.description, pspf.search)}</div></div>` : '';
       const ob = r.old && (r.status === 'updated' || r.status === 'removed') ? `<div class="stmt-block old"><div class="stmt-meta">Previous (${escapeHtml(pspf.fromRelease)}) &mdash; Revision: ${escapeHtml(r.old.revision)} &bull; Updated: ${escapeHtml(r.old.updated)}</div><div class="stmt-text">${highlightText(r.old.description, pspf.search)}</div></div>` : '';
-      return `<div class="control-card ${r.status}"><div class="card-top"><span class="ctrl-idx">#${idx + 1}</span><a class="ctrl-id" href="${API_BASE}/v1/pspf/requirements/${encodeURIComponent(r.id)}?release=${encodeURIComponent(pspf.toRelease)}" target="_blank">${escapeHtml(r.id)}</a><span class="badge ml">${escapeHtml(r.domainLabel)}</span> ${badge}</div><div class="breadcrumb">${escapeHtml(r.section || '')}</div>${nb}${ob}</div>`;
+      return `<div class="control-card ${escapeHtml(r.status)}"><div class="card-top"><span class="ctrl-idx">#${idx + 1}</span><a class="ctrl-id" href="${API_BASE}/v1/pspf/requirements/${encodeURIComponent(r.id)}?release=${encodeURIComponent(pspf.toRelease)}" target="_blank">${escapeHtml(r.id)}</a><span class="badge ml">${escapeHtml(r.domainLabel)}</span> ${badge}</div><div class="breadcrumb">${escapeHtml(r.section || '')}</div>${nb}${ob}</div>`;
     }).join('');
   }
 

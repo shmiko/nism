@@ -173,7 +173,7 @@
   function renderFilterControls() {
     const mEl = document.getElementById('markingGroup');
     mEl.innerHTML = MARKINGS.map((m) =>
-      `<label class="check-chip" title="${m.label}"><input type="checkbox" data-marking="${m.code}" ${state.markings[m.code] ? 'checked' : ''}> ${m.code}</label>`
+      `<label class="check-chip" title="${escapeHtml(m.label)}"><input type="checkbox" data-marking="${escapeHtml(m.code)}" ${state.markings[m.code] ? 'checked' : ''}> ${escapeHtml(m.code)}</label>`
     ).join('');
     const matEl = document.getElementById('maturityGroup');
     matEl.innerHTML = MATURITIES.map((ml) =>
@@ -330,12 +330,12 @@
     }
 
     listEl.innerHTML = state.items.map((c, idx) => {
-      const badge = c.status !== 'single' ? `<span class="badge ${c.status}">${c.status}</span>` : '';
+      const badge = c.status !== 'single' ? `<span class="badge ${escapeHtml(c.status)}">${escapeHtml(c.status)}</span>` : '';
       const ml = (c.maturityLevels || []).map((m) => `<span class="badge ml">${escapeHtml(m)}</span>`).join(' ');
       const nb = c.new ? `<div class="stmt-block"><div class="stmt-meta">Revision: ${escapeHtml(c.new.revision ?? '-')} &bull; Updated: ${escapeHtml(c.new.updated || '-')} &bull; Marking: ${escapeHtml((c.new.applicability || []).join(', ') || '-')}</div><div class="stmt-text">${highlightText(c.new.description, state.search)}</div></div>` : '';
       const ob = c.old && (c.status === 'updated' || c.status === 'removed') ? `<div class="stmt-block old"><div class="stmt-meta">Previous (${escapeHtml(state.fromRelease)}) &mdash; Revision: ${escapeHtml(c.old.revision ?? '-')} &bull; Updated: ${escapeHtml(c.old.updated || '-')} &bull; Marking: ${escapeHtml((c.old.applicability || []).join(', ') || '-')}</div><div class="stmt-text">${highlightText(c.old.description, state.search)}</div></div>` : '';
       const crumb = [c.guideline, c.section, c.topic].filter(Boolean).map(escapeHtml).join(' &rsaquo; ');
-      return `<div class="control-card ${c.status}"><div class="card-top"><span class="ctrl-idx">#${state.offset + idx + 1}</span><a class="ctrl-id" href="${API_BASE}/v1/controls/${encodeURIComponent(c.id)}?release=${encodeURIComponent(state.toRelease)}" target="_blank">${escapeHtml(c.id)}</a>${badge} ${ml}</div><div class="breadcrumb">${crumb}</div>${nb}${ob}</div>`;
+      return `<div class="control-card ${escapeHtml(c.status)}"><div class="card-top"><span class="ctrl-idx">#${state.offset + idx + 1}</span><a class="ctrl-id" href="${API_BASE}/v1/controls/${encodeURIComponent(c.id)}?release=${encodeURIComponent(state.toRelease)}" target="_blank">${escapeHtml(c.id)}</a>${badge} ${ml}</div><div class="breadcrumb">${crumb}</div>${nb}${ob}</div>`;
     }).join('');
 
     renderPagination(pagerEl, {

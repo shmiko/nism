@@ -5,13 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRC Command Center API Reference</title>
   <meta name="description" content="REST API Reference for GRC Command Center: ISM, PSPF, NIST, E8, DISP, FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, APRA CPS 234, and ISO 27001/27002 with AI-powered terminology glossary." />
-  <script>
-    window.API_BASE = window.location.pathname.replace(/\/api\/?$/, '');
-    var l = document.createElement('link');
-    l.rel = 'stylesheet';
-    l.href = window.API_BASE + '/ui-assets/styles.css';
-    document.head.appendChild(l);
-  </script>
+  <link rel="stylesheet" href="ui-assets/styles.css" />
+  <script src="ui-assets/pages/base.js?v=1"></script>
   <style>
     .api-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 18px; font-size: 0.88rem; }
     .api-table th { background: #f0f3f6; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
@@ -219,22 +214,6 @@
     <pre id="curlExample"></pre>
   </div>
 
-  <script>
-    (function () {
-      var base = window.API_BASE || '';
-      var fullBase = window.location.origin + base;
-      document.getElementById('baseUrlText').textContent = fullBase;
-      document.getElementById('uiLink').href = base + '/ui';
-      document.getElementById('apiOscalLink').href = base + '/oscal/';
-      document.querySelectorAll('a[data-href]').forEach(function (a) {
-        a.href = base + a.getAttribute('data-href');
-      });
-      document.getElementById('curlExample').textContent =
-        '# Public query (no key needed):\n' +
-        'curl "' + fullBase + '/v1/controls?q=multi-factor&classification=P"\n\n' +
-        '# Authenticated GRC SoA query (copy your API key from the SoA tab):\n' +
-        'curl -H "X-API-Key: YOUR_API_KEY" "' + fullBase + '/v1/systems/1/soa?framework=NIST&limit=10"';
-    })();
-  </script>
+  <script src="ui-assets/pages/api-main.js?v=1"></script>
 </body>
 </html>

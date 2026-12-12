@@ -175,6 +175,12 @@ api.get('/v1/export.csv', (req, res) => {
 });
 
 // UI Routes
+// The pages load their scripts and styles by relative URL (ui-assets/...), so "/ui/"
+// with a trailing slash would resolve them under /ui/. Send it to "/ui" instead.
+api.get(/^\/(ui|ui-classic|drone|api)\/$/, (req, res) => {
+  const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+  res.redirect(301, `${req.baseUrl || ''}/${req.params[0]}${query}`);
+});
 api.get('/', (req, res) => res.redirect((req.baseUrl || '') + '/ui'));
 api.get('/ui', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index2.html')));
 api.get('/ui-classic', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index_classic.html')));

@@ -40,9 +40,10 @@
               ${FRAMEWORK_ROWS.map((row) => renderRow(row.label, frameworks[row.key] && frameworks[row.key].summary)).join('')}
             </tbody>
           </table>
-          <button class="btn primary" onclick="window.print()" style="margin-top:15px;">Print / Save as PDF Report</button>
+          <button class="btn primary" id="reportPrintBtn" style="margin-top:15px;">Print / Save as PDF Report</button>
         </div>
       `;
+      document.getElementById('reportPrintBtn').addEventListener('click', () => window.print());
     } catch (err) {
       el.innerHTML = `<div class="empty">Error loading reports: ${escapeHtml(err.message)}</div>`;
     }
