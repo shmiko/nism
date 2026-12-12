@@ -1,5 +1,6 @@
 const express = require('express');
 const db = require('./db');
+const { createRateLimiter } = require('./security');
 const { FRAMEWORK_DEFS, getOrBuildSearchIndex } = require('./searchIndexBuilder');
 
 let schemaInitPromise = null;
@@ -87,6 +88,14 @@ async function syncAndFetchCatalogStats(activeDefs) {
 
 function createSearchRouter() {
   const router = express.Router();
+  // The view counter is public and unauthenticated; cap it so one client
+  // cannot inflate the "popular catalogues" numbers.
+  const catalogViewLimiter = createRateLimiter({
+    name: 'catalog_view',
+    windowMs: 15 * 60 * 1000,
+    max: 60,
+    message: 'Too many catalogue view updates. Please try again later.',
+  });
   let cachedPayload = null;
 
   function getSearchData() {
@@ -157,7 +166,7 @@ function createSearchRouter() {
     });
   });
 
-  router.post('/search/catalogs/view', async (req, res) => {
+  router.post('/search/catalogs/view', catalogViewLimiter, async (req, res) => {
     const def = resolveCatalogDef(req.body);
     if (!def) {
       return res.status(400).json({ error: 'Valid catalog key or tab is required' });

@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const dns = require('node:dns').promises;
 const net = require('node:net');
+const { createRateLimiter } = require('./security');
 
 const MAX_PROXY_BODY_BYTES = 4096;
 const MAX_UPSTREAM_BYTES = 20 * 1024 * 1024; // 20 MB cap
@@ -102,6 +103,12 @@ function createOscalRouter() {
   const router = express.Router();
   const distDir = path.join(__dirname, 'public', 'oscal');
   const indexFile = path.join(distDir, 'index.html');
+  const proxyLimiter = createRateLimiter({
+    name: 'oscal_proxy',
+    windowMs: 15 * 60 * 1000,
+    max: 120,
+    message: 'Too many proxy requests. Please try again later.',
+  });
 
   router.options('/__proxy', (_req, res) => {
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -109,7 +116,7 @@ function createOscalRouter() {
     res.sendStatus(204);
   });
 
-  router.post('/__proxy', async (req, res) => {
+  router.post('/__proxy', proxyLimiter, async (req, res) => {
     const body = req.body;
     if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return res.status(400).json({ error: 'Invalid JSON body' });

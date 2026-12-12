@@ -8,7 +8,7 @@
     else localStorage.removeItem('nism_auth_token');
   }
 
-  function renderSetupCard() {
+  function renderSetupCard(tokenRequired) {
     const ws = document.getElementById('soaWorkspace');
     if (ws) ws.style.display = 'none';
     const area = document.getElementById('soaAuthArea');
@@ -24,6 +24,10 @@
         <div class="row">
           <input type="password" id="setupPass" placeholder="Password (min 8 characters)" style="width:100%;padding:6px 10px;border:1px solid var(--border);border-radius:6px;" />
         </div>
+        ${tokenRequired ? `
+        <div class="row">
+          <input type="password" id="setupToken" placeholder="Setup token (SETUP_TOKEN on the server)" autocomplete="off" style="width:100%;padding:6px 10px;border:1px solid var(--border);border-radius:6px;" />
+        </div>` : ''}
         <div class="row">
           <button id="setupBtn" class="btn primary">Create Admin Account</button>
           <span id="authMsg" class="save-msg"></span>
@@ -41,6 +45,7 @@
           body: JSON.stringify({
             username: document.getElementById('setupUser').value.trim(),
             password: document.getElementById('setupPass').value,
+            setupToken: tokenRequired ? document.getElementById('setupToken').value.trim() : undefined,
           }),
         });
         setToken(res.token);
@@ -256,7 +261,7 @@
   window.initAuthAndSoa = async function () {
     const status = await fetchJson('/v1/auth/status');
     if (status.needsSetup) {
-      renderSetupCard();
+      renderSetupCard(Boolean(status.setupTokenRequired));
       return;
     }
     if (!status.authenticated || !status.user) {

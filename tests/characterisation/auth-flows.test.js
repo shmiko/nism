@@ -205,13 +205,17 @@ async function runFlows(baseUrl) {
   await call('drone delete asset', 'DELETE', `/v1/drone/assets/${drone.body.id}`, { token });
   await call('drone delete asset again', 'DELETE', `/v1/drone/assets/${drone.body.id}`, { token });
 
-  // ---- Public writes backed by the DB (no auth required today) ----
-  await call('glossary add term (unauthenticated)', 'POST', '/v1/glossary/terms', {
-    body: { term: 'ZZTEST', expansion: 'Characterisation Test Term', category: 'Testing', definition: 'Used by the golden-master tests.', frameworks: ['ISM'] },
-  });
+  // ---- Glossary writes: anonymous callers are refused (roadmap 1.2), signed-in users may write ----
+  const ZZTERM = { term: 'ZZTEST', expansion: 'Characterisation Test Term', category: 'Testing', definition: 'Used by the golden-master tests.', frameworks: ['ISM'] };
+  await call('glossary add term (unauthenticated)', 'POST', '/v1/glossary/terms', { body: ZZTERM });
+  await call('glossary AI define (unauthenticated)', 'POST', '/v1/glossary/define', { body: { term: 'MFA' } });
+  await call('glossary AI detect (unauthenticated)', 'POST', '/v1/glossary/detect', { body: { text: 'MFA' } });
+  await call('glossary add term (signed in)', 'POST', '/v1/glossary/terms', { token, body: ZZTERM });
   await call('glossary read term', 'GET', '/v1/glossary/terms/ZZTEST');
   await call('glossary categories after add', 'GET', '/v1/glossary/categories');
   await call('glossary delete term (unauthenticated)', 'DELETE', '/v1/glossary/terms/ZZTEST');
+  await call('glossary delete term (signed in)', 'DELETE', '/v1/glossary/terms/ZZTEST', { token });
+  // ---- Public writes backed by the DB (no auth required) ----
   await call('catalog view invalid', 'POST', '/v1/search/catalogs/view', { body: { catalog: 'NOPE' } });
   await call('catalog view NIST', 'POST', '/v1/search/catalogs/view', { body: { catalog: 'nist' } });
   await call('catalog view by tab', 'POST', '/v1/search/catalogs/view', { body: { tab: 'e8', release: '2024' } });
