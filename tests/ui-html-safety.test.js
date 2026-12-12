@@ -101,7 +101,9 @@ test('text fields are escaped before they go into HTML', () => {
 
 test('the pages have no inline scripts or event-handler attributes', () => {
   for (const page of PAGES) {
-    const html = fs.readFileSync(path.join(PUBLIC, page), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+    // Drop HTML comments (repeatedly, so a nested "<!--" cannot survive one pass).
+    let html = fs.readFileSync(path.join(PUBLIC, page), 'utf8');
+    for (let prev = ''; prev !== html;) { prev = html; html = html.replace(/<!--[\s\S]*?-->/g, ''); }
     assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i, `${page}: inline <script>`);
     assert.doesNotMatch(html, /\son[a-z]+\s*=\s*["']/i, `${page}: inline on*= handler`);
   }

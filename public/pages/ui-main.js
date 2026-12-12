@@ -266,11 +266,17 @@ document.addEventListener('DOMContentLoaded', function () {
     toggle.type = 'button';
     toggle.className = 'mobile-filter-toggle';
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.innerHTML = '<span>&#9776; ' + label + '</span><span class="mft-state">Show &#9662;</span>';
+    // The label comes from the page's own text, so it is added as text, not HTML.
+    var labelEl = document.createElement('span');
+    labelEl.textContent = '\u2630 ' + label;
+    var stateEl = document.createElement('span');
+    stateEl.className = 'mft-state';
+    stateEl.textContent = 'Show \u25BE';
+    toggle.append(labelEl, stateEl);
     toggle.addEventListener('click', function () {
       var isOpen = panel.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      toggle.querySelector('.mft-state').innerHTML = isOpen ? 'Hide &#9652;' : 'Show &#9662;';
+      stateEl.textContent = isOpen ? 'Hide \u25B4' : 'Show \u25BE';
     });
     panel.insertBefore(toggle, panel.firstChild);
   });
