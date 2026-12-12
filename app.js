@@ -36,6 +36,7 @@ const { createDroneRouter } = require('./droneRoutes');
 const { createOscalRouter } = require('./oscalRoutes');
 const { createSearchRouter } = require('./searchRoutes');
 const { securityHeaders } = require('./security');
+const { createUiAssetsMiddleware } = require('./uiAssets');
 
 const app = express();
 const api = express.Router();
@@ -168,15 +169,7 @@ api.get('/ui-classic', (req, res) => res.sendFile(path.join(__dirname, 'public',
 api.get('/drone', (req, res) => res.sendFile(path.join(__dirname, 'public', 'drone.html')));
 api.use('/oscal', createOscalRouter());
 api.get('/api', (req, res) => res.sendFile(path.join(__dirname, 'public', 'api.html')));
-const publicDir = path.join(__dirname, 'public');
-const serveVersionedAssets = express.static(publicDir, { maxAge: '1y', immutable: true });
-const serveUnversionedAssets = express.static(publicDir, { maxAge: 0 });
-api.use('/ui-assets', (req, res, next) => {
-  if (req.query.v && /\.(?:css|js)$/i.test(req.path)) {
-    return serveVersionedAssets(req, res, next);
-  }
-  return serveUnversionedAssets(req, res, next);
-});
+api.use('/ui-assets', createUiAssetsMiddleware(path.join(__dirname, 'public')));
 
 // Final Mount
 app.use('/nism', api);

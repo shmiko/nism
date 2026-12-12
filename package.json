@@ -5,6 +5,10 @@
   "scripts": {
     "dev": "node app.js",
     "start": "node app.js",
+    "test": "node --test tests",
+    "test:security": "node --test tests/security.test.js tests/ui-assets.test.js tests/auth-routes.test.js",
+    "test:e2e": "playwright test",
+    "test:data": "node --test tests/data-integrity.test.js",
     "build": "node --check app.js oscalRoutes.js scripts/buildOscal.js && node scripts/buildOscal.js",
     "build:oscal": "node scripts/buildOscal.js --force",
     "lint": "node --check app.js oscalRoutes.js scripts/buildOscal.js",
@@ -13,6 +17,9 @@
   "dependencies": {
     "@google/genai": "^3.9.0",
     "express": "^4.19.0",
-    "mysql2": "^2.3.3"
+    "mysql2": "^3.26.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
   }
 }

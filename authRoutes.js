@@ -1,5 +1,6 @@
 const express = require('express');
 const db = require('./db');
+const { createRateLimiter } = require('./security');
 const {
   hashPassword,
   verifyPassword,
@@ -11,6 +12,11 @@ const {
 
 function createAuthRouter() {
   const router = express.Router();
+  const authAttemptLimiter = createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    message: 'Too many authentication attempts. Please try again later.',
+  });
 
   router.get('/status', async (req, res) => {
     try {
@@ -24,7 +30,7 @@ function createAuthRouter() {
   });
 
   // One-time endpoint to create the first Admin account when grc_users is empty
-  router.post('/setup', async (req, res) => {
+  router.post('/setup', authAttemptLimiter, async (req, res) => {
     try {
       const cntRows = await db.query('SELECT COUNT(*) AS cnt FROM grc_users');
       if (cntRows[0].cnt > 0) {
@@ -62,7 +68,7 @@ function createAuthRouter() {
     }
   });
 
-  router.post('/login', async (req, res) => {
+  router.post('/login', authAttemptLimiter, async (req, res) => {
     try {
       const username = String((req.body && req.body.username) || '').trim();
       const password = String((req.body && req.body.password) || '');
