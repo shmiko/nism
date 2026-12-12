@@ -79,6 +79,7 @@
   };
 
   let modalEl = null;
+  let returnFocusEl = null;
   let modalInput = null;
   let modalSummary = null;
   let modalFilters = null;
@@ -99,6 +100,7 @@
     modalEl.id = 'globalSearchModal';
     modalEl.className = 'gs-backdrop';
     modalEl.setAttribute('aria-hidden', 'true');
+    modalEl.setAttribute('inert', '');
     modalEl.innerHTML = `
       <div class="gs-dialog" role="dialog" aria-modal="true" aria-labelledby="gsTitle">
         <div class="gs-header">
@@ -416,7 +418,10 @@
   function openSearchModal(initialQuery, initialFramework) {
     ensureModal();
     state.isOpen = true;
+    const opener = document.activeElement;
+    returnFocusEl = (opener && opener !== document.body && !modalEl.contains(opener)) ? opener : null;
     modalEl.classList.add('is-open');
+    modalEl.removeAttribute('inert');
     modalEl.setAttribute('aria-hidden', 'false');
     if (typeof initialQuery === 'string' && initialQuery.trim()) {
       state.query = initialQuery.trim();
@@ -440,6 +445,15 @@
     if (!modalEl) return;
     state.isOpen = false;
     modalEl.classList.remove('is-open');
+    // Move focus out before hiding, so a focused element is never inside an
+    // aria-hidden subtree; inert also keeps hidden controls out of tab order.
+    const active = document.activeElement;
+    if (active && modalEl.contains(active)) {
+      if (returnFocusEl && document.contains(returnFocusEl)) returnFocusEl.focus({ preventScroll: true });
+      else active.blur();
+    }
+    returnFocusEl = null;
+    modalEl.setAttribute('inert', '');
     modalEl.setAttribute('aria-hidden', 'true');
   }
 
