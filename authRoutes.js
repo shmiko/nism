@@ -20,6 +20,7 @@ const lockout = require('./loginLockout');
 const { exportUserData, deleteUserAccount, AccountDeletionError } = require('./accountData');
 const { storedSecret } = require('./secretsAtRest');
 const securityLog = require('./securityLog');
+const { checkNewPassword } = require('./passwordPolicy');
 
 /**
  * First-run admin setup policy.
@@ -132,9 +133,11 @@ function createAuthRouter() {
 
       const username = String((req.body && req.body.username) || '').trim();
       const password = String((req.body && req.body.password) || '');
-      if (!username || password.length < 8) {
-        return res.status(400).json({ error: 'Username and password (min 8 chars) required.' });
+      if (!username || !password) {
+        return res.status(400).json({ error: 'Username and password required.' });
       }
+      const weak = await checkNewPassword(password, { username });
+      if (weak) return res.status(400).json({ error: weak });
 
       const passHash = hashPassword(password);
       // Only the key's digest is stored; nobody is shown this one. The admin can make a
@@ -238,8 +241,8 @@ function createAuthRouter() {
     try {
       const currentPassword = String((req.body && req.body.currentPassword) || '');
       const newPassword = String((req.body && req.body.newPassword) || '');
-      if (!currentPassword || newPassword.length < 8) {
-        return res.status(400).json({ error: 'Current password and a new password (min 8 chars) required.' });
+      if (!currentPassword || !newPassword) {
+        return res.status(400).json({ error: 'Current password and a new password required.' });
       }
 
       const rows = await db.query('SELECT * FROM grc_users WHERE username = ? LIMIT 1', [req.user.username]);
@@ -248,6 +251,10 @@ function createAuthRouter() {
         securityLog.record(req, { event: 'auth.password_change', outcome: 'failure', detail: { reason: 'wrong_current_password' } });
         return res.status(403).json({ error: 'Current password is incorrect.' });
       }
+
+      const weak = await checkNewPassword(newPassword, { username: req.user.username });
+      if (weak) return res.status(400).json({ error: weak });
+      if (newPassword === currentPassword) return res.status(400).json({ error: 'The new password must be different from the current one.' });
 
       await db.query('UPDATE grc_users SET password_hash = ? WHERE id = ?', [hashPassword(newPassword), req.user.id]);
       const revoked = await revokeUserSessions(req.user.id, bearerTokenFrom(req));
@@ -346,9 +353,11 @@ function createAuthRouter() {
       const username = String((req.body && req.body.username) || '').trim();
       const password = String((req.body && req.body.password) || '');
       const role = req.body && req.body.role === 'admin' ? 'admin' : 'user';
-      if (!username || password.length < 8) {
-        return res.status(400).json({ error: 'Username and password (min 8 chars) required.' });
+      if (!username || !password) {
+        return res.status(400).json({ error: 'Username and password required.' });
       }
+      const weak = await checkNewPassword(password, { username });
+      if (weak) return res.status(400).json({ error: weak });
 
       const passHash = hashPassword(password);
       const apiKey = generateToken();
@@ -380,6 +389,13 @@ function createAuthRouter() {
       const uid = parseInt(req.params.id, 10);
       if (isNaN(uid)) return res.status(400).json({ error: 'Invalid user ID' });
 
+      // Check a new password before changing anything, so a refused one leaves the account as it was.
+      if (req.body && req.body.password) {
+        const target = await db.query('SELECT id, username, role, is_active, created_at FROM grc_users WHERE id = ?', [uid]);
+        const weak = await checkNewPassword(String(req.body.password), { username: target.length ? target[0].username : '' });
+        if (weak) return res.status(400).json({ error: weak });
+      }
+
       if (req.body && req.body.is_active !== undefined) {
         await db.query('UPDATE grc_users SET is_active = ? WHERE id = ?', [req.body.is_active ? 1 : 0, uid]);
         if (!req.body.is_active) await revokeUserSessions(uid);
@@ -390,9 +406,6 @@ function createAuthRouter() {
         });
       }
       if (req.body && req.body.password) {
-        if (String(req.body.password).length < 8) {
-          return res.status(400).json({ error: 'Password must be at least 8 characters.' });
-        }
         await db.query('UPDATE grc_users SET password_hash = ? WHERE id = ?', [hashPassword(req.body.password), uid]);
         // A reset signs the user out everywhere (an admin resetting their own password
         // keeps the session they are using) and lifts any sign-in lock.

@@ -22,7 +22,7 @@ Outside production with no `SETUP_TOKEN` (local development, tests), setup stays
 
 ## Where the settings below can be set
 
-On the cPanel host, variables set in "Setup Node.js App" do not reach the app. `CSP_ENFORCE`, `OSCAL_PROXY_AUTH`, `OSCAL_PROXY_ALLOW_HTTP` and `SECURITY_LOG_RETENTION_DAYS` are therefore also read from a JSON file outside the repository, `~/.nism/settings.json` (or the path in `$NISM_SETTINGS`), next to `dbConfig.json`. An environment variable, where one does reach the app, wins over the file. The file is read at start-up, so restart the app after changing it. Example:
+On the cPanel host, variables set in "Setup Node.js App" do not reach the app. Every setting below except `NODE_ENV`, `SETUP_TOKEN`, `GLOSSARY_AUTH`, `ALLOWED_ORIGINS` and the `RATE_LIMIT_*` limits is therefore also read from a JSON file outside the repository, `~/.nism/settings.json` (or the path in `$NISM_SETTINGS`), next to `dbConfig.json`. An environment variable, where one does reach the app, wins over the file. The file is read at start-up, so restart the app after changing it. Example:
 
 ```json
 { "OSCAL_PROXY_AUTH": "off", "CSP_ENFORCE": "off" }
@@ -41,6 +41,15 @@ On the cPanel host, variables set in "Setup Node.js App" do not reach the app. `
 | `OSCAL_PROXY_AUTH` | on | The proxy fetches remote OSCAL documents for the viewer, so it needs a signed-in user (the viewer sends the main app's session). Signed-out visitors can still open local files and the bundled samples. `OSCAL_PROXY_AUTH=off` restores anonymous use; it is a rollback switch only. |
 | `OSCAL_PROXY_ALLOW_HTTP` | off | The proxy fetches `https://` URLs only. `on` also allows plain `http://`. |
 
+## Passwords
+
+Applied when a password is set: first-run setup, an admin creating a user or resetting a password, and changing your own. Existing passwords keep working until they are next changed.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PASSWORD_MIN_LENGTH` | 15 | Minimum length (ISM-0421 for systems up to PROTECTED; use 17 for SECRET and 20 for TOP SECRET). Never below 8. The maximum is 256. There are no complexity rules (ISM-2080). |
+| `PASSWORD_BREACH_CHECK` | on | Also refuse passwords found in known data breaches, using the Have I Been Pwned range API, which only receives the first 5 characters of the password's SHA-1 hash. If the API cannot be reached the change goes ahead. `off` uses only the built-in list of about 46,000 common passwords (`data/security/common-passwords.txt`), which always applies. |
+
 ## Security event log
 
 | Variable | Default | What it does |
@@ -51,7 +60,8 @@ On the cPanel host, variables set in "Setup Node.js App" do not reach the app. `
 
 | Variable | Default | What it does |
 |---|---|---|
-| `SESSION_IDLE_MINUTES` | 60 | A browser session ends after this many minutes without a request. Each request moves the expiry forward (at most one database write a minute per session). API keys are not affected. |
+| `SESSION_IDLE_MINUTES` | 15 | A browser session ends after this many minutes without a request (ISM-0428). Each request moves the expiry forward (at most one database write a minute per session). API keys are not affected. |
+| `SESSION_MAX_HOURS` | 12 | However active, a session ends this many hours after sign-in (ISM-0428), and the user signs in again. |
 | `LOGIN_LOCKOUT_THRESHOLD` | 5 | Failed sign-ins for one username, from any IP address, before it is locked. |
 | `LOGIN_LOCKOUT_MINUTES` | 15 | Length of the first lock. Each further lock doubles it (15, 30, 60, ...). |
 | `LOGIN_LOCKOUT_MAX_MINUTES` | 1440 | The longest a lock can last. |

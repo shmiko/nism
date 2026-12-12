@@ -3,6 +3,7 @@ const db = require('./db');
 const { sendInternalError } = require('./security');
 const { storedSecret, isLegacyFormat, migrateLegacySecrets } = require('./secretsAtRest');
 const securityLog = require('./securityLog');
+const { getSetting } = require('./serverSettings');
 
 function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -34,7 +35,9 @@ function verifyAgainstDummy(password) {
 }
 
 /**
- * Sessions expire after SESSION_IDLE_MINUTES (default 60) without a request.
+ * Sessions expire after SESSION_IDLE_MINUTES (default 15, ISM-0428) without a request,
+ * and in any case SESSION_MAX_HOURS (default 12, ISM-0428) after sign-in, however
+ * active. Both are read from the environment or ~/.nism/settings.json.
  * Each authenticated request slides expires_at forward, but only when it has
  * drifted SESSION_TOUCH_SECONDS from a full window, so a busy session writes to
  * the database at most once a minute. Sessions issued with a longer lifetime
@@ -43,9 +46,15 @@ function verifyAgainstDummy(password) {
 const SESSION_TOUCH_SECONDS = 60;
 
 function sessionIdleSeconds() {
-  const minutes = Number(process.env.SESSION_IDLE_MINUTES);
-  const m = Number.isFinite(minutes) && minutes > 0 ? minutes : 60;
+  const minutes = Number(getSetting('SESSION_IDLE_MINUTES'));
+  const m = Number.isFinite(minutes) && minutes > 0 ? minutes : 15;
   return Math.max(60, Math.round(m * 60));
+}
+
+function sessionMaxSeconds() {
+  const hours = Number(getSetting('SESSION_MAX_HOURS'));
+  const h = Number.isFinite(hours) && hours > 0 ? hours : 12;
+  return Math.max(sessionIdleSeconds(), Math.round(h * 3600));
 }
 
 function bearerTokenFrom(req) {
@@ -95,6 +104,7 @@ const SESSION_LOOKUP_SQL = `
       FROM grc_sessions s
       JOIN grc_users u ON u.id = s.user_id
       WHERE s.token = ? AND s.expires_at > NOW() AND u.is_active = 1
+        AND s.created_at > DATE_SUB(NOW(), INTERVAL ? SECOND)
       LIMIT 1
     `;
 const API_KEY_LOOKUP_SQL = `
@@ -110,11 +120,11 @@ const API_KEY_LOOKUP_SQL = `
  * tried once more as plaintext and, if found, that row is converted on the spot.
  * migrateLegacySecrets() converts every remaining row in bulk.
  */
-async function lookupBySecret(sql, table, column, secret) {
+async function lookupBySecret(sql, table, column, secret, extraParams = []) {
   const stored = storedSecret(secret);
-  let rows = await db.query(sql, [stored]);
+  let rows = await db.query(sql, [stored, ...extraParams]);
   if (rows.length || !isLegacyFormat(secret)) return { rows, stored };
-  rows = await db.query(sql, [secret]);
+  rows = await db.query(sql, [secret, ...extraParams]);
   if (rows.length) {
     try {
       await db.query(`UPDATE ${table} SET ${column} = ? WHERE ${column} = ?`, [stored, secret]);
@@ -134,7 +144,7 @@ async function resolveUserFromRequest(req) {
   const bearerToken = bearerTokenFrom(req);
 
   if (bearerToken) {
-    const { rows, stored } = await lookupBySecret(SESSION_LOOKUP_SQL, 'grc_sessions', 'token', bearerToken);
+    const { rows, stored } = await lookupBySecret(SESSION_LOOKUP_SQL, 'grc_sessions', 'token', bearerToken, [sessionMaxSeconds()]);
     if (rows.length) {
       const { session_ttl: ttl, ...user } = rows[0];
       await touchSession(stored, ttl);
@@ -189,6 +199,7 @@ module.exports = {
   generateToken,
   verifyAgainstDummy,
   sessionIdleSeconds,
+  sessionMaxSeconds,
   bearerTokenFrom,
   createSession,
   deleteSession,

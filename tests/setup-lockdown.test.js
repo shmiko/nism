@@ -28,7 +28,7 @@ test('first-run admin setup is locked down in production (roadmap 1.4)', async (
   const app = express();
   app.use(express.json());
   app.use('/v1/auth', createAuthRouter());
-  const admin = { username: 'boss', password: 'long-enough-pass' };
+  const admin = { username: 'boss', password: 'long-enough-passphrase' };
 
   await withServer(app, async (baseUrl) => {
     // Production with no SETUP_TOKEN: setup is disabled outright.

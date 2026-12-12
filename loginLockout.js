@@ -18,6 +18,7 @@
  * is in sql/2026-12-session-timeout-and-lockout.sql for running by hand.
  */
 const db = require('./db');
+const { getSetting } = require('./serverSettings');
 
 const DECAY_SECONDS = 24 * 60 * 60;
 const MAX_KEY_LENGTH = 100;
@@ -28,10 +29,10 @@ function positiveNumber(value, fallback) {
 }
 
 function lockoutConfig() {
-  const baseSeconds = Math.max(1, Math.round(positiveNumber(process.env.LOGIN_LOCKOUT_MINUTES, 15) * 60));
-  const maxSeconds = Math.max(baseSeconds, Math.round(positiveNumber(process.env.LOGIN_LOCKOUT_MAX_MINUTES, 1440) * 60));
+  const baseSeconds = Math.max(1, Math.round(positiveNumber(getSetting('LOGIN_LOCKOUT_MINUTES'), 15) * 60));
+  const maxSeconds = Math.max(baseSeconds, Math.round(positiveNumber(getSetting('LOGIN_LOCKOUT_MAX_MINUTES'), 1440) * 60));
   return {
-    threshold: Math.max(1, Math.floor(positiveNumber(process.env.LOGIN_LOCKOUT_THRESHOLD, 5))),
+    threshold: Math.max(1, Math.floor(positiveNumber(getSetting('LOGIN_LOCKOUT_THRESHOLD'), 5))),
     baseSeconds,
     maxSeconds,
   };

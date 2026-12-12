@@ -58,19 +58,19 @@ async function seedWorkspace(uid, tag) {
 
 async function runAccountScenario() {
   await withServer(makeApp(), async (baseUrl) => {
-    const setup = await call(baseUrl, 'POST', '/v1/auth/setup', { body: { username: 'alice', password: 'alice-pass-1' } });
+    const setup = await call(baseUrl, 'POST', '/v1/auth/setup', { body: { username: 'alice', password: 'granite-swallow-4-dune' } });
     assert.equal(setup.status, 201);
     const aliceToken = setup.json.token;
     const aliceId = setup.json.user.id;
 
     const created = await call(baseUrl, 'POST', '/v1/auth/users', {
-      token: aliceToken, body: { username: 'bob', password: 'bob-pass-12', role: 'user' },
+      token: aliceToken, body: { username: 'bob', password: 'river-lamp-quiet-7', role: 'user' },
     });
     assert.equal(created.status, 201);
     const bobId = created.json.id;
     const bobApiKey = created.json.api_key;
 
-    const login = await call(baseUrl, 'POST', '/v1/auth/login', { body: { username: 'bob', password: 'bob-pass-12' } });
+    const login = await call(baseUrl, 'POST', '/v1/auth/login', { body: { username: 'bob', password: 'river-lamp-quiet-7' } });
     assert.equal(login.status, 200);
     const bobToken = login.json.token;
 
@@ -114,20 +114,20 @@ async function runAccountScenario() {
     assert.ok(!exp.text.includes(bobApiKey), 'no api key');
 
     // ---- erasure: guards ----
-    let del = await call(baseUrl, 'DELETE', '/v1/auth/account', { token: bobToken, body: { password: 'bob-pass-12' } });
+    let del = await call(baseUrl, 'DELETE', '/v1/auth/account', { token: bobToken, body: { password: 'river-lamp-quiet-7' } });
     assert.equal(del.status, 400, 'confirm: "DELETE" is required');
     del = await call(baseUrl, 'DELETE', '/v1/auth/account', { token: bobToken, body: { password: 'wrong-pass', confirm: 'DELETE' } });
     assert.equal(del.status, 403, 'wrong password is refused without signing the user out');
     assert.equal((await call(baseUrl, 'GET', '/v1/auth/export-my-data', { token: bobToken })).status, 200, 'token still valid');
 
     // Last active admin cannot erase themselves, and nothing is deleted.
-    del = await call(baseUrl, 'DELETE', '/v1/auth/account', { token: aliceToken, body: { password: 'alice-pass-1', confirm: 'DELETE' } });
+    del = await call(baseUrl, 'DELETE', '/v1/auth/account', { token: aliceToken, body: { password: 'granite-swallow-4-dune', confirm: 'DELETE' } });
     assert.equal(del.status, 409);
     assert.equal(del.json.code, 'last_admin');
     assert.equal((await db.query('SELECT * FROM grc_systems WHERE user_id = ? ORDER BY id ASC', [aliceId])).length, 1);
 
     // ---- erasure: success ----
-    del = await call(baseUrl, 'DELETE', '/v1/auth/account', { token: bobToken, body: { password: 'bob-pass-12', confirm: 'DELETE' } });
+    del = await call(baseUrl, 'DELETE', '/v1/auth/account', { token: bobToken, body: { password: 'river-lamp-quiet-7', confirm: 'DELETE' } });
     assert.equal(del.status, 200);
     assert.equal(del.json.status, 'deleted');
     // bob's personal workspace (starter system) plus the rows seeded without a workspace.
@@ -147,7 +147,7 @@ async function runAccountScenario() {
     });
 
     assert.equal((await call(baseUrl, 'GET', '/v1/auth/export-my-data', { token: bobToken })).status, 401, 'session revoked');
-    assert.equal((await call(baseUrl, 'POST', '/v1/auth/login', { body: { username: 'bob', password: 'bob-pass-12' } })).status, 401);
+    assert.equal((await call(baseUrl, 'POST', '/v1/auth/login', { body: { username: 'bob', password: 'river-lamp-quiet-7' } })).status, 401);
     assert.equal((await db.query('SELECT * FROM grc_users WHERE username = ? LIMIT 1', ['bob'])).length, 0);
     assert.equal((await db.query('SELECT * FROM grc_systems WHERE user_id = ? ORDER BY id ASC', [bobId])).length, 0);
     assert.equal((await db.query('SELECT * FROM drone_assets WHERE user_id = ? ORDER BY id ASC', [bobId])).length, 0);

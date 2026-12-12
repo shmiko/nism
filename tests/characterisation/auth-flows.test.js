@@ -15,8 +15,8 @@ const { matchJson } = require('./helpers/golden');
 const { mysqlConfigFromEnv, resetDatabase } = require('./helpers/mysql');
 
 const ISM_REL = '2026-09-04';
-const ADMIN = { username: 'Admin', password: 'correct-horse-battery' };
-const ANALYST = { username: 'analyst', password: 'analyst-pass-123' };
+const ADMIN = { username: 'Admin', password: 'tangerine-quartz-62-owl' };
+const ANALYST = { username: 'analyst', password: 'orchid-tunnel-58-sky' };
 
 function createRecorder(baseUrl) {
   const transcript = [];
@@ -55,7 +55,7 @@ async function runFlows(baseUrl) {
   await call('status before setup', 'GET', '/v1/auth/status');
   await call('setup rejects short password', 'POST', '/v1/auth/setup', { body: { username: 'Admin', password: 'short' } });
   const setup = await call('setup creates first admin', 'POST', '/v1/auth/setup', { body: ADMIN });
-  await call('setup refuses a second admin', 'POST', '/v1/auth/setup', { body: { username: 'other', password: 'another-pass-1' } });
+  await call('setup refuses a second admin', 'POST', '/v1/auth/setup', { body: { username: 'other', password: 'another-passphrase-1x' } });
   const setupToken = setup.body.token;
   await call('status with setup token', 'GET', '/v1/auth/status', { token: setupToken });
   // The key is no longer part of setup, login or status responses; it is fetched on request.

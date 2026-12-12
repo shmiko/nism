@@ -10,8 +10,8 @@ const { storedSecret } = require('../../secretsAtRest');
 const { createAuthRouter } = require('../../authRoutes');
 const { withServer } = require('./http');
 
-const ADMIN = { username: 'Admin', password: 'admin-pass-123' };
-const ANALYST = { username: 'analyst', password: 'analyst-pass-123' };
+const ADMIN = { username: 'Admin', password: 'harbour-violet-26-mint' };
+const ANALYST = { username: 'analyst', password: 'orchid-tunnel-58-sky' };
 const INVALID = { error: 'Invalid username or password.' };
 
 function makeApp() {
@@ -78,12 +78,13 @@ async function runSessionScenario() {
     const uid = created.json.id;
     const apiKey = created.json.api_key;
 
-    // A new session lasts the 60-minute idle window, not 7 days.
+    // A new session lasts the 15-minute idle window (ISM-0428), not 7 days.
+    const IDLE_MS = 15 * 60 * 1000;
     const first = await login(baseUrl, ANALYST);
     assert.equal(first.status, 200);
     let [exp] = await sessionExpiries(uid);
     const windowMs = exp - Date.now();
-    assert.ok(windowMs > 58 * 60 * 1000 && windowMs <= 61 * 60 * 1000, `session window ${windowMs} ms`);
+    assert.ok(windowMs > IDLE_MS - 2 * 60 * 1000 && windowMs <= IDLE_MS + 60 * 1000, `session window ${windowMs} ms`);
     await call(baseUrl, 'POST', '/v1/auth/logout', { token: first.json.token });
 
     // Expired sessions are refused; the API key keeps working.
@@ -96,11 +97,11 @@ async function runSessionScenario() {
     const nearlyIdle = await insertSession(uid, 120);
     assert.equal(await sessionWorks(baseUrl, nearlyIdle), true);
     [exp] = await sessionExpiries(uid);
-    assert.ok(exp - Date.now() > 58 * 60 * 1000, 'session was extended');
+    assert.ok(exp - Date.now() > IDLE_MS - 2 * 60 * 1000, 'session was extended');
     await deleteSessionRow(nearlyIdle);
 
     // A session touched less than a minute ago is not written again.
-    const fresh = await insertSession(uid, 3590);
+    const fresh = await insertSession(uid, IDLE_MS / 1000 - 10);
     const [before] = await sessionExpiries(uid);
     assert.equal(await sessionWorks(baseUrl, fresh), true);
     const [after] = await sessionExpiries(uid);
@@ -111,25 +112,41 @@ async function runSessionScenario() {
     const legacy = await insertSession(uid, 7 * 24 * 3600);
     assert.equal(await sessionWorks(baseUrl, legacy), true);
     [exp] = await sessionExpiries(uid);
-    assert.ok(exp - Date.now() <= 61 * 60 * 1000, 'legacy session cut back');
+    assert.ok(exp - Date.now() <= IDLE_MS + 60 * 1000, 'legacy session cut back');
     await deleteSessionRow(legacy);
+
+    // However active, a session ends 12 hours after sign-in (ISM-0428).
+    const oldToken = crypto.randomBytes(32).toString('hex');
+    await db.query(
+      'INSERT INTO grc_sessions (token, user_id, expires_at, created_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL ? SECOND), DATE_SUB(NOW(), INTERVAL ? SECOND))',
+      [storedSecret(oldToken), uid, 600, 12 * 3600 + 60]
+    );
+    assert.equal(await sessionWorks(baseUrl, oldToken), false, 'session older than 12 hours refused');
+    await deleteSessionRow(oldToken);
+    const youngToken = crypto.randomBytes(32).toString('hex');
+    await db.query(
+      'INSERT INTO grc_sessions (token, user_id, expires_at, created_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL ? SECOND), DATE_SUB(NOW(), INTERVAL ? SECOND))',
+      [storedSecret(youngToken), uid, 600, 11 * 3600]
+    );
+    assert.equal(await sessionWorks(baseUrl, youngToken), true, 'session younger than 12 hours accepted');
+    await deleteSessionRow(youngToken);
 
     // Changing your own password signs out your other sessions, keeps this one and the API key.
     const a = (await login(baseUrl, ANALYST)).json.token;
     const b = (await login(baseUrl, ANALYST)).json.token;
-    const wrong = await call(baseUrl, 'POST', '/v1/auth/password', { token: a, body: { currentPassword: 'nope-nope-nope', newPassword: 'analyst-new-456' } });
+    const wrong = await call(baseUrl, 'POST', '/v1/auth/password', { token: a, body: { currentPassword: 'nope-nope-nope', newPassword: 'copper-meadow-91-fern' } });
     assert.equal(wrong.status, 403);
     assert.equal(await sessionWorks(baseUrl, b), true, 'a wrong current password changes nothing');
     const short = await call(baseUrl, 'POST', '/v1/auth/password', { token: a, body: { currentPassword: ANALYST.password, newPassword: 'short' } });
     assert.equal(short.status, 400);
-    const changed = await call(baseUrl, 'POST', '/v1/auth/password', { token: a, body: { currentPassword: ANALYST.password, newPassword: 'analyst-new-456' } });
+    const changed = await call(baseUrl, 'POST', '/v1/auth/password', { token: a, body: { currentPassword: ANALYST.password, newPassword: 'copper-meadow-91-fern' } });
     assert.equal(changed.status, 200);
     assert.deepEqual(changed.json, { status: 'password_changed', other_sessions_signed_out: 1 });
     assert.equal(await sessionWorks(baseUrl, a), true);
     assert.equal(await sessionWorks(baseUrl, b), false);
     assert.equal(await apiKeyWorks(baseUrl, apiKey), true);
     assert.equal((await login(baseUrl, ANALYST)).status, 401);
-    const c = (await login(baseUrl, { username: ANALYST.username, password: 'analyst-new-456' })).json.token;
+    const c = (await login(baseUrl, { username: ANALYST.username, password: 'copper-meadow-91-fern' })).json.token;
     assert.ok(c);
 
     // An admin reset signs the user out everywhere; an admin resetting their own password keeps their session.
