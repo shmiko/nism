@@ -46,7 +46,7 @@
       <ul class="tls-notes">
         <li class="note-good">The server supports TLS 1.3.</li>
         <li class="note-good">The server supports post-quantum (PQC) key exchange: X25519MLKEM768.</li>
-        <li class="note-info">The site works only in browsers with SNI (Server Name Indication) support.</li>
+        <li class="note-info">The site works only in browsers with SNI (Server Name Indication) support. This note is for information only: it does not change the grade or any of the four scores (see &ldquo;Path to 100&rdquo; below).</li>
       </ul>
     </section>
 
@@ -56,9 +56,28 @@
       <ul class="tls-notes">
         <li class="note-warn"><strong>No DNS CAA record.</strong> A CAA record in DNS would limit which certificate authorities may issue certificates for calmapit.com (for example, only Let&rsquo;s Encrypt).</li>
         <li class="note-warn"><strong>Certificate expires Fri, 26 Feb 2027.</strong> It is a 90-day Let&rsquo;s Encrypt certificate (issued 28 Nov 2026), so renewal needs to keep running automatically.</li>
-        <li class="note-warn"><strong>No HSTS header at the site root.</strong> The scan of https://calmapit.com/ saw no Strict-Transport-Security header, and the domain is not on the HSTS preload lists.</li>
-        <li class="note-info"><strong>No OCSP stapling.</strong> Revocation is still published by CRL, and the certificate was reported as not revoked.</li>
+        <li class="note-warn"><strong>No HSTS header at the site root.</strong> The scan of https://calmapit.com/ saw no Strict-Transport-Security header, and the domain is not on the HSTS preload lists. The NISM app itself sends HSTS under /nism, but the scan only reads the site root. Under SSL Labs rating guide 2009r a missing HSTS header caps the grade at A&minus;, and HSTS of at least six months is needed for A+.</li>
+        <li class="note-info"><strong>No OCSP stapling.</strong> Nothing to fix here. Let&rsquo;s Encrypt shut down its OCSP service in August 2025, so its certificates carry no OCSP address and there is nothing to staple. Revocation is published by CRL instead, and the certificate was reported as not revoked.</li>
       </ul>
+    </section>
+
+    <section class="tls-card" id="path-to-100">
+      <h2>Path to 100</h2>
+      <p>Where each score comes from, using the <a class="ref" href="https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide" rel="noopener noreferrer">SSL Labs rating guide</a> (version 2009r). Certificate and protocol support are already 100. Steps are in the order to do them.</p>
+      <table class="tls-table">
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">Step</th><th scope="col">What it changes</th><th scope="col">Done by</th><th scope="col">Compatibility cost</th><th scope="col">Advice</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Send <code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code> from the site root</td><td>Grade A to A+, and avoids the 2009r cap at A&minus;. No score changes.</td><td>Site owner (root <code>.htaccess</code>)</td><td>None, as long as every subdomain is served over HTTPS</td><td><span class="tag tag-good">Do</span></td></tr>
+          <tr><td>2</td><td>Add DNS CAA records: <code>0 issue "letsencrypt.org"</code> and <code>0 issuewild "letsencrypt.org"</code></td><td>Clears the &ldquo;DNS CAA: No&rdquo; flag. Not graded.</td><td>Site owner (cPanel Zone Editor)</td><td>None. Renewal fails if the host switches AutoSSL to another CA, so confirm the provider first.</td><td><span class="tag tag-good">Do</span></td></tr>
+          <tr><td>3</td><td>OCSP stapling</td><td>Nothing. Let&rsquo;s Encrypt no longer runs OCSP.</td><td>&mdash;</td><td>&mdash;</td><td><span class="tag tag-good">No action</span></td></tr>
+          <tr><td>4</td><td>Remove the SNI note with a dedicated IP</td><td>Removes the note. No score or grade change.</td><td>Host (paid dedicated IP)</td><td>Helps no one: every client without SNI in the simulation (Android 2.3, IE 6 and 8 on XP, Java 6) already fails because TLS 1.0 and 1.1 are off.</td><td><span class="tag tag-warn">Skip</span></td></tr>
+          <tr><td>5</td><td>Key exchange 90 to 100: offer only groups rated 4096-bit RSA or stronger (secp384r1), dropping X25519MLKEM768, x25519 and secp256r1</td><td>Key exchange 100</td><td>Host (server-wide setting on shared LiteSpeed)</td><td>Loses post-quantum key exchange and the fastest curves. SSL Labs rates X25519MLKEM768 as 3072-bit RSA equivalent, so keeping PQC means keeping 90.</td><td><span class="tag tag-bad">Not advised</span></td></tr>
+          <tr><td>6</td><td>Cipher strength 90 to 100: offer only 256-bit suites, including removing TLS_AES_128_GCM_SHA256 from TLS 1.3</td><td>Cipher strength 100</td><td>Not possible on this host</td><td>TLS 1.3 requires that suite (RFC 8446), LiteSpeed&rsquo;s TLS library does not let it be removed, and turning TLS 1.3 off caps the grade at A&minus;. Would need a self-managed server.</td><td><span class="tag tag-bad">Not advised</span></td></tr>
+        </tbody>
+      </table>
+      <p class="muted tls-small">Realistic best on this host: A+ with 100 / 100 / 90 / 90. The 90s are what nearly every A+ site scores; getting both to 100 means a dedicated server and giving up post-quantum key exchange.</p>
     </section>
 
     <section class="tls-card">
