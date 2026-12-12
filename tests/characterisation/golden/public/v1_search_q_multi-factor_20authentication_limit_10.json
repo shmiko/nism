@@ -4,9 +4,9 @@
   "body": {
     "query": "multi-factor authentication",
     "framework": "ALL",
-    "totalMatches": 12,
+    "totalMatches": 35,
     "countsByFramework": {
-      "ISM": 0,
+      "ISM": 23,
       "PSPF": 1,
       "NIST": 3,
       "E8": 3,
@@ -27,7 +27,7 @@
         "key": "ISM",
         "label": "ISM",
         "tab": "explorer",
-        "count": 0
+        "count": 23
       },
       {
         "key": "PSPF",
@@ -177,6 +177,30 @@
         "score": 240
       },
       {
+        "framework": "ISM",
+        "frameworkLabel": "ISM",
+        "tab": "explorer",
+        "release": "2026-09-04",
+        "id": "ISM-0974",
+        "label": "ISM-0974",
+        "title": "",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "badges": [
+          "ML2",
+          "ML3",
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Multi-factor authentication is used to authenticate unprivileged human users of systems.",
+        "guidance": "",
+        "score": 110
+      },
+      {
         "framework": "ASD_ESSENTIALS",
         "frameworkLabel": "ASD Essentials (2026)",
         "tab": "e8",
@@ -295,24 +319,6 @@
         "description": "MFA is required for all administrative access and for users processing sensitive information on internal networks.",
         "guidance": "Require phishing-resistant MFA (FIDO2/WebAuthn security keys, Windows Hello for Business, or smart cards) for all privileged accounts and internet-facing user access; log successful and failed MFA events centrally.",
         "score": 340
-      },
-      {
-        "framework": "NIST",
-        "frameworkLabel": "NIST 800-53",
-        "tab": "nist",
-        "release": "5.2.0",
-        "id": "IA-2.2",
-        "label": "IA-02(02)",
-        "title": "Multi-factor Authentication to Non-privileged Accounts",
-        "guideline": "Identification and Authentication",
-        "section": "Enhancement",
-        "topic": "",
-        "badges": [
-          "ALL"
-        ],
-        "description": "Implement multi-factor authentication for access to non-privileged accounts.",
-        "guidance": "",
-        "score": 240
       }
     ]
   }

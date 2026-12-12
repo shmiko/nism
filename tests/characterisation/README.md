@@ -78,11 +78,10 @@ Recorded, not fixed. `known-differences.test.js` fails if a new one appears or o
 
 ## Existing behaviour these tests revealed (not fixed here)
 
-- **The latest ISM release is `glossary`.** `data/glossary.json` is loaded as an ISM
-  catalogue and sorts first, so every ISM call without `?release=` uses an empty release:
-  `/v1/controls`, `/v1/taxonomy`, `/v1/words` and `/v1/export.csv` return nothing, ISM
-  assessments without a release return 404 ("ISM control ISM-0123 not found"), and the
-  ISM line of the readiness summary is always 0 controls.
+- ~~**The latest ISM release is `glossary`.**~~ Fixed: `ismStore.js` now only treats
+  OSCAL catalogs (JSON with a top-level `catalog`) as ISM releases, so `data/glossary.json`
+  is skipped and the newest `ISM_catalog_v*.json` is the default release again. The
+  golden files were re-recorded with the fix.
 - `POST` and `DELETE /v1/glossary/terms` need no authentication.
 - An assessment upsert sets `owner`, `notes`, `risk_rating` and `evidence_ref` to null
   when they are left out of the request, so a status-only update wipes them.

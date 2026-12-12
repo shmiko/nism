@@ -4,9 +4,9 @@
   "body": {
     "query": "encryption",
     "framework": "NIST",
-    "totalMatches": 26,
+    "totalMatches": 53,
     "countsByFramework": {
-      "ISM": 0,
+      "ISM": 27,
       "PSPF": 1,
       "NIST": 4,
       "E8": 0,
@@ -27,7 +27,7 @@
         "key": "ISM",
         "label": "ISM",
         "tab": "explorer",
-        "count": 0
+        "count": 27
       },
       {
         "key": "PSPF",
