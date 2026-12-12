@@ -1,0 +1,411 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2026-09-04",
+    "totalWords": 14858,
+    "uniqueWords": 2527,
+    "words": [
+      {
+        "word": "security",
+        "count": 309
+      },
+      {
+        "word": "systems",
+        "count": 249
+      },
+      {
+        "word": "data",
+        "count": 186
+      },
+      {
+        "word": "secret",
+        "count": 143
+      },
+      {
+        "word": "access",
+        "count": 141
+      },
+      {
+        "word": "applications",
+        "count": 134
+      },
+      {
+        "word": "cyber",
+        "count": 132
+      },
+      {
+        "word": "devices",
+        "count": 124
+      },
+      {
+        "word": "system",
+        "count": 106
+      },
+      {
+        "word": "network",
+        "count": 104
+      },
+      {
+        "word": "implemented",
+        "count": 98
+      },
+      {
+        "word": "equipment",
+        "count": 96
+      },
+      {
+        "word": "user",
+        "count": 96
+      },
+      {
+        "word": "software",
+        "count": 95
+      },
+      {
+        "word": "accounts",
+        "count": 94
+      },
+      {
+        "word": "operating",
+        "count": 91
+      },
+      {
+        "word": "media",
+        "count": 89
+      },
+      {
+        "word": "mobile",
+        "count": 85
+      },
+      {
+        "word": "services",
+        "count": 82
+      },
+      {
+        "word": "top",
+        "count": 82
+      },
+      {
+        "word": "servers",
+        "count": 79
+      },
+      {
+        "word": "organisation",
+        "count": 74
+      },
+      {
+        "word": "service",
+        "count": 74
+      },
+      {
+        "word": "authentication",
+        "count": 72
+      },
+      {
+        "word": "maintained",
+        "count": 71
+      },
+      {
+        "word": "users",
+        "count": 68
+      },
+      {
+        "word": "developed",
+        "count": 61
+      },
+      {
+        "word": "least",
+        "count": 60
+      },
+      {
+        "word": "infrastructure",
+        "count": 57
+      },
+      {
+        "word": "secure",
+        "count": 57
+      },
+      {
+        "word": "microsoft",
+        "count": 53
+      },
+      {
+        "word": "networks",
+        "count": 52
+      },
+      {
+        "word": "personnel",
+        "count": 52
+      },
+      {
+        "word": "vulnerabilities",
+        "count": 52
+      },
+      {
+        "word": "human",
+        "count": 50
+      },
+      {
+        "word": "sensitive",
+        "count": 49
+      },
+      {
+        "word": "use",
+        "count": 49
+      },
+      {
+        "word": "credentials",
+        "count": 46
+      },
+      {
+        "word": "disabled",
+        "count": 46
+      },
+      {
+        "word": "gateways",
+        "count": 46
+      },
+      {
+        "word": "release",
+        "count": 46
+      },
+      {
+        "word": "web",
+        "count": 46
+      },
+      {
+        "word": "its",
+        "count": 45
+      },
+      {
+        "word": "management",
+        "count": 45
+      },
+      {
+        "word": "domain",
+        "count": 42
+      },
+      {
+        "word": "development",
+        "count": 40
+      },
+      {
+        "word": "following",
+        "count": 39
+      },
+      {
+        "word": "privileged",
+        "count": 39
+      },
+      {
+        "word": "online",
+        "count": 38
+      },
+      {
+        "word": "connections",
+        "count": 37
+      },
+      {
+        "word": "control",
+        "count": 37
+      },
+      {
+        "word": "application",
+        "count": 36
+      },
+      {
+        "word": "authorised",
+        "count": 36
+      },
+      {
+        "word": "events",
+        "count": 36
+      },
+      {
+        "word": "activities",
+        "count": 35
+      },
+      {
+        "word": "centrally",
+        "count": 35
+      },
+      {
+        "word": "email",
+        "count": 35
+      },
+      {
+        "word": "manner",
+        "count": 35
+      },
+      {
+        "word": "protected",
+        "count": 35
+      },
+      {
+        "word": "resources",
+        "count": 35
+      },
+      {
+        "word": "via",
+        "count": 35
+      },
+      {
+        "word": "classification",
+        "count": 34
+      },
+      {
+        "word": "configured",
+        "count": 34
+      },
+      {
+        "word": "content",
+        "count": 34
+      },
+      {
+        "word": "logged",
+        "count": 34
+      },
+      {
+        "word": "event",
+        "count": 33
+      },
+      {
+        "word": "removed",
+        "count": 33
+      },
+      {
+        "word": "approved",
+        "count": 32
+      },
+      {
+        "word": "cannot",
+        "count": 32
+      },
+      {
+        "word": "asd",
+        "count": 31
+      },
+      {
+        "word": "cryptographic",
+        "count": 31
+      },
+      {
+        "word": "functionality",
+        "count": 31
+      },
+      {
+        "word": "updates",
+        "count": 31
+      },
+      {
+        "word": "information",
+        "count": 30
+      },
+      {
+        "word": "preferably",
+        "count": 30
+      },
+      {
+        "word": "vendor",
+        "count": 30
+      },
+      {
+        "word": "applied",
+        "count": 29
+      },
+      {
+        "word": "assessment",
+        "count": 29
+      },
+      {
+        "word": "documented",
+        "count": 29
+      },
+      {
+        "word": "managed",
+        "count": 29
+      },
+      {
+        "word": "patches",
+        "count": 29
+      },
+      {
+        "word": "business",
+        "count": 28
+      },
+      {
+        "word": "encryption",
+        "count": 28
+      },
+      {
+        "word": "verified",
+        "count": 28
+      },
+      {
+        "word": "areas",
+        "count": 27
+      },
+      {
+        "word": "controls",
+        "count": 27
+      },
+      {
+        "word": "ensure",
+        "count": 27
+      },
+      {
+        "word": "incidents",
+        "count": 27
+      },
+      {
+        "word": "public",
+        "count": 27
+      },
+      {
+        "word": "server",
+        "count": 27
+      },
+      {
+        "word": "changed",
+        "count": 26
+      },
+      {
+        "word": "multi-factor",
+        "count": 26
+      },
+      {
+        "word": "office",
+        "count": 26
+      },
+      {
+        "word": "required",
+        "count": 26
+      },
+      {
+        "word": "sensitivity",
+        "count": 26
+      },
+      {
+        "word": "incident",
+        "count": 25
+      },
+      {
+        "word": "processes",
+        "count": 25
+      },
+      {
+        "word": "unauthorised",
+        "count": 25
+      },
+      {
+        "word": "vendors",
+        "count": 25
+      },
+      {
+        "word": "cable",
+        "count": 24
+      }
+    ]
+  }
+}

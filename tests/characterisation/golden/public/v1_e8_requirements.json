@@ -1,0 +1,274 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2024",
+    "count": 24,
+    "results": [
+      {
+        "id": "E8-AC-01",
+        "frameworkType": "E8",
+        "strategyId": "E8-AC",
+        "strategyName": "Application Control",
+        "level": "ML1",
+        "title": "Application Control (ML1)",
+        "description": "Application control is implemented on all workstations to restrict the execution of unapproved/malicious programs including .exe, DLLs, and scripts.",
+        "guidance": "Deploy application control (e.g., Windows AppLocker or WDAC) on all workstations to restrict execution of executables, software libraries, scripts (.ps1, .vbs, .js), and installers to approved paths or publishers.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Application Control ML1; ISM-0843, ISM-1490"
+      },
+      {
+        "id": "E8-AC-02",
+        "frameworkType": "E8",
+        "strategyId": "E8-AC",
+        "strategyName": "Application Control",
+        "level": "ML2",
+        "title": "Application Control (ML2)",
+        "description": "Application control is implemented on all servers and workstations to restrict execution to approved binaries and script libraries.",
+        "guidance": "Extend application control enforcement to all servers (including internet-facing and internal infrastructure servers), covering executables, DLLs, scripts, installers, compiled HTML applications (.chm), and control panel items (.cpl).",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Application Control ML2; ISM-0843, ISM-1657"
+      },
+      {
+        "id": "E8-AC-03",
+        "frameworkType": "E8",
+        "strategyId": "E8-AC",
+        "strategyName": "Application Control",
+        "level": "ML3",
+        "title": "Application Control (ML3)",
+        "description": "Application control rules are validated annually, enforce digital signatures, and prevent execution from user-writable directories.",
+        "guidance": "Use cryptographic publisher/hash rules (e.g., WDAC signed policies), block execution from user-writable folders (such as %TEMP% and AppData), and validate rule sets at least annually and after major OS updates.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Application Control ML3; ISM-1658"
+      },
+      {
+        "id": "E8-PA-01",
+        "frameworkType": "E8",
+        "strategyId": "E8-PA",
+        "strategyName": "Patch Applications",
+        "level": "ML1",
+        "title": "Patch Applications (ML1)",
+        "description": "Security vulnerabilities in office productivity suites, web browsers, and PDF software are patched within one month of release (or 48 hours for critical/exploited flaws).",
+        "guidance": "Patch, update, or remove vulnerable versions of office suites, browsers, browser extensions, email clients, and PDF viewers within 48 hours if an exploit exists (or critical), or within 1 month otherwise. Automate vulnerability scanning at least fortnightly.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Patch Applications ML1; ISM-1690, ISM-1691"
+      },
+      {
+        "id": "E8-PA-02",
+        "frameworkType": "E8",
+        "strategyId": "E8-PA",
+        "strategyName": "Patch Applications",
+        "level": "ML2",
+        "title": "Patch Applications (ML2)",
+        "description": "Security vulnerabilities in all internet-facing applications are patched within two weeks of release (or 48 hours for critical/exploited flaws).",
+        "guidance": "Patch all online services and internet-facing applications within 48 hours when exploits exist or vulnerabilities are critical, and within 2 weeks for other vulnerabilities. Scan internet-facing apps at least weekly.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Patch Applications ML2; ISM-1692, ISM-1693"
+      },
+      {
+        "id": "E8-PA-03",
+        "frameworkType": "E8",
+        "strategyId": "E8-PA",
+        "strategyName": "Patch Applications",
+        "level": "ML3",
+        "title": "Patch Applications (ML3)",
+        "description": "Automated patch scanning is conducted at least fortnightly to verify patch currency and identify unsupported or end-of-life software.",
+        "guidance": "Maintain an automated asset and vulnerability scanner across all endpoints and servers, apply all application patches within 2 weeks (48 hours if exploited), and remove or replace vendor-unsupported applications immediately.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Patch Applications ML3; ISM-1694, ISM-1806"
+      },
+      {
+        "id": "E8-MO-01",
+        "frameworkType": "E8",
+        "strategyId": "E8-MO",
+        "strategyName": "Configure Microsoft Office Macro Settings",
+        "level": "ML1",
+        "title": "Configure Microsoft Office Macro Settings (ML1)",
+        "description": "Microsoft Office macros are blocked from running in documents originating from the internet (e.g. email attachments, web downloads).",
+        "guidance": "Disable macros by default for users who do not have a demonstrated business requirement, and block Mark-of-the-Web (MOTW) internet macros via Group Policy / Intune so users cannot bypass via 'Enable Content'.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Configure Microsoft Office Macro Settings ML1; ISM-1488"
+      },
+      {
+        "id": "E8-MO-02",
+        "frameworkType": "E8",
+        "strategyId": "E8-MO",
+        "strategyName": "Configure Microsoft Office Macro Settings",
+        "level": "ML2",
+        "title": "Configure Microsoft Office Macro Settings (ML2)",
+        "description": "Only digitally signed macros from trusted publishers or macros stored in secure trusted locations are permitted to execute.",
+        "guidance": "Configure Office Trust Center to allow only macros signed by vetted trusted publishers (with certificate revocation checking enabled) or located in read-only admin-controlled Trusted Locations, blocking user modification of macro security settings.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Configure Microsoft Office Macro Settings ML2; ISM-1671, ISM-1672"
+      },
+      {
+        "id": "E8-MO-03",
+        "frameworkType": "E8",
+        "strategyId": "E8-MO",
+        "strategyName": "Configure Microsoft Office Macro Settings",
+        "level": "ML3",
+        "title": "Configure Microsoft Office Macro Settings (ML3)",
+        "description": "Macro runtime environment blocks Win32 API calls and prevents macros from modifying security controls.",
+        "guidance": "Enable Attack Surface Reduction (ASR) rules to block Office macros from calling Win32 APIs or creating child processes, validate trusted publishers at least annually, and enable antivirus scanning of all macro execution.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Configure Microsoft Office Macro Settings ML3; ISM-1673"
+      },
+      {
+        "id": "E8-UAH-01",
+        "frameworkType": "E8",
+        "strategyId": "E8-UAH",
+        "strategyName": "User Application Hardening",
+        "level": "ML1",
+        "title": "User Application Hardening (ML1)",
+        "description": "Web browsers block or disable unneeded Flash, Java, and untrusted browser extensions.",
+        "guidance": "Configure web browsers to block Java from the internet, disable Flash, block ads where feasible, and disallow installation of unapproved browser extensions while locking down user override of security settings.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — User Application Hardening ML1; ISM-1485, ISM-1486"
+      },
+      {
+        "id": "E8-UAH-02",
+        "frameworkType": "E8",
+        "strategyId": "E8-UAH",
+        "strategyName": "User Application Hardening",
+        "level": "ML2",
+        "title": "User Application Hardening (ML2)",
+        "description": "Internet-facing web browsers block ads and disable browser features that can be abused for code execution.",
+        "guidance": "Enforce ad-blocking across all browsers, block Office and PDF viewers from creating child processes or executing embedded scripts/executables, and prevent users from changing hardened browser/Office policies.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — User Application Hardening ML2; ISM-1585, ISM-1677"
+      },
+      {
+        "id": "E8-UAH-03",
+        "frameworkType": "E8",
+        "strategyId": "E8-UAH",
+        "strategyName": "User Application Hardening",
+        "level": "ML3",
+        "title": "User Application Hardening (ML3)",
+        "description": "PowerShell, command line interpreters, and script hosts are hardened with Constrained Language Mode and Script Block Logging enabled.",
+        "guidance": "Disable unneeded .NET Framework versions, remove PowerShell 2.0, enforce PowerShell Constrained Language Mode via WDAC/AppLocker, enable PowerShell Script Block & Module Logging, and centralize logs to a SIEM.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — User Application Hardening ML3; ISM-1620, ISM-1678"
+      },
+      {
+        "id": "E8-RA-01",
+        "frameworkType": "E8",
+        "strategyId": "E8-RA",
+        "strategyName": "Restrict Administrative Privileges",
+        "level": "ML1",
+        "title": "Restrict Administrative Privileges (ML1)",
+        "description": "Requests for privileged access are validated and administrative accounts are prevented from accessing the internet, email, and web browsing.",
+        "guidance": "Require documented business justification before granting privileged access; block privileged accounts from reading email, browsing the internet, or running everyday productivity apps.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Restrict Administrative Privileges ML1; ISM-1175, ISM-1507"
+      },
+      {
+        "id": "E8-RA-02",
+        "frameworkType": "E8",
+        "strategyId": "E8-RA",
+        "strategyName": "Restrict Administrative Privileges",
+        "level": "ML2",
+        "title": "Restrict Administrative Privileges (ML2)",
+        "description": "Separate dedicated administrative accounts are enforced for local workstation administration vs. domain/cloud infrastructure administration.",
+        "guidance": "Segregate privileged environments (Tier 0/1/2), use Privileged Access Workstations (PAWs) or jump hosts for administrative tasks, and enforce unique per-device local admin passwords (LAPS).",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Restrict Administrative Privileges ML2; ISM-1648, ISM-1649"
+      },
+      {
+        "id": "E8-RA-03",
+        "frameworkType": "E8",
+        "strategyId": "E8-RA",
+        "strategyName": "Restrict Administrative Privileges",
+        "level": "ML3",
+        "title": "Restrict Administrative Privileges (ML3)",
+        "description": "Privileged activities, account creation, and privilege escalations are logged, continuously monitored, and reviewed at least quarterly.",
+        "guidance": "Use Just-In-Time (JIT) privilege elevation, credential guard / Protected Users group to prevent credential caching, and send all privileged audit logs to a tamper-resistant central logging system with automated alerting.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Restrict Administrative Privileges ML3; ISM-1650, ISM-1651"
+      },
+      {
+        "id": "E8-POS-01",
+        "frameworkType": "E8",
+        "strategyId": "E8-POS",
+        "strategyName": "Patch Operating Systems",
+        "level": "ML1",
+        "title": "Patch Operating Systems (ML1)",
+        "description": "Operating systems on workstations and servers with critical or exploited vulnerabilities are patched within one month (or 48 hours for active exploits).",
+        "guidance": "Deploy an automated patch management solution and vulnerability scanner running at least fortnightly; patch internet-facing OS flaws within 2 weeks (48 hours for critical/exploited) and internal OS flaws within 1 month.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Patch Operating Systems ML1; ISM-1695, ISM-1696"
+      },
+      {
+        "id": "E8-POS-02",
+        "frameworkType": "E8",
+        "strategyId": "E8-POS",
+        "strategyName": "Patch Operating Systems",
+        "level": "ML2",
+        "title": "Patch Operating Systems (ML2)",
+        "description": "Operating system patches are applied within two weeks of release; legacy operating systems are replaced or isolated in restricted network segments.",
+        "guidance": "Patch internet-facing server and network device OSs within 48 hours for critical/exploited flaws and 2 weeks otherwise; decommission or strictly isolate unsupported OS versions.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Patch Operating Systems ML2; ISM-1697, ISM-1698"
+      },
+      {
+        "id": "E8-POS-03",
+        "frameworkType": "E8",
+        "strategyId": "E8-POS",
+        "strategyName": "Patch Operating Systems",
+        "level": "ML3",
+        "title": "Patch Operating Systems (ML3)",
+        "description": "Automated OS patch deployment and vulnerability scanning is performed weekly to ensure 100% currency across all endpoints.",
+        "guidance": "Patch all OSs (workstations, servers, and network devices) within 2 weeks (48 hours for critical/exploited flaws), enable automatic OS updates where supported, and immediately retire unsupported OS releases.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Patch Operating Systems ML3; ISM-1699, ISM-1807"
+      },
+      {
+        "id": "E8-MFA-01",
+        "frameworkType": "E8",
+        "strategyId": "E8-MFA",
+        "strategyName": "Multi-Factor Authentication",
+        "level": "ML1",
+        "title": "Multi-Factor Authentication (ML1)",
+        "description": "MFA is required for all users accessing organizational systems remotely (VPNs, web portals, cloud services).",
+        "guidance": "Enforce MFA for all remote access, all online services, and all third-party services storing sensitive organizational data; use app-based TOTP, number-matching push, or hardware tokens rather than SMS where possible.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Multi-Factor Authentication ML1; ISM-1504, ISM-1679"
+      },
+      {
+        "id": "E8-MFA-02",
+        "frameworkType": "E8",
+        "strategyId": "E8-MFA",
+        "strategyName": "Multi-Factor Authentication",
+        "level": "ML2",
+        "title": "Multi-Factor Authentication (ML2)",
+        "description": "MFA is required for all administrative access and for users processing sensitive information on internal networks.",
+        "guidance": "Require phishing-resistant MFA (FIDO2/WebAuthn security keys, Windows Hello for Business, or smart cards) for all privileged accounts and internet-facing user access; log successful and failed MFA events centrally.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Multi-Factor Authentication ML2; ISM-1680, ISM-1681"
+      },
+      {
+        "id": "E8-MFA-03",
+        "frameworkType": "E8",
+        "strategyId": "E8-MFA",
+        "strategyName": "Multi-Factor Authentication",
+        "level": "ML3",
+        "title": "Multi-Factor Authentication (ML3)",
+        "description": "Phishing-resistant MFA (FIDO2/WebAuthn or smart cards) is enforced for all authentications, preventing push-fatigue and credential interception.",
+        "guidance": "Enforce phishing-resistant cryptographic MFA across all users accessing important data repositories, all privileged sessions, and all remote/cloud access, with real-time SIEM alerting on MFA anomalies.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Multi-Factor Authentication ML3; ISM-1682, ISM-1814"
+      },
+      {
+        "id": "E8-RB-01",
+        "frameworkType": "E8",
+        "strategyId": "E8-RB",
+        "strategyName": "Regular Backups",
+        "level": "ML1",
+        "title": "Regular Backups (ML1)",
+        "description": "Backups of critical data, configurations, and software are performed regularly and stored securely off-site or in cloud backups.",
+        "guidance": "Back up important data, software, and configuration settings in a synchronized manner and retain offline or segregated copies for sufficient duration to recover from ransomware or data loss.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Regular Backups ML1; ISM-1511, ISM-1515"
+      },
+      {
+        "id": "E8-RB-02",
+        "frameworkType": "E8",
+        "strategyId": "E8-RB",
+        "strategyName": "Regular Backups",
+        "level": "ML2",
+        "title": "Regular Backups (ML2)",
+        "description": "Backups are protected with immutable storage, separate unprivileged credentials, or physical air-gaps to prevent ransomware deletion.",
+        "guidance": "Prevent unprivileged and standard domain admin accounts from modifying or deleting backups; use immutable/WORM backup vaults, separate identity planes, and multi-person approval for retention changes.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Regular Backups ML2; ISM-1684, ISM-1685"
+      },
+      {
+        "id": "E8-RB-03",
+        "frameworkType": "E8",
+        "strategyId": "E8-RB",
+        "strategyName": "Regular Backups",
+        "level": "ML3",
+        "title": "Regular Backups (ML3)",
+        "description": "Restoration of full system backups is tested at least annually to verify disaster recovery and business continuity procedures.",
+        "guidance": "Perform and document full bare-metal / clean-room restoration exercises as part of initial setup and at least annually (or after major infrastructure changes), verifying integrity and RPO/RTO targets.",
+        "references": "ASD Essential Eight Maturity Model (Nov 2023) — Regular Backups ML3; ISM-1686"
+      }
+    ]
+  }
+}

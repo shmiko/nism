@@ -1,0 +1,163 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2020",
+    "total": 31,
+    "limit": 10,
+    "offset": 0,
+    "count": 10,
+    "results": [
+      {
+        "id": "ZTA-T1",
+        "standard": "ZTA-TENETS",
+        "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+        "category": "Zero Trust Tenets",
+        "section": "2.1 Tenet 1 — Resource Definition",
+        "title": "All Data Sources and Computing Services Are Considered Resources",
+        "levels": [
+          "Core Tenet",
+          "Architecture"
+        ],
+        "description": "An enterprise network may include many different classes of devices, SaaS applications, cloud workloads, and small-footprint sensors sending data to storage. Every data source and computing service—whether on-premises, cloud-hosted, or personal BYOD accessing enterprise data—is treated as a protected resource.",
+        "guidance": "Design & Audit Evidence: Comprehensive asset, SaaS, API, and data-source inventory treating endpoints, microservices, storage buckets, and OT/IoT telemetry as discrete protected resources rather than implicitly trusted subnet members.",
+        "references": "NIST SP 800-207 Section 2.1 (Tenet 1)"
+      },
+      {
+        "id": "ZTA-T2",
+        "standard": "ZTA-TENETS",
+        "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+        "category": "Zero Trust Tenets",
+        "section": "2.1 Tenet 2 — Transport Security",
+        "title": "All Communication Is Secured Regardless of Network Location",
+        "levels": [
+          "Core Tenet",
+          "Data Plane"
+        ],
+        "description": "Network location alone does not imply trust. Access requests from assets located on enterprise-owned network infrastructure must meet the exact same security, authentication, confidentiality, and integrity requirements as requests originating from any external or non-enterprise network.",
+        "guidance": "Design & Audit Evidence: End-to-end encrypted transport (TLS 1.3, mTLS, IPsec/WireGuard, SSH) enforced across internal LANs, east-west service-to-service traffic, and remote links—eliminating unencrypted cleartext internal protocols.",
+        "references": "NIST SP 800-207 Section 2.1 (Tenet 2)"
+      },
+      {
+        "id": "ZTA-T3",
+        "standard": "ZTA-TENETS",
+        "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+        "category": "Zero Trust Tenets",
+        "section": "2.1 Tenet 3 — Per-Session Access",
+        "title": "Access to Individual Enterprise Resources Is Granted on a Per-Session Basis",
+        "levels": [
+          "Core Tenet",
+          "Access Control"
+        ],
+        "description": "Trust in the requester is evaluated before access is granted, and access is granted with the least privileges needed to complete the task. Authentication and authorization to one resource must not automatically grant access to a different resource.",
+        "guidance": "Design & Audit Evidence: Short-lived session tokens (OIDC/OAuth2/JWT, ephemeral certs), scoped per-application/per-workload authorization policies, and no blanket VPN subnet access granting lateral movement.",
+        "references": "NIST SP 800-207 Section 2.1 (Tenet 3)"
+      },
+      {
+        "id": "ZTA-T4",
+        "standard": "ZTA-TENETS",
+        "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+        "category": "Zero Trust Tenets",
+        "section": "2.1 Tenet 4 — Dynamic Policy",
+        "title": "Access to Resources Is Determined by Dynamic Policy",
+        "levels": [
+          "Core Tenet",
+          "Control Plane"
+        ],
+        "description": "Access decisions are driven by dynamic policies incorporating observable states of client identity, application/service, and the requesting asset, alongside behavioral and environmental attributes (such as device software version, network location, time/date, previously observed usage, and installed credentials).",
+        "guidance": "Design & Audit Evidence: Attribute-Based Access Control (ABAC) / context-aware policy rules evaluating user identity, MFA strength, device compliance posture, geolocation, and behavioral signals prior to issuing session access.",
+        "references": "NIST SP 800-207 Section 2.1 (Tenet 4)"
+      },
+      {
+        "id": "ZTA-T5",
+        "standard": "ZTA-TENETS",
+        "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+        "category": "Zero Trust Tenets",
+        "section": "2.1 Tenet 5 — Asset Integrity Monitoring",
+        "title": "Enterprise Monitors and Measures Integrity and Security Posture of All Owned and Associated Assets",
+        "levels": [
+          "Core Tenet",
+          "Telemetry"
+        ],
+        "description": "No asset is inherently trusted. The enterprise evaluates the security posture of every asset when evaluating a resource request, applies patches and configuration fixes via Continuous Diagnostics and Mitigation (CDM) or equivalent systems, and denies or restricts access to subverted or unpatched assets.",
+        "guidance": "Design & Audit Evidence: Endpoint Detection & Response (EDR), MDM/UEM posture attestation, vulnerability scanning, and automated quarantine/remediation rules integrated directly with Policy Engine decisions.",
+        "references": "NIST SP 800-207 Section 2.1 (Tenet 5)"
+      },
+      {
+        "id": "ZTA-T6",
+        "standard": "ZTA-TENETS",
+        "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+        "category": "Zero Trust Tenets",
+        "section": "2.1 Tenet 6 — Dynamic Authentication & Authorization",
+        "title": "All Resource Authentication and Authorization Are Dynamic and Strictly Enforced Before Access",
+        "levels": [
+          "Core Tenet",
+          "Control Plane"
+        ],
+        "description": "Zero trust is a continuous cycle of obtaining access, scanning and assessing threats, adapting, and continually re-evaluating trust in ongoing communication. Enterprises enforce multi-factor authentication (MFA) and continual re-authentication/re-authorization throughout session lifecycles rather than static once-per-day checks.",
+        "guidance": "Design & Audit Evidence: Phishing-resistant MFA (FIDO2/WebAuthn, PIV/smartcard), Continuous Access Evaluation Protocol (CAEP) / token revocation hooks, and step-up authentication for sensitive actions.",
+        "references": "NIST SP 800-207 Section 2.1 (Tenet 6)"
+      },
+      {
+        "id": "ZTA-T7",
+        "standard": "ZTA-TENETS",
+        "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+        "category": "Zero Trust Tenets",
+        "section": "2.1 Tenet 7 — Telemetry & Posture Improvement",
+        "title": "Collect Information on Asset, Network, and Communications State to Improve Security Posture",
+        "levels": [
+          "Core Tenet",
+          "Telemetry"
+        ],
+        "description": "The enterprise collects as much telemetry as possible about the current state of assets, network infrastructure, and communications, feeding that data back into policy creation, SIEM analytics, and trust algorithms to continuously harden access governance.",
+        "guidance": "Design & Audit Evidence: Centralized logging pipeline capturing authentication events, PEP connection telemetry, DNS/TLS metadata, and asset health feeds used to tune policies and detect anomalous access patterns.",
+        "references": "NIST SP 800-207 Section 2.1 (Tenet 7)"
+      },
+      {
+        "id": "ZTA-V1",
+        "standard": "ZTA-TENETS",
+        "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+        "category": "Zero Trust Assumptions",
+        "section": "2.2 Zero Trust View of a Network",
+        "title": "Eliminate Implicit Trust Zones and Protect Non-Enterprise & Hybrid Boundaries",
+        "levels": [
+          "Core Tenet",
+          "Architecture"
+        ],
+        "description": "ZTA assumes the entire private network is not an implicit trust zone, devices on the network may not be enterprise-owned or configurable (e.g., BYOD, contractor, partner, and IoT assets), and enterprise resources may reside on cloud/external infrastructure accessed across untrusted networks.",
+        "guidance": "Design & Audit Evidence: Network architecture diagrams showing removal of trusted flat internal zones, explicit boundary mediation for BYOD/contractor assets, and unified policy enforcement across on-premises and cloud workloads.",
+        "references": "NIST SP 800-207 Section 2.2"
+      },
+      {
+        "id": "ZTA-C-PE",
+        "standard": "ZTA-COMP",
+        "standardName": "Section 3.1 — Logical Components of Zero Trust Architecture",
+        "category": "Core Decision Components",
+        "section": "3.1 Policy Engine (PE)",
+        "title": "Policy Engine — Trust Evaluation and Access Decision Point",
+        "levels": [
+          "Control Plane",
+          "Policy Decision"
+        ],
+        "description": "The Policy Engine (PE) is responsible for the ultimate decision to grant, deny, or revoke access to a resource for a given subject. It calculates trust scores/decisions by evaluating enterprise policy against external telemetry inputs via a Trust Algorithm, logs the decision, and instructs the Policy Administrator to execute it.",
+        "guidance": "Design & Audit Evidence: Policy Decision Point (PDP) documentation, declarative access policy repository, trust algorithm configuration, and immutable decision audit logs.",
+        "references": "NIST SP 800-207 Section 3.1 (Policy Engine)"
+      },
+      {
+        "id": "ZTA-C-PA",
+        "standard": "ZTA-COMP",
+        "standardName": "Section 3.1 — Logical Components of Zero Trust Architecture",
+        "category": "Core Decision Components",
+        "section": "3.1 Policy Administrator (PA)",
+        "title": "Policy Administrator — Session Path Orchestration & Token Issuance",
+        "levels": [
+          "Control Plane",
+          "Session Control"
+        ],
+        "description": "The Policy Administrator (PA) establishes and/or shuts down the communication path between a subject and a resource (it acts as the controller signaling the PEP). It generates session-specific authentication tokens or credentials used by a client to access an enterprise resource and commands the PEP to open or terminate sessions.",
+        "guidance": "Design & Audit Evidence: Control-plane orchestration logs, short-lived credential/token issuance configuration (STS/OIDC/ephemeral mTLS), and session teardown latency verification upon PE revocation.",
+        "references": "NIST SP 800-207 Section 3.1 (Policy Administrator)"
+      }
+    ]
+  }
+}

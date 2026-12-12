@@ -1,0 +1,713 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2022",
+    "total": 61,
+    "limit": 50,
+    "offset": 0,
+    "count": 50,
+    "results": [
+      {
+        "id": "CC1.1",
+        "standard": "CC1",
+        "standardName": "CC1: Control Environment (COSO Principles 1–5)",
+        "category": "Control Environment",
+        "section": "COSO Principle 1 — Integrity & Ethical Values",
+        "title": "Demonstrate Commitment to Integrity & Ethical Values",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity demonstrates a commitment to integrity and ethical values through standards of conduct, leadership tone, and enforcement of disciplinary actions for deviations.",
+        "guidance": "Type I/II Evidence: Signed Code of Conduct / Ethics policies, annual employee acknowledgements, background screening checks, and disciplinary escalation procedures.",
+        "references": "AICPA TSC CC1.1; COSO Principle 1"
+      },
+      {
+        "id": "CC1.2",
+        "standard": "CC1",
+        "standardName": "CC1: Control Environment (COSO Principles 1–5)",
+        "category": "Control Environment",
+        "section": "COSO Principle 2 — Board Independence & Oversight",
+        "title": "Exercise Independent Board & Governance Oversight",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The board of directors demonstrates independence from management and exercises oversight of the development and performance of internal control.",
+        "guidance": "Type I/II Evidence: Board/Audit Committee charter, quarterly security & risk committee meeting minutes, and independent CISO reporting channels.",
+        "references": "AICPA TSC CC1.2; COSO Principle 2"
+      },
+      {
+        "id": "CC1.3",
+        "standard": "CC1",
+        "standardName": "CC1: Control Environment (COSO Principles 1–5)",
+        "category": "Control Environment",
+        "section": "COSO Principle 3 — Structure, Authority & Responsibility",
+        "title": "Establish Structures, Reporting Lines & Authorities",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "Management establishes, with board oversight, structures, reporting lines, and appropriate authorities and responsibilities in the pursuit of objectives.",
+        "guidance": "Type I/II Evidence: Current organisational charts, security RACI matrices, system owner role definitions, and delegated approval authorities.",
+        "references": "AICPA TSC CC1.3; COSO Principle 3"
+      },
+      {
+        "id": "CC1.4",
+        "standard": "CC1",
+        "standardName": "CC1: Control Environment (COSO Principles 1–5)",
+        "category": "Control Environment",
+        "section": "COSO Principle 4 — Commitment to Competence",
+        "title": "Attract, Develop & Retain Competent Personnel",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity demonstrates a commitment to attract, develop, and retain competent individuals in alignment with security and operational objectives.",
+        "guidance": "Type I/II Evidence: Role job descriptions requiring security qualifications, onboarding checks, annual security awareness & role-specific training completion logs.",
+        "references": "AICPA TSC CC1.4; COSO Principle 4"
+      },
+      {
+        "id": "CC1.5",
+        "standard": "CC1",
+        "standardName": "CC1: Control Environment (COSO Principles 1–5)",
+        "category": "Control Environment",
+        "section": "COSO Principle 5 — Individual Accountability",
+        "title": "Enforce Accountability for Internal Control Responsibilities",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity holds individuals accountable for their internal control responsibilities in the pursuit of objectives through performance evaluations and incentives.",
+        "guidance": "Type I/II Evidence: Annual performance review criteria incorporating security/compliance responsibilities and documented remediation accountability.",
+        "references": "AICPA TSC CC1.5; COSO Principle 5"
+      },
+      {
+        "id": "CC2.1",
+        "standard": "CC2",
+        "standardName": "CC2: Communication and Information (COSO Principles 13–15)",
+        "category": "Communication & Information",
+        "section": "COSO Principle 13 — Relevant Quality Information",
+        "title": "Obtain & Use Relevant, Quality Information to Support Controls",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity obtains or generates and uses relevant, quality information to support the functioning of internal control.",
+        "guidance": "Type I/II Evidence: Asset & data inventories, SIEM/log ingestion health checks, ticketing workflows, and data-classification registers supporting control execution.",
+        "references": "AICPA TSC CC2.1; COSO Principle 13"
+      },
+      {
+        "id": "CC2.2",
+        "standard": "CC2",
+        "standardName": "CC2: Communication and Information (COSO Principles 13–15)",
+        "category": "Communication & Information",
+        "section": "COSO Principle 14 — Internal Communication",
+        "title": "Internally Communicate Security Objectives & Responsibilities",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity internally communicates information, including objectives and responsibilities for internal control, necessary to support the functioning of internal control.",
+        "guidance": "Type I/II Evidence: Published InfoSec policy portal, policy acknowledgement tracking, security advisories, and confidential whistleblower/incident reporting channels.",
+        "references": "AICPA TSC CC2.2; COSO Principle 14"
+      },
+      {
+        "id": "CC2.3",
+        "standard": "CC2",
+        "standardName": "CC2: Communication and Information (COSO Principles 13–15)",
+        "category": "Communication & Information",
+        "section": "COSO Principle 15 — External Communication",
+        "title": "Communicate with External Parties on Security & Commitments",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity communicates with external parties regarding matters affecting the functioning of internal control, including system descriptions, SLAs, and security incidents.",
+        "guidance": "Type I/II Evidence: Customer contracts/MSAs, trust centre status pages, vulnerability disclosure policies (security.txt), and breach notification procedures.",
+        "references": "AICPA TSC CC2.3; COSO Principle 15"
+      },
+      {
+        "id": "CC3.1",
+        "standard": "CC3",
+        "standardName": "CC3: Risk Assessment (COSO Principles 6–9)",
+        "category": "Risk Assessment",
+        "section": "COSO Principle 6 — Specify Suitable Objectives",
+        "title": "Specify Objectives Clearly to Identify & Assess Risks",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity specifies objectives with sufficient clarity to enable the identification and assessment of risks relating to security, availability, processing integrity, confidentiality, and privacy.",
+        "guidance": "Type I/II Evidence: Risk Management Policy defining risk tolerance/appetite criteria, materiality thresholds, and alignment with service commitments.",
+        "references": "AICPA TSC CC3.1; COSO Principle 6"
+      },
+      {
+        "id": "CC3.2",
+        "standard": "CC3",
+        "standardName": "CC3: Risk Assessment (COSO Principles 6–9)",
+        "category": "Risk Assessment",
+        "section": "COSO Principle 7 — Identify & Analyse Risks",
+        "title": "Identify Risks & Analyse Likelihood/Impact Across Entities",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity identifies risks to the achievement of its objectives across the entity and analyses risks as a basis for determining how the risks should be managed.",
+        "guidance": "Type I/II Evidence: Annual (and ad-hoc) formal Risk Assessment register, threat modelling outputs, risk scoring matrix, and leadership-approved treatment plans.",
+        "references": "AICPA TSC CC3.2; COSO Principle 7"
+      },
+      {
+        "id": "CC3.3",
+        "standard": "CC3",
+        "standardName": "CC3: Risk Assessment (COSO Principles 6–9)",
+        "category": "Risk Assessment",
+        "section": "COSO Principle 8 — Fraud Risk Assessment",
+        "title": "Consider Potential for Fraud & Insider Threat in Risk Assessment",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity considers the potential for fraud in assessing risks to the achievement of objectives, including management override and privileged insider misuse.",
+        "guidance": "Type I/II Evidence: Explicit fraud/insider-threat scenarios inside the risk register, segregation-of-duties (SoD) reviews, and privilege abuse controls.",
+        "references": "AICPA TSC CC3.3; COSO Principle 8"
+      },
+      {
+        "id": "CC3.4",
+        "standard": "CC3",
+        "standardName": "CC3: Risk Assessment (COSO Principles 6–9)",
+        "category": "Risk Assessment",
+        "section": "COSO Principle 9 — Identify & Assess Significant Change",
+        "title": "Identify & Assess Changes That Could Impact Internal Control",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity identifies and assesses changes that could significantly impact the system of internal control, including cloud migrations, new AI/product features, M&A, or regulatory shifts.",
+        "guidance": "Type I/II Evidence: Architecture Review Board / CAB risk assessments for major system changes, new vendor onboarding reviews, and regulatory tracking logs.",
+        "references": "AICPA TSC CC3.4; COSO Principle 9"
+      },
+      {
+        "id": "CC4.1",
+        "standard": "CC4",
+        "standardName": "CC4: Monitoring Activities (COSO Principles 16–17)",
+        "category": "Monitoring Activities",
+        "section": "COSO Principle 16 — Ongoing & Separate Evaluations",
+        "title": "Conduct Ongoing & Separate Control Evaluations",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity selects, develops, and performs ongoing and/or separate evaluations to ascertain whether the components of internal control are present and functioning.",
+        "guidance": "Type I/II Evidence: Continuous compliance monitoring dashboards, internal security audits, independent penetration test reports, and key control health metrics.",
+        "references": "AICPA TSC CC4.1; COSO Principle 16"
+      },
+      {
+        "id": "CC4.2",
+        "standard": "CC4",
+        "standardName": "CC4: Monitoring Activities (COSO Principles 16–17)",
+        "category": "Monitoring Activities",
+        "section": "COSO Principle 17 — Evaluate & Communicate Deficiencies",
+        "title": "Evaluate & Remediate Internal Control Deficiencies Timely",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity evaluates and communicates internal control deficiencies in a timely manner to those parties responsible for taking corrective action, including senior management and the board.",
+        "guidance": "Type I/II Evidence: Audit/pen-test finding trackers (POA&M / Jira), root-cause analysis records, SLA remediation tracking, and executive status reporting.",
+        "references": "AICPA TSC CC4.2; COSO Principle 17"
+      },
+      {
+        "id": "CC5.1",
+        "standard": "CC5",
+        "standardName": "CC5: Control Activities (COSO Principles 10–12)",
+        "category": "Control Activities",
+        "section": "COSO Principle 10 — Select & Develop Controls",
+        "title": "Select & Develop Control Activities That Mitigate Risks",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity selects and develops control activities that contribute to the mitigation of risks to the achievement of objectives to acceptable levels.",
+        "guidance": "Type I/II Evidence: Control matrix mapping identified risks to preventative/detective technical and manual controls, including segregation of duties.",
+        "references": "AICPA TSC CC5.1; COSO Principle 10"
+      },
+      {
+        "id": "CC5.2",
+        "standard": "CC5",
+        "standardName": "CC5: Control Activities (COSO Principles 10–12)",
+        "category": "Control Activities",
+        "section": "COSO Principle 11 — Technology General Controls",
+        "title": "Select & Develop General Control Activities Over Technology",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity selects and develops general control activities over technology to support the achievement of objectives across infrastructure, SDLC, and operations.",
+        "guidance": "Type I/II Evidence: Infrastructure hardening standards (CIS Benchmarks), SDLC security standards, automated configuration management, and backup policies.",
+        "references": "AICPA TSC CC5.2; COSO Principle 11"
+      },
+      {
+        "id": "CC5.3",
+        "standard": "CC5",
+        "standardName": "CC5: Control Activities (COSO Principles 10–12)",
+        "category": "Control Activities",
+        "section": "COSO Principle 12 — Deploy Through Policies & Procedures",
+        "title": "Deploy Control Activities Through Formal Policies & Procedures",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity deploys control activities through policies that establish what is expected and in procedures that put policies into action, reviewed at least annually.",
+        "guidance": "Type I/II Evidence: Documented Information Security Policy suite with version history, annual management review & approval sign-offs, and SOP runbooks.",
+        "references": "AICPA TSC CC5.3; COSO Principle 12"
+      },
+      {
+        "id": "CC6.1",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Logical Access",
+        "section": "CC6.1 — Access Software, Infrastructure & Data",
+        "title": "Restrict Logical Access via Authentication, MFA & Encryption Keys",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet objectives.",
+        "guidance": "Type I/II Evidence: SSO/IdP configuration, phishing-resistant or strong MFA enforcement for all users and production access, password/key strength policies, and KMS encryption-at-rest configs.",
+        "references": "AICPA TSC CC6.1; NIST AC-2 / IA-2"
+      },
+      {
+        "id": "CC6.2",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Access Lifecycle",
+        "section": "CC6.2 — User Registration, Provisioning & Revocation",
+        "title": "Register, Authorise & Promptly Revoke User Access",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "Prior to issuing system credentials and granting system access, the entity registers and authorises new internal and external users and removes access when no longer required.",
+        "guidance": "Type I/II Evidence: Sampled onboarding access request approvals (tickets) and termination deprovisioning logs confirming revocation within SLA (e.g., 24 hours).",
+        "references": "AICPA TSC CC6.2; ISM-0430 / ISM-1402"
+      },
+      {
+        "id": "CC6.3",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Authorisation & Reviews",
+        "section": "CC6.3 — Role-Based Access & Periodic Reviews",
+        "title": "Enforce Least Privilege & Conduct Periodic Access Reviews",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity authorises, modifies, and removes access to data, software, functions, and other protected information assets based on roles, responsibilities, and periodic recertification.",
+        "guidance": "Type I/II Evidence: RBAC group memberships, quarterly/semi-annual user access review tickets with manager sign-off, and proof of revoked excess privileges.",
+        "references": "AICPA TSC CC6.3; NIST AC-6"
+      },
+      {
+        "id": "CC6.4",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Physical Security",
+        "section": "CC6.4 — Physical Access Restrictions",
+        "title": "Restrict Physical Access to Facilities & Protected Assets",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity restricts physical access to facilities and protected information assets (for example, data centre facilities, backup media storage, and other sensitive locations) to authorised personnel.",
+        "guidance": "Type I/II Evidence: Badge/biometric office access controls, visitor logs, CCTV, and reviewed SOC 2 / ISO 27001 reports (carve-out/CUEC) for cloud/colocation data centres.",
+        "references": "AICPA TSC CC6.4; NIST PE-3"
+      },
+      {
+        "id": "CC6.5",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Asset Disposal",
+        "section": "CC6.5 — Discontinue Physical & Logical Protections",
+        "title": "Securely Dispose & Sanitise Assets Containing Protected Data",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity discontinues logical and physical protections over physical assets only after the ability to read or recover data and software from those assets has been diminished and is no longer required.",
+        "guidance": "Type I/II Evidence: NIST SP 800-88 media sanitisation/destruction certificates, encrypted disk crypto-shredding logs, and hardware decommissioning tickets.",
+        "references": "AICPA TSC CC6.5; NIST MP-6"
+      },
+      {
+        "id": "CC6.6",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Network & Transmission",
+        "section": "CC6.6 — External Threats & Boundary Protection",
+        "title": "Protect External Boundaries & Encrypt Data in Transit",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity implements logical access security measures to protect against threats from sources outside its system boundaries.",
+        "guidance": "Type I/II Evidence: WAF, firewalls/security groups, VPC network segmentation, VPN/ZTNA for admin planes, and TLS 1.2+/1.3 enforcement for external transmissions.",
+        "references": "AICPA TSC CC6.6; NIST SC-7 / SC-8"
+      },
+      {
+        "id": "CC6.7",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Data Movement & Endpoint",
+        "section": "CC6.7 — Transmission, Movement & Endpoint Protection",
+        "title": "Restrict & Protect Data Transmission and Removable/Mobile Media",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity restricts the transmission, movement, and removal of information to authorised internal and external users and processes, and protects it during transmission, movement, or removal.",
+        "guidance": "Type I/II Evidence: MDM disk encryption (BitLocker/FileVault), DLP rules, SFTP/TLS encrypted APIs, and USB/removable storage restrictions.",
+        "references": "AICPA TSC CC6.7; NIST SC-8 / MP-5"
+      },
+      {
+        "id": "CC6.8",
+        "standard": "CC6",
+        "standardName": "CC6: Logical and Physical Access Controls",
+        "category": "Malware Defence",
+        "section": "CC6.8 — Prevent & Detect Unauthorised Software",
+        "title": "Prevent, Detect & Mitigate Malicious or Unauthorised Software",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity implements controls to prevent or detect and act upon the introduction of unauthorised or malicious software to meet the entity's objectives.",
+        "guidance": "Type I/II Evidence: Managed EDR/antivirus fleet deployment coverage, automated signature updates, application allowlisting, and MDM software-installation locks.",
+        "references": "AICPA TSC CC6.8; NIST SI-3"
+      },
+      {
+        "id": "CC7.1",
+        "standard": "CC7",
+        "standardName": "CC7: System Operations",
+        "category": "Vulnerability Management",
+        "section": "CC7.1 — Detect Configuration Changes & Vulnerabilities",
+        "title": "Monitor Infrastructure Changes & Scan for Vulnerabilities",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "To meet its objectives, the entity uses detection and monitoring procedures to identify (1) changes to configurations that result in the introduction of new vulnerabilities, and (2) susceptibilities to newly discovered vulnerabilities.",
+        "guidance": "Type I/II Evidence: Scheduled authenticated vulnerability scans, container/dependency SCA scans, CSPM drift alerts, and timely critical/high patching evidence.",
+        "references": "AICPA TSC CC7.1; NIST RA-5 / SI-2"
+      },
+      {
+        "id": "CC7.2",
+        "standard": "CC7",
+        "standardName": "CC7: System Operations",
+        "category": "Security Monitoring",
+        "section": "CC7.2 — Monitor Components for Anomalies",
+        "title": "Monitor System Components & Telemetry for Security Anomalies",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity monitors system components and the operation of those components for anomalies that are indicative of malicious acts, natural disasters, and errors affecting the entity's ability to meet its objectives.",
+        "guidance": "Type I/II Evidence: Centralised SIEM/log aggregation, automated alerting rules, 24/7 SOC/on-call escalation, and protected immutable audit log storage.",
+        "references": "AICPA TSC CC7.2; NIST AU-6 / SI-4"
+      },
+      {
+        "id": "CC7.3",
+        "standard": "CC7",
+        "standardName": "CC7: System Operations",
+        "category": "Incident Triage",
+        "section": "CC7.3 — Evaluate Security Events",
+        "title": "Evaluate Detected Security Events to Identify Incidents",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity evaluates security events to determine whether they could or have resulted in a failure of the entity to meet its objectives (security incidents) and, if so, takes actions to prevent or address such failures.",
+        "guidance": "Type I/II Evidence: Alert triage tickets, severity classification criteria, escalation records, and SOC runbooks distinguishing false positives from true incidents.",
+        "references": "AICPA TSC CC7.3; NIST IR-4"
+      },
+      {
+        "id": "CC7.4",
+        "standard": "CC7",
+        "standardName": "CC7: System Operations",
+        "category": "Incident Response",
+        "section": "CC7.4 — Respond to Security Incidents",
+        "title": "Execute Incident Response, Containment & Stakeholder Notification",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity responds to identified security incidents by executing a defined incident response program to understand, contain, remediate, and communicate security incidents, as appropriate.",
+        "guidance": "Type I/II Evidence: Formal Incident Response Plan, annual tabletop exercise results, incident containment/post-mortem records, and breach notification workflows.",
+        "references": "AICPA TSC CC7.4; NIST IR-8"
+      },
+      {
+        "id": "CC7.5",
+        "standard": "CC7",
+        "standardName": "CC7: System Operations",
+        "category": "Incident Recovery",
+        "section": "CC7.5 — Recover from Identified Incidents",
+        "title": "Recover Operations & Remediate Root Causes Post-Incident",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity identifies, develops, and implements activities to recover from identified security incidents.",
+        "guidance": "Type I/II Evidence: Post-incident reviews (lessons learned), verified system restoration logs, credential rotations, and follow-up preventative controls.",
+        "references": "AICPA TSC CC7.5; NIST IR-4 / CP-10"
+      },
+      {
+        "id": "CC8.1",
+        "standard": "CC8",
+        "standardName": "CC8: Change Management",
+        "category": "Change Management",
+        "section": "CC8.1 — Software, Infrastructure & Configuration Changes",
+        "title": "Authorise, Test, Approve & Segregate Production Changes",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity authorises, designs, develops or acquires, configures, documents, tests, approves, and implements changes to infrastructure, data, software, and procedures to meet its objectives.",
+        "guidance": "Type I/II Evidence: Git pull-request peer approvals (branch protection preventing self-merge), CI/CD automated tests/security gates, change tickets, and emergency change retrospective approvals.",
+        "references": "AICPA TSC CC8.1; NIST CM-3"
+      },
+      {
+        "id": "CC9.1",
+        "standard": "CC9",
+        "standardName": "CC9: Risk Mitigation",
+        "category": "Business Continuity Risk",
+        "section": "CC9.1 — Identify & Mitigate Business Disruption Risks",
+        "title": "Mitigate Operational & Business Disruption Risks",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity identifies, selects, and develops risk mitigation activities for risks arising from potential business disruptions.",
+        "guidance": "Type I/II Evidence: Business Impact Analysis (BIA), Business Continuity Plan (BCP), multi-zone redundancy, and cyber/business interruption insurance reviews.",
+        "references": "AICPA TSC CC9.1; ISO 22301"
+      },
+      {
+        "id": "CC9.2",
+        "standard": "CC9",
+        "standardName": "CC9: Risk Mitigation",
+        "category": "Vendor Risk Management",
+        "section": "CC9.2 — Assess & Manage Vendor & Partner Risks",
+        "title": "Assess & Monitor Vendors and Subservice Organisations",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity assesses and manages risks associated with vendors and business partners, including reviewing subservice organisations' SOC 2 / security attestations and CUECs.",
+        "guidance": "Type I/II Evidence: Vendor inventory with criticality tiers, pre-contract security assessments, annual SOC 2 / ISO 27001 reviews with CUEC mapping, and DPA/SLA contracts.",
+        "references": "AICPA TSC CC9.2; NIST SR-3 / SA-9"
+      },
+      {
+        "id": "A1.1",
+        "standard": "A1",
+        "standardName": "A1: Availability Additional Criteria",
+        "category": "Capacity Management",
+        "section": "A1.1 — Current Processing Capacity & Projections",
+        "title": "Maintain, Monitor & Forecast Processing Capacity",
+        "levels": [
+          "Availability"
+        ],
+        "description": "The entity maintains, monitors, and evaluates current processing capacity and use of system components (infrastructure, data, and software) to manage capacity demand and to enable the implementation of additional capacity to help meet its objectives.",
+        "guidance": "Type I/II Evidence: CPU/memory/storage/DB telemetry dashboards, auto-scaling policies, capacity threshold alerts, and quarterly capacity forecasting reviews.",
+        "references": "AICPA TSC A1.1"
+      },
+      {
+        "id": "A1.2",
+        "standard": "A1",
+        "standardName": "A1: Availability Additional Criteria",
+        "category": "Backup & Redundancy",
+        "section": "A1.2 — Environmental Protections, Redundancy & Backups",
+        "title": "Implement Environmental Protections, Failover & Encrypted Backups",
+        "levels": [
+          "Availability"
+        ],
+        "description": "The entity authorises, designs, develops or acquires, implements, operates, approves, maintains, and monitors environmental protections, software, data back-up processes, and recovery infrastructure to meet its objectives.",
+        "guidance": "Type I/II Evidence: Multi-AZ/multi-region failover architecture, automated encrypted backup schedules with off-site/immutable storage, and backup failure alerting.",
+        "references": "AICPA TSC A1.2; NIST CP-9"
+      },
+      {
+        "id": "A1.3",
+        "standard": "A1",
+        "standardName": "A1: Availability Additional Criteria",
+        "category": "Disaster Recovery Testing",
+        "section": "A1.3 — Recovery Plan Testing & RTO/RPO Verification",
+        "title": "Test Recovery Plan Procedures & Backup Restorations Annually",
+        "levels": [
+          "Availability"
+        ],
+        "description": "The entity tests recovery plan procedures supporting system recovery to meet its objectives.",
+        "guidance": "Type I/II Evidence: Annual Disaster Recovery (DR) simulation reports, live backup restoration test logs verifying RTO/RPO metrics, and remediation action items.",
+        "references": "AICPA TSC A1.3; NIST CP-4"
+      },
+      {
+        "id": "PI1.1",
+        "standard": "PI1",
+        "standardName": "PI1: Processing Integrity Additional Criteria",
+        "category": "Integrity Specifications",
+        "section": "PI1.1 — Processing Quality Information & Specifications",
+        "title": "Define & Communicate Processing Integrity Commitments & Metadata",
+        "levels": [
+          "Processing Integrity"
+        ],
+        "description": "The entity obtains or generates, uses, and communicates relevant, quality information regarding the objectives related to processing, including definitions of data processed and product and service specifications, to support the use of products and services.",
+        "guidance": "Type I/II Evidence: Published API/data schemas, processing SLA documentation, schema validation specs, and reconciliation specifications.",
+        "references": "AICPA TSC PI1.1"
+      },
+      {
+        "id": "PI1.2",
+        "standard": "PI1",
+        "standardName": "PI1: Processing Integrity Additional Criteria",
+        "category": "Input Validation",
+        "section": "PI1.2 — Input Completeness, Accuracy & Authorisation",
+        "title": "Validate System Inputs for Completeness, Accuracy & Authorisation",
+        "levels": [
+          "Processing Integrity"
+        ],
+        "description": "The entity implements policies and procedures over system inputs, including controls over completeness and accuracy, to result in products, services, and reporting to meet the entity's objectives.",
+        "guidance": "Type I/II Evidence: Input schema/type validation controls, checksum/hash checks, duplicate-submission prevention, and error-queue monitoring.",
+        "references": "AICPA TSC PI1.2; NIST SI-10"
+      },
+      {
+        "id": "PI1.3",
+        "standard": "PI1",
+        "standardName": "PI1: Processing Integrity Additional Criteria",
+        "category": "Processing Accuracy",
+        "section": "PI1.3 — Processing Execution & Error Handling",
+        "title": "Verify System Processing Accuracy, Completeness & Timeliness",
+        "levels": [
+          "Processing Integrity"
+        ],
+        "description": "The entity implements policies and procedures over system processing to result in products, services, and reporting to meet the entity's objectives.",
+        "guidance": "Type I/II Evidence: Automated batch/job monitoring, idempotency checks, automated reconciliation controls, and exception-resolution logs.",
+        "references": "AICPA TSC PI1.3"
+      },
+      {
+        "id": "PI1.4",
+        "standard": "PI1",
+        "standardName": "PI1: Processing Integrity Additional Criteria",
+        "category": "Output Integrity",
+        "section": "PI1.4 — Accurate, Complete & Timely Output Delivery",
+        "title": "Protect & Verify System Outputs Before External Delivery",
+        "levels": [
+          "Processing Integrity"
+        ],
+        "description": "The entity implements policies and procedures to make available or deliver output completely, accurately, and timely in accordance with specifications to meet the entity's objectives.",
+        "guidance": "Type I/II Evidence: Output reconciliation reports, webhook/report delivery acknowledgements, retry/dead-letter queues, and digital signature/checksum verification.",
+        "references": "AICPA TSC PI1.4"
+      },
+      {
+        "id": "PI1.5",
+        "standard": "PI1",
+        "standardName": "PI1: Processing Integrity Additional Criteria",
+        "category": "Stored Data Integrity",
+        "section": "PI1.5 — Integrity of Stored Processing Artifacts",
+        "title": "Protect Stored Records & Processing Files Against Unauthorised Modification",
+        "levels": [
+          "Processing Integrity"
+        ],
+        "description": "The entity implements policies and procedures to store inputs, items in processing, and outputs completely, accurately, and timely in accordance with system specifications to meet the entity's objectives.",
+        "guidance": "Type I/II Evidence: Database referential integrity constraints, append-only/audit-logged transaction tables, and restricted direct production DB write access.",
+        "references": "AICPA TSC PI1.5"
+      },
+      {
+        "id": "C1.1",
+        "standard": "C1",
+        "standardName": "C1: Confidentiality Additional Criteria",
+        "category": "Confidential Data Protection",
+        "section": "C1.1 — Identify & Maintain Confidential Information",
+        "title": "Identify, Classify & Protect Confidential Information",
+        "levels": [
+          "Confidentiality"
+        ],
+        "description": "The entity identifies and maintains confidential information to meet the entity's objectives related to confidentiality.",
+        "guidance": "Type I/II Evidence: Data Classification Policy, confidential data discovery/tagging, NDA requirements, field-level/at-rest encryption, and non-prod data masking.",
+        "references": "AICPA TSC C1.1; ISO 27001 A.5.12"
+      },
+      {
+        "id": "C1.2",
+        "standard": "C1",
+        "standardName": "C1: Confidentiality Additional Criteria",
+        "category": "Confidential Disposal",
+        "section": "C1.2 — Dispose of Confidential Information",
+        "title": "Enforce Retention Schedules & Securely Dispose of Confidential Data",
+        "levels": [
+          "Confidentiality"
+        ],
+        "description": "The entity disposes of confidential information to meet the entity's objectives related to confidentiality.",
+        "guidance": "Type I/II Evidence: Data Retention & Disposal Policy, automated TTL/purge jobs, customer offboarding data-deletion confirmations, and cryptographic erasure logs.",
+        "references": "AICPA TSC C1.2; NIST MP-6"
+      },
+      {
+        "id": "P1.1",
+        "standard": "P-SERIES",
+        "standardName": "P1–P8: Privacy Additional Criteria (Personal Information)",
+        "category": "Notice & Communication",
+        "section": "P1.1 — Privacy Notice",
+        "title": "Provide Clear, Accessible Privacy Notices Before Collection",
+        "levels": [
+          "Privacy"
+        ],
+        "description": "The entity provides notice to data subjects about its privacy practices to meet the entity's objectives related to privacy.",
+        "guidance": "Type I/II Evidence: Publicly posted Privacy Policy specifying collection purposes, lawful basis, third-party disclosures, retention, and DPO/privacy contact details.",
+        "references": "AICPA TSC P1.1; GDPR Art. 13; AU APPs 1 & 5"
+      },
+      {
+        "id": "P2.1",
+        "standard": "P-SERIES",
+        "standardName": "P1–P8: Privacy Additional Criteria (Personal Information)",
+        "category": "Choice & Consent",
+        "section": "P2.1 — Data Subject Choice & Consent",
+        "title": "Communicate Choices & Obtain Explicit/Implicit Consent",
+        "levels": [
+          "Privacy"
+        ],
+        "description": "The entity communicates choices available regarding the collection, use, and disclosure of personal information to data subjects and the consequences of each choice, obtaining consent where required.",
+        "guidance": "Type I/II Evidence: Cookie/marketing preference centres, consent capture timestamps, opt-out workflows, and withdrawal-of-consent mechanisms.",
+        "references": "AICPA TSC P2.1; GDPR Art. 7"
+      },
+      {
+        "id": "P3.1",
+        "standard": "P-SERIES",
+        "standardName": "P1–P8: Privacy Additional Criteria (Personal Information)",
+        "category": "Collection",
+        "section": "P3.1 — Lawful & Minimised Collection",
+        "title": "Limit Personal Information Collection to Specified Purposes",
+        "levels": [
+          "Privacy"
+        ],
+        "description": "Personal information is collected consistent with the entity's objectives related to privacy through fair and lawful means limited to necessary fields.",
+        "guidance": "Type I/II Evidence: Data-minimisation reviews during product design / DPIAs and privacy review gates for new telemetry or form fields.",
+        "references": "AICPA TSC P3.1; AU APP 3"
+      },
+      {
+        "id": "P3.2",
+        "standard": "P-SERIES",
+        "standardName": "P1–P8: Privacy Additional Criteria (Personal Information)",
+        "category": "Collection",
+        "section": "P3.2 — Sensitive Data Explicit Consent",
+        "title": "Obtain Explicit Consent for Sensitive Personal Information",
+        "levels": [
+          "Privacy"
+        ],
+        "description": "For information requiring explicit consent, the entity communicates the need for such consent, as well as the consequences of a failure to provide consent, and obtains explicit consent prior to collection.",
+        "guidance": "Type I/II Evidence: Unbundled opt-in checkboxes and verifiable audit trails for health, biometric, financial, or sensitive personal data.",
+        "references": "AICPA TSC P3.2; GDPR Art. 9"
+      },
+      {
+        "id": "P4.1",
+        "standard": "P-SERIES",
+        "standardName": "P1–P8: Privacy Additional Criteria (Personal Information)",
+        "category": "Use, Retention & Disposal",
+        "section": "P4.1 — Purpose Limitation for Use",
+        "title": "Limit Use of Personal Information to Disclosed Purposes",
+        "levels": [
+          "Privacy"
+        ],
+        "description": "The entity limits the use of personal information to the purposes identified in the entity's objectives related to privacy.",
+        "guidance": "Type I/II Evidence: Access controls segregating PII, AI/analytics anonymisation checks, and Records of Processing Activities (RoPA).",
+        "references": "AICPA TSC P4.1; AU APP 6"
+      },
+      {
+        "id": "P4.2",
+        "standard": "P-SERIES",
+        "standardName": "P1–P8: Privacy Additional Criteria (Personal Information)",
+        "category": "Use, Retention & Disposal",
+        "section": "P4.2 — Personal Information Retention",
+        "title": "Retain Personal Information Only as Long as Necessary",
+        "levels": [
+          "Privacy"
+        ],
+        "description": "The entity retains personal information to meet the entity's objectives related to privacy for no longer than necessary to fulfill the stated purposes or legal requirements.",
+        "guidance": "Type I/II Evidence: Data Retention Schedule mapping PII categories to retention lifetimes and automated archival/deletion verification.",
+        "references": "AICPA TSC P4.2; GDPR Art. 5(1)(e)"
+      },
+      {
+        "id": "P4.3",
+        "standard": "P-SERIES",
+        "standardName": "P1–P8: Privacy Additional Criteria (Personal Information)",
+        "category": "Use, Retention & Disposal",
+        "section": "P4.3 — Secure Disposal of Personal Information",
+        "title": "Securely Dispose, Erase or Anonymise Personal Information",
+        "levels": [
+          "Privacy"
+        ],
+        "description": "The entity securely disposes of personal information to meet the entity's objectives related to privacy.",
+        "guidance": "Type I/II Evidence: Automated deletion/anonymisation job logs, erasure request fulfillment tickets, and backup expiration verification.",
+        "references": "AICPA TSC P4.3; GDPR Art. 17"
+      }
+    ]
+  }
+}

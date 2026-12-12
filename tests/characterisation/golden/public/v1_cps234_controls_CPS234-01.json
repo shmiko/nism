@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "CPS234-01",
+    "standard": "SCOPE",
+    "standardName": "Part 1: Application, Materiality & Core Scope (Paras 1–12)",
+    "category": "Statutory Authority & Scope",
+    "section": "Paragraphs 1–4 — Authority & Commencement",
+    "title": "Prudential Authority, Commencement & Regulated Entity Scope",
+    "levels": [
+      "Board & Executive",
+      "InfoSec & Technology"
+    ],
+    "description": "Applies to all APRA-regulated entities (ADIs, general insurers, life companies, private health insurers, and RSE licensees) under Banking, Insurance, Life Insurance, Private Health Insurance, and SIS Acts to strengthen resilience against information security incidents.",
+    "guidance": "CPG 234 / Audit Evidence: Legal applicability register mapping all licensed APRA entities, subsidiaries, and material business activities within the CPS 234 compliance boundary.",
+    "references": "APRA CPS 234 Paras 1–4; CPG 234 Paras 1–6"
+  }
+}

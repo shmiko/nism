@@ -26,6 +26,39 @@ jobs:
       - run: npm run test:e2e
       - run: npm audit --audit-level=high
 
+  characterisation-mariadb:
+    name: Characterisation tests (MariaDB)
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: nism_test
+          MARIADB_USER: nism
+          MARIADB_PASSWORD: nism
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      # db.js has no port setting, so MariaDB must be on 3306. The test wipes this database.
+      NISM_TEST_DB_HOST: 127.0.0.1
+      NISM_TEST_DB_USER: nism
+      NISM_TEST_DB_PASS: nism
+      NISM_TEST_DB_NAME: nism_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:characterisation
+
   oscal-viewer:
     runs-on: ubuntu-latest
     defaults:

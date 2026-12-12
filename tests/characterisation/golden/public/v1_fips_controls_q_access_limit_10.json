@@ -1,0 +1,177 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2024",
+    "total": 14,
+    "limit": 10,
+    "offset": 0,
+    "count": 10,
+    "results": [
+      {
+        "id": "FIPS-140-3-03",
+        "standard": "FIPS 140-3",
+        "standardName": "FIPS 140-3: Security Requirements for Cryptographic Modules",
+        "category": "Roles, Services & Authentication",
+        "section": "Section 7.4 — Roles, Services, and Authentication",
+        "title": "Authorized Roles, Operator Services & Authentication Strength",
+        "levels": [
+          "Level 1",
+          "Level 2",
+          "Level 3",
+          "Level 4"
+        ],
+        "description": "Support authorized roles (Crypto Officer, User, etc.), restrict security-relevant services to authorized roles, and authenticate operators before permitting access to CSP-modifying or sensitive cryptographic services.",
+        "guidance": "Level 1: Roles supported; authentication optional. Level 2: Role-based authentication required (minimum 1-in-1,000,000 single-attempt false-accept probability; 1-in-100,000 per minute). Level 3–4: Identity-based authentication required for each individual operator with feedback masking.",
+        "references": "ISO/IEC 19790 §7.4"
+      },
+      {
+        "id": "FIPS-140-3-05",
+        "standard": "FIPS 140-3",
+        "standardName": "FIPS 140-3: Security Requirements for Cryptographic Modules",
+        "category": "Operational Environment",
+        "section": "Section 7.6 — Operational Environment",
+        "title": "Operating System Isolation, Process Separation & Audit",
+        "levels": [
+          "Level 1",
+          "Level 2",
+          "Level 3",
+          "Level 4"
+        ],
+        "description": "Control the modifiable operational environment (OS/hypervisor) where software or hybrid cryptographic modules execute so cryptographic processes, keys, and CSPs are isolated from untrusted processes.",
+        "guidance": "Level 1: Single-user/single-process mode or general-purpose OS evaluated for basic separation. Level 2: Evaluated OS (Common Criteria EAL2+ or equivalent) with discretionary access control and audit logging of cryptographic events. Level 3: Trusted path + MAC/labeled isolation (EAL3+/EAL4+). Level 4: High-assurance OS (EAL4+) protecting against physical and logical bypass.",
+        "references": "ISO/IEC 19790 §7.6"
+      },
+      {
+        "id": "FIPS-140-3-06",
+        "standard": "FIPS 140-3",
+        "standardName": "FIPS 140-3: Security Requirements for Cryptographic Modules",
+        "category": "Physical Security",
+        "section": "Section 7.7 — Physical Security",
+        "title": "Tamper Evidence, Detection, Response & Environmental Protection",
+        "levels": [
+          "Level 1",
+          "Level 2",
+          "Level 3",
+          "Level 4"
+        ],
+        "description": "Protect physical hardware components and enclosures against unauthorized physical probing, tampering, opening, or environmental manipulation.",
+        "guidance": "Level 1: Production-grade components and standard enclosure. Level 2: Opaque tamper-evident coatings, seals, or pick-resistant locks. Level 3: Strong enclosure with active tamper-detection and immediate CSP zeroization on cover/door opening or probing. Level 4: Complete tamper-response envelope protecting against all physical access angles plus Environmental Failure Protection/Testing (EFP/EFT) for voltage and temperature extremes.",
+        "references": "ISO/IEC 19790 §7.7"
+      },
+      {
+        "id": "FIPS-140-3-08",
+        "standard": "FIPS 140-3",
+        "standardName": "FIPS 140-3: Security Requirements for Cryptographic Modules",
+        "category": "Sensitive Security Parameter Management",
+        "section": "Section 7.9 — Sensitive Security Parameter Management",
+        "title": "RNG/DRBG Seeding, Key Generation, Storage, Entry & Zeroization",
+        "levels": [
+          "Level 1",
+          "Level 2",
+          "Level 3",
+          "Level 4"
+        ],
+        "description": "Manage the full lifecycle of Critical Security Parameters (CSPs) and Public Security Parameters (PSPs): entropy sourcing (SP 800-90B), DRBG generation (SP 800-90A), secure key establishment, protected storage, and complete zeroization.",
+        "guidance": "Level 1–4: Approved entropy sources and DRBGs required; plaintext keys/CSPs must never be accessible outside the boundary. Zeroization must overwrite/destroy all plaintext CSPs in RAM/non-volatile storage when commanded or on tamper.",
+        "references": "ISO/IEC 19790 §7.9; NIST SP 800-90A/B/C; NIST SP 800-57"
+      },
+      {
+        "id": "FIPS-199-01",
+        "standard": "FIPS 199",
+        "standardName": "FIPS 199: Standards for Security Categorization",
+        "category": "Security Objectives",
+        "section": "Section 2 — Security Objectives",
+        "title": "Confidentiality Impact Assessment",
+        "levels": [
+          "Low",
+          "Moderate",
+          "High"
+        ],
+        "description": "Assess the potential impact of unauthorized disclosure of information (preserving authorized restrictions on information access and disclosure, including personal privacy and proprietary information).",
+        "guidance": "Low: Limited adverse effect on organizational operations, assets, or individuals. Moderate: Serious adverse effect. High: Severe or catastrophic adverse effect (e.g., major financial loss, severe harm to critical infrastructure, or loss of life).",
+        "references": "FIPS 199 §2–3; NIST SP 800-60"
+      },
+      {
+        "id": "FIPS-199-03",
+        "standard": "FIPS 199",
+        "standardName": "FIPS 199: Standards for Security Categorization",
+        "category": "Security Objectives",
+        "section": "Section 2 — Security Objectives",
+        "title": "Availability Impact Assessment",
+        "levels": [
+          "Low",
+          "Moderate",
+          "High"
+        ],
+        "description": "Assess the potential impact of disruption of access to or use of information or an information system (ensuring timely and reliable access to and use of information).",
+        "guidance": "Evaluate downtime tolerance and mission impact: limited degradation (Low), significant operational disruption (Moderate), or prolonged loss of critical mission capabilities / life safety (High).",
+        "references": "FIPS 199 §2–3; NIST SP 800-60"
+      },
+      {
+        "id": "FIPS-200-01",
+        "standard": "FIPS 200",
+        "standardName": "FIPS 200: Minimum Security Requirements",
+        "category": "Minimum Security Requirements",
+        "section": "Section 3 — Access Control (AC)",
+        "title": "Access Control",
+        "levels": [
+          "Low",
+          "Moderate",
+          "High"
+        ],
+        "description": "Limit information system access to authorized users, processes acting on behalf of authorized users, or devices (including other information systems) and to the types of transactions and functions that authorized users are permitted to exercise.",
+        "guidance": "Satisfied via NIST SP 800-53 Access Control (AC) family controls corresponding to the FIPS 199 system impact level.",
+        "references": "FIPS 200 §3; NIST SP 800-53 Rev. 5 AC"
+      },
+      {
+        "id": "FIPS-200-07",
+        "standard": "FIPS 200",
+        "standardName": "FIPS 200: Minimum Security Requirements",
+        "category": "Minimum Security Requirements",
+        "section": "Section 3 — Identification and Authentication (IA)",
+        "title": "Identification and Authentication",
+        "levels": [
+          "Low",
+          "Moderate",
+          "High"
+        ],
+        "description": "Identify information system users, processes acting on behalf of users, or devices and authenticate (or verify) their identities as a prerequisite to allowing access to organizational information systems.",
+        "guidance": "Satisfied via NIST SP 800-53 Identification and Authentication (IA) family, including phishing-resistant MFA and PIV/FIPS 201 integration where required.",
+        "references": "FIPS 200 §3; NIST SP 800-53 Rev. 5 IA; FIPS 201-3"
+      },
+      {
+        "id": "FIPS-200-10",
+        "standard": "FIPS 200",
+        "standardName": "FIPS 200: Minimum Security Requirements",
+        "category": "Minimum Security Requirements",
+        "section": "Section 3 — Media Protection (MP)",
+        "title": "Media Protection",
+        "levels": [
+          "Low",
+          "Moderate",
+          "High"
+        ],
+        "description": "Protect information system media, both paper and digital, limit access to authorized users, and sanitize or destroy information system media before disposal or release for reuse.",
+        "guidance": "Satisfied via NIST SP 800-53 Media Protection (MP) family and NIST SP 800-88 media sanitization guidelines.",
+        "references": "FIPS 200 §3; NIST SP 800-53 Rev. 5 MP; NIST SP 800-88"
+      },
+      {
+        "id": "FIPS-200-11",
+        "standard": "FIPS 200",
+        "standardName": "FIPS 200: Minimum Security Requirements",
+        "category": "Minimum Security Requirements",
+        "section": "Section 3 — Physical and Environmental Protection (PE)",
+        "title": "Physical and Environmental Protection",
+        "levels": [
+          "Low",
+          "Moderate",
+          "High"
+        ],
+        "description": "Limit physical access to information systems, equipment, and respective operating environments to authorized individuals; protect physical plant and support infrastructure; and monitor physical access.",
+        "guidance": "Satisfied via NIST SP 800-53 Physical and Environmental Protection (PE) family, including visitor escorts, fire/power safeguards, and tamper controls.",
+        "references": "FIPS 200 §3; NIST SP 800-53 Rev. 5 PE"
+      }
+    ]
+  }
+}

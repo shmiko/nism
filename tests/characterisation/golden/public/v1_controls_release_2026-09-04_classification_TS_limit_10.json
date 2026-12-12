@@ -1,0 +1,193 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2026-09-04",
+    "total": 1150,
+    "limit": 10,
+    "offset": 0,
+    "count": 10,
+    "results": [
+      {
+        "id": "ISM-PRINCIPLE-GOV-01",
+        "title": "Executive cyber security accountability",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "The board of directors or executive committee is accountable for cyber security."
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-08",
+        "title": "Executive artificial intelligence accountability",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "The board of directors or executive committee is accountable for ensuring that artificial intelligence is secure, controllable, human-supervised and used in an ethical and accountable manner."
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-02",
+        "title": "Cyber security leadership",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "A chief information security officer provides leadership and oversight of cyber security activities and delivers regular and timely risk-based reporting to the board of directors or executive committee on their organisation’s cyber security posture, the effectiveness of security controls, current security risks and emerging cyber threats."
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-04",
+        "title": "Cyber security resourcing",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "Suitable and sufficient personnel and resources are identified, acquired and maintained in support of cyber security activities."
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-09",
+        "title": "Security risk management responsibilities",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "Security risk management responsibilities for an organisation and their suppliers, partners and customers, including any shared responsibilities, are documented and communicated to all relevant parties with accountability arrangements in place to ensure their effective implementation."
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-03",
+        "title": "Security risk management assurance",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "Security risk management activities for an organisation and their systems (infrastructure, operating systems, applications and data) are embedded into organisational risk management frameworks and subject to ongoing monitoring and assurance activities by the board of directors or executive committee."
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-05",
+        "title": "Security risk acceptance",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "Residual security risks for systems (infrastructure, operating systems, applications and data), including inherited and shared security risks, are accepted before they are authorised for use and continuously monitored and managed throughout their operational life."
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-06",
+        "title": "Security risk communication",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "Residual security risks for systems (infrastructure, operating systems, applications and data), including inherited and shared security risks, are transparently and mutually communicated with stakeholders."
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-10",
+        "title": "System exposure minimisation",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "Information about the design, configuration and operation of systems (infrastructure, operating systems, applications and data) is not publicly disclosed or shared externally unless necessary for commercial, legal, regulatory or security purposes, with any disclosure minimised, controlled and logged."
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-11",
+        "title": "Supplier cyber security assurance",
+        "revision": null,
+        "updated": null,
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "Systems (infrastructure, operating systems, applications and data) are delivered and supported by trustworthy suppliers whose cyber security practices are regularly independently verified or otherwise risk-assessed."
+      }
+    ]
+  }
+}

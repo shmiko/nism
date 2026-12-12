@@ -1,0 +1,133 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2020",
+    "standards": [
+      {
+        "code": "ZTA-TENETS",
+        "name": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+        "summary": "The seven foundational Zero Trust tenets and enterprise network assumptions that define resource-centric, identity-verified security independent of network location.",
+        "count": 8
+      },
+      {
+        "code": "ZTA-COMP",
+        "name": "Section 3.1 — Logical Components of Zero Trust Architecture",
+        "summary": "Core Policy Decision/Enforcement Plane components (PE, PA, PEP) and supporting Data/Telemetry Input systems required to govern ZTA access.",
+        "count": 11
+      },
+      {
+        "code": "ZTA-DEPLOY",
+        "name": "Sections 3.2 & 3.3 — Approaches & Deployment Models",
+        "summary": "Architectural approaches (EIG, Micro-Segmentation, SDP) and concrete deployment topologies (Device Agent/Gateway, Enclave, Resource Portal, Application Sandboxing).",
+        "count": 8
+      },
+      {
+        "code": "ZTA-TA",
+        "name": "Section 4 — Trust Algorithm & Policy Evaluation",
+        "summary": "Inputs, scoring paradigms (criteria vs. score-based), and contextual evaluation cycles used by the Policy Engine to continuously calculate access trust.",
+        "count": 8
+      },
+      {
+        "code": "ZTA-MIG",
+        "name": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+        "summary": "Threats unique to Zero Trust Architecture, multi-cloud/NPE deployment scenarios, and the 7-step enterprise migration roadmap.",
+        "count": 14
+      }
+    ],
+    "categories": [
+      {
+        "category": "Zero Trust Tenets",
+        "standard": "ZTA-TENETS",
+        "count": 7
+      },
+      {
+        "category": "Zero Trust Assumptions",
+        "standard": "ZTA-TENETS",
+        "count": 1
+      },
+      {
+        "category": "Core Decision Components",
+        "standard": "ZTA-COMP",
+        "count": 2
+      },
+      {
+        "category": "Core Enforcement Components",
+        "standard": "ZTA-COMP",
+        "count": 1
+      },
+      {
+        "category": "Data & Telemetry Inputs",
+        "standard": "ZTA-COMP",
+        "count": 8
+      },
+      {
+        "category": "ZTA Approaches",
+        "standard": "ZTA-DEPLOY",
+        "count": 3
+      },
+      {
+        "category": "Deployment Topologies",
+        "standard": "ZTA-DEPLOY",
+        "count": 4
+      },
+      {
+        "category": "Network & Plane Separation",
+        "standard": "ZTA-DEPLOY",
+        "count": 1
+      },
+      {
+        "category": "Trust Algorithm Inputs",
+        "standard": "ZTA-TA",
+        "count": 5
+      },
+      {
+        "category": "Trust Algorithm Design",
+        "standard": "ZTA-TA",
+        "count": 3
+      },
+      {
+        "category": "ZTA Threat Mitigations",
+        "standard": "ZTA-MIG",
+        "count": 6
+      },
+      {
+        "category": "Enterprise Scenarios",
+        "standard": "ZTA-MIG",
+        "count": 1
+      },
+      {
+        "category": "7-Step ZTA Migration",
+        "standard": "ZTA-MIG",
+        "count": 7
+      }
+    ],
+    "levels": [
+      "Core Tenet",
+      "Architecture",
+      "Data Plane",
+      "Access Control",
+      "Control Plane",
+      "Telemetry",
+      "Policy Decision",
+      "Session Control",
+      "Enforcement",
+      "Asset Posture",
+      "Governance",
+      "Threat Intel",
+      "Audit",
+      "Cryptography",
+      "Identity",
+      "Detection",
+      "Deployment Model",
+      "Network",
+      "Endpoint",
+      "Trust Algorithm",
+      "Threat Mitigation",
+      "Availability",
+      "Data Protection",
+      "Cloud",
+      "Migration"
+    ]
+  }
+}

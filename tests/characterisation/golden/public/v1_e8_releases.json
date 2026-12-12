@@ -1,0 +1,255 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "latest": "2026-essentials",
+    "count": 2,
+    "releases": [
+      {
+        "release": "2026-essentials",
+        "title": "ASD Essentials Framework (Oct 2026)",
+        "frameworkType": "ASD_ESSENTIALS",
+        "filename": "asd_essentials_2026.json",
+        "totalDomains": 8,
+        "totalStrategies": 8,
+        "totalRequirements": 35,
+        "totalControls": 35,
+        "chapters": [
+          {
+            "id": "Enterprise IT",
+            "name": "Essentials for Enterprise IT",
+            "summary": "Evolution of the Essential Eight for corporate IT environments: 28 principles and 58-action outcome model across 8 domains and Priority Phases 1–3.",
+            "count": 22
+          },
+          {
+            "id": "OT",
+            "name": "Essentials for Operational Technology (OT)",
+            "summary": "Tailored guidance for critical infrastructure, ICS/SCADA, safety systems, and isolating vital OT from corporate IT.",
+            "count": 6
+          },
+          {
+            "id": "Cloud",
+            "name": "Essentials for Cloud",
+            "summary": "Shared-responsibility controls for SaaS and PaaS environments covering identity, control planes, data protection, and CSP assurance.",
+            "count": 7
+          }
+        ],
+        "domains": [
+          {
+            "id": "GOV",
+            "code": "GOV",
+            "name": "Governance and Culture",
+            "phase": "Continuous",
+            "summary": "Continuous capability domain establishing executive accountability, risk management, cyber culture, AI governance, and supply chain assurance.",
+            "count": 6
+          },
+          {
+            "id": "VIS",
+            "code": "VIS",
+            "name": "Visibility and Response",
+            "phase": "Continuous",
+            "summary": "Continuous capability domain covering asset discovery, telemetry collection, threat detection, incident response, and tested recovery.",
+            "count": 5
+          },
+          {
+            "id": "BND",
+            "code": "BND",
+            "name": "Boundary Services",
+            "phase": "Phase 1",
+            "summary": "Priority Phase 1 domain protecting perimeter gateways, internet-facing services, VPNs, APIs, email gateways, and IT/OT network boundaries.",
+            "count": 5
+          },
+          {
+            "id": "IDN",
+            "code": "IDN",
+            "name": "Identity Services",
+            "phase": "Phase 1",
+            "summary": "Priority Phase 1 domain securing identity providers, authentication, phishing-resistant MFA, credential stores, and conditional access.",
+            "count": 4
+          },
+          {
+            "id": "CPS",
+            "code": "CPS",
+            "name": "Critical Processes and Services",
+            "phase": "Phase 2",
+            "summary": "Priority Phase 2 domain safeguarding core business/mission workloads, backup & recovery infrastructure, and essential OT control processes.",
+            "count": 4
+          },
+          {
+            "id": "PRV",
+            "code": "PRV",
+            "name": "Privileged Environments",
+            "phase": "Phase 2",
+            "summary": "Priority Phase 2 domain restricting administrative privileges, Privileged Access Workstations (PAWs), JIT elevation, and OT engineering jump hosts.",
+            "count": 4
+          },
+          {
+            "id": "BUS",
+            "code": "BUS",
+            "name": "Business Systems",
+            "phase": "Phase 3",
+            "summary": "Priority Phase 3 domain hardening internal enterprise applications, databases, server workloads, SaaS configurations, and vulnerability remediation.",
+            "count": 3
+          },
+          {
+            "id": "USR",
+            "code": "USR",
+            "name": "User Devices",
+            "phase": "Phase 3",
+            "summary": "Priority Phase 3 domain protecting workstations, laptops, mobile devices, browsers, Office macros, application execution, and EDR.",
+            "count": 4
+          }
+        ],
+        "strategies": [
+          {
+            "id": "GOV",
+            "code": "GOV",
+            "name": "Governance and Culture",
+            "phase": "Continuous",
+            "summary": "Continuous capability domain establishing executive accountability, risk management, cyber culture, AI governance, and supply chain assurance.",
+            "count": 6
+          },
+          {
+            "id": "VIS",
+            "code": "VIS",
+            "name": "Visibility and Response",
+            "phase": "Continuous",
+            "summary": "Continuous capability domain covering asset discovery, telemetry collection, threat detection, incident response, and tested recovery.",
+            "count": 5
+          },
+          {
+            "id": "BND",
+            "code": "BND",
+            "name": "Boundary Services",
+            "phase": "Phase 1",
+            "summary": "Priority Phase 1 domain protecting perimeter gateways, internet-facing services, VPNs, APIs, email gateways, and IT/OT network boundaries.",
+            "count": 5
+          },
+          {
+            "id": "IDN",
+            "code": "IDN",
+            "name": "Identity Services",
+            "phase": "Phase 1",
+            "summary": "Priority Phase 1 domain securing identity providers, authentication, phishing-resistant MFA, credential stores, and conditional access.",
+            "count": 4
+          },
+          {
+            "id": "CPS",
+            "code": "CPS",
+            "name": "Critical Processes and Services",
+            "phase": "Phase 2",
+            "summary": "Priority Phase 2 domain safeguarding core business/mission workloads, backup & recovery infrastructure, and essential OT control processes.",
+            "count": 4
+          },
+          {
+            "id": "PRV",
+            "code": "PRV",
+            "name": "Privileged Environments",
+            "phase": "Phase 2",
+            "summary": "Priority Phase 2 domain restricting administrative privileges, Privileged Access Workstations (PAWs), JIT elevation, and OT engineering jump hosts.",
+            "count": 4
+          },
+          {
+            "id": "BUS",
+            "code": "BUS",
+            "name": "Business Systems",
+            "phase": "Phase 3",
+            "summary": "Priority Phase 3 domain hardening internal enterprise applications, databases, server workloads, SaaS configurations, and vulnerability remediation.",
+            "count": 3
+          },
+          {
+            "id": "USR",
+            "code": "USR",
+            "name": "User Devices",
+            "phase": "Phase 3",
+            "summary": "Priority Phase 3 domain protecting workstations, laptops, mobile devices, browsers, Office macros, application execution, and EDR.",
+            "count": 4
+          }
+        ],
+        "functions": [
+          "Govern",
+          "Identify",
+          "Detect",
+          "Respond",
+          "Protect"
+        ],
+        "phases": [
+          "Continuous",
+          "Phase 1",
+          "Phase 2",
+          "Phase 3"
+        ],
+        "levels": [
+          "Continuous",
+          "Phase 1",
+          "Phase 2",
+          "Phase 3"
+        ]
+      },
+      {
+        "release": "2024",
+        "title": "ASD Essential Eight Maturity Model (Nov 2023 / 2024)",
+        "frameworkType": "E8",
+        "filename": "e8_requirements.json",
+        "totalStrategies": 8,
+        "totalRequirements": 24,
+        "totalControls": 24,
+        "strategies": [
+          {
+            "id": "E8-AC",
+            "name": "Application Control",
+            "summary": "Prevent execution of unapproved or malicious programs, DLLs, scripts, and installers on workstations and servers.",
+            "count": 3
+          },
+          {
+            "id": "E8-PA",
+            "name": "Patch Applications",
+            "summary": "Remediate known security vulnerabilities in office suites, browsers, PDF viewers, and internet-facing services within strict timeframes.",
+            "count": 3
+          },
+          {
+            "id": "E8-MO",
+            "name": "Configure Microsoft Office Macro Settings",
+            "summary": "Block untrusted Microsoft Office macros from the internet and restrict execution to vetted, signed, or isolated macros.",
+            "count": 3
+          },
+          {
+            "id": "E8-UAH",
+            "name": "User Application Hardening",
+            "summary": "Harden web browsers, PDF viewers, Office apps, and script interpreters against drive-by downloads and living-off-the-land execution.",
+            "count": 3
+          },
+          {
+            "id": "E8-RA",
+            "name": "Restrict Administrative Privileges",
+            "summary": "Control, segregate, and monitor privileged accounts so administrative credentials cannot be harvested via everyday user tasks.",
+            "count": 3
+          },
+          {
+            "id": "E8-POS",
+            "name": "Patch Operating Systems",
+            "summary": "Keep workstation, server, and network device operating systems patched and replace end-of-life platforms.",
+            "count": 3
+          },
+          {
+            "id": "E8-MFA",
+            "name": "Multi-Factor Authentication",
+            "summary": "Enforce strong, phishing-resistant MFA for remote, privileged, and sensitive data access.",
+            "count": 3
+          },
+          {
+            "id": "E8-RB",
+            "name": "Regular Backups",
+            "summary": "Maintain immutable, segregated, and regularly tested backups of critical data, applications, and configurations.",
+            "count": 3
+          }
+        ],
+        "levels": [
+          "ML1",
+          "ML2",
+          "ML3"
+        ]
+      }
+    ]
+  }
+}

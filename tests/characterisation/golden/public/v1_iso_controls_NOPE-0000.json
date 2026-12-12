@@ -1,0 +1,7 @@
+{
+  "status": 404,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "error": "ISO 27001/27002 control NOPE-0000 not found"
+  }
+}

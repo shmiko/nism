@@ -1,0 +1,78 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "5.2.0",
+    "total": 1196,
+    "limit": 5,
+    "offset": 2,
+    "count": 5,
+    "results": [
+      {
+        "id": "AC-2.1",
+        "label": "AC-02(01)",
+        "sortId": "ac-02.01",
+        "parentId": "AC-02",
+        "isEnhancement": true,
+        "title": "Automated System Account Management",
+        "family": "Access Control",
+        "status": null,
+        "baselines": [],
+        "description": "Support the management of system accounts using [Assignment: automated mechanisms].",
+        "guidance": "Automated system account management includes using automated mechanisms to create, enable, modify, disable, and remove accounts; notify account managers when an account is created, enabled, modified, disabled, or removed, or when users are terminated or transferred; monitor system account usage; and report atypical system account usage. Automated mechanisms can include internal system functions and email, telephonic, and text messaging notifications."
+      },
+      {
+        "id": "AC-2.2",
+        "label": "AC-02(02)",
+        "sortId": "ac-02.02",
+        "parentId": "AC-02",
+        "isEnhancement": true,
+        "title": "Automated Temporary and Emergency Account Management",
+        "family": "Access Control",
+        "status": null,
+        "baselines": [],
+        "description": "Automatically [Selection (one): remove; disable] temporary and emergency accounts after [Assignment: time period].",
+        "guidance": "Management of temporary and emergency accounts includes the removal or disabling of such accounts automatically after a predefined time period rather than at the convenience of the system administrator. Automatic removal or disabling of accounts provides a more consistent implementation."
+      },
+      {
+        "id": "AC-2.3",
+        "label": "AC-02(03)",
+        "sortId": "ac-02.03",
+        "parentId": "AC-02",
+        "isEnhancement": true,
+        "title": "Disable Accounts",
+        "family": "Access Control",
+        "status": null,
+        "baselines": [],
+        "description": "Disable accounts within [Assignment: time period] when the accounts:\n  (a) Have expired;\n  (b) Are no longer associated with a user or individual;\n  (c) Are in violation of organizational policy; or\n  (d) Have been inactive for [Assignment: time period].",
+        "guidance": "Disabling expired, inactive, or otherwise anomalous accounts supports the concepts of least privilege and least functionality which reduce the attack surface of the system."
+      },
+      {
+        "id": "AC-2.4",
+        "label": "AC-02(04)",
+        "sortId": "ac-02.04",
+        "parentId": "AC-02",
+        "isEnhancement": true,
+        "title": "Automated Audit Actions",
+        "family": "Access Control",
+        "status": null,
+        "baselines": [],
+        "description": "Automatically audit account creation, modification, enabling, disabling, and removal actions.",
+        "guidance": "Account management audit records are defined in accordance with [AU-02](#au-2) and reviewed, analyzed, and reported in accordance with [AU-06](#au-6)."
+      },
+      {
+        "id": "AC-2.5",
+        "label": "AC-02(05)",
+        "sortId": "ac-02.05",
+        "parentId": "AC-02",
+        "isEnhancement": true,
+        "title": "Inactivity Logout",
+        "family": "Access Control",
+        "status": null,
+        "baselines": [],
+        "description": "Require that users log out when [Assignment: time period of expected inactivity or description of when to log out].",
+        "guidance": "Inactivity logout is behavior- or policy-based and requires users to take physical action to log out when they are expecting inactivity longer than the defined period. Automatic enforcement of inactivity logout is addressed by [AC-11](#ac-11)."
+      }
+    ]
+  }
+}

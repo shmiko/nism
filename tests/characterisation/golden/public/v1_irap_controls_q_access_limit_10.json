@@ -1,0 +1,128 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2026",
+    "total": 7,
+    "limit": 10,
+    "offset": 0,
+    "count": 7,
+    "results": [
+      {
+        "id": "IRAP-GOV-03",
+        "standard": "IRAP-GOV",
+        "standardName": "Program Governance, Ethics & Assessor Obligations",
+        "category": "Personnel Vetting",
+        "section": "PSPF / AGSVA — Security Clearance Matching",
+        "title": "Validate Assessor Security Clearance Level (AGSVA)",
+        "levels": [
+          "PROTECTED",
+          "SECRET+"
+        ],
+        "description": "Verify that every IRAP assessor accessing system documentation, facilities, or classified architecture holds an active AGSVA security clearance commensurate with the highest security classification of the system.",
+        "guidance": "PROTECTED systems typically require at least Baseline or NV1 clearance per agency policy and need-to-know briefing; SECRET and TOP SECRET assessments mandate NV1/NV2 or Positive Vetting respectively.",
+        "references": "PSPF Policy 12; AGSVA Clearance Sponsorship; ISM-0434"
+      },
+      {
+        "id": "IRAP-GOV-06",
+        "standard": "IRAP-GOV",
+        "standardName": "Program Governance, Ethics & Assessor Obligations",
+        "category": "Incident Escalation",
+        "section": "Critical Compromise Discovery Protocol",
+        "title": "Escalate Active Compromise or Critical Exposure Immediately",
+        "levels": [
+          "OFFICIAL: Sensitive",
+          "PROTECTED",
+          "SECRET+",
+          "Cloud / HCF"
+        ],
+        "description": "If evidence of an active cyber security incident, unauthorised access, or imminent high-severity exposure is uncovered during testing, immediately notify the System Owner, CISO, and ASD per statutory timelines.",
+        "guidance": "Do not wait for the final IRAP report to disclose active compromises or exposed credentials. Document the immediate escalation notice and preservation of forensic logs.",
+        "references": "ISM-0123; SOCI Act Mandatory Reporting; ASD Incident Reporting"
+      },
+      {
+        "id": "IRAP-PLN-08",
+        "standard": "IRAP-PLN",
+        "standardName": "Phase 1: Assessment Planning & Scoping",
+        "category": "Continuous Monitoring Plan",
+        "section": "Stage 1 — Ongoing Assurance Strategy",
+        "title": "Review Continuous Monitoring & Change Management Procedures",
+        "levels": [
+          "OFFICIAL: Sensitive",
+          "PROTECTED",
+          "SECRET+",
+          "Cloud / HCF"
+        ],
+        "description": "Confirm documented processes exist for ongoing vulnerability scanning, security patching, access recertification, configuration drift detection, and re-assessment triggers.",
+        "guidance": "Ensure clear criteria define what constitutes a 'significant change' requiring supplementary IRAP re-assessment.",
+        "references": "ISM-0044; ISM-1495"
+      },
+      {
+        "id": "IRAP-EVA-02",
+        "standard": "IRAP-EVA",
+        "standardName": "Phase 2: Technical Assessment & Evidence Verification",
+        "category": "Identity & Access",
+        "section": "Stage 2 — Authentication & Privileged Access",
+        "title": "Verify Phishing-Resistant MFA, PAM & Least Privilege",
+        "levels": [
+          "OFFICIAL: Sensitive",
+          "PROTECTED",
+          "SECRET+",
+          "Cloud / HCF"
+        ],
+        "description": "Inspect live identity provider policies, break-glass accounts, conditional access rules, and Privileged Access Management (PAM) / jump-host enforcement.",
+        "guidance": "Check alignment with Essential Eight MFA (phishing-resistant FIDO2/WebAuthn or certificate-based MFA for admins and external access) and verify orphaned/service accounts are controlled.",
+        "references": "ISM-1173; ISM-1507; ISM-1679; E8 MFA"
+      },
+      {
+        "id": "IRAP-EVA-08",
+        "standard": "IRAP-EVA",
+        "standardName": "Phase 2: Technical Assessment & Evidence Verification",
+        "category": "Physical & Media",
+        "section": "Stage 2 — Facility Security & Media Sanitisation",
+        "title": "Verify Physical Security Zones, Rack Controls & Media Destruction",
+        "levels": [
+          "PROTECTED",
+          "SECRET+"
+        ],
+        "description": "Inspect data centre / server room physical zones (PSPF Zone 2–5), visitor escort logs, CCTV, rack locks, and ASD-compliant media sanitisation/destruction certificates.",
+        "guidance": "For certified colocation or HCF facilities, validate valid physical certification artifacts and confirm system-specific cage/rack access logs.",
+        "references": "PSPF Policy 15; ISM-0153; ISM-0348"
+      },
+      {
+        "id": "IRAP-EVA-09",
+        "standard": "IRAP-EVA",
+        "standardName": "Phase 2: Technical Assessment & Evidence Verification",
+        "category": "Cloud Controls",
+        "section": "Stage 2 — Tenant Posture & SaaS/IaaS Verification",
+        "title": "Verify Cloud Tenant Hardening, CSPM & Data Residency",
+        "levels": [
+          "OFFICIAL: Sensitive",
+          "PROTECTED",
+          "SECRET+",
+          "Cloud / HCF"
+        ],
+        "description": "Examine cloud account hierarchy, IAM policies, storage encryption/public-access blocks, CSPM posture findings, and verified Australian region pinning for workloads and backups.",
+        "guidance": "Validate that backup snapshots, telemetry lakes, AI endpoints, and support/diagnostic exports do not silently replicate data outside approved sovereign regions.",
+        "references": "ASD Cloud Assessment & Authorisation; HCF"
+      },
+      {
+        "id": "IRAP-MON-06",
+        "standard": "IRAP-MON",
+        "standardName": "Phase 4: Authorisation, Continuous Monitoring & Re-Assessment",
+        "category": "Ongoing Metrics",
+        "section": "Stage 4 — Continuous Monitoring & Audit Cadence",
+        "title": "Audit Ongoing Vulnerability SLAs, Logs & Access Reviews",
+        "levels": [
+          "OFFICIAL: Sensitive",
+          "PROTECTED",
+          "SECRET+",
+          "Cloud / HCF"
+        ],
+        "description": "Ensure the System Owner operates continuous monitoring metrics—patching compliance, MFA coverage, SIEM health, and periodic privileged access reviews—between formal IRAP cycles.",
+        "guidance": "Monthly executive readiness reporting helps prevent control drift before the next formal re-assessment.",
+        "references": "ISM-1495; ASD Essential Eight"
+      }
+    ]
+  }
+}

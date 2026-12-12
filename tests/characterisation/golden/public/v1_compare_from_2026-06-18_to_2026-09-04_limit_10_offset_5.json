@@ -1,0 +1,360 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "from": {
+      "release": "2026-06-18",
+      "filename": "ISM_catalog_v2026.06.18.json",
+      "title": "Information security manual",
+      "version": "2026.06.18",
+      "lastModified": "2026-06-18T08:04:29.980978301Z",
+      "oscalVersion": "1.1.2",
+      "totalControls": 1150
+    },
+    "to": {
+      "release": "2026-09-04",
+      "filename": "ISM_catalog_v2026.09.4.json",
+      "title": "Information security manual",
+      "version": "2026.09.4",
+      "lastModified": "2026-09-03T23:10:47.63884244Z",
+      "oscalVersion": "1.1.2",
+      "totalControls": 1192
+    },
+    "stats": {
+      "total": 1194,
+      "delta": 42,
+      "added": 44,
+      "updated": 111,
+      "removed": 2,
+      "original": 448,
+      "nochange": 589,
+      "unchanged": 1037
+    },
+    "totalMatched": 1194,
+    "limit": 10,
+    "offset": 5,
+    "count": 10,
+    "results": [
+      {
+        "id": "ISM-PRINCIPLE-RES-01",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Respond cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incident response, business continuity and disaster recovery plans for systems (infrastructure, operating systems, applications and data) support continued business operations during cyber security incidents, and the resumption of normal business operations following cyber security incidents."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incident response, business continuity and disaster recovery plans for systems (infrastructure, operating systems, applications and data) support continued business operations during cyber security incidents, and the resumption of normal business operations following cyber security incidents."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-DET-02",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Detect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Anomalous or unexpected events and behaviours for systems (infrastructure, operating systems, applications and data) are analysed in a timely manner to detect cyber security events."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Anomalous or unexpected events and behaviours for systems (infrastructure, operating systems, applications and data) are analysed in a timely manner to detect cyber security events."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-02",
+        "status": "updated",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "A chief information security officer provides leadership and oversight of cyber security activities and delivers regular and timely risk-based reporting to the board of directors or executive committee on their organisation’s cyber security posture, the effectiveness of security controls, current security risks and emerging cyber threats."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "A chief information security officer provides leadership and oversight of cyber security activities and delivers regular and timely risk-based reporting to the board of directors or executive committee on their organisation’s cyber security posture, the effectiveness of controls, current security risks and emerging cyber threats."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-IDE-02",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Identify cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Business criticality ratings for systems (infrastructure, operating systems, applications and data) are identified and documented."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Business criticality ratings for systems (infrastructure, operating systems, applications and data) are identified and documented."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-REC-02",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Recover cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Following cyber security incidents, systems (infrastructure, operating systems, applications and data) are verified through assurance activities to ensure they are secure and capable of supporting the resumption of normal business operations."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Following cyber security incidents, systems (infrastructure, operating systems, applications and data) are verified through assurance activities to ensure they are secure and capable of supporting the resumption of normal business operations."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-RES-02",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Respond cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incidents, including associated response and recovery activities, are reported internally and externally to relevant bodies and stakeholders in a timely manner."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incidents, including associated response and recovery activities, are reported internally and externally to relevant bodies and stakeholders in a timely manner."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-DET-03",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Detect cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security events are analysed in a timely manner to identify cyber security incidents."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security events are analysed in a timely manner to identify cyber security incidents."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-GOV-03",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Govern cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security risk management activities for an organisation and their systems (infrastructure, operating systems, applications and data) are embedded into organisational risk management frameworks and subject to ongoing monitoring and assurance activities by the board of directors or executive committee."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security risk management activities for an organisation and their systems (infrastructure, operating systems, applications and data) are embedded into organisational risk management frameworks and subject to ongoing monitoring and assurance activities by the board of directors or executive committee."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-IDE-03",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Identify cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security requirements for systems (infrastructure, operating systems, applications and data) are identified and documented."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Security requirements for systems (infrastructure, operating systems, applications and data) are identified and documented."
+        }
+      },
+      {
+        "id": "ISM-PRINCIPLE-RES-03",
+        "status": "original",
+        "guideline": "Cyber security principles",
+        "section": "The cyber security principles",
+        "topic": "Respond cyber security principles",
+        "maturityLevels": [],
+        "new": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incidents are contained, eradicated and recovered from in a timely manner."
+        },
+        "old": {
+          "revision": null,
+          "updated": null,
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "description": "Cyber security incidents are contained, eradicated and recovered from in a timely manner."
+        }
+      }
+    ]
+  }
+}

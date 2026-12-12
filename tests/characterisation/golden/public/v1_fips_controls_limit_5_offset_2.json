@@ -1,0 +1,96 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2024",
+    "total": 40,
+    "limit": 5,
+    "offset": 2,
+    "count": 5,
+    "results": [
+      {
+        "id": "FIPS-140-3-03",
+        "standard": "FIPS 140-3",
+        "standardName": "FIPS 140-3: Security Requirements for Cryptographic Modules",
+        "category": "Roles, Services & Authentication",
+        "section": "Section 7.4 — Roles, Services, and Authentication",
+        "title": "Authorized Roles, Operator Services & Authentication Strength",
+        "levels": [
+          "Level 1",
+          "Level 2",
+          "Level 3",
+          "Level 4"
+        ],
+        "description": "Support authorized roles (Crypto Officer, User, etc.), restrict security-relevant services to authorized roles, and authenticate operators before permitting access to CSP-modifying or sensitive cryptographic services.",
+        "guidance": "Level 1: Roles supported; authentication optional. Level 2: Role-based authentication required (minimum 1-in-1,000,000 single-attempt false-accept probability; 1-in-100,000 per minute). Level 3–4: Identity-based authentication required for each individual operator with feedback masking.",
+        "references": "ISO/IEC 19790 §7.4"
+      },
+      {
+        "id": "FIPS-140-3-04",
+        "standard": "FIPS 140-3",
+        "standardName": "FIPS 140-3: Security Requirements for Cryptographic Modules",
+        "category": "Software / Firmware Security",
+        "section": "Section 7.5 — Software/Firmware Security",
+        "title": "Integrity Protection & Digital Signature Verification",
+        "levels": [
+          "Level 1",
+          "Level 2",
+          "Level 3",
+          "Level 4"
+        ],
+        "description": "Ensure executable code and firmware within the cryptographic boundary are integrity-protected using approved cryptographic mechanisms and cannot be modified without authorization.",
+        "guidance": "Level 1: Approved integrity check (e.g., HMAC or digital signature) on software/firmware. Level 2+: Digital signature verification using an approved algorithm or authenticated integrity mechanism; Level 3+: Executable software/firmware source code rules and strict execution controls.",
+        "references": "ISO/IEC 19790 §7.5; NIST SP 800-140C"
+      },
+      {
+        "id": "FIPS-140-3-05",
+        "standard": "FIPS 140-3",
+        "standardName": "FIPS 140-3: Security Requirements for Cryptographic Modules",
+        "category": "Operational Environment",
+        "section": "Section 7.6 — Operational Environment",
+        "title": "Operating System Isolation, Process Separation & Audit",
+        "levels": [
+          "Level 1",
+          "Level 2",
+          "Level 3",
+          "Level 4"
+        ],
+        "description": "Control the modifiable operational environment (OS/hypervisor) where software or hybrid cryptographic modules execute so cryptographic processes, keys, and CSPs are isolated from untrusted processes.",
+        "guidance": "Level 1: Single-user/single-process mode or general-purpose OS evaluated for basic separation. Level 2: Evaluated OS (Common Criteria EAL2+ or equivalent) with discretionary access control and audit logging of cryptographic events. Level 3: Trusted path + MAC/labeled isolation (EAL3+/EAL4+). Level 4: High-assurance OS (EAL4+) protecting against physical and logical bypass.",
+        "references": "ISO/IEC 19790 §7.6"
+      },
+      {
+        "id": "FIPS-140-3-06",
+        "standard": "FIPS 140-3",
+        "standardName": "FIPS 140-3: Security Requirements for Cryptographic Modules",
+        "category": "Physical Security",
+        "section": "Section 7.7 — Physical Security",
+        "title": "Tamper Evidence, Detection, Response & Environmental Protection",
+        "levels": [
+          "Level 1",
+          "Level 2",
+          "Level 3",
+          "Level 4"
+        ],
+        "description": "Protect physical hardware components and enclosures against unauthorized physical probing, tampering, opening, or environmental manipulation.",
+        "guidance": "Level 1: Production-grade components and standard enclosure. Level 2: Opaque tamper-evident coatings, seals, or pick-resistant locks. Level 3: Strong enclosure with active tamper-detection and immediate CSP zeroization on cover/door opening or probing. Level 4: Complete tamper-response envelope protecting against all physical access angles plus Environmental Failure Protection/Testing (EFP/EFT) for voltage and temperature extremes.",
+        "references": "ISO/IEC 19790 §7.7"
+      },
+      {
+        "id": "FIPS-140-3-07",
+        "standard": "FIPS 140-3",
+        "standardName": "FIPS 140-3: Security Requirements for Cryptographic Modules",
+        "category": "Non-Invasive Security",
+        "section": "Section 7.8 — Non-Invasive Security",
+        "title": "Side-Channel & Fault-Injection Mitigation",
+        "levels": [
+          "Level 3",
+          "Level 4"
+        ],
+        "description": "Mitigate non-invasive physical attacks—such as Differential Power Analysis (DPA), electromagnetic (EM) side-channel leakage, timing attacks, and fault injection—on hardware cryptographic modules.",
+        "guidance": "Level 1–2: Documented/optional unless specified. Level 3–4: Hardware modules must incorporate approved countermeasures and pass non-invasive attack testing per ISO/IEC 17825 / NIST SP 800-140F.",
+        "references": "ISO/IEC 19790 §7.8; ISO/IEC 17825; NIST SP 800-140F"
+      }
+    ]
+  }
+}

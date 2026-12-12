@@ -1,0 +1,109 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "latest": "glossary",
+    "count": 11,
+    "releases": [
+      {
+        "release": "glossary",
+        "filename": "glossary.json",
+        "title": "Australian Government Information Security Manual",
+        "version": "glossary",
+        "lastModified": null,
+        "oscalVersion": null,
+        "totalControls": 0
+      },
+      {
+        "release": "2026-09-04",
+        "filename": "ISM_catalog_v2026.09.4.json",
+        "title": "Information security manual",
+        "version": "2026.09.4",
+        "lastModified": "2026-09-03T23:10:47.63884244Z",
+        "oscalVersion": "1.1.2",
+        "totalControls": 1192
+      },
+      {
+        "release": "2026-09-03",
+        "filename": "ISM_catalog.json",
+        "title": "Information security manual",
+        "version": "2026.09.4",
+        "lastModified": "2026-09-03T23:10:47.63884244Z",
+        "oscalVersion": "1.1.2",
+        "totalControls": 1192
+      },
+      {
+        "release": "2026-06-18",
+        "filename": "ISM_catalog_v2026.06.18.json",
+        "title": "Information security manual",
+        "version": "2026.06.18",
+        "lastModified": "2026-06-18T08:04:29.980978301Z",
+        "oscalVersion": "1.1.2",
+        "totalControls": 1150
+      },
+      {
+        "release": "2026-03-24",
+        "filename": "ISM_catalog_v2026.03.24.json",
+        "title": "Information security manual",
+        "version": "2026.03.24",
+        "lastModified": "2026-03-24T07:27:00.86569608Z",
+        "oscalVersion": "1.1.2",
+        "totalControls": 1130
+      },
+      {
+        "release": "2025-12-09",
+        "filename": "ISM_catalog_v2025.12.9.json",
+        "title": "Information security manual",
+        "version": "2025.12.9",
+        "lastModified": "2025-12-09T04:57:24.565986588Z",
+        "oscalVersion": "1.1.2",
+        "totalControls": 1107
+      },
+      {
+        "release": "2025-09-15",
+        "filename": "ISM_catalog_v2025.09.15.json",
+        "title": "Information security manual",
+        "version": "2026.09.4",
+        "lastModified": "2026-09-03T23:10:47.63884244Z",
+        "oscalVersion": "1.1.2",
+        "totalControls": 1192
+      },
+      {
+        "release": "2025-09-10",
+        "filename": "ISM_catalog_v2025.09.10.json",
+        "title": "Information security manual",
+        "version": "2025.09.10",
+        "lastModified": "2025-09-10T12:33:59.471791966Z",
+        "oscalVersion": "1.1.2",
+        "totalControls": 1092
+      },
+      {
+        "release": "2025-07-16",
+        "filename": "ISM_catalog_v2025.07.16.json",
+        "title": "Information security manual",
+        "version": "2025.07.16",
+        "lastModified": "2025-07-16T09:27:09.499469724Z",
+        "oscalVersion": "1.1.2",
+        "totalControls": 1086
+      },
+      {
+        "release": "2025-03-31",
+        "filename": "ISM_catalog_v2025.03.31.json",
+        "title": "Information security manual",
+        "version": "2025.03.31",
+        "lastModified": "2025-03-31T10:37:18.856202Z",
+        "oscalVersion": "1.1.2",
+        "totalControls": 1028
+      },
+      {
+        "release": "2024-12-19",
+        "filename": "ISM_catalog_v2024.12.19.json",
+        "title": "Information Security Manual",
+        "version": "2024.12.19",
+        "lastModified": "2024-12-18T13:05:08.940295Z",
+        "oscalVersion": "1.1.2",
+        "totalControls": 1005
+      }
+    ]
+  }
+}

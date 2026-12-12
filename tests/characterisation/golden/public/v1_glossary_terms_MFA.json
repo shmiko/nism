@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "MFA",
+    "term": "MFA",
+    "expansion": "Multi-Factor Authentication",
+    "category": "Identity & Access",
+    "definition": "An electronic authentication method in which a user is granted access to a website or application only after successfully presenting two or more pieces of evidence from different factor categories (knowledge, possession, inherence).",
+    "frameworks": [
+      "E8",
+      "ISM",
+      "NIST",
+      "SOC2",
+      "CPS234",
+      "ISO",
+      "DISP",
+      "PSPF"
+    ],
+    "sampleContext": "Essential Eight Strategy: Multi-factor authentication is enforced for all remote access and privileged actions.",
+    "source": "Standard"
+  }
+}

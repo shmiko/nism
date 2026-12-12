@@ -1,0 +1,39 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2025",
+    "domains": [
+      {
+        "domain": "governance",
+        "label": "Governance",
+        "count": 34
+      },
+      {
+        "domain": "risk",
+        "label": "Risk",
+        "count": 22
+      },
+      {
+        "domain": "information",
+        "label": "Information Security",
+        "count": 26
+      },
+      {
+        "domain": "technology",
+        "label": "Technology",
+        "count": 38
+      },
+      {
+        "domain": "personnel",
+        "label": "Personnel Security",
+        "count": 69
+      },
+      {
+        "domain": "physical",
+        "label": "Physical Security",
+        "count": 20
+      }
+    ]
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2026",
+    "standards": [
+      {
+        "code": "IRAP-GOV",
+        "name": "Program Governance, Ethics & Assessor Obligations",
+        "summary": "ASD IRAP endorsement, assessor independence, conflict-of-interest controls, security clearances, and classified report handling rules.",
+        "count": 8
+      },
+      {
+        "code": "IRAP-PLN",
+        "name": "Phase 1: Assessment Planning & Scoping",
+        "summary": "Defining system boundaries, protective markings, ISM/Essentials applicability, cloud shared responsibility, and reviewing core GRC artifacts.",
+        "count": 10
+      },
+      {
+        "code": "IRAP-EVA",
+        "name": "Phase 2: Technical Assessment & Evidence Verification",
+        "summary": "Fieldwork execution via Examine, Interview, and Test methods across identity, cryptography, logging, testing, OT, and cloud controls.",
+        "count": 10
+      },
+      {
+        "code": "IRAP-RPT",
+        "name": "Phase 3: IRAP Report, Findings & Risk Packaging",
+        "summary": "Producing the formal ASD IRAP Assessment Report, compliance matrices, risk ratings, POA&Ms, and Authorising Officer decision brief.",
+        "count": 8
+      },
+      {
+        "code": "IRAP-MON",
+        "name": "Phase 4: Authorisation, Continuous Monitoring & Re-Assessment",
+        "summary": "ATO lifecycle governance, 24-month reassessment cycles, significant-change triggers, ISM delta tracking, and system decommissioning.",
+        "count": 8
+      }
+    ],
+    "categories": [
+      {
+        "category": "Endorsement & Eligibility",
+        "standard": "IRAP-GOV",
+        "count": 1
+      },
+      {
+        "category": "Independence & Ethics",
+        "standard": "IRAP-GOV",
+        "count": 1
+      },
+      {
+        "category": "Personnel Vetting",
+        "standard": "IRAP-GOV",
+        "count": 1
+      },
+      {
+        "category": "Information Handling",
+        "standard": "IRAP-GOV",
+        "count": 1
+      },
+      {
+        "category": "Quality Assurance",
+        "standard": "IRAP-GOV",
+        "count": 1
+      },
+      {
+        "category": "Incident Escalation",
+        "standard": "IRAP-GOV",
+        "count": 1
+      },
+      {
+        "category": "Assessor Records",
+        "standard": "IRAP-GOV",
+        "count": 1
+      },
+      {
+        "category": "Subcontracting Control",
+        "standard": "IRAP-GOV",
+        "count": 1
+      },
+      {
+        "category": "Scoping & Charter",
+        "standard": "IRAP-PLN",
+        "count": 1
+      },
+      {
+        "category": "Data Classification",
+        "standard": "IRAP-PLN",
+        "count": 1
+      },
+      {
+        "category": "Documentation Review",
+        "standard": "IRAP-PLN",
+        "count": 1
+      },
+      {
+        "category": "Risk Management",
+        "standard": "IRAP-PLN",
+        "count": 1
+      },
+      {
+        "category": "Incident Readiness",
+        "standard": "IRAP-PLN",
+        "count": 1
+      },
+      {
+        "category": "Control Baseline",
+        "standard": "IRAP-PLN",
+        "count": 1
+      },
+      {
+        "category": "Cloud & Sovereign Scoping",
+        "standard": "IRAP-PLN",
+        "count": 1
+      },
+      {
+        "category": "Continuous Monitoring Plan",
+        "standard": "IRAP-PLN",
+        "count": 1
+      },
+      {
+        "category": "Sampling Plan",
+        "standard": "IRAP-PLN",
+        "count": 1
+      },
+      {
+        "category": "Stage 1 Gate",
+        "standard": "IRAP-PLN",
+        "count": 1
+      },
+      {
+        "category": "Verification Rigour",
+        "standard": "IRAP-EVA",
+        "count": 1
+      },
+      {
+        "category": "Identity & Access",
+        "standard": "IRAP-EVA",
+        "count": 1
+      },
+      {
+        "category": "Cryptography",
+        "standard": "IRAP-EVA",
+        "count": 1
+      },
+      {
+        "category": "Telemetry & SIEM",
+        "standard": "IRAP-EVA",
+        "count": 1
+      },
+      {
+        "category": "Vulnerability & Testing",
+        "standard": "IRAP-EVA",
+        "count": 1
+      },
+      {
+        "category": "Network & Gateways",
+        "standard": "IRAP-EVA",
+        "count": 1
+      },
+      {
+        "category": "Application & Hardening",
+        "standard": "IRAP-EVA",
+        "count": 1
+      },
+      {
+        "category": "Physical & Media",
+        "standard": "IRAP-EVA",
+        "count": 1
+      },
+      {
+        "category": "Cloud Controls",
+        "standard": "IRAP-EVA",
+        "count": 1
+      },
+      {
+        "category": "OT / ICS & AI",
+        "standard": "IRAP-EVA",
+        "count": 1
+      },
+      {
+        "category": "Report Structure",
+        "standard": "IRAP-RPT",
+        "count": 1
+      },
+      {
+        "category": "Executive Brief",
+        "standard": "IRAP-RPT",
+        "count": 1
+      },
+      {
+        "category": "Control Matrix",
+        "standard": "IRAP-RPT",
+        "count": 1
+      },
+      {
+        "category": "Findings Detail",
+        "standard": "IRAP-RPT",
+        "count": 1
+      },
+      {
+        "category": "Risk Rating",
+        "standard": "IRAP-RPT",
+        "count": 1
+      },
+      {
+        "category": "Remediation Planning",
+        "standard": "IRAP-RPT",
+        "count": 1
+      },
+      {
+        "category": "Dispensation & Exceptions",
+        "standard": "IRAP-RPT",
+        "count": 1
+      },
+      {
+        "category": "Cloud Marketplace Brief",
+        "standard": "IRAP-RPT",
+        "count": 1
+      },
+      {
+        "category": "Authorisation Package",
+        "standard": "IRAP-MON",
+        "count": 1
+      },
+      {
+        "category": "Remediation Verification",
+        "standard": "IRAP-MON",
+        "count": 1
+      },
+      {
+        "category": "Periodic Re-Assessment",
+        "standard": "IRAP-MON",
+        "count": 1
+      },
+      {
+        "category": "Change Triggers",
+        "standard": "IRAP-MON",
+        "count": 1
+      },
+      {
+        "category": "Catalog Delta Review",
+        "standard": "IRAP-MON",
+        "count": 1
+      },
+      {
+        "category": "Ongoing Metrics",
+        "standard": "IRAP-MON",
+        "count": 1
+      },
+      {
+        "category": "Supply Chain & HCF",
+        "standard": "IRAP-MON",
+        "count": 1
+      },
+      {
+        "category": "Decommissioning",
+        "standard": "IRAP-MON",
+        "count": 1
+      }
+    ],
+    "levels": [
+      "OFFICIAL: Sensitive",
+      "PROTECTED",
+      "SECRET+",
+      "Cloud / HCF"
+    ]
+  }
+}

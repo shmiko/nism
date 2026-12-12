@@ -1,0 +1,5124 @@
+[
+  {
+    "step": "status before setup",
+    "request": {
+      "method": "GET",
+      "path": "/v1/auth/status"
+    },
+    "status": 200,
+    "body": {
+      "needsSetup": true,
+      "authenticated": false,
+      "user": null
+    }
+  },
+  {
+    "step": "setup rejects short password",
+    "request": {
+      "method": "POST",
+      "path": "/v1/auth/setup",
+      "body": {
+        "username": "Admin",
+        "password": "short"
+      }
+    },
+    "status": 400,
+    "body": {
+      "error": "Username and password (min 8 chars) required."
+    }
+  },
+  {
+    "step": "setup creates first admin",
+    "request": {
+      "method": "POST",
+      "path": "/v1/auth/setup",
+      "body": {
+        "username": "Admin",
+        "password": "correct-horse-battery"
+      }
+    },
+    "status": 201,
+    "body": {
+      "token": "<hex64>",
+      "user": {
+        "id": 1,
+        "username": "Admin",
+        "role": "admin",
+        "api_key": "<hex64>"
+      }
+    }
+  },
+  {
+    "step": "setup refuses a second admin",
+    "request": {
+      "method": "POST",
+      "path": "/v1/auth/setup",
+      "body": {
+        "username": "other",
+        "password": "another-pass-1"
+      }
+    },
+    "status": 403,
+    "body": {
+      "error": "Initial admin setup already completed."
+    }
+  },
+  {
+    "step": "status with setup token",
+    "request": {
+      "method": "GET",
+      "path": "/v1/auth/status"
+    },
+    "status": 200,
+    "body": {
+      "needsSetup": false,
+      "authenticated": true,
+      "user": {
+        "id": 1,
+        "username": "Admin",
+        "role": "admin",
+        "api_key": "<hex64>",
+        "is_active": 1
+      }
+    }
+  },
+  {
+    "step": "systems without credentials",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems"
+    },
+    "status": 401,
+    "body": {
+      "error": "Authentication required. Please log in or provide X-API-Key."
+    }
+  },
+  {
+    "step": "systems with bad token",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems"
+    },
+    "status": 401,
+    "body": {
+      "error": "Authentication required. Please log in or provide X-API-Key."
+    }
+  },
+  {
+    "step": "login wrong password",
+    "request": {
+      "method": "POST",
+      "path": "/v1/auth/login",
+      "body": {
+        "username": "Admin",
+        "password": "wrong-password"
+      }
+    },
+    "status": 401,
+    "body": {
+      "error": "Invalid username or password."
+    }
+  },
+  {
+    "step": "login username in different case",
+    "request": {
+      "method": "POST",
+      "path": "/v1/auth/login",
+      "body": {
+        "username": "admin",
+        "password": "correct-horse-battery"
+      }
+    },
+    "status": 401,
+    "body": {
+      "error": "Invalid username or password."
+    }
+  },
+  {
+    "step": "login as admin",
+    "request": {
+      "method": "POST",
+      "path": "/v1/auth/login",
+      "body": {
+        "username": "Admin",
+        "password": "correct-horse-battery"
+      }
+    },
+    "status": 200,
+    "body": {
+      "token": "<hex64>",
+      "user": {
+        "id": 1,
+        "username": "Admin",
+        "role": "admin",
+        "api_key": "<hex64>"
+      }
+    }
+  },
+  {
+    "step": "systems via X-API-Key",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems"
+    },
+    "status": 200,
+    "body": {
+      "systems": []
+    }
+  },
+  {
+    "step": "systems via api_key query",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems?api_key=<api_key>"
+    },
+    "status": 200,
+    "body": {
+      "systems": []
+    }
+  },
+  {
+    "step": "list systems (empty)",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems"
+    },
+    "status": 200,
+    "body": {
+      "systems": []
+    }
+  },
+  {
+    "step": "create system without name",
+    "request": {
+      "method": "POST",
+      "path": "/v1/systems",
+      "body": {
+        "classification": "P"
+      }
+    },
+    "status": 400,
+    "body": {
+      "error": "System name is required"
+    }
+  },
+  {
+    "step": "create system",
+    "request": {
+      "method": "POST",
+      "path": "/v1/systems",
+      "body": {
+        "name": "Payroll Platform",
+        "classification": "PROTECTED",
+        "description": "HR and payroll"
+      }
+    },
+    "status": 201,
+    "body": {
+      "id": 1,
+      "user_id": 1,
+      "name": "Payroll Platform",
+      "classification": "P",
+      "description": "HR and payroll",
+      "created_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "create second system (default classification)",
+    "request": {
+      "method": "POST",
+      "path": "/v1/systems",
+      "body": {
+        "name": "Website"
+      }
+    },
+    "status": 201,
+    "body": {
+      "id": 2,
+      "user_id": 1,
+      "name": "Website",
+      "classification": "P",
+      "description": null,
+      "created_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "list systems (no assessments yet)",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems"
+    },
+    "status": 200,
+    "body": {
+      "systems": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "name": "Payroll Platform",
+          "classification": "P",
+          "description": "HR and payroll",
+          "created_at": "<datetime:sql>",
+          "assessed_rows": 0,
+          "compliant_count": 0,
+          "partial_count": 0,
+          "non_compliant_count": 0,
+          "na_count": 0
+        },
+        {
+          "id": 2,
+          "user_id": 1,
+          "name": "Website",
+          "classification": "P",
+          "description": null,
+          "created_at": "<datetime:sql>",
+          "assessed_rows": 0,
+          "compliant_count": 0,
+          "partial_count": 0,
+          "non_compliant_count": 0,
+          "na_count": 0
+        }
+      ]
+    }
+  },
+  {
+    "step": "assess ISM control on default release",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/systems/1/assessments/ISM-0123",
+      "body": {
+        "framework": "ISM",
+        "status": "Compliant"
+      }
+    },
+    "status": 404,
+    "body": {
+      "error": "ISM control ISM-0123 not found"
+    }
+  },
+  {
+    "step": "assess ISM control",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/systems/1/assessments/ISM-0123",
+      "body": {
+        "framework": "ISM",
+        "release": "2026-09-04",
+        "status": "Compliant",
+        "risk_rating": "Low",
+        "owner": " CISO ",
+        "notes": "Reviewed",
+        "evidence_ref": " DOC-1 "
+      }
+    },
+    "status": 200,
+    "body": {
+      "id": 1,
+      "system_id": 1,
+      "framework": "ISM",
+      "control_id": "ISM-0123",
+      "status": "Compliant",
+      "assessed_revision": 4,
+      "owner": "CISO",
+      "risk_rating": "Low",
+      "notes": "Reviewed",
+      "evidence_ref": "DOC-1",
+      "updated_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "re-assess same ISM control (upsert)",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/systems/1/assessments/ISM-0123",
+      "body": {
+        "framework": "ISM",
+        "release": "2026-09-04",
+        "status": "Partially Compliant",
+        "risk_rating": "Medium"
+      }
+    },
+    "status": 200,
+    "body": {
+      "id": 1,
+      "system_id": 1,
+      "framework": "ISM",
+      "control_id": "ISM-0123",
+      "status": "Partially Compliant",
+      "assessed_revision": 4,
+      "owner": null,
+      "risk_rating": "Medium",
+      "notes": null,
+      "evidence_ref": null,
+      "updated_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "assess lower-case control id",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/systems/1/assessments/ism-0140",
+      "body": {
+        "framework": "ISM",
+        "release": "2026-09-04",
+        "status": "Non-Compliant",
+        "risk_rating": "High"
+      }
+    },
+    "status": 200,
+    "body": {
+      "id": 2,
+      "system_id": 1,
+      "framework": "ISM",
+      "control_id": "ISM-0140",
+      "status": "Non-Compliant",
+      "assessed_revision": 8,
+      "owner": null,
+      "risk_rating": "High",
+      "notes": null,
+      "evidence_ref": null,
+      "updated_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "assess with stale assessed_revision",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/systems/1/assessments/ISM-1819",
+      "body": {
+        "framework": "ISM",
+        "release": "2026-09-04",
+        "status": "Compliant",
+        "assessed_revision": 0
+      }
+    },
+    "status": 200,
+    "body": {
+      "id": 3,
+      "system_id": 1,
+      "framework": "ISM",
+      "control_id": "ISM-1819",
+      "status": "Compliant",
+      "assessed_revision": 0,
+      "owner": null,
+      "risk_rating": null,
+      "notes": null,
+      "evidence_ref": null,
+      "updated_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "assess invalid status",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/systems/1/assessments/ISM-0123",
+      "body": {
+        "framework": "ISM",
+        "release": "2026-09-04",
+        "status": "Done"
+      }
+    },
+    "status": 400,
+    "body": {
+      "error": "Invalid status. Allowed: Not Assessed, Compliant, Partially Compliant, Non-Compliant, Not Applicable"
+    }
+  },
+  {
+    "step": "assess invalid risk rating",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/systems/1/assessments/ISM-0123",
+      "body": {
+        "framework": "ISM",
+        "release": "2026-09-04",
+        "status": "Compliant",
+        "risk_rating": "Huge"
+      }
+    },
+    "status": 400,
+    "body": {
+      "error": "Invalid risk_rating. Allowed: Low, Medium, High, Extreme"
+    }
+  },
+  {
+    "step": "assess unknown control",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/systems/1/assessments/ISM-9999",
+      "body": {
+        "framework": "ISM",
+        "release": "2026-09-04",
+        "status": "Compliant"
+      }
+    },
+    "status": 404,
+    "body": {
+      "error": "ISM control ISM-9999 not found"
+    }
+  },
+  {
+    "step": "assess NIST control",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/systems/1/assessments/AC-1",
+      "body": {
+        "framework": "NIST",
+        "status": "Not Applicable"
+      }
+    },
+    "status": 200,
+    "body": {
+      "id": 4,
+      "system_id": 1,
+      "framework": "NIST",
+      "control_id": "AC-1",
+      "status": "Not Applicable",
+      "assessed_revision": 5,
+      "owner": null,
+      "risk_rating": null,
+      "notes": null,
+      "evidence_ref": null,
+      "updated_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "assess PSPF requirement",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/systems/1/assessments/GOV-001",
+      "body": {
+        "framework": "PSPF",
+        "status": "Compliant"
+      }
+    },
+    "status": 200,
+    "body": {
+      "id": 5,
+      "system_id": 1,
+      "framework": "PSPF",
+      "control_id": "GOV-001",
+      "status": "Compliant",
+      "assessed_revision": 1,
+      "owner": null,
+      "risk_rating": null,
+      "notes": null,
+      "evidence_ref": null,
+      "updated_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "assess E8 control",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/systems/1/assessments/ASDE-GOV-01",
+      "body": {
+        "framework": "E8",
+        "status": "Compliant"
+      }
+    },
+    "status": 200,
+    "body": {
+      "id": 6,
+      "system_id": 1,
+      "framework": "E8",
+      "control_id": "ASDE-GOV-01",
+      "status": "Compliant",
+      "assessed_revision": 2,
+      "owner": null,
+      "risk_rating": null,
+      "notes": null,
+      "evidence_ref": null,
+      "updated_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "assess on another user's / missing system",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/systems/999/assessments/AC-1",
+      "body": {
+        "framework": "NIST",
+        "status": "Compliant"
+      }
+    },
+    "status": 404,
+    "body": {
+      "error": "System not found"
+    }
+  },
+  {
+    "step": "assess with non-numeric system id",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/systems/abc/assessments/AC-1",
+      "body": {
+        "framework": "NIST",
+        "status": "Compliant"
+      }
+    },
+    "status": 400,
+    "body": {
+      "error": "Invalid systemId"
+    }
+  },
+  {
+    "step": "list systems (with assessments)",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems"
+    },
+    "status": 200,
+    "body": {
+      "systems": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "name": "Payroll Platform",
+          "classification": "P",
+          "description": "HR and payroll",
+          "created_at": "<datetime:sql>",
+          "assessed_rows": 6,
+          "compliant_count": 3,
+          "partial_count": 1,
+          "non_compliant_count": 1,
+          "na_count": 1
+        },
+        {
+          "id": 2,
+          "user_id": 1,
+          "name": "Website",
+          "classification": "P",
+          "description": null,
+          "created_at": "<datetime:sql>",
+          "assessed_rows": 0,
+          "compliant_count": 0,
+          "partial_count": 0,
+          "non_compliant_count": 0,
+          "na_count": 0
+        }
+      ]
+    }
+  },
+  {
+    "step": "readiness summary",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/readiness-summary"
+    },
+    "status": 200,
+    "body": {
+      "system": {
+        "id": 1,
+        "user_id": 1,
+        "name": "Payroll Platform",
+        "classification": "P",
+        "description": "HR and payroll",
+        "created_at": "<datetime:sql>"
+      },
+      "frameworks": {
+        "ISM": {
+          "release": "glossary",
+          "summary": {
+            "totalControls": 0,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 0,
+            "needsReview": 0
+          }
+        },
+        "E8": {
+          "release": "2026-essentials",
+          "summary": {
+            "totalControls": 35,
+            "compliant": 1,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 34,
+            "needsReview": 0
+          }
+        },
+        "PSPF": {
+          "release": "2025",
+          "summary": {
+            "totalControls": 209,
+            "compliant": 1,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 208,
+            "needsReview": 0
+          }
+        },
+        "NIST": {
+          "release": "5.2.0",
+          "summary": {
+            "totalControls": 1196,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 1,
+            "notAssessed": 1195,
+            "needsReview": 0
+          }
+        },
+        "DISP": {
+          "release": "2024",
+          "summary": {
+            "totalControls": 19,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 19,
+            "needsReview": 0
+          }
+        },
+        "FIPS": {
+          "release": "2024",
+          "summary": {
+            "totalControls": 40,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 40,
+            "needsReview": 0
+          }
+        },
+        "AESCSF": {
+          "release": "v2",
+          "summary": {
+            "totalControls": 38,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 38,
+            "needsReview": 0
+          }
+        },
+        "NATO": {
+          "release": "2025",
+          "summary": {
+            "totalControls": 29,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 29,
+            "needsReview": 0
+          }
+        },
+        "IRAP": {
+          "release": "2026",
+          "summary": {
+            "totalControls": 44,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 44,
+            "needsReview": 0
+          }
+        },
+        "SOC2": {
+          "release": "2022",
+          "summary": {
+            "totalControls": 61,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 61,
+            "needsReview": 0
+          }
+        },
+        "CPS234": {
+          "release": "2019-2025",
+          "summary": {
+            "totalControls": 28,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 28,
+            "needsReview": 0
+          }
+        },
+        "ISO": {
+          "release": "2022",
+          "summary": {
+            "totalControls": 118,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 118,
+            "needsReview": 0
+          }
+        },
+        "ZTA": {
+          "release": "2020",
+          "summary": {
+            "totalControls": 49,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 49,
+            "needsReview": 0
+          }
+        }
+      },
+      "raidSummary": {
+        "total": 0,
+        "risks": 0,
+        "assumptions": 0,
+        "issues": 0,
+        "dependencies": 0,
+        "openCount": 0,
+        "highOrExtreme": 0
+      }
+    }
+  },
+  {
+    "step": "readiness for missing system",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/999/readiness-summary"
+    },
+    "status": 404,
+    "body": {
+      "error": "System not found"
+    }
+  },
+  {
+    "step": "SoA ISM default release",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/soa?framework=ISM&limit=3"
+    },
+    "status": 200,
+    "body": {
+      "system": {
+        "id": 1,
+        "user_id": 1,
+        "name": "Payroll Platform",
+        "classification": "P",
+        "description": "HR and payroll",
+        "created_at": "<datetime:sql>"
+      },
+      "framework": "ISM",
+      "release": "glossary",
+      "summary": {
+        "totalControls": 0,
+        "compliant": 0,
+        "partiallyCompliant": 0,
+        "nonCompliant": 0,
+        "notApplicable": 0,
+        "notAssessed": 0,
+        "needsReview": 0
+      },
+      "guidelines": [],
+      "guidelineBreakdown": [],
+      "maturitySummary": {
+        "ML1": {
+          "total": 0,
+          "compliant": 0,
+          "applicable": 0,
+          "nonCompliant": 0,
+          "notAssessed": 0
+        },
+        "ML2": {
+          "total": 0,
+          "compliant": 0,
+          "applicable": 0,
+          "nonCompliant": 0,
+          "notAssessed": 0
+        },
+        "ML3": {
+          "total": 0,
+          "compliant": 0,
+          "applicable": 0,
+          "nonCompliant": 0,
+          "notAssessed": 0
+        }
+      },
+      "totalMatched": 0,
+      "limit": 3,
+      "offset": 0,
+      "results": []
+    }
+  },
+  {
+    "step": "SoA ISM page",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/soa?framework=ISM&release=2026-09-04&limit=3&offset=1"
+    },
+    "status": 200,
+    "body": {
+      "system": {
+        "id": 1,
+        "user_id": 1,
+        "name": "Payroll Platform",
+        "classification": "P",
+        "description": "HR and payroll",
+        "created_at": "<datetime:sql>"
+      },
+      "framework": "ISM",
+      "release": "2026-09-04",
+      "summary": {
+        "totalControls": 1192,
+        "compliant": 1,
+        "partiallyCompliant": 1,
+        "nonCompliant": 1,
+        "notApplicable": 0,
+        "notAssessed": 1189,
+        "needsReview": 1
+      },
+      "guidelines": [
+        "Cyber security principles",
+        "Guidelines for cyber security roles",
+        "Guidelines for cyber security incidents",
+        "Guidelines for procurement and outsourcing",
+        "Guidelines for cyber security documentation",
+        "Guidelines for physical security",
+        "Guidelines for personnel security",
+        "Guidelines for communications infrastructure",
+        "Guidelines for communications systems",
+        "Guidelines for enterprise mobility",
+        "Guidelines for evaluated products",
+        "Guidelines for information technology equipment",
+        "Guidelines for media",
+        "Guidelines for system hardening",
+        "Guidelines for system access",
+        "Guidelines for system management",
+        "Guidelines for security assurance",
+        "Guidelines for software development",
+        "Guidelines for database systems",
+        "Guidelines for email",
+        "Guidelines for networking",
+        "Guidelines for cryptography",
+        "Guidelines for gateways",
+        "Guidelines for data transfers"
+      ],
+      "guidelineBreakdown": [
+        {
+          "name": "Cyber security principles",
+          "total": 49,
+          "compliant": 0,
+          "applicable": 49
+        },
+        {
+          "name": "Guidelines for cyber security roles",
+          "total": 42,
+          "compliant": 0,
+          "applicable": 42
+        },
+        {
+          "name": "Guidelines for cyber security incidents",
+          "total": 21,
+          "compliant": 1,
+          "applicable": 21
+        },
+        {
+          "name": "Guidelines for procurement and outsourcing",
+          "total": 40,
+          "compliant": 0,
+          "applicable": 40
+        },
+        {
+          "name": "Guidelines for cyber security documentation",
+          "total": 11,
+          "compliant": 0,
+          "applicable": 11
+        },
+        {
+          "name": "Guidelines for physical security",
+          "total": 19,
+          "compliant": 0,
+          "applicable": 19
+        },
+        {
+          "name": "Guidelines for personnel security",
+          "total": 17,
+          "compliant": 0,
+          "applicable": 17
+        },
+        {
+          "name": "Guidelines for communications infrastructure",
+          "total": 53,
+          "compliant": 0,
+          "applicable": 53
+        },
+        {
+          "name": "Guidelines for communications systems",
+          "total": 33,
+          "compliant": 0,
+          "applicable": 33
+        },
+        {
+          "name": "Guidelines for enterprise mobility",
+          "total": 51,
+          "compliant": 0,
+          "applicable": 51
+        },
+        {
+          "name": "Guidelines for evaluated products",
+          "total": 5,
+          "compliant": 0,
+          "applicable": 5
+        },
+        {
+          "name": "Guidelines for information technology equipment",
+          "total": 35,
+          "compliant": 0,
+          "applicable": 35
+        },
+        {
+          "name": "Guidelines for media",
+          "total": 56,
+          "compliant": 0,
+          "applicable": 56
+        },
+        {
+          "name": "Guidelines for system hardening",
+          "total": 161,
+          "compliant": 0,
+          "applicable": 161
+        },
+        {
+          "name": "Guidelines for system access",
+          "total": 123,
+          "compliant": 0,
+          "applicable": 123
+        },
+        {
+          "name": "Guidelines for system management",
+          "total": 61,
+          "compliant": 0,
+          "applicable": 61
+        },
+        {
+          "name": "Guidelines for security assurance",
+          "total": 36,
+          "compliant": 0,
+          "applicable": 36
+        },
+        {
+          "name": "Guidelines for software development",
+          "total": 114,
+          "compliant": 0,
+          "applicable": 114
+        },
+        {
+          "name": "Guidelines for database systems",
+          "total": 13,
+          "compliant": 0,
+          "applicable": 13
+        },
+        {
+          "name": "Guidelines for email",
+          "total": 26,
+          "compliant": 0,
+          "applicable": 26
+        },
+        {
+          "name": "Guidelines for networking",
+          "total": 78,
+          "compliant": 0,
+          "applicable": 78
+        },
+        {
+          "name": "Guidelines for cryptography",
+          "total": 71,
+          "compliant": 0,
+          "applicable": 71
+        },
+        {
+          "name": "Guidelines for gateways",
+          "total": 63,
+          "compliant": 0,
+          "applicable": 63
+        },
+        {
+          "name": "Guidelines for data transfers",
+          "total": 14,
+          "compliant": 0,
+          "applicable": 14
+        }
+      ],
+      "maturitySummary": {
+        "ML1": {
+          "total": 46,
+          "compliant": 0,
+          "applicable": 46,
+          "nonCompliant": 0,
+          "notAssessed": 46
+        },
+        "ML2": {
+          "total": 87,
+          "compliant": 1,
+          "applicable": 87,
+          "nonCompliant": 1,
+          "notAssessed": 84
+        },
+        "ML3": {
+          "total": 123,
+          "compliant": 1,
+          "applicable": 123,
+          "nonCompliant": 1,
+          "notAssessed": 120
+        }
+      },
+      "totalMatched": 1192,
+      "limit": 3,
+      "offset": 1,
+      "results": [
+        {
+          "id": "ISM-PRINCIPLE-GOV-08",
+          "label": "ISM-PRINCIPLE-GOV-08",
+          "title": null,
+          "framework": "ISM",
+          "revision": null,
+          "updated": null,
+          "guideline": "Cyber security principles",
+          "section": "The cyber security principles",
+          "topic": "Govern cyber security principles",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "The board of directors or executive committee is accountable for ensuring that artificial intelligence is secure, controllable, human-supervised and used in an ethical and accountable manner.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-PRINCIPLE-GOV-02",
+          "label": "ISM-PRINCIPLE-GOV-02",
+          "title": null,
+          "framework": "ISM",
+          "revision": null,
+          "updated": null,
+          "guideline": "Cyber security principles",
+          "section": "The cyber security principles",
+          "topic": "Govern cyber security principles",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "A chief information security officer provides leadership and oversight of cyber security activities and delivers regular and timely risk-based reporting to the board of directors or executive committee on their organisation’s cyber security posture, the effectiveness of security controls, current security risks and emerging cyber threats.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-PRINCIPLE-GOV-04",
+          "label": "ISM-PRINCIPLE-GOV-04",
+          "title": null,
+          "framework": "ISM",
+          "revision": null,
+          "updated": null,
+          "guideline": "Cyber security principles",
+          "section": "The cyber security principles",
+          "topic": "Govern cyber security principles",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "Suitable and sufficient personnel and resources are identified, acquired and maintained in support of cyber security activities.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "step": "SoA ISM assessed only",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/soa?framework=ISM&release=2026-09-04&status=Partially%20Compliant"
+    },
+    "status": 200,
+    "body": {
+      "system": {
+        "id": 1,
+        "user_id": 1,
+        "name": "Payroll Platform",
+        "classification": "P",
+        "description": "HR and payroll",
+        "created_at": "<datetime:sql>"
+      },
+      "framework": "ISM",
+      "release": "2026-09-04",
+      "summary": {
+        "totalControls": 1192,
+        "compliant": 1,
+        "partiallyCompliant": 1,
+        "nonCompliant": 1,
+        "notApplicable": 0,
+        "notAssessed": 1189,
+        "needsReview": 1
+      },
+      "guidelines": [
+        "Cyber security principles",
+        "Guidelines for cyber security roles",
+        "Guidelines for cyber security incidents",
+        "Guidelines for procurement and outsourcing",
+        "Guidelines for cyber security documentation",
+        "Guidelines for physical security",
+        "Guidelines for personnel security",
+        "Guidelines for communications infrastructure",
+        "Guidelines for communications systems",
+        "Guidelines for enterprise mobility",
+        "Guidelines for evaluated products",
+        "Guidelines for information technology equipment",
+        "Guidelines for media",
+        "Guidelines for system hardening",
+        "Guidelines for system access",
+        "Guidelines for system management",
+        "Guidelines for security assurance",
+        "Guidelines for software development",
+        "Guidelines for database systems",
+        "Guidelines for email",
+        "Guidelines for networking",
+        "Guidelines for cryptography",
+        "Guidelines for gateways",
+        "Guidelines for data transfers"
+      ],
+      "guidelineBreakdown": [
+        {
+          "name": "Cyber security principles",
+          "total": 49,
+          "compliant": 0,
+          "applicable": 49
+        },
+        {
+          "name": "Guidelines for cyber security roles",
+          "total": 42,
+          "compliant": 0,
+          "applicable": 42
+        },
+        {
+          "name": "Guidelines for cyber security incidents",
+          "total": 21,
+          "compliant": 1,
+          "applicable": 21
+        },
+        {
+          "name": "Guidelines for procurement and outsourcing",
+          "total": 40,
+          "compliant": 0,
+          "applicable": 40
+        },
+        {
+          "name": "Guidelines for cyber security documentation",
+          "total": 11,
+          "compliant": 0,
+          "applicable": 11
+        },
+        {
+          "name": "Guidelines for physical security",
+          "total": 19,
+          "compliant": 0,
+          "applicable": 19
+        },
+        {
+          "name": "Guidelines for personnel security",
+          "total": 17,
+          "compliant": 0,
+          "applicable": 17
+        },
+        {
+          "name": "Guidelines for communications infrastructure",
+          "total": 53,
+          "compliant": 0,
+          "applicable": 53
+        },
+        {
+          "name": "Guidelines for communications systems",
+          "total": 33,
+          "compliant": 0,
+          "applicable": 33
+        },
+        {
+          "name": "Guidelines for enterprise mobility",
+          "total": 51,
+          "compliant": 0,
+          "applicable": 51
+        },
+        {
+          "name": "Guidelines for evaluated products",
+          "total": 5,
+          "compliant": 0,
+          "applicable": 5
+        },
+        {
+          "name": "Guidelines for information technology equipment",
+          "total": 35,
+          "compliant": 0,
+          "applicable": 35
+        },
+        {
+          "name": "Guidelines for media",
+          "total": 56,
+          "compliant": 0,
+          "applicable": 56
+        },
+        {
+          "name": "Guidelines for system hardening",
+          "total": 161,
+          "compliant": 0,
+          "applicable": 161
+        },
+        {
+          "name": "Guidelines for system access",
+          "total": 123,
+          "compliant": 0,
+          "applicable": 123
+        },
+        {
+          "name": "Guidelines for system management",
+          "total": 61,
+          "compliant": 0,
+          "applicable": 61
+        },
+        {
+          "name": "Guidelines for security assurance",
+          "total": 36,
+          "compliant": 0,
+          "applicable": 36
+        },
+        {
+          "name": "Guidelines for software development",
+          "total": 114,
+          "compliant": 0,
+          "applicable": 114
+        },
+        {
+          "name": "Guidelines for database systems",
+          "total": 13,
+          "compliant": 0,
+          "applicable": 13
+        },
+        {
+          "name": "Guidelines for email",
+          "total": 26,
+          "compliant": 0,
+          "applicable": 26
+        },
+        {
+          "name": "Guidelines for networking",
+          "total": 78,
+          "compliant": 0,
+          "applicable": 78
+        },
+        {
+          "name": "Guidelines for cryptography",
+          "total": 71,
+          "compliant": 0,
+          "applicable": 71
+        },
+        {
+          "name": "Guidelines for gateways",
+          "total": 63,
+          "compliant": 0,
+          "applicable": 63
+        },
+        {
+          "name": "Guidelines for data transfers",
+          "total": 14,
+          "compliant": 0,
+          "applicable": 14
+        }
+      ],
+      "maturitySummary": {
+        "ML1": {
+          "total": 46,
+          "compliant": 0,
+          "applicable": 46,
+          "nonCompliant": 0,
+          "notAssessed": 46
+        },
+        "ML2": {
+          "total": 87,
+          "compliant": 1,
+          "applicable": 87,
+          "nonCompliant": 1,
+          "notAssessed": 84
+        },
+        "ML3": {
+          "total": 123,
+          "compliant": 1,
+          "applicable": 123,
+          "nonCompliant": 1,
+          "notAssessed": 120
+        }
+      },
+      "totalMatched": 1,
+      "limit": 50,
+      "offset": 0,
+      "results": [
+        {
+          "id": "ISM-0123",
+          "label": "ISM-0123",
+          "title": null,
+          "framework": "ISM",
+          "revision": 4,
+          "updated": "Jun-23",
+          "guideline": "Guidelines for cyber security incidents",
+          "section": "Managing cyber security incidents",
+          "topic": "Reporting cyber security incidents",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [
+            "ML2",
+            "ML3"
+          ],
+          "applicableToSystem": true,
+          "description": "Cyber security incidents are reported to the chief information security officer, or one of their delegates, as soon as possible after they occur or are discovered.",
+          "assessment": {
+            "status": "Partially Compliant",
+            "assessed_revision": 4,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": "Medium",
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<datetime:sql>"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "step": "SoA ISM needs review",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/soa?framework=ISM&release=2026-09-04&needsReview=true"
+    },
+    "status": 200,
+    "body": {
+      "system": {
+        "id": 1,
+        "user_id": 1,
+        "name": "Payroll Platform",
+        "classification": "P",
+        "description": "HR and payroll",
+        "created_at": "<datetime:sql>"
+      },
+      "framework": "ISM",
+      "release": "2026-09-04",
+      "summary": {
+        "totalControls": 1192,
+        "compliant": 1,
+        "partiallyCompliant": 1,
+        "nonCompliant": 1,
+        "notApplicable": 0,
+        "notAssessed": 1189,
+        "needsReview": 1
+      },
+      "guidelines": [
+        "Cyber security principles",
+        "Guidelines for cyber security roles",
+        "Guidelines for cyber security incidents",
+        "Guidelines for procurement and outsourcing",
+        "Guidelines for cyber security documentation",
+        "Guidelines for physical security",
+        "Guidelines for personnel security",
+        "Guidelines for communications infrastructure",
+        "Guidelines for communications systems",
+        "Guidelines for enterprise mobility",
+        "Guidelines for evaluated products",
+        "Guidelines for information technology equipment",
+        "Guidelines for media",
+        "Guidelines for system hardening",
+        "Guidelines for system access",
+        "Guidelines for system management",
+        "Guidelines for security assurance",
+        "Guidelines for software development",
+        "Guidelines for database systems",
+        "Guidelines for email",
+        "Guidelines for networking",
+        "Guidelines for cryptography",
+        "Guidelines for gateways",
+        "Guidelines for data transfers"
+      ],
+      "guidelineBreakdown": [
+        {
+          "name": "Cyber security principles",
+          "total": 49,
+          "compliant": 0,
+          "applicable": 49
+        },
+        {
+          "name": "Guidelines for cyber security roles",
+          "total": 42,
+          "compliant": 0,
+          "applicable": 42
+        },
+        {
+          "name": "Guidelines for cyber security incidents",
+          "total": 21,
+          "compliant": 1,
+          "applicable": 21
+        },
+        {
+          "name": "Guidelines for procurement and outsourcing",
+          "total": 40,
+          "compliant": 0,
+          "applicable": 40
+        },
+        {
+          "name": "Guidelines for cyber security documentation",
+          "total": 11,
+          "compliant": 0,
+          "applicable": 11
+        },
+        {
+          "name": "Guidelines for physical security",
+          "total": 19,
+          "compliant": 0,
+          "applicable": 19
+        },
+        {
+          "name": "Guidelines for personnel security",
+          "total": 17,
+          "compliant": 0,
+          "applicable": 17
+        },
+        {
+          "name": "Guidelines for communications infrastructure",
+          "total": 53,
+          "compliant": 0,
+          "applicable": 53
+        },
+        {
+          "name": "Guidelines for communications systems",
+          "total": 33,
+          "compliant": 0,
+          "applicable": 33
+        },
+        {
+          "name": "Guidelines for enterprise mobility",
+          "total": 51,
+          "compliant": 0,
+          "applicable": 51
+        },
+        {
+          "name": "Guidelines for evaluated products",
+          "total": 5,
+          "compliant": 0,
+          "applicable": 5
+        },
+        {
+          "name": "Guidelines for information technology equipment",
+          "total": 35,
+          "compliant": 0,
+          "applicable": 35
+        },
+        {
+          "name": "Guidelines for media",
+          "total": 56,
+          "compliant": 0,
+          "applicable": 56
+        },
+        {
+          "name": "Guidelines for system hardening",
+          "total": 161,
+          "compliant": 0,
+          "applicable": 161
+        },
+        {
+          "name": "Guidelines for system access",
+          "total": 123,
+          "compliant": 0,
+          "applicable": 123
+        },
+        {
+          "name": "Guidelines for system management",
+          "total": 61,
+          "compliant": 0,
+          "applicable": 61
+        },
+        {
+          "name": "Guidelines for security assurance",
+          "total": 36,
+          "compliant": 0,
+          "applicable": 36
+        },
+        {
+          "name": "Guidelines for software development",
+          "total": 114,
+          "compliant": 0,
+          "applicable": 114
+        },
+        {
+          "name": "Guidelines for database systems",
+          "total": 13,
+          "compliant": 0,
+          "applicable": 13
+        },
+        {
+          "name": "Guidelines for email",
+          "total": 26,
+          "compliant": 0,
+          "applicable": 26
+        },
+        {
+          "name": "Guidelines for networking",
+          "total": 78,
+          "compliant": 0,
+          "applicable": 78
+        },
+        {
+          "name": "Guidelines for cryptography",
+          "total": 71,
+          "compliant": 0,
+          "applicable": 71
+        },
+        {
+          "name": "Guidelines for gateways",
+          "total": 63,
+          "compliant": 0,
+          "applicable": 63
+        },
+        {
+          "name": "Guidelines for data transfers",
+          "total": 14,
+          "compliant": 0,
+          "applicable": 14
+        }
+      ],
+      "maturitySummary": {
+        "ML1": {
+          "total": 46,
+          "compliant": 0,
+          "applicable": 46,
+          "nonCompliant": 0,
+          "notAssessed": 46
+        },
+        "ML2": {
+          "total": 87,
+          "compliant": 1,
+          "applicable": 87,
+          "nonCompliant": 1,
+          "notAssessed": 84
+        },
+        "ML3": {
+          "total": 123,
+          "compliant": 1,
+          "applicable": 123,
+          "nonCompliant": 1,
+          "notAssessed": 120
+        }
+      },
+      "totalMatched": 1,
+      "limit": 50,
+      "offset": 0,
+      "results": [
+        {
+          "id": "ISM-1819",
+          "label": "ISM-1819",
+          "title": null,
+          "framework": "ISM",
+          "revision": 2,
+          "updated": "Dec-23",
+          "guideline": "Guidelines for cyber security incidents",
+          "section": "Responding to cyber security incidents",
+          "topic": "Enacting cyber security incident response plans",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [
+            "ML2",
+            "ML3"
+          ],
+          "applicableToSystem": true,
+          "description": "Following the identification of a cyber security incident, the cyber security incident response plan is enacted.",
+          "assessment": {
+            "status": "Compliant",
+            "assessed_revision": 0,
+            "needsReview": true,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<datetime:sql>"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "step": "SoA ISM system scope + search",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/soa?framework=ISM&release=2026-09-04&scope=system&q=reviewed"
+    },
+    "status": 200,
+    "body": {
+      "system": {
+        "id": 1,
+        "user_id": 1,
+        "name": "Payroll Platform",
+        "classification": "P",
+        "description": "HR and payroll",
+        "created_at": "<datetime:sql>"
+      },
+      "framework": "ISM",
+      "release": "2026-09-04",
+      "summary": {
+        "totalControls": 1077,
+        "compliant": 1,
+        "partiallyCompliant": 1,
+        "nonCompliant": 1,
+        "notApplicable": 0,
+        "notAssessed": 1074,
+        "needsReview": 1
+      },
+      "guidelines": [
+        "Cyber security principles",
+        "Guidelines for cyber security roles",
+        "Guidelines for cyber security incidents",
+        "Guidelines for procurement and outsourcing",
+        "Guidelines for cyber security documentation",
+        "Guidelines for physical security",
+        "Guidelines for personnel security",
+        "Guidelines for communications infrastructure",
+        "Guidelines for communications systems",
+        "Guidelines for enterprise mobility",
+        "Guidelines for evaluated products",
+        "Guidelines for information technology equipment",
+        "Guidelines for media",
+        "Guidelines for system hardening",
+        "Guidelines for system access",
+        "Guidelines for system management",
+        "Guidelines for security assurance",
+        "Guidelines for software development",
+        "Guidelines for database systems",
+        "Guidelines for email",
+        "Guidelines for networking",
+        "Guidelines for cryptography",
+        "Guidelines for gateways",
+        "Guidelines for data transfers"
+      ],
+      "guidelineBreakdown": [
+        {
+          "name": "Cyber security principles",
+          "total": 49,
+          "compliant": 0,
+          "applicable": 49
+        },
+        {
+          "name": "Guidelines for cyber security roles",
+          "total": 40,
+          "compliant": 0,
+          "applicable": 40
+        },
+        {
+          "name": "Guidelines for cyber security incidents",
+          "total": 21,
+          "compliant": 1,
+          "applicable": 21
+        },
+        {
+          "name": "Guidelines for procurement and outsourcing",
+          "total": 37,
+          "compliant": 0,
+          "applicable": 37
+        },
+        {
+          "name": "Guidelines for cyber security documentation",
+          "total": 11,
+          "compliant": 0,
+          "applicable": 11
+        },
+        {
+          "name": "Guidelines for physical security",
+          "total": 8,
+          "compliant": 0,
+          "applicable": 8
+        },
+        {
+          "name": "Guidelines for personnel security",
+          "total": 17,
+          "compliant": 0,
+          "applicable": 17
+        },
+        {
+          "name": "Guidelines for communications infrastructure",
+          "total": 27,
+          "compliant": 0,
+          "applicable": 27
+        },
+        {
+          "name": "Guidelines for communications systems",
+          "total": 32,
+          "compliant": 0,
+          "applicable": 32
+        },
+        {
+          "name": "Guidelines for enterprise mobility",
+          "total": 45,
+          "compliant": 0,
+          "applicable": 45
+        },
+        {
+          "name": "Guidelines for evaluated products",
+          "total": 3,
+          "compliant": 0,
+          "applicable": 3
+        },
+        {
+          "name": "Guidelines for information technology equipment",
+          "total": 29,
+          "compliant": 0,
+          "applicable": 29
+        },
+        {
+          "name": "Guidelines for media",
+          "total": 49,
+          "compliant": 0,
+          "applicable": 49
+        },
+        {
+          "name": "Guidelines for system hardening",
+          "total": 160,
+          "compliant": 0,
+          "applicable": 160
+        },
+        {
+          "name": "Guidelines for system access",
+          "total": 111,
+          "compliant": 0,
+          "applicable": 111
+        },
+        {
+          "name": "Guidelines for system management",
+          "total": 60,
+          "compliant": 0,
+          "applicable": 60
+        },
+        {
+          "name": "Guidelines for security assurance",
+          "total": 36,
+          "compliant": 0,
+          "applicable": 36
+        },
+        {
+          "name": "Guidelines for software development",
+          "total": 114,
+          "compliant": 0,
+          "applicable": 114
+        },
+        {
+          "name": "Guidelines for database systems",
+          "total": 13,
+          "compliant": 0,
+          "applicable": 13
+        },
+        {
+          "name": "Guidelines for email",
+          "total": 25,
+          "compliant": 0,
+          "applicable": 25
+        },
+        {
+          "name": "Guidelines for networking",
+          "total": 77,
+          "compliant": 0,
+          "applicable": 77
+        },
+        {
+          "name": "Guidelines for cryptography",
+          "total": 58,
+          "compliant": 0,
+          "applicable": 58
+        },
+        {
+          "name": "Guidelines for gateways",
+          "total": 47,
+          "compliant": 0,
+          "applicable": 47
+        },
+        {
+          "name": "Guidelines for data transfers",
+          "total": 8,
+          "compliant": 0,
+          "applicable": 8
+        }
+      ],
+      "maturitySummary": {
+        "ML1": {
+          "total": 46,
+          "compliant": 0,
+          "applicable": 46,
+          "nonCompliant": 0,
+          "notAssessed": 46
+        },
+        "ML2": {
+          "total": 87,
+          "compliant": 1,
+          "applicable": 87,
+          "nonCompliant": 1,
+          "notAssessed": 84
+        },
+        "ML3": {
+          "total": 123,
+          "compliant": 1,
+          "applicable": 123,
+          "nonCompliant": 1,
+          "notAssessed": 120
+        }
+      },
+      "totalMatched": 14,
+      "limit": 50,
+      "offset": 0,
+      "results": [
+        {
+          "id": "ISM-PRINCIPLE-GOV-07",
+          "label": "ISM-PRINCIPLE-GOV-07",
+          "title": null,
+          "framework": "ISM",
+          "revision": null,
+          "updated": null,
+          "guideline": "Cyber security principles",
+          "section": "The cyber security principles",
+          "topic": "Govern cyber security principles",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "Security risk management and associated cyber security activities are continually measured and reviewed using cyber threat intelligence and assurance activities, including exercises informed by real-world cyber threats, to identify, prioritise and incorporate improvements in governance arrangements, shared responsibilities and the effectiveness of security controls.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-0072",
+          "label": "ISM-0072",
+          "title": null,
+          "framework": "ISM",
+          "revision": 10,
+          "updated": "Jun-26",
+          "guideline": "Guidelines for procurement and outsourcing",
+          "section": "Managed services and cloud services",
+          "topic": "Contractual security requirements with service providers",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "Security requirements associated with the confidentiality, integrity and availability of data are documented in contractual arrangements with service providers and regularly reviewed to ensure they remain fit for purpose.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-0888",
+          "label": "ISM-0888",
+          "title": null,
+          "framework": "ISM",
+          "revision": 7,
+          "updated": "Dec-25",
+          "guideline": "Guidelines for cyber security documentation",
+          "section": "Development and maintenance of cyber security documentation",
+          "topic": "Maintenance of cyber security documentation",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "Cyber security documentation is reviewed at least annually and includes a ‘current as at \\[date\\]’ or equivalent statement.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-1588",
+          "label": "ISM-1588",
+          "title": null,
+          "framework": "ISM",
+          "revision": 0,
+          "updated": "Aug-20",
+          "guideline": "Guidelines for system hardening",
+          "section": "Operating system hardening",
+          "topic": "Standard operating environments",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "SOEs are reviewed and updated at least annually.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-1934",
+          "label": "ISM-1934",
+          "title": null,
+          "framework": "ISM",
+          "revision": 1,
+          "updated": "Sep-26",
+          "guideline": "Guidelines for system hardening",
+          "section": "Server application hardening",
+          "topic": "Microsoft Active Directory Domain Services account hardening",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "User accounts with DCSync permissions are reviewed at least every six months, and those without an ongoing requirement for the permissions have them removed.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-1843",
+          "label": "ISM-1843",
+          "title": null,
+          "framework": "ISM",
+          "revision": 1,
+          "updated": "Sep-24",
+          "guideline": "Guidelines for system hardening",
+          "section": "Server application hardening",
+          "topic": "Microsoft Active Directory Domain Services account hardening",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "User accounts with unconstrained delegation are reviewed at least annually, and those without an SPN or demonstrated business requirement are removed.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-2131",
+          "label": "ISM-2131",
+          "title": null,
+          "framework": "ISM",
+          "revision": 0,
+          "updated": "Sep-26",
+          "guideline": "Guidelines for system hardening",
+          "section": "Server application hardening",
+          "topic": "Microsoft Active Directory Certificate Services",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "Certificate templates are reviewed at least every three months to identify and remediate misconfigurations that could enable privilege escalation or unauthorised certificate enrolment.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-0407",
+          "label": "ISM-0407",
+          "title": null,
+          "framework": "ISM",
+          "revision": 7,
+          "updated": "Sep-26",
+          "guideline": "Guidelines for system access",
+          "section": "Identity and access management",
+          "topic": "Recording authorisation for personnel to access systems",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "A secure record is maintained for the life of systems and their resources that covers the following for each human user:\n\n- their unique identifier\n- their signed agreement to abide by system usage policies\n- who authorised their access\n- when their access was granted\n- the level of access they were granted\n- when their access, and their level of access, was last reviewed\n- when their level of access was changed, and to what extent (if applicable)\n- when their access was withdrawn (if applicable).",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-2138",
+          "label": "ISM-2138",
+          "title": null,
+          "framework": "ISM",
+          "revision": 0,
+          "updated": "Sep-26",
+          "guideline": "Guidelines for system access",
+          "section": "Identity and access management",
+          "topic": "Third-party application access and device code authentication",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "OAuth application consents, including their granted permissions, are reviewed at least every six months, with unused applications and excessive permissions revoked.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-2034",
+          "label": "ISM-2034",
+          "title": null,
+          "framework": "ISM",
+          "revision": 0,
+          "updated": "Jun-25",
+          "guideline": "Guidelines for software development",
+          "section": "Software development fundamentals",
+          "topic": "Secure software development",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "Security design decisions are documented and reviewed throughout the software development cycle.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-2039",
+          "label": "ISM-2039",
+          "title": null,
+          "framework": "ISM",
+          "revision": 0,
+          "updated": "Jun-25",
+          "guideline": "Guidelines for software development",
+          "section": "Software development fundamentals",
+          "topic": "Secure software development",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "The software threat model is reviewed throughout the software development life cycle to ensure it reflects the as-built software and any changes to the threat environment.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-0652",
+          "label": "ISM-0652",
+          "title": null,
+          "framework": "ISM",
+          "revision": 3,
+          "updated": "Mar-22",
+          "guideline": "Guidelines for gateways",
+          "section": "Content filtering",
+          "topic": "Performing content filtering",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "Files identified by content filtering checks as suspicious are quarantined until reviewed and subsequently approved or not approved for release.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-1778",
+          "label": "ISM-1778",
+          "title": null,
+          "framework": "ISM",
+          "revision": 0,
+          "updated": "Mar-22",
+          "guideline": "Guidelines for data transfers",
+          "section": "Data transfers",
+          "topic": "Manual import of data",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "When manually importing data to systems, all data that fails security checks is quarantined until reviewed and subsequently approved or not approved for release.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-1779",
+          "label": "ISM-1779",
+          "title": null,
+          "framework": "ISM",
+          "revision": 0,
+          "updated": "Mar-22",
+          "guideline": "Guidelines for data transfers",
+          "section": "Data transfers",
+          "topic": "Manual export of data",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "When manually exporting data from systems, all data that fails security checks is quarantined until reviewed and subsequently approved or not approved for release.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "step": "SoA ISM maturity filter",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/soa?framework=ISM&release=2026-09-04&maturity=ML1&limit=2"
+    },
+    "status": 200,
+    "body": {
+      "system": {
+        "id": 1,
+        "user_id": 1,
+        "name": "Payroll Platform",
+        "classification": "P",
+        "description": "HR and payroll",
+        "created_at": "<datetime:sql>"
+      },
+      "framework": "ISM",
+      "release": "2026-09-04",
+      "summary": {
+        "totalControls": 1192,
+        "compliant": 1,
+        "partiallyCompliant": 1,
+        "nonCompliant": 1,
+        "notApplicable": 0,
+        "notAssessed": 1189,
+        "needsReview": 1
+      },
+      "guidelines": [
+        "Cyber security principles",
+        "Guidelines for cyber security roles",
+        "Guidelines for cyber security incidents",
+        "Guidelines for procurement and outsourcing",
+        "Guidelines for cyber security documentation",
+        "Guidelines for physical security",
+        "Guidelines for personnel security",
+        "Guidelines for communications infrastructure",
+        "Guidelines for communications systems",
+        "Guidelines for enterprise mobility",
+        "Guidelines for evaluated products",
+        "Guidelines for information technology equipment",
+        "Guidelines for media",
+        "Guidelines for system hardening",
+        "Guidelines for system access",
+        "Guidelines for system management",
+        "Guidelines for security assurance",
+        "Guidelines for software development",
+        "Guidelines for database systems",
+        "Guidelines for email",
+        "Guidelines for networking",
+        "Guidelines for cryptography",
+        "Guidelines for gateways",
+        "Guidelines for data transfers"
+      ],
+      "guidelineBreakdown": [
+        {
+          "name": "Cyber security principles",
+          "total": 49,
+          "compliant": 0,
+          "applicable": 49
+        },
+        {
+          "name": "Guidelines for cyber security roles",
+          "total": 42,
+          "compliant": 0,
+          "applicable": 42
+        },
+        {
+          "name": "Guidelines for cyber security incidents",
+          "total": 21,
+          "compliant": 1,
+          "applicable": 21
+        },
+        {
+          "name": "Guidelines for procurement and outsourcing",
+          "total": 40,
+          "compliant": 0,
+          "applicable": 40
+        },
+        {
+          "name": "Guidelines for cyber security documentation",
+          "total": 11,
+          "compliant": 0,
+          "applicable": 11
+        },
+        {
+          "name": "Guidelines for physical security",
+          "total": 19,
+          "compliant": 0,
+          "applicable": 19
+        },
+        {
+          "name": "Guidelines for personnel security",
+          "total": 17,
+          "compliant": 0,
+          "applicable": 17
+        },
+        {
+          "name": "Guidelines for communications infrastructure",
+          "total": 53,
+          "compliant": 0,
+          "applicable": 53
+        },
+        {
+          "name": "Guidelines for communications systems",
+          "total": 33,
+          "compliant": 0,
+          "applicable": 33
+        },
+        {
+          "name": "Guidelines for enterprise mobility",
+          "total": 51,
+          "compliant": 0,
+          "applicable": 51
+        },
+        {
+          "name": "Guidelines for evaluated products",
+          "total": 5,
+          "compliant": 0,
+          "applicable": 5
+        },
+        {
+          "name": "Guidelines for information technology equipment",
+          "total": 35,
+          "compliant": 0,
+          "applicable": 35
+        },
+        {
+          "name": "Guidelines for media",
+          "total": 56,
+          "compliant": 0,
+          "applicable": 56
+        },
+        {
+          "name": "Guidelines for system hardening",
+          "total": 161,
+          "compliant": 0,
+          "applicable": 161
+        },
+        {
+          "name": "Guidelines for system access",
+          "total": 123,
+          "compliant": 0,
+          "applicable": 123
+        },
+        {
+          "name": "Guidelines for system management",
+          "total": 61,
+          "compliant": 0,
+          "applicable": 61
+        },
+        {
+          "name": "Guidelines for security assurance",
+          "total": 36,
+          "compliant": 0,
+          "applicable": 36
+        },
+        {
+          "name": "Guidelines for software development",
+          "total": 114,
+          "compliant": 0,
+          "applicable": 114
+        },
+        {
+          "name": "Guidelines for database systems",
+          "total": 13,
+          "compliant": 0,
+          "applicable": 13
+        },
+        {
+          "name": "Guidelines for email",
+          "total": 26,
+          "compliant": 0,
+          "applicable": 26
+        },
+        {
+          "name": "Guidelines for networking",
+          "total": 78,
+          "compliant": 0,
+          "applicable": 78
+        },
+        {
+          "name": "Guidelines for cryptography",
+          "total": 71,
+          "compliant": 0,
+          "applicable": 71
+        },
+        {
+          "name": "Guidelines for gateways",
+          "total": 63,
+          "compliant": 0,
+          "applicable": 63
+        },
+        {
+          "name": "Guidelines for data transfers",
+          "total": 14,
+          "compliant": 0,
+          "applicable": 14
+        }
+      ],
+      "maturitySummary": {
+        "ML1": {
+          "total": 46,
+          "compliant": 0,
+          "applicable": 46,
+          "nonCompliant": 0,
+          "notAssessed": 46
+        },
+        "ML2": {
+          "total": 87,
+          "compliant": 1,
+          "applicable": 87,
+          "nonCompliant": 1,
+          "notAssessed": 84
+        },
+        "ML3": {
+          "total": 123,
+          "compliant": 1,
+          "applicable": 123,
+          "nonCompliant": 1,
+          "notAssessed": 120
+        }
+      },
+      "totalMatched": 46,
+      "limit": 2,
+      "offset": 0,
+      "results": [
+        {
+          "id": "ISM-1654",
+          "label": "ISM-1654",
+          "title": null,
+          "framework": "ISM",
+          "revision": 0,
+          "updated": "Sep-21",
+          "guideline": "Guidelines for system hardening",
+          "section": "Operating system hardening",
+          "topic": "Hardening operating system configurations",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [
+            "ML1",
+            "ML2",
+            "ML3"
+          ],
+          "applicableToSystem": true,
+          "description": "Internet Explorer 11 is disabled or removed.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": "ISM-0843",
+          "label": "ISM-0843",
+          "title": null,
+          "framework": "ISM",
+          "revision": 9,
+          "updated": "Sep-21",
+          "guideline": "Guidelines for system hardening",
+          "section": "Operating system hardening",
+          "topic": "Application control",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [
+            "ML1",
+            "ML2",
+            "ML3"
+          ],
+          "applicableToSystem": true,
+          "description": "Application control is implemented on workstations.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "step": "SoA NIST",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/soa?framework=NIST&status=Not%20Applicable"
+    },
+    "status": 200,
+    "body": {
+      "system": {
+        "id": 1,
+        "user_id": 1,
+        "name": "Payroll Platform",
+        "classification": "P",
+        "description": "HR and payroll",
+        "created_at": "<datetime:sql>"
+      },
+      "framework": "NIST",
+      "release": "5.2.0",
+      "summary": {
+        "totalControls": 1196,
+        "compliant": 0,
+        "partiallyCompliant": 0,
+        "nonCompliant": 0,
+        "notApplicable": 1,
+        "notAssessed": 1195,
+        "needsReview": 0
+      },
+      "guidelines": [
+        "Access Control",
+        "Awareness and Training",
+        "Audit and Accountability",
+        "Assessment, Authorization, and Monitoring",
+        "Configuration Management",
+        "Contingency Planning",
+        "Identification and Authentication",
+        "Incident Response",
+        "Maintenance",
+        "Media Protection",
+        "Physical and Environmental Protection",
+        "Planning",
+        "Program Management",
+        "Personnel Security",
+        "Personally Identifiable Information Processing and Transparency",
+        "Risk Assessment",
+        "System and Services Acquisition",
+        "System and Communications Protection",
+        "System and Information Integrity",
+        "Supply Chain Risk Management"
+      ],
+      "guidelineBreakdown": [
+        {
+          "name": "Access Control",
+          "total": 147,
+          "compliant": 0,
+          "applicable": 146
+        },
+        {
+          "name": "Awareness and Training",
+          "total": 17,
+          "compliant": 0,
+          "applicable": 17
+        },
+        {
+          "name": "Audit and Accountability",
+          "total": 69,
+          "compliant": 0,
+          "applicable": 69
+        },
+        {
+          "name": "Assessment, Authorization, and Monitoring",
+          "total": 32,
+          "compliant": 0,
+          "applicable": 32
+        },
+        {
+          "name": "Configuration Management",
+          "total": 66,
+          "compliant": 0,
+          "applicable": 66
+        },
+        {
+          "name": "Contingency Planning",
+          "total": 56,
+          "compliant": 0,
+          "applicable": 56
+        },
+        {
+          "name": "Identification and Authentication",
+          "total": 74,
+          "compliant": 0,
+          "applicable": 74
+        },
+        {
+          "name": "Incident Response",
+          "total": 42,
+          "compliant": 0,
+          "applicable": 42
+        },
+        {
+          "name": "Maintenance",
+          "total": 30,
+          "compliant": 0,
+          "applicable": 30
+        },
+        {
+          "name": "Media Protection",
+          "total": 30,
+          "compliant": 0,
+          "applicable": 30
+        },
+        {
+          "name": "Physical and Environmental Protection",
+          "total": 59,
+          "compliant": 0,
+          "applicable": 59
+        },
+        {
+          "name": "Planning",
+          "total": 17,
+          "compliant": 0,
+          "applicable": 17
+        },
+        {
+          "name": "Program Management",
+          "total": 37,
+          "compliant": 0,
+          "applicable": 37
+        },
+        {
+          "name": "Personnel Security",
+          "total": 18,
+          "compliant": 0,
+          "applicable": 18
+        },
+        {
+          "name": "Personally Identifiable Information Processing and Transparency",
+          "total": 21,
+          "compliant": 0,
+          "applicable": 21
+        },
+        {
+          "name": "Risk Assessment",
+          "total": 26,
+          "compliant": 0,
+          "applicable": 26
+        },
+        {
+          "name": "System and Services Acquisition",
+          "total": 147,
+          "compliant": 0,
+          "applicable": 147
+        },
+        {
+          "name": "System and Communications Protection",
+          "total": 162,
+          "compliant": 0,
+          "applicable": 162
+        },
+        {
+          "name": "System and Information Integrity",
+          "total": 119,
+          "compliant": 0,
+          "applicable": 119
+        },
+        {
+          "name": "Supply Chain Risk Management",
+          "total": 27,
+          "compliant": 0,
+          "applicable": 27
+        }
+      ],
+      "maturitySummary": {
+        "ML1": {
+          "total": 0,
+          "compliant": 0,
+          "applicable": 0,
+          "nonCompliant": 0,
+          "notAssessed": 0
+        },
+        "ML2": {
+          "total": 0,
+          "compliant": 0,
+          "applicable": 0,
+          "nonCompliant": 0,
+          "notAssessed": 0
+        },
+        "ML3": {
+          "total": 0,
+          "compliant": 0,
+          "applicable": 0,
+          "nonCompliant": 0,
+          "notAssessed": 0
+        }
+      },
+      "totalMatched": 1,
+      "limit": 50,
+      "offset": 0,
+      "results": [
+        {
+          "id": "AC-1",
+          "label": "AC-01",
+          "title": "Policy and Procedures",
+          "framework": "NIST",
+          "revision": 5,
+          "updated": "5.2.0",
+          "guideline": "Access Control",
+          "section": "Base Control",
+          "topic": null,
+          "applicability": [
+            "ALL"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "  a. Develop, document, and disseminate to [Assignment: organization-defined personnel or roles]:\n    1. [Selection (one or more): organization-level; mission/business process-level; system-level] access control policy that:\n      (a) Addresses purpose, scope, roles, responsibilities, management commitment, coordination among organizational entities, and compliance; and\n      (b) Is consistent with applicable laws, executive orders, directives, regulations, policies, standards, and guidelines; and\n    2. Procedures to facilitate the implementation of the access control policy and the associated access controls;\n  b. Designate an [Assignment: official] to manage the development, documentation, and dissemination of the access control policy and procedures; and\n  c. Review and update the current access control:\n    1. Policy [Assignment: frequency] and following [Assignment: events] ; and\n    2. Procedures [Assignment: frequency] and following [Assignment: events].",
+          "assessment": {
+            "status": "Not Applicable",
+            "assessed_revision": 5,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<datetime:sql>"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "step": "SoA unknown framework falls back to ISM",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/soa?framework=BOGUS&release=2026-09-04&limit=1"
+    },
+    "status": 200,
+    "body": {
+      "system": {
+        "id": 1,
+        "user_id": 1,
+        "name": "Payroll Platform",
+        "classification": "P",
+        "description": "HR and payroll",
+        "created_at": "<datetime:sql>"
+      },
+      "framework": "ISM",
+      "release": "2026-09-04",
+      "summary": {
+        "totalControls": 1192,
+        "compliant": 1,
+        "partiallyCompliant": 1,
+        "nonCompliant": 1,
+        "notApplicable": 0,
+        "notAssessed": 1189,
+        "needsReview": 1
+      },
+      "guidelines": [
+        "Cyber security principles",
+        "Guidelines for cyber security roles",
+        "Guidelines for cyber security incidents",
+        "Guidelines for procurement and outsourcing",
+        "Guidelines for cyber security documentation",
+        "Guidelines for physical security",
+        "Guidelines for personnel security",
+        "Guidelines for communications infrastructure",
+        "Guidelines for communications systems",
+        "Guidelines for enterprise mobility",
+        "Guidelines for evaluated products",
+        "Guidelines for information technology equipment",
+        "Guidelines for media",
+        "Guidelines for system hardening",
+        "Guidelines for system access",
+        "Guidelines for system management",
+        "Guidelines for security assurance",
+        "Guidelines for software development",
+        "Guidelines for database systems",
+        "Guidelines for email",
+        "Guidelines for networking",
+        "Guidelines for cryptography",
+        "Guidelines for gateways",
+        "Guidelines for data transfers"
+      ],
+      "guidelineBreakdown": [
+        {
+          "name": "Cyber security principles",
+          "total": 49,
+          "compliant": 0,
+          "applicable": 49
+        },
+        {
+          "name": "Guidelines for cyber security roles",
+          "total": 42,
+          "compliant": 0,
+          "applicable": 42
+        },
+        {
+          "name": "Guidelines for cyber security incidents",
+          "total": 21,
+          "compliant": 1,
+          "applicable": 21
+        },
+        {
+          "name": "Guidelines for procurement and outsourcing",
+          "total": 40,
+          "compliant": 0,
+          "applicable": 40
+        },
+        {
+          "name": "Guidelines for cyber security documentation",
+          "total": 11,
+          "compliant": 0,
+          "applicable": 11
+        },
+        {
+          "name": "Guidelines for physical security",
+          "total": 19,
+          "compliant": 0,
+          "applicable": 19
+        },
+        {
+          "name": "Guidelines for personnel security",
+          "total": 17,
+          "compliant": 0,
+          "applicable": 17
+        },
+        {
+          "name": "Guidelines for communications infrastructure",
+          "total": 53,
+          "compliant": 0,
+          "applicable": 53
+        },
+        {
+          "name": "Guidelines for communications systems",
+          "total": 33,
+          "compliant": 0,
+          "applicable": 33
+        },
+        {
+          "name": "Guidelines for enterprise mobility",
+          "total": 51,
+          "compliant": 0,
+          "applicable": 51
+        },
+        {
+          "name": "Guidelines for evaluated products",
+          "total": 5,
+          "compliant": 0,
+          "applicable": 5
+        },
+        {
+          "name": "Guidelines for information technology equipment",
+          "total": 35,
+          "compliant": 0,
+          "applicable": 35
+        },
+        {
+          "name": "Guidelines for media",
+          "total": 56,
+          "compliant": 0,
+          "applicable": 56
+        },
+        {
+          "name": "Guidelines for system hardening",
+          "total": 161,
+          "compliant": 0,
+          "applicable": 161
+        },
+        {
+          "name": "Guidelines for system access",
+          "total": 123,
+          "compliant": 0,
+          "applicable": 123
+        },
+        {
+          "name": "Guidelines for system management",
+          "total": 61,
+          "compliant": 0,
+          "applicable": 61
+        },
+        {
+          "name": "Guidelines for security assurance",
+          "total": 36,
+          "compliant": 0,
+          "applicable": 36
+        },
+        {
+          "name": "Guidelines for software development",
+          "total": 114,
+          "compliant": 0,
+          "applicable": 114
+        },
+        {
+          "name": "Guidelines for database systems",
+          "total": 13,
+          "compliant": 0,
+          "applicable": 13
+        },
+        {
+          "name": "Guidelines for email",
+          "total": 26,
+          "compliant": 0,
+          "applicable": 26
+        },
+        {
+          "name": "Guidelines for networking",
+          "total": 78,
+          "compliant": 0,
+          "applicable": 78
+        },
+        {
+          "name": "Guidelines for cryptography",
+          "total": 71,
+          "compliant": 0,
+          "applicable": 71
+        },
+        {
+          "name": "Guidelines for gateways",
+          "total": 63,
+          "compliant": 0,
+          "applicable": 63
+        },
+        {
+          "name": "Guidelines for data transfers",
+          "total": 14,
+          "compliant": 0,
+          "applicable": 14
+        }
+      ],
+      "maturitySummary": {
+        "ML1": {
+          "total": 46,
+          "compliant": 0,
+          "applicable": 46,
+          "nonCompliant": 0,
+          "notAssessed": 46
+        },
+        "ML2": {
+          "total": 87,
+          "compliant": 1,
+          "applicable": 87,
+          "nonCompliant": 1,
+          "notAssessed": 84
+        },
+        "ML3": {
+          "total": 123,
+          "compliant": 1,
+          "applicable": 123,
+          "nonCompliant": 1,
+          "notAssessed": 120
+        }
+      },
+      "totalMatched": 1192,
+      "limit": 1,
+      "offset": 0,
+      "results": [
+        {
+          "id": "ISM-PRINCIPLE-GOV-01",
+          "label": "ISM-PRINCIPLE-GOV-01",
+          "title": null,
+          "framework": "ISM",
+          "revision": null,
+          "updated": null,
+          "guideline": "Cyber security principles",
+          "section": "The cyber security principles",
+          "topic": "Govern cyber security principles",
+          "applicability": [
+            "NC",
+            "OS",
+            "P",
+            "S",
+            "TS"
+          ],
+          "maturityLevels": [],
+          "applicableToSystem": true,
+          "description": "The board of directors or executive committee is accountable for cyber security.",
+          "assessment": {
+            "status": "Not Assessed",
+            "assessed_revision": null,
+            "needsReview": false,
+            "owner": null,
+            "risk_rating": null,
+            "notes": null,
+            "evidence_ref": null,
+            "updated_at": "<null>"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "step": "SoA CSV export (filtered)",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/soa/export.csv?framework=ISM&release=2026-09-04&status=Partially%20Compliant"
+    },
+    "status": 200,
+    "body": "Framework,ID,Label,Title,Revision,FamilyOrGuideline,Section,Topic,Status,AssessedRevision,NeedsReview,RiskRating,Owner,EvidenceRef,Notes,Description\r\n\"ISM\",\"ISM-0123\",\"ISM-0123\",\"\",\"4\",\"Guidelines for cyber security incidents\",\"Managing cyber security incidents\",\"Reporting cyber security incidents\",\"Partially Compliant\",\"4\",\"false\",\"Medium\",\"\",\"\",\"\",\"Cyber security incidents are reported to the chief information security officer, or one of their delegates, as soon as possible after they occur or are discovered.\"",
+    "contentType": "text/csv; charset=utf-8",
+    "contentDisposition": "attachment; filename=\"ism-soa-system-1-2026-09-04.csv\""
+  },
+  {
+    "step": "SoA CSV export PSPF compliant",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/soa/export.csv?framework=PSPF&status=Compliant"
+    },
+    "status": 200,
+    "body": "Framework,ID,Label,Title,Revision,FamilyOrGuideline,Section,Topic,Status,AssessedRevision,NeedsReview,RiskRating,Owner,EvidenceRef,Notes,Description\r\n\"PSPF\",\"GOV-001\",\"GOV-001\",\"\",\"1\",\"Governance\",\"01. WoAG Protective Security Roles\",\"\",\"Compliant\",\"1\",\"false\",\"\",\"\",\"\",\"\",\"The Department of State supports portfolio entities to achieve and maintain an acceptable level of protective security through advice and guidance on government security. (01. WoAG Protective Security Roles)\"",
+    "contentType": "text/csv; charset=utf-8",
+    "contentDisposition": "attachment; filename=\"pspf-soa-system-1-2025.csv\""
+  },
+  {
+    "step": "RAID create without title",
+    "request": {
+      "method": "POST",
+      "path": "/v1/systems/1/raid",
+      "body": {
+        "raid_type": "Risk"
+      }
+    },
+    "status": 400,
+    "body": {
+      "error": "Title is required."
+    }
+  },
+  {
+    "step": "RAID create risk",
+    "request": {
+      "method": "POST",
+      "path": "/v1/systems/1/raid",
+      "body": {
+        "raid_type": "Risk",
+        "title": "Unpatched payroll server",
+        "severity": "High",
+        "framework": "ism",
+        "control_id": "ism-0123",
+        "owner": "Ops",
+        "mitigation": "Patch monthly"
+      }
+    },
+    "status": 201,
+    "body": {
+      "id": 1,
+      "system_id": 1,
+      "user_id": 1,
+      "raid_type": "Risk",
+      "framework": "ISM",
+      "control_id": "ISM-0123",
+      "title": "Unpatched payroll server",
+      "description": null,
+      "severity": "High",
+      "status": "Open",
+      "owner": "Ops",
+      "due_date": null,
+      "mitigation": "Patch monthly",
+      "created_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "RAID create issue with due date",
+    "request": {
+      "method": "POST",
+      "path": "/v1/systems/1/raid",
+      "body": {
+        "raid_type": "Issue",
+        "title": "MFA not enforced",
+        "severity": "Extreme",
+        "status": "In Progress",
+        "due_date": "2027-03-31"
+      }
+    },
+    "status": 201,
+    "body": {
+      "id": 2,
+      "system_id": 1,
+      "user_id": 1,
+      "raid_type": "Issue",
+      "framework": null,
+      "control_id": null,
+      "title": "MFA not enforced",
+      "description": null,
+      "severity": "Extreme",
+      "status": "In Progress",
+      "owner": null,
+      "due_date": "2027-03-31",
+      "mitigation": null,
+      "created_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "RAID create with invalid enums and bad date",
+    "request": {
+      "method": "POST",
+      "path": "/v1/systems/1/raid",
+      "body": {
+        "raid_type": "Nope",
+        "title": "Defaults applied",
+        "severity": "Nope",
+        "status": "Nope",
+        "due_date": "31/03/2027"
+      }
+    },
+    "status": 201,
+    "body": {
+      "id": 3,
+      "system_id": 1,
+      "user_id": 1,
+      "raid_type": "Risk",
+      "framework": null,
+      "control_id": null,
+      "title": "Defaults applied",
+      "description": null,
+      "severity": "Medium",
+      "status": "Open",
+      "owner": null,
+      "due_date": null,
+      "mitigation": null,
+      "created_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "RAID list",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/raid"
+    },
+    "status": 200,
+    "body": {
+      "systemId": 1,
+      "summary": {
+        "total": 3,
+        "risks": 2,
+        "assumptions": 0,
+        "issues": 1,
+        "dependencies": 0,
+        "openCount": 3,
+        "highOrExtreme": 2
+      },
+      "count": 3,
+      "items": [
+        {
+          "id": 3,
+          "system_id": 1,
+          "user_id": 1,
+          "raid_type": "Risk",
+          "framework": null,
+          "control_id": null,
+          "title": "Defaults applied",
+          "description": null,
+          "severity": "Medium",
+          "status": "Open",
+          "owner": null,
+          "due_date": null,
+          "mitigation": null,
+          "created_at": "<datetime:sql>"
+        },
+        {
+          "id": 1,
+          "system_id": 1,
+          "user_id": 1,
+          "raid_type": "Risk",
+          "framework": "ISM",
+          "control_id": "ISM-0123",
+          "title": "Unpatched payroll server",
+          "description": null,
+          "severity": "High",
+          "status": "Open",
+          "owner": "Ops",
+          "due_date": null,
+          "mitigation": "Patch monthly",
+          "created_at": "<datetime:sql>"
+        },
+        {
+          "id": 2,
+          "system_id": 1,
+          "user_id": 1,
+          "raid_type": "Issue",
+          "framework": null,
+          "control_id": null,
+          "title": "MFA not enforced",
+          "description": null,
+          "severity": "Extreme",
+          "status": "In Progress",
+          "owner": null,
+          "due_date": "2027-03-31",
+          "mitigation": null,
+          "created_at": "<datetime:sql>"
+        }
+      ]
+    }
+  },
+  {
+    "step": "RAID patch status",
+    "request": {
+      "method": "PATCH",
+      "path": "/v1/systems/1/raid/1",
+      "body": {
+        "status": "Mitigated",
+        "owner": ""
+      }
+    },
+    "status": 200,
+    "body": {
+      "id": 1,
+      "system_id": 1,
+      "user_id": 1,
+      "raid_type": "Risk",
+      "framework": "ISM",
+      "control_id": "ISM-0123",
+      "title": "Unpatched payroll server",
+      "description": null,
+      "severity": "High",
+      "status": "Mitigated",
+      "owner": null,
+      "due_date": null,
+      "mitigation": "Patch monthly",
+      "created_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "RAID patch empty title",
+    "request": {
+      "method": "PATCH",
+      "path": "/v1/systems/1/raid/1",
+      "body": {
+        "title": "  "
+      }
+    },
+    "status": 400,
+    "body": {
+      "error": "Title cannot be empty."
+    }
+  },
+  {
+    "step": "RAID patch missing item",
+    "request": {
+      "method": "PATCH",
+      "path": "/v1/systems/1/raid/999",
+      "body": {
+        "status": "Closed"
+      }
+    },
+    "status": 404,
+    "body": {
+      "error": "RAID item not found"
+    }
+  },
+  {
+    "step": "RAID list filtered",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/raid?type=Risk&q=patch"
+    },
+    "status": 200,
+    "body": {
+      "systemId": 1,
+      "summary": {
+        "total": 3,
+        "risks": 2,
+        "assumptions": 0,
+        "issues": 1,
+        "dependencies": 0,
+        "openCount": 2,
+        "highOrExtreme": 1
+      },
+      "count": 1,
+      "items": [
+        {
+          "id": 1,
+          "system_id": 1,
+          "user_id": 1,
+          "raid_type": "Risk",
+          "framework": "ISM",
+          "control_id": "ISM-0123",
+          "title": "Unpatched payroll server",
+          "description": null,
+          "severity": "High",
+          "status": "Mitigated",
+          "owner": null,
+          "due_date": null,
+          "mitigation": "Patch monthly",
+          "created_at": "<datetime:sql>"
+        }
+      ]
+    }
+  },
+  {
+    "step": "RAID list by control",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/raid?framework=ISM&control_id=ism-0123"
+    },
+    "status": 200,
+    "body": {
+      "systemId": 1,
+      "summary": {
+        "total": 3,
+        "risks": 2,
+        "assumptions": 0,
+        "issues": 1,
+        "dependencies": 0,
+        "openCount": 2,
+        "highOrExtreme": 1
+      },
+      "count": 1,
+      "items": [
+        {
+          "id": 1,
+          "system_id": 1,
+          "user_id": 1,
+          "raid_type": "Risk",
+          "framework": "ISM",
+          "control_id": "ISM-0123",
+          "title": "Unpatched payroll server",
+          "description": null,
+          "severity": "High",
+          "status": "Mitigated",
+          "owner": null,
+          "due_date": null,
+          "mitigation": "Patch monthly",
+          "created_at": "<datetime:sql>"
+        }
+      ]
+    }
+  },
+  {
+    "step": "readiness after RAID",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/readiness-summary"
+    },
+    "status": 200,
+    "body": {
+      "system": {
+        "id": 1,
+        "user_id": 1,
+        "name": "Payroll Platform",
+        "classification": "P",
+        "description": "HR and payroll",
+        "created_at": "<datetime:sql>"
+      },
+      "frameworks": {
+        "ISM": {
+          "release": "glossary",
+          "summary": {
+            "totalControls": 0,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 0,
+            "needsReview": 0
+          }
+        },
+        "E8": {
+          "release": "2026-essentials",
+          "summary": {
+            "totalControls": 35,
+            "compliant": 1,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 34,
+            "needsReview": 0
+          }
+        },
+        "PSPF": {
+          "release": "2025",
+          "summary": {
+            "totalControls": 209,
+            "compliant": 1,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 208,
+            "needsReview": 0
+          }
+        },
+        "NIST": {
+          "release": "5.2.0",
+          "summary": {
+            "totalControls": 1196,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 1,
+            "notAssessed": 1195,
+            "needsReview": 0
+          }
+        },
+        "DISP": {
+          "release": "2024",
+          "summary": {
+            "totalControls": 19,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 19,
+            "needsReview": 0
+          }
+        },
+        "FIPS": {
+          "release": "2024",
+          "summary": {
+            "totalControls": 40,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 40,
+            "needsReview": 0
+          }
+        },
+        "AESCSF": {
+          "release": "v2",
+          "summary": {
+            "totalControls": 38,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 38,
+            "needsReview": 0
+          }
+        },
+        "NATO": {
+          "release": "2025",
+          "summary": {
+            "totalControls": 29,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 29,
+            "needsReview": 0
+          }
+        },
+        "IRAP": {
+          "release": "2026",
+          "summary": {
+            "totalControls": 44,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 44,
+            "needsReview": 0
+          }
+        },
+        "SOC2": {
+          "release": "2022",
+          "summary": {
+            "totalControls": 61,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 61,
+            "needsReview": 0
+          }
+        },
+        "CPS234": {
+          "release": "2019-2025",
+          "summary": {
+            "totalControls": 28,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 28,
+            "needsReview": 0
+          }
+        },
+        "ISO": {
+          "release": "2022",
+          "summary": {
+            "totalControls": 118,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 118,
+            "needsReview": 0
+          }
+        },
+        "ZTA": {
+          "release": "2020",
+          "summary": {
+            "totalControls": 49,
+            "compliant": 0,
+            "partiallyCompliant": 0,
+            "nonCompliant": 0,
+            "notApplicable": 0,
+            "notAssessed": 49,
+            "needsReview": 0
+          }
+        }
+      },
+      "raidSummary": {
+        "total": 3,
+        "risks": 2,
+        "assumptions": 0,
+        "issues": 1,
+        "dependencies": 0,
+        "openCount": 2,
+        "highOrExtreme": 1
+      }
+    }
+  },
+  {
+    "step": "RAID delete",
+    "request": {
+      "method": "DELETE",
+      "path": "/v1/systems/1/raid/1"
+    },
+    "status": 200,
+    "body": {
+      "deleted": 1
+    }
+  },
+  {
+    "step": "RAID delete again",
+    "request": {
+      "method": "DELETE",
+      "path": "/v1/systems/1/raid/1"
+    },
+    "status": 404,
+    "body": {
+      "error": "RAID item not found"
+    }
+  },
+  {
+    "step": "RAID on missing system",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/999/raid"
+    },
+    "status": 404,
+    "body": {
+      "error": "System not found"
+    }
+  },
+  {
+    "step": "mapping create without auth",
+    "request": {
+      "method": "POST",
+      "path": "/v1/mappings",
+      "body": {
+        "source_framework": "ISM",
+        "source_id": "ISM-0123",
+        "target_framework": "NIST",
+        "target_id": "AC-1"
+      }
+    },
+    "status": 401,
+    "body": {
+      "error": "Authentication required. Please log in or provide X-API-Key."
+    }
+  },
+  {
+    "step": "mapping create",
+    "request": {
+      "method": "POST",
+      "path": "/v1/mappings",
+      "body": {
+        "source_framework": "NIST",
+        "source_id": "ac-1",
+        "target_framework": "PSPF",
+        "target_id": "gov-001",
+        "relationship": "Supports",
+        "notes": "Policy alignment"
+      }
+    },
+    "status": 201,
+    "body": {
+      "id": 1,
+      "source_framework": "NIST",
+      "source_id": "AC-1",
+      "target_framework": "PSPF",
+      "target_id": "GOV-001",
+      "relationship": "Supports",
+      "notes": "Policy alignment",
+      "created_by": 1,
+      "created_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "mapping upsert changes relationship",
+    "request": {
+      "method": "POST",
+      "path": "/v1/mappings",
+      "body": {
+        "source_framework": "NIST",
+        "source_id": "AC-1",
+        "target_framework": "PSPF",
+        "target_id": "GOV-001",
+        "relationship": "Bogus"
+      }
+    },
+    "status": 201,
+    "body": {
+      "id": 1,
+      "source_framework": "NIST",
+      "source_id": "AC-1",
+      "target_framework": "PSPF",
+      "target_id": "GOV-001",
+      "relationship": "Related",
+      "notes": null,
+      "created_by": 1,
+      "created_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "mapping to itself",
+    "request": {
+      "method": "POST",
+      "path": "/v1/mappings",
+      "body": {
+        "source_framework": "NIST",
+        "source_id": "AC-1",
+        "target_framework": "NIST",
+        "target_id": "AC-1"
+      }
+    },
+    "status": 400,
+    "body": {
+      "error": "Cannot map a control to itself."
+    }
+  },
+  {
+    "step": "mapping unknown control",
+    "request": {
+      "method": "POST",
+      "path": "/v1/mappings",
+      "body": {
+        "source_framework": "NIST",
+        "source_id": "ZZ-99",
+        "target_framework": "PSPF",
+        "target_id": "GOV-001"
+      }
+    },
+    "status": 404,
+    "body": {
+      "error": "NIST control ZZ-99 not found"
+    }
+  },
+  {
+    "step": "mappings list all",
+    "request": {
+      "method": "GET",
+      "path": "/v1/mappings"
+    },
+    "status": 200,
+    "body": {
+      "count": 1,
+      "mappings": [
+        {
+          "id": 1,
+          "source_framework": "NIST",
+          "source_id": "AC-1",
+          "target_framework": "PSPF",
+          "target_id": "GOV-001",
+          "relationship": "Related",
+          "notes": null,
+          "created_by": 1,
+          "created_at": "<datetime:sql>",
+          "sourceDetail": {
+            "id": "AC-1",
+            "label": "AC-01",
+            "title": "Policy and Procedures",
+            "description": "  a. Develop, document, and disseminate to [Assignment: organization-defined personnel or roles]:\n    1. [Selection (one or more): organization-level; mission/business process-level; system-level] access control policy that:\n      (a) Addresses purpose, scope, roles, responsibilities, management commitment, coordination among organizational entities, and compliance; and\n      (b) Is consistent with applicable laws, executive orders, directives, regulations, policies, standards, and guidelines; and\n    2. Procedures to facilitate the implementation of the access control policy and the associated access controls;\n  b. Designate an [Assignment: official] to manage the development, documentation, and dissemination of the access control policy and procedures; and\n  c. Review and update the current access control:\n    1. Policy [Assignment: frequency] and following [Assignment: events] ; and\n    2. Procedures [Assignment: frequency] and following [Assignment: events]."
+          },
+          "targetDetail": {
+            "id": "GOV-001",
+            "label": "GOV-001",
+            "title": "The Department of State supports portfolio entities to achieve and maintain a...",
+            "description": "The Department of State supports portfolio entities to achieve and maintain an acceptable level of protective security through advice and guidance on government security. (01. WoAG Protective Security Roles)"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "step": "mappings by source control",
+    "request": {
+      "method": "GET",
+      "path": "/v1/mappings?framework=NIST&id=ac-1"
+    },
+    "status": 200,
+    "body": {
+      "count": 1,
+      "mappings": [
+        {
+          "id": 1,
+          "source_framework": "NIST",
+          "source_id": "AC-1",
+          "target_framework": "PSPF",
+          "target_id": "GOV-001",
+          "relationship": "Related",
+          "notes": null,
+          "created_by": 1,
+          "created_at": "<datetime:sql>",
+          "sourceDetail": {
+            "id": "AC-1",
+            "label": "AC-01",
+            "title": "Policy and Procedures",
+            "description": "  a. Develop, document, and disseminate to [Assignment: organization-defined personnel or roles]:\n    1. [Selection (one or more): organization-level; mission/business process-level; system-level] access control policy that:\n      (a) Addresses purpose, scope, roles, responsibilities, management commitment, coordination among organizational entities, and compliance; and\n      (b) Is consistent with applicable laws, executive orders, directives, regulations, policies, standards, and guidelines; and\n    2. Procedures to facilitate the implementation of the access control policy and the associated access controls;\n  b. Designate an [Assignment: official] to manage the development, documentation, and dissemination of the access control policy and procedures; and\n  c. Review and update the current access control:\n    1. Policy [Assignment: frequency] and following [Assignment: events] ; and\n    2. Procedures [Assignment: frequency] and following [Assignment: events]."
+          },
+          "targetDetail": {
+            "id": "GOV-001",
+            "label": "GOV-001",
+            "title": "The Department of State supports portfolio entities to achieve and maintain a...",
+            "description": "The Department of State supports portfolio entities to achieve and maintain an acceptable level of protective security through advice and guidance on government security. (01. WoAG Protective Security Roles)"
+          },
+          "linked": {
+            "framework": "PSPF",
+            "id": "GOV-001",
+            "label": "GOV-001",
+            "title": "The Department of State supports portfolio entities to achieve and maintain a...",
+            "description": "The Department of State supports portfolio entities to achieve and maintain an acceptable level of protective security through advice and guidance on government security. (01. WoAG Protective Security Roles)"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "step": "mappings by target control (flipped)",
+    "request": {
+      "method": "GET",
+      "path": "/v1/mappings?framework=PSPF&id=GOV-001"
+    },
+    "status": 200,
+    "body": {
+      "count": 1,
+      "mappings": [
+        {
+          "id": 1,
+          "source_framework": "NIST",
+          "source_id": "AC-1",
+          "target_framework": "PSPF",
+          "target_id": "GOV-001",
+          "relationship": "Related",
+          "notes": null,
+          "created_by": 1,
+          "created_at": "<datetime:sql>",
+          "sourceDetail": {
+            "id": "AC-1",
+            "label": "AC-01",
+            "title": "Policy and Procedures",
+            "description": "  a. Develop, document, and disseminate to [Assignment: organization-defined personnel or roles]:\n    1. [Selection (one or more): organization-level; mission/business process-level; system-level] access control policy that:\n      (a) Addresses purpose, scope, roles, responsibilities, management commitment, coordination among organizational entities, and compliance; and\n      (b) Is consistent with applicable laws, executive orders, directives, regulations, policies, standards, and guidelines; and\n    2. Procedures to facilitate the implementation of the access control policy and the associated access controls;\n  b. Designate an [Assignment: official] to manage the development, documentation, and dissemination of the access control policy and procedures; and\n  c. Review and update the current access control:\n    1. Policy [Assignment: frequency] and following [Assignment: events] ; and\n    2. Procedures [Assignment: frequency] and following [Assignment: events]."
+          },
+          "targetDetail": {
+            "id": "GOV-001",
+            "label": "GOV-001",
+            "title": "The Department of State supports portfolio entities to achieve and maintain a...",
+            "description": "The Department of State supports portfolio entities to achieve and maintain an acceptable level of protective security through advice and guidance on government security. (01. WoAG Protective Security Roles)"
+          },
+          "linked": {
+            "framework": "NIST",
+            "id": "AC-1",
+            "label": "AC-01",
+            "title": "Policy and Procedures",
+            "description": "  a. Develop, document, and disseminate to [Assignment: organization-defined personnel or roles]:\n    1. [Selection (one or more): organization-level; mission/business process-level; system-level] access control policy that:\n      (a) Addresses purpose, scope, roles, responsibilities, management commitment, coordination among organizational entities, and compliance; and\n      (b) Is consistent with applicable laws, executive orders, directives, regulations, policies, standards, and guidelines; and\n    2. Procedures to facilitate the implementation of the access control policy and the associated access controls;\n  b. Designate an [Assignment: official] to manage the development, documentation, and dissemination of the access control policy and procedures; and\n  c. Review and update the current access control:\n    1. Policy [Assignment: frequency] and following [Assignment: events] ; and\n    2. Procedures [Assignment: frequency] and following [Assignment: events]."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "step": "mappings by framework",
+    "request": {
+      "method": "GET",
+      "path": "/v1/mappings?framework=PSPF"
+    },
+    "status": 200,
+    "body": {
+      "count": 1,
+      "mappings": [
+        {
+          "id": 1,
+          "source_framework": "NIST",
+          "source_id": "AC-1",
+          "target_framework": "PSPF",
+          "target_id": "GOV-001",
+          "relationship": "Related",
+          "notes": null,
+          "created_by": 1,
+          "created_at": "<datetime:sql>",
+          "sourceDetail": {
+            "id": "AC-1",
+            "label": "AC-01",
+            "title": "Policy and Procedures",
+            "description": "  a. Develop, document, and disseminate to [Assignment: organization-defined personnel or roles]:\n    1. [Selection (one or more): organization-level; mission/business process-level; system-level] access control policy that:\n      (a) Addresses purpose, scope, roles, responsibilities, management commitment, coordination among organizational entities, and compliance; and\n      (b) Is consistent with applicable laws, executive orders, directives, regulations, policies, standards, and guidelines; and\n    2. Procedures to facilitate the implementation of the access control policy and the associated access controls;\n  b. Designate an [Assignment: official] to manage the development, documentation, and dissemination of the access control policy and procedures; and\n  c. Review and update the current access control:\n    1. Policy [Assignment: frequency] and following [Assignment: events] ; and\n    2. Procedures [Assignment: frequency] and following [Assignment: events]."
+          },
+          "targetDetail": {
+            "id": "GOV-001",
+            "label": "GOV-001",
+            "title": "The Department of State supports portfolio entities to achieve and maintain a...",
+            "description": "The Department of State supports portfolio entities to achieve and maintain an acceptable level of protective security through advice and guidance on government security. (01. WoAG Protective Security Roles)"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "step": "users list",
+    "request": {
+      "method": "GET",
+      "path": "/v1/auth/users"
+    },
+    "status": 200,
+    "body": {
+      "users": [
+        {
+          "id": 1,
+          "username": "Admin",
+          "role": "admin",
+          "is_active": 1,
+          "created_at": "<datetime:sql>"
+        }
+      ]
+    }
+  },
+  {
+    "step": "user create short password",
+    "request": {
+      "method": "POST",
+      "path": "/v1/auth/users",
+      "body": {
+        "username": "x",
+        "password": "short"
+      }
+    },
+    "status": 400,
+    "body": {
+      "error": "Username and password (min 8 chars) required."
+    }
+  },
+  {
+    "step": "user create",
+    "request": {
+      "method": "POST",
+      "path": "/v1/auth/users",
+      "body": {
+        "username": "analyst",
+        "password": "analyst-pass-123",
+        "role": "superuser"
+      }
+    },
+    "status": 201,
+    "body": {
+      "id": 2,
+      "username": "analyst",
+      "role": "user",
+      "is_active": 1,
+      "api_key": "<hex64>"
+    }
+  },
+  {
+    "step": "user create duplicate",
+    "request": {
+      "method": "POST",
+      "path": "/v1/auth/users",
+      "body": {
+        "username": "analyst",
+        "password": "analyst-pass-123"
+      }
+    },
+    "status": 409,
+    "body": {
+      "error": "Username already exists."
+    }
+  },
+  {
+    "step": "user create duplicate, different case",
+    "request": {
+      "method": "POST",
+      "path": "/v1/auth/users",
+      "body": {
+        "username": "ANALYST",
+        "password": "analyst-pass-123"
+      }
+    },
+    "status": 409,
+    "body": {
+      "error": "Username already exists."
+    }
+  },
+  {
+    "step": "login as analyst",
+    "request": {
+      "method": "POST",
+      "path": "/v1/auth/login",
+      "body": {
+        "username": "analyst",
+        "password": "analyst-pass-123"
+      }
+    },
+    "status": 200,
+    "body": {
+      "token": "<hex64>",
+      "user": {
+        "id": 2,
+        "username": "analyst",
+        "role": "user",
+        "api_key": "<hex64>"
+      }
+    }
+  },
+  {
+    "step": "analyst cannot list users",
+    "request": {
+      "method": "GET",
+      "path": "/v1/auth/users"
+    },
+    "status": 403,
+    "body": {
+      "error": "Admin privileges required."
+    }
+  },
+  {
+    "step": "analyst sees only their starter system",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems"
+    },
+    "status": 200,
+    "body": {
+      "systems": [
+        {
+          "id": 3,
+          "user_id": 2,
+          "name": "analyst's Default System",
+          "classification": "P",
+          "description": "Starter GRC workspace",
+          "created_at": "<datetime:sql>",
+          "assessed_rows": 0,
+          "compliant_count": 0,
+          "partial_count": 0,
+          "non_compliant_count": 0,
+          "na_count": 0
+        }
+      ]
+    }
+  },
+  {
+    "step": "analyst cannot read admin system",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems/1/readiness-summary"
+    },
+    "status": 404,
+    "body": {
+      "error": "System not found"
+    }
+  },
+  {
+    "step": "analyst cannot delete admin mapping",
+    "request": {
+      "method": "DELETE",
+      "path": "/v1/mappings/1"
+    },
+    "status": 403,
+    "body": {
+      "error": "Only the creator or an admin can delete this mapping."
+    }
+  },
+  {
+    "step": "admin resets analyst password (too short)",
+    "request": {
+      "method": "PATCH",
+      "path": "/v1/auth/users/2",
+      "body": {
+        "password": "short"
+      }
+    },
+    "status": 400,
+    "body": {
+      "error": "Password must be at least 8 characters."
+    }
+  },
+  {
+    "step": "admin deactivates analyst",
+    "request": {
+      "method": "PATCH",
+      "path": "/v1/auth/users/2",
+      "body": {
+        "is_active": false
+      }
+    },
+    "status": 200,
+    "body": {
+      "id": 2,
+      "username": "analyst",
+      "role": "user",
+      "is_active": 0,
+      "created_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "deactivated analyst token rejected",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems"
+    },
+    "status": 401,
+    "body": {
+      "error": "Authentication required. Please log in or provide X-API-Key."
+    }
+  },
+  {
+    "step": "deactivated analyst cannot log in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/auth/login",
+      "body": {
+        "username": "analyst",
+        "password": "analyst-pass-123"
+      }
+    },
+    "status": 401,
+    "body": {
+      "error": "Invalid username or password."
+    }
+  },
+  {
+    "step": "patch missing user",
+    "request": {
+      "method": "PATCH",
+      "path": "/v1/auth/users/999",
+      "body": {
+        "is_active": true
+      }
+    },
+    "status": 404,
+    "body": {
+      "error": "User not found"
+    }
+  },
+  {
+    "step": "admin deletes mapping",
+    "request": {
+      "method": "DELETE",
+      "path": "/v1/mappings/1"
+    },
+    "status": 200,
+    "body": {
+      "deleted": 1
+    }
+  },
+  {
+    "step": "delete missing mapping",
+    "request": {
+      "method": "DELETE",
+      "path": "/v1/mappings/1"
+    },
+    "status": 404,
+    "body": {
+      "error": "Mapping not found"
+    }
+  },
+  {
+    "step": "drone assets (empty)",
+    "request": {
+      "method": "GET",
+      "path": "/v1/drone/assets"
+    },
+    "status": 200,
+    "body": {
+      "assets": []
+    }
+  },
+  {
+    "step": "drone asset without name",
+    "request": {
+      "method": "POST",
+      "path": "/v1/drone/assets",
+      "body": {}
+    },
+    "status": 400,
+    "body": {
+      "error": "Drone/UAS name is required."
+    }
+  },
+  {
+    "step": "drone asset create",
+    "request": {
+      "method": "POST",
+      "path": "/v1/drone/assets",
+      "body": {
+        "name": "Survey Quad",
+        "registration_id": "REG-1",
+        "manufacturer_model": "Acme X4",
+        "c2_encryption": "AES-256"
+      }
+    },
+    "status": 201,
+    "body": {
+      "id": 1,
+      "user_id": 1,
+      "name": "Survey Quad",
+      "registration_id": "REG-1",
+      "manufacturer_model": "Acme X4",
+      "gcs_type": null,
+      "c2_encryption": "AES-256",
+      "firmware_version": null,
+      "op_category": "VLOS",
+      "notes": null,
+      "created_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "drone import empty list",
+    "request": {
+      "method": "POST",
+      "path": "/v1/drone/controls/import",
+      "body": {
+        "controls": []
+      }
+    },
+    "status": 400,
+    "body": {
+      "error": "Provide a non-empty controls array."
+    }
+  },
+  {
+    "step": "drone import controls (admin, shared)",
+    "request": {
+      "method": "POST",
+      "path": "/v1/drone/controls/import",
+      "body": {
+        "controls": [
+          {
+            "control_code": "dc-02",
+            "source": "Drone Cyber",
+            "category": "C2 Link",
+            "title": "Encrypt C2",
+            "description": "Encrypt the command and control link"
+          },
+          {
+            "control_code": "iso-01",
+            "source": "Unknown Source",
+            "title": "Ops manual",
+            "description": "Maintain an operations manual"
+          },
+          {
+            "control_code": "",
+            "description": "skipped: no code"
+          },
+          {
+            "control_code": "DC-03",
+            "title": "skipped: no description"
+          }
+        ]
+      }
+    },
+    "status": 201,
+    "body": {
+      "imported": 2,
+      "sharedWithAllUsers": true
+    }
+  },
+  {
+    "step": "drone re-import updates existing",
+    "request": {
+      "method": "POST",
+      "path": "/v1/drone/controls/import",
+      "body": {
+        "controls": [
+          {
+            "control_code": "DC-02",
+            "source": "Drone Cyber",
+            "category": "C2 Link",
+            "title": "Encrypt C2 (v2)",
+            "description": "Updated"
+          }
+        ]
+      }
+    },
+    "status": 201,
+    "body": {
+      "imported": 1,
+      "sharedWithAllUsers": true
+    }
+  },
+  {
+    "step": "drone controls list",
+    "request": {
+      "method": "GET",
+      "path": "/v1/drone/controls"
+    },
+    "status": 200,
+    "body": {
+      "count": 2,
+      "controls": [
+        {
+          "id": 1,
+          "user_id": 0,
+          "control_code": "DC-02",
+          "source": "Drone Cyber",
+          "category": "C2 Link",
+          "title": "Encrypt C2 (v2)",
+          "description": "Updated",
+          "guidance": null
+        },
+        {
+          "id": 2,
+          "user_id": 0,
+          "control_code": "ISO-01",
+          "source": "ISO 21384-3",
+          "category": "Operational Procedures",
+          "title": "Ops manual",
+          "description": "Maintain an operations manual",
+          "guidance": null
+        }
+      ]
+    }
+  },
+  {
+    "step": "drone compliance (none assessed)",
+    "request": {
+      "method": "GET",
+      "path": "/v1/drone/assets/1/compliance"
+    },
+    "status": 200,
+    "body": {
+      "drone": {
+        "id": 1,
+        "user_id": 1,
+        "name": "Survey Quad",
+        "registration_id": "REG-1",
+        "manufacturer_model": "Acme X4",
+        "gcs_type": null,
+        "c2_encryption": "AES-256",
+        "firmware_version": null,
+        "op_category": "VLOS",
+        "notes": null,
+        "created_at": "<datetime:sql>"
+      },
+      "summary": {
+        "totalControls": 2,
+        "compliant": 0,
+        "partiallyCompliant": 0,
+        "nonCompliant": 0,
+        "notApplicable": 0,
+        "notAssessed": 2
+      },
+      "results": [
+        {
+          "id": 1,
+          "control_code": "DC-02",
+          "source": "Drone Cyber",
+          "category": "C2 Link",
+          "title": "Encrypt C2 (v2)",
+          "description": "Updated",
+          "guidance": null,
+          "isShared": true,
+          "assessment": {
+            "status": "Not Assessed",
+            "risk_rating": null,
+            "owner": null,
+            "evidence_ref": null,
+            "notes": null,
+            "updated_at": "<null>"
+          }
+        },
+        {
+          "id": 2,
+          "control_code": "ISO-01",
+          "source": "ISO 21384-3",
+          "category": "Operational Procedures",
+          "title": "Ops manual",
+          "description": "Maintain an operations manual",
+          "guidance": null,
+          "isShared": true,
+          "assessment": {
+            "status": "Not Assessed",
+            "risk_rating": null,
+            "owner": null,
+            "evidence_ref": null,
+            "notes": null,
+            "updated_at": "<null>"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "step": "drone assess control",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/drone/assets/1/assessments/1",
+      "body": {
+        "status": "Compliant",
+        "risk_rating": "Low",
+        "owner": "Pilot",
+        "notes": "Checked"
+      }
+    },
+    "status": 200,
+    "body": {
+      "id": 1,
+      "drone_id": 1,
+      "control_id": 1,
+      "status": "Compliant",
+      "risk_rating": "Low",
+      "owner": "Pilot",
+      "evidence_ref": null,
+      "notes": "Checked",
+      "updated_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "drone re-assess (upsert)",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/drone/assets/1/assessments/1",
+      "body": {
+        "status": "Non-Compliant"
+      }
+    },
+    "status": 200,
+    "body": {
+      "id": 1,
+      "drone_id": 1,
+      "control_id": 1,
+      "status": "Non-Compliant",
+      "risk_rating": null,
+      "owner": null,
+      "evidence_ref": null,
+      "notes": null,
+      "updated_at": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "drone assess invalid status",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/drone/assets/1/assessments/1",
+      "body": {
+        "status": "Bad"
+      }
+    },
+    "status": 400,
+    "body": {
+      "error": "Invalid status"
+    }
+  },
+  {
+    "step": "drone assess missing control",
+    "request": {
+      "method": "PUT",
+      "path": "/v1/drone/assets/1/assessments/999",
+      "body": {
+        "status": "Compliant"
+      }
+    },
+    "status": 404,
+    "body": {
+      "error": "Drone control not found"
+    }
+  },
+  {
+    "step": "drone compliance",
+    "request": {
+      "method": "GET",
+      "path": "/v1/drone/assets/1/compliance"
+    },
+    "status": 200,
+    "body": {
+      "drone": {
+        "id": 1,
+        "user_id": 1,
+        "name": "Survey Quad",
+        "registration_id": "REG-1",
+        "manufacturer_model": "Acme X4",
+        "gcs_type": null,
+        "c2_encryption": "AES-256",
+        "firmware_version": null,
+        "op_category": "VLOS",
+        "notes": null,
+        "created_at": "<datetime:sql>"
+      },
+      "summary": {
+        "totalControls": 2,
+        "compliant": 0,
+        "partiallyCompliant": 0,
+        "nonCompliant": 1,
+        "notApplicable": 0,
+        "notAssessed": 1
+      },
+      "results": [
+        {
+          "id": 1,
+          "control_code": "DC-02",
+          "source": "Drone Cyber",
+          "category": "C2 Link",
+          "title": "Encrypt C2 (v2)",
+          "description": "Updated",
+          "guidance": null,
+          "isShared": true,
+          "assessment": {
+            "status": "Non-Compliant",
+            "risk_rating": null,
+            "owner": null,
+            "evidence_ref": null,
+            "notes": null,
+            "updated_at": "<datetime:sql>"
+          }
+        },
+        {
+          "id": 2,
+          "control_code": "ISO-01",
+          "source": "ISO 21384-3",
+          "category": "Operational Procedures",
+          "title": "Ops manual",
+          "description": "Maintain an operations manual",
+          "guidance": null,
+          "isShared": true,
+          "assessment": {
+            "status": "Not Assessed",
+            "risk_rating": null,
+            "owner": null,
+            "evidence_ref": null,
+            "notes": null,
+            "updated_at": "<null>"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "step": "drone assets with counts",
+    "request": {
+      "method": "GET",
+      "path": "/v1/drone/assets"
+    },
+    "status": 200,
+    "body": {
+      "assets": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "name": "Survey Quad",
+          "registration_id": "REG-1",
+          "manufacturer_model": "Acme X4",
+          "gcs_type": null,
+          "c2_encryption": "AES-256",
+          "firmware_version": null,
+          "op_category": "VLOS",
+          "notes": null,
+          "created_at": "<datetime:sql>",
+          "assessed_rows": 1,
+          "compliant_count": 0,
+          "partial_count": 0,
+          "non_compliant_count": 1,
+          "na_count": 0
+        }
+      ]
+    }
+  },
+  {
+    "step": "drone delete control",
+    "request": {
+      "method": "DELETE",
+      "path": "/v1/drone/controls/1"
+    },
+    "status": 200,
+    "body": {
+      "deleted": 1
+    }
+  },
+  {
+    "step": "drone delete asset",
+    "request": {
+      "method": "DELETE",
+      "path": "/v1/drone/assets/1"
+    },
+    "status": 200,
+    "body": {
+      "deleted": 1
+    }
+  },
+  {
+    "step": "drone delete asset again",
+    "request": {
+      "method": "DELETE",
+      "path": "/v1/drone/assets/1"
+    },
+    "status": 404,
+    "body": {
+      "error": "Drone asset not found"
+    }
+  },
+  {
+    "step": "glossary add term (unauthenticated)",
+    "request": {
+      "method": "POST",
+      "path": "/v1/glossary/terms",
+      "body": {
+        "term": "ZZTEST",
+        "expansion": "Characterisation Test Term",
+        "category": "Testing",
+        "definition": "Used by the golden-master tests.",
+        "frameworks": [
+          "ISM"
+        ]
+      }
+    },
+    "status": 201,
+    "body": {
+      "id": "ZZTEST",
+      "term": "ZZTEST",
+      "expansion": "Characterisation Test Term",
+      "category": "Testing",
+      "definition": "Used by the golden-master tests.",
+      "frameworks": [
+        "ISM"
+      ],
+      "sampleContext": "",
+      "source": "User Added"
+    }
+  },
+  {
+    "step": "glossary read term",
+    "request": {
+      "method": "GET",
+      "path": "/v1/glossary/terms/ZZTEST"
+    },
+    "status": 200,
+    "body": {
+      "id": "ZZTEST",
+      "term": "ZZTEST",
+      "expansion": "Characterisation Test Term",
+      "category": "Testing",
+      "definition": "Used by the golden-master tests.",
+      "frameworks": [
+        "ISM"
+      ],
+      "sampleContext": "",
+      "source": "User Added"
+    }
+  },
+  {
+    "step": "glossary categories after add",
+    "request": {
+      "method": "GET",
+      "path": "/v1/glossary/categories"
+    },
+    "status": 200,
+    "body": {
+      "categories": [
+        "Application Security",
+        "Cloud & Supply Chain",
+        "Cryptography",
+        "Data Protection & Privacy",
+        "Governance & Risk",
+        "Identity & Access",
+        "Incident & Resilience",
+        "Operational Technology",
+        "Regulation & Law",
+        "Testing",
+        "Threat Intelligence"
+      ]
+    }
+  },
+  {
+    "step": "glossary delete term (unauthenticated)",
+    "request": {
+      "method": "DELETE",
+      "path": "/v1/glossary/terms/ZZTEST"
+    },
+    "status": 200,
+    "body": {
+      "success": true,
+      "deleted": "ZZTEST"
+    }
+  },
+  {
+    "step": "catalog view invalid",
+    "request": {
+      "method": "POST",
+      "path": "/v1/search/catalogs/view",
+      "body": {
+        "catalog": "NOPE"
+      }
+    },
+    "status": 400,
+    "body": {
+      "error": "Valid catalog key or tab is required"
+    }
+  },
+  {
+    "step": "catalog view NIST",
+    "request": {
+      "method": "POST",
+      "path": "/v1/search/catalogs/view",
+      "body": {
+        "catalog": "nist"
+      }
+    },
+    "status": 200,
+    "body": {
+      "ok": true,
+      "catalog": "NIST",
+      "viewCount": 1,
+      "lastViewedAt": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "catalog view by tab",
+    "request": {
+      "method": "POST",
+      "path": "/v1/search/catalogs/view",
+      "body": {
+        "tab": "e8",
+        "release": "2024"
+      }
+    },
+    "status": 200,
+    "body": {
+      "ok": true,
+      "catalog": "E8",
+      "viewCount": 1,
+      "lastViewedAt": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "catalogs after views",
+    "request": {
+      "method": "GET",
+      "path": "/v1/search/catalogs"
+    },
+    "status": 200,
+    "body": {
+      "totalCatalogs": 14,
+      "totalControls": 1915,
+      "statsSource": "database",
+      "recent": [
+        {
+          "key": "ZTA",
+          "label": "NIST 800-207 (ZTA)",
+          "kind": "Standard",
+          "tab": "zta",
+          "release": null,
+          "count": 49,
+          "addedOrder": 16,
+          "addedAt": "2026-12-11 01:05:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
+        {
+          "key": "ISO",
+          "label": "ISO 27001 / 27002",
+          "kind": "Standard",
+          "tab": "iso",
+          "release": null,
+          "count": 118,
+          "addedOrder": 15,
+          "addedAt": "2026-12-10 12:00:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
+        {
+          "key": "CPS234",
+          "label": "APRA CPS 234",
+          "kind": "Standard",
+          "tab": "cps234",
+          "release": null,
+          "count": 28,
+          "addedOrder": 14,
+          "addedAt": "2026-12-10 02:30:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        }
+      ],
+      "popular": [
+        {
+          "key": "NIST",
+          "label": "NIST 800-53",
+          "kind": "Standard",
+          "tab": "nist",
+          "release": null,
+          "count": 1196,
+          "addedOrder": 3,
+          "addedAt": "2025-03-15 00:00:00",
+          "viewCount": 1,
+          "lastViewedAt": "<datetime:sql>"
+        },
+        {
+          "key": "E8",
+          "label": "Essential Eight (2024)",
+          "kind": "Framework",
+          "tab": "e8",
+          "release": "2024",
+          "count": 24,
+          "addedOrder": 4,
+          "addedAt": "2025-04-15 00:00:00",
+          "viewCount": 1,
+          "lastViewedAt": "<datetime:sql>"
+        },
+        {
+          "key": "PSPF",
+          "label": "PSPF",
+          "kind": "Policy",
+          "tab": "pspf",
+          "release": null,
+          "count": 209,
+          "addedOrder": 5,
+          "addedAt": "2025-02-15 00:00:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        }
+      ],
+      "catalogs": [
+        {
+          "key": "PSPF",
+          "label": "PSPF",
+          "kind": "Policy",
+          "tab": "pspf",
+          "release": null,
+          "count": 209,
+          "addedOrder": 5,
+          "addedAt": "2025-02-15 00:00:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
+        {
+          "key": "NIST",
+          "label": "NIST 800-53",
+          "kind": "Standard",
+          "tab": "nist",
+          "release": null,
+          "count": 1196,
+          "addedOrder": 3,
+          "addedAt": "2025-03-15 00:00:00",
+          "viewCount": 1,
+          "lastViewedAt": "<datetime:sql>"
+        },
+        {
+          "key": "E8",
+          "label": "Essential Eight (2024)",
+          "kind": "Framework",
+          "tab": "e8",
+          "release": "2024",
+          "count": 24,
+          "addedOrder": 4,
+          "addedAt": "2025-04-15 00:00:00",
+          "viewCount": 1,
+          "lastViewedAt": "<datetime:sql>"
+        },
+        {
+          "key": "DISP",
+          "label": "DISP",
+          "kind": "Policy",
+          "tab": "disp",
+          "release": null,
+          "count": 19,
+          "addedOrder": 6,
+          "addedAt": "2025-05-15 00:00:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
+        {
+          "key": "FIPS",
+          "label": "FIPS",
+          "kind": "Standard",
+          "tab": "fips",
+          "release": null,
+          "count": 40,
+          "addedOrder": 7,
+          "addedAt": "2025-06-15 00:00:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
+        {
+          "key": "AESCSF",
+          "label": "AESCSF v2",
+          "kind": "Framework",
+          "tab": "aescsf",
+          "release": null,
+          "count": 38,
+          "addedOrder": 8,
+          "addedAt": "2025-07-15 00:00:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
+        {
+          "key": "ASD_ESSENTIALS",
+          "label": "ASD Essentials (2026)",
+          "kind": "Framework",
+          "tab": "e8",
+          "release": "2026-essentials",
+          "count": 35,
+          "addedOrder": 9,
+          "addedAt": "2026-10-15 00:00:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
+        {
+          "key": "NATO",
+          "label": "NATO Standards",
+          "kind": "Standard",
+          "tab": "nato",
+          "release": null,
+          "count": 29,
+          "addedOrder": 10,
+          "addedAt": "2026-12-01 00:00:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
+        {
+          "key": "MITRE",
+          "label": "MITRE ATT&CK",
+          "kind": "Framework",
+          "tab": "mitre",
+          "release": null,
+          "count": 25,
+          "addedOrder": 11,
+          "addedAt": "2026-12-09 00:00:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
+        {
+          "key": "IRAP",
+          "label": "IRAP",
+          "kind": "Framework",
+          "tab": "irap",
+          "release": null,
+          "count": 44,
+          "addedOrder": 12,
+          "addedAt": "2026-12-10 00:00:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
+        {
+          "key": "SOC2",
+          "label": "SOC 2",
+          "kind": "Standard",
+          "tab": "soc2",
+          "release": null,
+          "count": 61,
+          "addedOrder": 13,
+          "addedAt": "2026-12-10 01:00:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
+        {
+          "key": "CPS234",
+          "label": "APRA CPS 234",
+          "kind": "Standard",
+          "tab": "cps234",
+          "release": null,
+          "count": 28,
+          "addedOrder": 14,
+          "addedAt": "2026-12-10 02:30:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
+        {
+          "key": "ISO",
+          "label": "ISO 27001 / 27002",
+          "kind": "Standard",
+          "tab": "iso",
+          "release": null,
+          "count": 118,
+          "addedOrder": 15,
+          "addedAt": "2026-12-10 12:00:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        },
+        {
+          "key": "ZTA",
+          "label": "NIST 800-207 (ZTA)",
+          "kind": "Standard",
+          "tab": "zta",
+          "release": null,
+          "count": 49,
+          "addedOrder": 16,
+          "addedAt": "2026-12-11 01:05:00",
+          "viewCount": 0,
+          "lastViewedAt": "<null>"
+        }
+      ]
+    }
+  },
+  {
+    "step": "logout",
+    "request": {
+      "method": "POST",
+      "path": "/v1/auth/logout"
+    },
+    "status": 200,
+    "body": {
+      "status": "logged_out"
+    }
+  },
+  {
+    "step": "token rejected after logout",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems"
+    },
+    "status": 401,
+    "body": {
+      "error": "Authentication required. Please log in or provide X-API-Key."
+    }
+  },
+  {
+    "step": "api key still works after logout",
+    "request": {
+      "method": "GET",
+      "path": "/v1/systems"
+    },
+    "status": 200,
+    "body": {
+      "systems": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "name": "Payroll Platform",
+          "classification": "P",
+          "description": "HR and payroll",
+          "created_at": "<datetime:sql>",
+          "assessed_rows": 6,
+          "compliant_count": 3,
+          "partial_count": 1,
+          "non_compliant_count": 1,
+          "na_count": 1
+        },
+        {
+          "id": 2,
+          "user_id": 1,
+          "name": "Website",
+          "classification": "P",
+          "description": null,
+          "created_at": "<datetime:sql>",
+          "assessed_rows": 0,
+          "compliant_count": 0,
+          "partial_count": 0,
+          "non_compliant_count": 0,
+          "na_count": 0
+        }
+      ]
+    }
+  },
+  {
+    "step": "status after logout",
+    "request": {
+      "method": "GET",
+      "path": "/v1/auth/status"
+    },
+    "status": 200,
+    "body": {
+      "needsSetup": false,
+      "authenticated": false,
+      "user": null
+    }
+  }
+]

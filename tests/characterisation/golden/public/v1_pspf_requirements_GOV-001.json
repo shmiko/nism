@@ -1,0 +1,24 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "GOV-001",
+    "domain": "governance",
+    "domainLabel": "Governance",
+    "section": "01. WoAG Protective Security Roles",
+    "title": "The Department of State supports portfolio entities to achieve and maintain a...",
+    "revision": 1,
+    "updated": "2025",
+    "applicability": [
+      "ALL"
+    ],
+    "markings": [
+      "NC",
+      "OS",
+      "P",
+      "S",
+      "TS"
+    ],
+    "description": "The Department of State supports portfolio entities to achieve and maintain an acceptable level of protective security through advice and guidance on government security. (01. WoAG Protective Security Roles)"
+  }
+}

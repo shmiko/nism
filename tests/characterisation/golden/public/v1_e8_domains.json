@@ -1,0 +1,107 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2026-essentials",
+    "frameworkType": "ASD_ESSENTIALS",
+    "domains": [
+      {
+        "id": "GOV",
+        "code": "GOV",
+        "name": "Governance and Culture",
+        "phase": "Continuous",
+        "summary": "Continuous capability domain establishing executive accountability, risk management, cyber culture, AI governance, and supply chain assurance.",
+        "count": 6
+      },
+      {
+        "id": "VIS",
+        "code": "VIS",
+        "name": "Visibility and Response",
+        "phase": "Continuous",
+        "summary": "Continuous capability domain covering asset discovery, telemetry collection, threat detection, incident response, and tested recovery.",
+        "count": 5
+      },
+      {
+        "id": "BND",
+        "code": "BND",
+        "name": "Boundary Services",
+        "phase": "Phase 1",
+        "summary": "Priority Phase 1 domain protecting perimeter gateways, internet-facing services, VPNs, APIs, email gateways, and IT/OT network boundaries.",
+        "count": 5
+      },
+      {
+        "id": "IDN",
+        "code": "IDN",
+        "name": "Identity Services",
+        "phase": "Phase 1",
+        "summary": "Priority Phase 1 domain securing identity providers, authentication, phishing-resistant MFA, credential stores, and conditional access.",
+        "count": 4
+      },
+      {
+        "id": "CPS",
+        "code": "CPS",
+        "name": "Critical Processes and Services",
+        "phase": "Phase 2",
+        "summary": "Priority Phase 2 domain safeguarding core business/mission workloads, backup & recovery infrastructure, and essential OT control processes.",
+        "count": 4
+      },
+      {
+        "id": "PRV",
+        "code": "PRV",
+        "name": "Privileged Environments",
+        "phase": "Phase 2",
+        "summary": "Priority Phase 2 domain restricting administrative privileges, Privileged Access Workstations (PAWs), JIT elevation, and OT engineering jump hosts.",
+        "count": 4
+      },
+      {
+        "id": "BUS",
+        "code": "BUS",
+        "name": "Business Systems",
+        "phase": "Phase 3",
+        "summary": "Priority Phase 3 domain hardening internal enterprise applications, databases, server workloads, SaaS configurations, and vulnerability remediation.",
+        "count": 3
+      },
+      {
+        "id": "USR",
+        "code": "USR",
+        "name": "User Devices",
+        "phase": "Phase 3",
+        "summary": "Priority Phase 3 domain protecting workstations, laptops, mobile devices, browsers, Office macros, application execution, and EDR.",
+        "count": 4
+      }
+    ],
+    "chapters": [
+      {
+        "id": "Enterprise IT",
+        "name": "Essentials for Enterprise IT",
+        "summary": "Evolution of the Essential Eight for corporate IT environments: 28 principles and 58-action outcome model across 8 domains and Priority Phases 1–3.",
+        "count": 22
+      },
+      {
+        "id": "OT",
+        "name": "Essentials for Operational Technology (OT)",
+        "summary": "Tailored guidance for critical infrastructure, ICS/SCADA, safety systems, and isolating vital OT from corporate IT.",
+        "count": 6
+      },
+      {
+        "id": "Cloud",
+        "name": "Essentials for Cloud",
+        "summary": "Shared-responsibility controls for SaaS and PaaS environments covering identity, control planes, data protection, and CSP assurance.",
+        "count": 7
+      }
+    ],
+    "functions": [
+      "Govern",
+      "Identify",
+      "Detect",
+      "Respond",
+      "Protect"
+    ],
+    "phases": [
+      "Continuous",
+      "Phase 1",
+      "Phase 2",
+      "Phase 3"
+    ]
+  }
+}

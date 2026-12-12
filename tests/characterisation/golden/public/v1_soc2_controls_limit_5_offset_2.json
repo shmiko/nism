@@ -1,0 +1,83 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2022",
+    "total": 61,
+    "limit": 5,
+    "offset": 2,
+    "count": 5,
+    "results": [
+      {
+        "id": "CC1.3",
+        "standard": "CC1",
+        "standardName": "CC1: Control Environment (COSO Principles 1–5)",
+        "category": "Control Environment",
+        "section": "COSO Principle 3 — Structure, Authority & Responsibility",
+        "title": "Establish Structures, Reporting Lines & Authorities",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "Management establishes, with board oversight, structures, reporting lines, and appropriate authorities and responsibilities in the pursuit of objectives.",
+        "guidance": "Type I/II Evidence: Current organisational charts, security RACI matrices, system owner role definitions, and delegated approval authorities.",
+        "references": "AICPA TSC CC1.3; COSO Principle 3"
+      },
+      {
+        "id": "CC1.4",
+        "standard": "CC1",
+        "standardName": "CC1: Control Environment (COSO Principles 1–5)",
+        "category": "Control Environment",
+        "section": "COSO Principle 4 — Commitment to Competence",
+        "title": "Attract, Develop & Retain Competent Personnel",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity demonstrates a commitment to attract, develop, and retain competent individuals in alignment with security and operational objectives.",
+        "guidance": "Type I/II Evidence: Role job descriptions requiring security qualifications, onboarding checks, annual security awareness & role-specific training completion logs.",
+        "references": "AICPA TSC CC1.4; COSO Principle 4"
+      },
+      {
+        "id": "CC1.5",
+        "standard": "CC1",
+        "standardName": "CC1: Control Environment (COSO Principles 1–5)",
+        "category": "Control Environment",
+        "section": "COSO Principle 5 — Individual Accountability",
+        "title": "Enforce Accountability for Internal Control Responsibilities",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity holds individuals accountable for their internal control responsibilities in the pursuit of objectives through performance evaluations and incentives.",
+        "guidance": "Type I/II Evidence: Annual performance review criteria incorporating security/compliance responsibilities and documented remediation accountability.",
+        "references": "AICPA TSC CC1.5; COSO Principle 5"
+      },
+      {
+        "id": "CC2.1",
+        "standard": "CC2",
+        "standardName": "CC2: Communication and Information (COSO Principles 13–15)",
+        "category": "Communication & Information",
+        "section": "COSO Principle 13 — Relevant Quality Information",
+        "title": "Obtain & Use Relevant, Quality Information to Support Controls",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity obtains or generates and uses relevant, quality information to support the functioning of internal control.",
+        "guidance": "Type I/II Evidence: Asset & data inventories, SIEM/log ingestion health checks, ticketing workflows, and data-classification registers supporting control execution.",
+        "references": "AICPA TSC CC2.1; COSO Principle 13"
+      },
+      {
+        "id": "CC2.2",
+        "standard": "CC2",
+        "standardName": "CC2: Communication and Information (COSO Principles 13–15)",
+        "category": "Communication & Information",
+        "section": "COSO Principle 14 — Internal Communication",
+        "title": "Internally Communicate Security Objectives & Responsibilities",
+        "levels": [
+          "Security (Common Criteria)"
+        ],
+        "description": "The entity internally communicates information, including objectives and responsibilities for internal control, necessary to support the functioning of internal control.",
+        "guidance": "Type I/II Evidence: Published InfoSec policy portal, policy acknowledgement tracking, security advisories, and confidential whistleblower/incident reporting channels.",
+        "references": "AICPA TSC CC2.2; COSO Principle 14"
+      }
+    ]
+  }
+}

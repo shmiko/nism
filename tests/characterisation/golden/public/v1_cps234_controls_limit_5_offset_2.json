@@ -1,0 +1,88 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2019-2025",
+    "total": 28,
+    "limit": 5,
+    "offset": 2,
+    "count": 5,
+    "results": [
+      {
+        "id": "CPS234-09",
+        "standard": "SCOPE",
+        "standardName": "Part 1: Application, Materiality & Core Scope (Paras 1–12)",
+        "category": "Materiality & Third-Party Scope",
+        "section": "Paragraphs 9–12 — Definitions & Materiality",
+        "title": "Material Information Assets, Incidents & Third-Party Boundaries",
+        "levels": [
+          "Board & Executive",
+          "InfoSec & Technology",
+          "Third-Party & Supply Chain"
+        ],
+        "description": "Defines information assets (software, hardware, data, both digital and non-digital), information security capability, information security incidents, and third-party/related-party management boundaries across the entire lifecycle.",
+        "guidance": "CPG 234 / Audit Evidence: Formal CPS 234 materiality definition approved by Risk Committee establishing quantitative and qualitative thresholds for material assets, incidents, and control weaknesses.",
+        "references": "APRA CPS 234 Paras 9–12; CPG 234 Paras 12–18; CPS 230"
+      },
+      {
+        "id": "CPS234-13",
+        "standard": "ROLES",
+        "standardName": "Part 2: Roles & Responsibilities (Paras 13–15)",
+        "category": "Board Accountability",
+        "section": "Paragraph 13 — Board Responsibility",
+        "title": "Ultimate Board Responsibility for Information Security",
+        "levels": [
+          "Board & Executive"
+        ],
+        "description": "The Board of an APRA-regulated entity is ultimately responsible for the information security of the entity and must ensure that the entity maintains information security in a manner commensurate with the size and extent of threats to its information assets.",
+        "guidance": "CPG 234 / Audit Evidence: Board and Board Risk Committee charters, quarterly cyber posture packs (KRI/KPI trends, residual risk, incident summaries), Board skills matrix covering cyber literacy, and signed annual attestation.",
+        "references": "APRA CPS 234 Para 13; CPG 234 Paras 19–25"
+      },
+      {
+        "id": "CPS234-14",
+        "standard": "ROLES",
+        "standardName": "Part 2: Roles & Responsibilities (Paras 13–15)",
+        "category": "Governance & Ownership",
+        "section": "Paragraph 14 — Clarity of Roles & Responsibilities",
+        "title": "Clearly Defined Roles for Board, Senior Management & Asset Owners",
+        "levels": [
+          "Board & Executive",
+          "InfoSec & Technology"
+        ],
+        "description": "An APRA-regulated entity must clearly define the information security-related roles and responsibilities of the Board, senior management, governing bodies, and individuals with responsibility for decision-making, approval, oversight, operations, and other information security functions.",
+        "guidance": "CPG 234 / Audit Evidence: Three-Lines-of-Defence RACI matrix, BEAR/FAR accountability statements, executive committee Terms of Reference, and designated Information Asset Owner registers.",
+        "references": "APRA CPS 234 Para 14; CPG 234 Paras 26–30; FAR / CPS 220"
+      },
+      {
+        "id": "CPS234-15",
+        "standard": "ROLES",
+        "standardName": "Part 2: Roles & Responsibilities (Paras 13–15)",
+        "category": "Third-Party Governance",
+        "section": "Paragraph 15 — Third-Party & Related-Party Accountability",
+        "title": "Delegation Limits & Accountability for External Providers",
+        "levels": [
+          "Board & Executive",
+          "Third-Party & Supply Chain"
+        ],
+        "description": "Where information assets are managed by a third party or related party, the entity retains full responsibility for ensuring compliance with CPS 234 and must clearly define security responsibilities across contractual agreements and SLAs.",
+        "guidance": "CPG 234 / Audit Evidence: Master Services Agreements, Security Schedules, shared-responsibility matrices (SaaS/PaaS/IaaS), and documented right-to-audit / notification clauses.",
+        "references": "APRA CPS 234 Para 15; CPG 234 Paras 31–36; CPS 230 / CPS 231"
+      },
+      {
+        "id": "CPS234-16",
+        "standard": "CAP",
+        "standardName": "Part 3: Information Security Capability (Paras 16–18)",
+        "category": "Capability Management",
+        "section": "Paragraph 16 — Threat-Commensurate Capability",
+        "title": "Maintain Information Security Capability Commensurate with Threats",
+        "levels": [
+          "InfoSec & Technology",
+          "Board & Executive"
+        ],
+        "description": "An APRA-regulated entity must maintain an information security capability (skills, resourcing, tooling, threat intelligence, and operational maturity) that is commensurate with the size and extent of threats to its information assets and enables continued sound operation.",
+        "guidance": "CPG 234 / Audit Evidence: Annual cyber capability & maturity assessment (NIST CSF / ISM / E8), cyber workforce headcount/budget reviews, threat intelligence feeds (CTI), and capability roadmap.",
+        "references": "APRA CPS 234 Para 16; CPG 234 Paras 37–44"
+      }
+    ]
+  }
+}

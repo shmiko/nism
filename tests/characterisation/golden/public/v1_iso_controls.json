@@ -1,0 +1,763 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2022",
+    "total": 118,
+    "limit": 50,
+    "offset": 0,
+    "count": 50,
+    "results": [
+      {
+        "id": "ISO-4.1",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 4 — Context",
+        "section": "4.1 Understanding Organization Context",
+        "title": "Understanding the Organisation and Its Context",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Governance"
+        ],
+        "description": "The organization shall determine external and internal issues that are relevant to its purpose and that affect its ability to achieve the intended outcome(s) of its information security management system.",
+        "guidance": "Audit Evidence: Context analysis document, PESTLE/SWOT analysis, risk appetite statement, and register of external/internal drivers.",
+        "references": "ISO/IEC 27001:2022 Clause 4.1"
+      },
+      {
+        "id": "ISO-4.2",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 4 — Context",
+        "section": "4.2 Interested Parties",
+        "title": "Understanding Needs and Expectations of Interested Parties",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Stakeholders"
+        ],
+        "description": "The organization shall determine interested parties relevant to the ISMS, their relevant requirements, and which requirements will be addressed through the ISMS.",
+        "guidance": "Audit Evidence: Stakeholder register, legal and regulatory matrix (privacy, contractual, APRA, GDPR), and customer security expectations mapping.",
+        "references": "ISO/IEC 27001:2022 Clause 4.2"
+      },
+      {
+        "id": "ISO-4.3",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 4 — Context",
+        "section": "4.3 ISMS Scope",
+        "title": "Determining the Scope of the ISMS",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Scope Boundary"
+        ],
+        "description": "The organization shall determine the boundaries and applicability of the information security management system to establish its scope, considering issues in 4.1, requirements in 4.2, and interfaces/dependencies.",
+        "guidance": "Audit Evidence: Formally approved ISMS Scope Document detailing inclusions, exclusions with documented justifications, network/physical boundaries, and supply chain interfaces.",
+        "references": "ISO/IEC 27001:2022 Clause 4.3"
+      },
+      {
+        "id": "ISO-4.4",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 4 — Context",
+        "section": "4.4 ISMS Establishment",
+        "title": "Information Security Management System",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Lifecycle"
+        ],
+        "description": "The organization shall establish, implement, maintain and continually improve an information security management system, including the processes needed and their interactions, in accordance with the requirements of this document.",
+        "guidance": "Audit Evidence: ISMS framework map, process architecture, and operational records demonstrating ongoing system operation.",
+        "references": "ISO/IEC 27001:2022 Clause 4.4"
+      },
+      {
+        "id": "ISO-5.1",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 5 — Leadership",
+        "section": "5.1 Leadership & Commitment",
+        "title": "Leadership and Commitment",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Executive"
+        ],
+        "description": "Top management shall demonstrate leadership and commitment with respect to the ISMS by ensuring policy and objectives are established, resources are available, communicating importance, and promoting continual improvement.",
+        "guidance": "Audit Evidence: Board and executive committee minutes, budget approvals for cybersecurity, top-management communications, and performance reviews.",
+        "references": "ISO/IEC 27001:2022 Clause 5.1"
+      },
+      {
+        "id": "ISO-5.2",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 5 — Leadership",
+        "section": "5.2 Policy",
+        "title": "Information Security Policy",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Policy"
+        ],
+        "description": "Top management shall establish an information security policy that is appropriate to the purpose of the organization, includes objectives or framework for objectives, includes commitment to satisfy requirements, and commitment to continual improvement.",
+        "guidance": "Audit Evidence: Executive-signed Information Security Policy, evidence of staff distribution and acknowledgement, and documented annual reviews.",
+        "references": "ISO/IEC 27001:2022 Clause 5.2"
+      },
+      {
+        "id": "ISO-5.3",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 5 — Leadership",
+        "section": "5.3 Roles & Authorities",
+        "title": "Organizational Roles, Responsibilities and Authorities",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Roles & RACI"
+        ],
+        "description": "Top management shall ensure that the responsibilities and authorities for roles relevant to information security are assigned and communicated throughout the organization.",
+        "guidance": "Audit Evidence: Organizational charts, CISO/Security Officer job descriptions, security steering committee terms of reference, and RACI matrices.",
+        "references": "ISO/IEC 27001:2022 Clause 5.3"
+      },
+      {
+        "id": "ISO-6.1.1",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 6 — Planning",
+        "section": "6.1 Risk & Opportunity Planning",
+        "title": "Actions to Address Risks and Opportunities — General",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Risk Management"
+        ],
+        "description": "When planning for the ISMS, the organization shall consider the issues in 4.1 and requirements in 4.2 and determine risks and opportunities that need to be addressed to assure intended outcomes, prevent undesired effects, and achieve continual improvement.",
+        "guidance": "Audit Evidence: Enterprise risk management framework integration, strategic risk register, and opportunity assessment documentation.",
+        "references": "ISO/IEC 27001:2022 Clause 6.1.1"
+      },
+      {
+        "id": "ISO-6.1.2",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 6 — Planning",
+        "section": "6.1.2 Risk Assessment",
+        "title": "Information Security Risk Assessment Process",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Risk Assessment"
+        ],
+        "description": "The organization shall define and apply an information security risk assessment process that establishes criteria, identifies risks associated with loss of confidentiality, integrity, and availability, and evaluates potential consequences and realistic likelihoods.",
+        "guidance": "Audit Evidence: Risk Assessment Methodology, risk acceptance criteria, risk assessment scoring matrices, and completed asset/system risk assessment registers.",
+        "references": "ISO/IEC 27001:2022 Clause 6.1.2; ISO/IEC 27005"
+      },
+      {
+        "id": "ISO-6.1.3",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 6 — Planning",
+        "section": "6.1.3 Risk Treatment & SoA",
+        "title": "Information Security Risk Treatment & Statement of Applicability (SoA)",
+        "levels": [
+          "ISO 27001 ISMS",
+          "SoA & Treatment"
+        ],
+        "description": "The organization shall define and apply an information security risk treatment process to select appropriate treatment options, determine necessary controls, compare with ISO/IEC 27001:2022 Annex A, produce a Statement of Applicability (SoA), and formulate a risk treatment plan.",
+        "guidance": "Audit Evidence: Formal Statement of Applicability (SoA) covering all 93 Annex A controls with inclusion/exclusion justifications and implementation status, risk treatment plan, and risk owner sign-offs.",
+        "references": "ISO/IEC 27001:2022 Clause 6.1.3; Annex A"
+      },
+      {
+        "id": "ISO-6.2",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 6 — Planning",
+        "section": "6.2 Objectives",
+        "title": "Information Security Objectives and Planning to Achieve Them",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Objectives & KPIs"
+        ],
+        "description": "The organization shall establish information security objectives at relevant functions and levels. Objectives must be measurable, consider applicable requirements, monitored, communicated, updated, and have documented action plans (what, who, when, resources).",
+        "guidance": "Audit Evidence: Annual security objectives matrix, KPI/OKR tracking dashboards, project milestones, and evaluation of results.",
+        "references": "ISO/IEC 27001:2022 Clause 6.2"
+      },
+      {
+        "id": "ISO-6.3",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 6 — Planning",
+        "section": "6.3 Planning of Changes",
+        "title": "Planning of Changes to the ISMS",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Change Planning"
+        ],
+        "description": "When the organization determines the need for changes to the information security management system, the changes shall be carried out in a planned manner.",
+        "guidance": "Audit Evidence: ISMS change logs, transition plans, architectural roadmaps, and steering committee change approvals.",
+        "references": "ISO/IEC 27001:2022 Clause 6.3"
+      },
+      {
+        "id": "ISO-7.1",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 7 — Support",
+        "section": "7.1 Resources",
+        "title": "Resources for the ISMS",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Resourcing"
+        ],
+        "description": "The organization shall determine and provide the resources needed for the establishment, implementation, maintenance and continual improvement of the ISMS.",
+        "guidance": "Audit Evidence: Security department budget, headcount allocation, specialized tooling licenses, and third-party consultant engagements.",
+        "references": "ISO/IEC 27001:2022 Clause 7.1"
+      },
+      {
+        "id": "ISO-7.2",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 7 — Support",
+        "section": "7.2 Competence",
+        "title": "Competence and Qualifications",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Skills & Training"
+        ],
+        "description": "The organization shall determine necessary competence of persons doing work affecting security performance, ensure competence on the basis of education/training/experience, take actions to acquire competence, and retain documented evidence.",
+        "guidance": "Audit Evidence: Training records, professional certifications (CISSP, CISM, CISA), role competency matrices, and performance reviews.",
+        "references": "ISO/IEC 27001:2022 Clause 7.2"
+      },
+      {
+        "id": "ISO-7.3",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 7 — Support",
+        "section": "7.3 Awareness",
+        "title": "Information Security Awareness",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Security Culture"
+        ],
+        "description": "Persons doing work under the organization's control shall be aware of the security policy, their contribution to ISMS effectiveness, and implications of not conforming with ISMS requirements.",
+        "guidance": "Audit Evidence: Security onboarding records, annual awareness training completion tracking, phishing simulation metrics, and awareness bulletins.",
+        "references": "ISO/IEC 27001:2022 Clause 7.3"
+      },
+      {
+        "id": "ISO-7.4",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 7 — Support",
+        "section": "7.4 Communication",
+        "title": "Internal and External Communication",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Communications"
+        ],
+        "description": "The organization shall determine the need for internal and external communications relevant to the ISMS, including what to communicate, when to communicate, with whom to communicate, and how to communicate.",
+        "guidance": "Audit Evidence: Communication plan matrix, incident notification protocols, customer security advisory channels, and regulatory reporting procedures.",
+        "references": "ISO/IEC 27001:2022 Clause 7.4"
+      },
+      {
+        "id": "ISO-7.5",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 7 — Support",
+        "section": "7.5 Documented Information",
+        "title": "Documented Information (Creation, Update & Control)",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Documentation"
+        ],
+        "description": "The ISMS shall include documented information required by ISO/IEC 27001 and determined by the organization as necessary. Creating, updating, and controlling documents requires appropriate identification, format, review, approval, distribution, and protection.",
+        "guidance": "Audit Evidence: Document control procedure, document register with version history and owner approvals, retention schedules, and access controls on ISMS repositories.",
+        "references": "ISO/IEC 27001:2022 Clause 7.5"
+      },
+      {
+        "id": "ISO-8.1",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 8 — Operation",
+        "section": "8.1 Operational Planning",
+        "title": "Operational Planning and Control",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Operations"
+        ],
+        "description": "The organization shall plan, implement and control processes needed to meet information security requirements, and to implement actions determined in Clause 6, by establishing process criteria and controlling processes in accordance with criteria.",
+        "guidance": "Audit Evidence: Standard operating procedures (SOPs), change management logs, outsourced process controls, and operational records.",
+        "references": "ISO/IEC 27001:2022 Clause 8.1"
+      },
+      {
+        "id": "ISO-8.2",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 8 — Operation",
+        "section": "8.2 Risk Assessment Execution",
+        "title": "Information Security Risk Assessment Execution",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Risk Execution"
+        ],
+        "description": "The organization shall perform information security risk assessments at planned intervals or when significant changes are proposed or occur, in accordance with criteria established in 6.1.2, and retain documented results.",
+        "guidance": "Audit Evidence: Periodic risk assessment reports, project/system risk reviews before go-live, and updated risk register entries.",
+        "references": "ISO/IEC 27001:2022 Clause 8.2"
+      },
+      {
+        "id": "ISO-8.3",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 8 — Operation",
+        "section": "8.3 Risk Treatment Execution",
+        "title": "Information Security Risk Treatment Execution",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Risk Execution"
+        ],
+        "description": "The organization shall implement the information security risk treatment plan and retain documented information of the results of the information security risk treatment.",
+        "guidance": "Audit Evidence: Risk treatment tracking records, milestone sign-offs, evidence of control deployment, and residual risk approvals.",
+        "references": "ISO/IEC 27001:2022 Clause 8.3"
+      },
+      {
+        "id": "ISO-9.1",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 9 — Evaluation",
+        "section": "9.1 Monitoring & Evaluation",
+        "title": "Monitoring, Measurement, Analysis and Evaluation",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Metrics & KPIs"
+        ],
+        "description": "The organization shall evaluate the information security performance and the effectiveness of the ISMS, determining what needs to be monitored, methods for monitoring, when monitoring is performed, who monitors, and who evaluates results.",
+        "guidance": "Audit Evidence: Security telemetry dashboards, vulnerability SLAs, incident response metrics (MTTD/MTTR), control testing reports, and evaluation summaries.",
+        "references": "ISO/IEC 27001:2022 Clause 9.1"
+      },
+      {
+        "id": "ISO-9.2",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 9 — Evaluation",
+        "section": "9.2 Internal Audit",
+        "title": "Internal Audit Programme & Execution",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Audit Assurance"
+        ],
+        "description": "The organization shall conduct internal audits at planned intervals to provide information on whether the ISMS conforms to requirements and is effectively implemented and maintained. An audit programme must be planned, established, implemented and maintained.",
+        "guidance": "Audit Evidence: Annual internal audit schedule, auditor independence verification, formal internal audit reports, and audit finding corrective action plans.",
+        "references": "ISO/IEC 27001:2022 Clause 9.2"
+      },
+      {
+        "id": "ISO-9.3",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 9 — Evaluation",
+        "section": "9.3 Management Review",
+        "title": "Management Review of the ISMS",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Executive Review"
+        ],
+        "description": "Top management shall review the organization's ISMS at planned intervals to ensure its continuing suitability, adequacy and effectiveness, reviewing past actions, external/internal changes, feedback on security performance, nonconformities, and opportunities.",
+        "guidance": "Audit Evidence: Management Review input pack, detailed meeting minutes, decisions regarding continual improvement, and resource allocation sign-offs.",
+        "references": "ISO/IEC 27001:2022 Clause 9.3"
+      },
+      {
+        "id": "ISO-10.1",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 10 — Improvement",
+        "section": "10.1 Continual Improvement",
+        "title": "Continual Improvement of the ISMS",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Continual Improvement"
+        ],
+        "description": "The organization shall continually improve the suitability, adequacy and effectiveness of the information security management system.",
+        "guidance": "Audit Evidence: Continual improvement logs, lessons learned from audits and incidents, security program maturity increases, and optimization initiatives.",
+        "references": "ISO/IEC 27001:2022 Clause 10.1"
+      },
+      {
+        "id": "ISO-10.2",
+        "standard": "ISO27001-ISMS",
+        "standardName": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "category": "Clause 10 — Improvement",
+        "section": "10.2 Corrective Action",
+        "title": "Nonconformity and Corrective Action",
+        "levels": [
+          "ISO 27001 ISMS",
+          "Corrective Action"
+        ],
+        "description": "When a nonconformity occurs, the organization shall react to the nonconformity, take action to control and correct it, deal with consequences, evaluate the need for action to eliminate causes, implement action, review effectiveness, and update risks/ISMS.",
+        "guidance": "Audit Evidence: Corrective Action Requests (CARs), root cause analyses (5-Whys), CAPA registers, and post-remediation effectiveness checks.",
+        "references": "ISO/IEC 27001:2022 Clause 10.2"
+      },
+      {
+        "id": "A.5.1",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.1",
+        "title": "Policies for information security",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Information security policy and topic-specific policies shall be defined, approved by management, published, communicated to and acknowledged by relevant personnel and relevant interested parties, and reviewed at planned intervals and if significant changes occur.",
+        "guidance": "Audit Evidence: Master policy register, topic-specific policies (access, cryptography, clear desk, remote work), approval signatures, and annual review evidence.",
+        "references": "ISO/IEC 27002:2022 5.1; #Preventive #Governance"
+      },
+      {
+        "id": "A.5.2",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.2",
+        "title": "Information security roles and responsibilities",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Information security roles and responsibilities shall be defined and allocated according to the organization needs.",
+        "guidance": "Audit Evidence: Position descriptions, CISO appointment, asset owner assignments, RACI matrix, and delegations of authority.",
+        "references": "ISO/IEC 27002:2022 5.2; #Preventive #Governance"
+      },
+      {
+        "id": "A.5.3",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.3",
+        "title": "Segregation of duties",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Conflicting duties and conflicting areas of responsibility shall be segregated to reduce opportunities for unauthorized or unintentional modification or misuse of organizational assets.",
+        "guidance": "Audit Evidence: Separation of dev and prod, dual-authorization on financial/privilege systems, access matrix reviews, and role conflict rules.",
+        "references": "ISO/IEC 27002:2022 5.3; #Preventive #Governance"
+      },
+      {
+        "id": "A.5.4",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.4",
+        "title": "Management responsibilities",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Management shall require all personnel to apply information security in accordance with the established information security policy and topic-specific policies of the organization.",
+        "guidance": "Audit Evidence: Performance objectives, security compliance KPIs in management appraisals, and executive enforcement records.",
+        "references": "ISO/IEC 27002:2022 5.4; #Preventive #Governance"
+      },
+      {
+        "id": "A.5.5",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.5",
+        "title": "Contact with authorities",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "The organization shall establish and maintain contact with relevant authorities.",
+        "guidance": "Audit Evidence: Register of regulatory contacts (e.g. ASD/ACSC, APRA, OAIC, law enforcement), liaison protocols, and escalation guidelines.",
+        "references": "ISO/IEC 27002:2022 5.5; #Corrective #Resilience"
+      },
+      {
+        "id": "A.5.6",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.6",
+        "title": "Contact with special interest groups",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "The organization shall establish and maintain contact with special interest groups or other specialist security forums and professional associations.",
+        "guidance": "Audit Evidence: Memberships in AusCERT, ISACA, FIRST, AISA, industry ISACs, and threat-sharing bodies.",
+        "references": "ISO/IEC 27002:2022 5.6; #Preventive #Threat_intelligence"
+      },
+      {
+        "id": "A.5.7",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.7",
+        "title": "Threat intelligence",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Information relating to information security threats shall be collected and analysed to produce threat intelligence.",
+        "guidance": "Audit Evidence (NEW 2022): CTI platform subscriptions, automated IOC ingestion into SIEM/EDR, tactical/operational threat briefs, and MITRE mapping.",
+        "references": "ISO/IEC 27002:2022 5.7; #Preventive #Detective #Threat_intelligence"
+      },
+      {
+        "id": "A.5.8",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.8",
+        "title": "Information security in project management",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Information security shall be integrated into project management.",
+        "guidance": "Audit Evidence: Security gates in PMO/Agile methodologies, security architecture reviews, threat models, and pre-production risk assessments.",
+        "references": "ISO/IEC 27002:2022 5.8; #Preventive #Governance"
+      },
+      {
+        "id": "A.5.9",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.9",
+        "title": "Inventory of information and other associated assets",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "An inventory of information and other associated assets, including owners, shall be developed and maintained.",
+        "guidance": "Audit Evidence: CMDB / Asset inventory (hardware, software, data, cloud instances, endpoints) with named owners and classification tiers.",
+        "references": "ISO/IEC 27002:2022 5.9; #Preventive #Asset_management"
+      },
+      {
+        "id": "A.5.10",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.10",
+        "title": "Acceptable use of information and other associated assets",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Rules for the acceptable use and procedures for handling information and other associated assets shall be identified, documented and implemented.",
+        "guidance": "Audit Evidence: Acceptable Use Policy (AUP), employee acknowledgements upon hire, BYOD guidelines, and periodic re-affirmations.",
+        "references": "ISO/IEC 27002:2022 5.10; #Preventive #Asset_management"
+      },
+      {
+        "id": "A.5.11",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.11",
+        "title": "Return of assets",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Personnel and other interested parties as appropriate shall return all the organization's assets in their possession upon change or termination of their employment, contract or agreement.",
+        "guidance": "Audit Evidence: Offboarding checklist, asset recovery receipt logs, remote MDM wipe verification, and hardware return tracking.",
+        "references": "ISO/IEC 27002:2022 5.11; #Preventive #Asset_management"
+      },
+      {
+        "id": "A.5.12",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.12",
+        "title": "Classification of information",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Information shall be classified in accordance with the information security needs of the organization based on confidentiality, integrity, availability and relevant interested party requirements.",
+        "guidance": "Audit Evidence: Data classification schema (e.g., Public, Internal, Confidential, Restricted / NC, OS, P, S, TS) and asset tagging registers.",
+        "references": "ISO/IEC 27002:2022 5.12; #Preventive #Information_protection"
+      },
+      {
+        "id": "A.5.13",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.13",
+        "title": "Labelling of information",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "An appropriate set of procedures for information labelling shall be developed and implemented in accordance with the information classification scheme adopted by the organization.",
+        "guidance": "Audit Evidence: Automated DLP/email headers, document metadata watermarks, physical media labels, and secure storage classification tags.",
+        "references": "ISO/IEC 27002:2022 5.13; #Preventive #Information_protection"
+      },
+      {
+        "id": "A.5.14",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.14",
+        "title": "Information transfer",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Information transfer rules, procedures or agreements shall be in place for all types of transfer facilities within the organization and between the organization and other parties.",
+        "guidance": "Audit Evidence: SFTP/TLS encryption requirements, API security policies, data transfer agreements, and approved encrypted removable media rules.",
+        "references": "ISO/IEC 27002:2022 5.14; #Preventive #Information_protection"
+      },
+      {
+        "id": "A.5.15",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.15",
+        "title": "Access control",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Rules to control physical and logical access to information and other associated assets shall be established and implemented based on business and information security requirements.",
+        "guidance": "Audit Evidence: Access Control Policy, Need-to-know / Least privilege enforcement, RBAC schemas, and quarterly access review logs.",
+        "references": "ISO/IEC 27002:2022 5.15; #Preventive #Identity_and_access_management"
+      },
+      {
+        "id": "A.5.16",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.16",
+        "title": "Identity management",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "The full life cycle of identities shall be managed.",
+        "guidance": "Audit Evidence: Centralized IdP (Entra ID/Okta), automated Joiner-Mover-Leaver (JML) workflows, unique identity mandates, and deactivation SLAs.",
+        "references": "ISO/IEC 27002:2022 5.16; #Preventive #Identity_and_access_management"
+      },
+      {
+        "id": "A.5.17",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.17",
+        "title": "Authentication information",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Allocation and management of authentication information shall be controlled by a management process, including advising personnel on appropriate handling of authentication information.",
+        "guidance": "Audit Evidence: Password complexity & rotation policies, FIDO2/WebAuthn/MFA enrollment, password manager deployment, and vaulting controls.",
+        "references": "ISO/IEC 27002:2022 5.17; #Preventive #Identity_and_access_management"
+      },
+      {
+        "id": "A.5.18",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.18",
+        "title": "Access rights",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Access rights to information and other associated assets shall be provisioned, reviewed, modified and removed in accordance with the organization's topic-specific policy on and rules for access control.",
+        "guidance": "Audit Evidence: User access reviews (UAR) sign-offs, manager approvals for permission changes, and immediate revocation logs upon departure.",
+        "references": "ISO/IEC 27002:2022 5.18; #Preventive #Identity_and_access_management"
+      },
+      {
+        "id": "A.5.19",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.19",
+        "title": "Information security in supplier relationships",
+        "levels": [
+          "Organisational Controls",
+          "Supply Chain"
+        ],
+        "description": "Processes and procedures shall be defined and implemented to manage the information security risks associated with the use of supplier's products or services.",
+        "guidance": "Audit Evidence: Third-party risk management (TPRM) policy, vendor tiering matrix, and supplier onboarding security checklists.",
+        "references": "ISO/IEC 27002:2022 5.19; #Preventive #Supplier_relationships_security"
+      },
+      {
+        "id": "A.5.20",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.20",
+        "title": "Addressing information security within supplier agreements",
+        "levels": [
+          "Organisational Controls",
+          "Supply Chain"
+        ],
+        "description": "Relevant information security requirements shall be established and agreed with each supplier based on the type of supplier relationship.",
+        "guidance": "Audit Evidence: Master Services Agreements (MSAs), Data Processing Addendums (DPAs), right-to-audit clauses, and security SLA schedules.",
+        "references": "ISO/IEC 27002:2022 5.20; #Preventive #Supplier_relationships_security"
+      },
+      {
+        "id": "A.5.21",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.21",
+        "title": "Managing information security in the ICT supply chain",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "Processes and procedures shall be defined and implemented to manage the information security risks associated with the ICT products and services supply chain.",
+        "guidance": "Audit Evidence: Hardware provenance checks, Software Bill of Materials (SBOM), open-source dependency scanning (Snyk/Dependabot), and component authenticity verification.",
+        "references": "ISO/IEC 27002:2022 5.21; #Preventive #Supplier_relationships_security"
+      },
+      {
+        "id": "A.5.22",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.22",
+        "title": "Monitoring, review and change management of supplier services",
+        "levels": [
+          "Organisational Controls",
+          "Supply Chain"
+        ],
+        "description": "The organization shall regularly monitor, review, evaluate and manage change in supplier information security practices and service delivery.",
+        "guidance": "Audit Evidence: Annual SOC 2 / ISO 27001 certificate audits of vendors, supplier performance scorecards, and vendor incident post-mortems.",
+        "references": "ISO/IEC 27002:2022 5.22; #Detective #Supplier_relationships_security"
+      },
+      {
+        "id": "A.5.23",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.23",
+        "title": "Information security for use of cloud services",
+        "levels": [
+          "Organisational Controls",
+          "Cloud Security"
+        ],
+        "description": "Processes for acquisition, use, management and exit from cloud services shall be established in accordance with the organization's information security requirements.",
+        "guidance": "Audit Evidence (NEW 2022): Cloud security policy, Shared Responsibility Matrix, CSPM posture monitoring, cloud access security broker (CASB), and cloud exit strategies.",
+        "references": "ISO/IEC 27002:2022 5.23; #Preventive #Supplier_relationships_security"
+      },
+      {
+        "id": "A.5.24",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.24",
+        "title": "Information security incident management planning and preparation",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "The organization shall plan and prepare for managing information security incidents by defining, establishing and communicating information security incident management processes, roles and responsibilities.",
+        "guidance": "Audit Evidence: Incident Response Plan (IRP), defined severity levels, designated incident response team (CSIRT), and communications protocols.",
+        "references": "ISO/IEC 27002:2022 5.24; #Corrective #Information_security_event_management"
+      },
+      {
+        "id": "A.5.25",
+        "standard": "ISO27002-ORG",
+        "standardName": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "category": "Theme 5 — Organisational",
+        "section": "ISO 27002:2022 Clause 5.25",
+        "title": "Assessment and decision on information security events",
+        "levels": [
+          "Organisational Controls",
+          "Governance"
+        ],
+        "description": "The organization shall assess information security events and decide if they are to be categorized as information security incidents.",
+        "guidance": "Audit Evidence: Event triage playbooks, SOC runbooks, correlation rules, and event-to-incident escalation records.",
+        "references": "ISO/IEC 27002:2022 5.25; #Detective #Information_security_event_management"
+      }
+    ]
+  }
+}

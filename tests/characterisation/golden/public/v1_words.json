@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "glossary",
+    "totalWords": 0,
+    "uniqueWords": 0,
+    "words": []
+  }
+}
