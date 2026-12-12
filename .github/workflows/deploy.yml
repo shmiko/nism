@@ -1,4 +1,3 @@
-
 name: Deploy Node.js to cPanel
 
 on:
@@ -8,40 +7,158 @@ on:
 
   workflow_dispatch:
 
+# Never run two deploys against the server at once; queue them instead.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
+    # Only main is ever deployed, including manual runs.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Configure SSH
         uses: webfactory/ssh-agent@v0.10.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
-          
+
       - name: Deploy to cPanel
         env:
           HOST: ${{ secrets.SSH_HOST }}
           PORT: ${{ secrets.SSH_PORT }}
           USER: ${{ secrets.SSH_USERNAME }}
+          EXPECTED_SHA: ${{ github.sha }}
+          # Optional repository variables. Leave unset to use the defaults below.
+          #   CPANEL_APP_DIR  - app root on the server (default: $HOME/calmapit/nism)
+          #   CPANEL_NODEVENV - path to the cPanel Node.js "bin/activate" script
+          #                     (default: newest $HOME/nodevenv/<app root>/*/bin/activate)
+          APP_DIR: ${{ vars.CPANEL_APP_DIR }}
+          NODEVENV: ${{ vars.CPANEL_NODEVENV }}
         run: |
-          ssh -p "$PORT" -o StrictHostKeyChecking=accept-new "$USER@$HOST" 'bash -s' <<'REMOTE'
-            set -e
+          ssh -p "$PORT" -o StrictHostKeyChecking=accept-new "$USER@$HOST" \
+            "EXPECTED_SHA=$(printf %q "$EXPECTED_SHA") APP_DIR=$(printf %q "$APP_DIR") NODEVENV=$(printf %q "$NODEVENV") bash -s" <<'REMOTE'
+            set -euo pipefail
 
-            cd "$HOME/calmapit/nism"
+            APP_DIR="${APP_DIR:-$HOME/calmapit/nism}"
+            cd "$APP_DIR"
+            echo "App directory: $(pwd)"
 
-            if [ -n "$(git status --porcelain)" ]; then
-              echo "Deployment stopped: repository is not clean"
+            # --- Node.js environment -------------------------------------------------
+            # cPanel's Node.js selector puts node/npm on PATH only inside its virtualenv.
+            if [ -z "${NODEVENV:-}" ]; then
+              rel="${APP_DIR#"$HOME"/}"
+              NODEVENV="$(ls -d "$HOME/nodevenv/$rel"/*/bin/activate 2>/dev/null | sort -V | tail -n 1 || true)"
+            fi
+            if [ -n "$NODEVENV" ]; then
+              set +u
+              # shellcheck disable=SC1090
+              source "$NODEVENV"
+              set -u
+            fi
+
+            if ! command -v node >/dev/null || ! command -v npm >/dev/null; then
+              echo "::error::node/npm not found. Set the CPANEL_NODEVENV repository variable to the app's nodevenv bin/activate path."
+              exit 1
+            fi
+            NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
+            NPM_MAJOR="$(npm -v | cut -d. -f1)"
+            echo "Using node $(node -v), npm $(npm -v) (env: ${NODEVENV:-system PATH})"
+            # package.json engines: @google/genai needs Node 22+; lockfile v3 and --omit=dev need npm 7+.
+            if [ "$NODE_MAJOR" -lt 22 ] || [ "$NPM_MAJOR" -lt 7 ]; then
+              echo "::error::Server has node $(node -v) / npm $(npm -v); this app needs Node >= 22 and npm >= 7. Nothing was changed. Pick Node 22+ in cPanel > Setup Node.js App."
               exit 1
             fi
 
-            git pull --ff-only origin main
+            # --- Runtime-written files ------------------------------------------------
+            # data/.cache/ and stderr.log are written by the running app. They used to be
+            # tracked, which made the tree dirty and blocked every deploy. Keep the server's
+            # copies aside while git updates, then put them back (they are now ignored).
+            RUNTIME_PATHS="data/.cache stderr.log"
+            STASH_DIR="$(mktemp -d "$HOME/.nism-deploy-runtime.XXXXXX")"
+            SAVED=""
+            restore_runtime() {
+              for p in $SAVED; do
+                rm -rf "$p"
+                mkdir -p "$(dirname "$p")"
+                cp -a "$STASH_DIR/$p" "$p"
+              done
+              rm -rf "$STASH_DIR"
+            }
+            trap restore_runtime EXIT
+            for p in $RUNTIME_PATHS; do
+              if [ -e "$p" ] && [ -n "$(git status --porcelain -- "$p")" ]; then
+                mkdir -p "$STASH_DIR/$(dirname "$p")"
+                cp -a "$p" "$STASH_DIR/$p"
+                SAVED="$SAVED $p"
+                if git ls-files --error-unmatch -- "$p" >/dev/null 2>&1; then
+                  git checkout -- "$p"
+                fi
+                git clean -fdq -- "$p"
+              fi
+            done
 
-            # Activate cPanel Node.js environment here
+            if [ -n "$(git status --porcelain)" ]; then
+              echo "::error::Deployment stopped: repository is not clean. Changed files:"
+              git status --porcelain | head -n 30
+              exit 1
+            fi
 
+            # --- Update code to exactly the commit this run was started for -----------
+            PREV_SHA="$(git rev-parse HEAD)"
+            echo "Previous revision: $PREV_SHA"
+            echo "Rollback if needed: cd $APP_DIR && git reset --hard $PREV_SHA && npm ci --omit=dev && touch tmp/restart.txt"
+
+            git fetch --quiet origin main
+            git merge --ff-only "$EXPECTED_SHA"
+            NEW_SHA="$(git rev-parse HEAD)"
+            if [ "$NEW_SHA" != "$EXPECTED_SHA" ]; then
+              echo "::error::Checked out $NEW_SHA but expected $EXPECTED_SHA"
+              exit 1
+            fi
+
+            restore_runtime
+            SAVED=""
+            trap - EXIT
+
+            # --- Dependencies ----------------------------------------------------------
             npm ci --omit=dev
+
+            # --- Record the release, then restart ----------------------------------------
+            mkdir -p .deploy
+            echo "$PREV_SHA" > .deploy/previous
+            echo "$NEW_SHA" > .deploy/current
+            echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) $PREV_SHA -> $NEW_SHA" >> .deploy/history.log
 
             mkdir -p tmp
             touch tmp/restart.txt
 
-            echo "Deployment completed"
+            echo "Deployed $NEW_SHA"
           REMOTE
+
+      - name: Check the new release is serving
+        env:
+          # Repository variable, e.g. https://example.com/nism/v1/health
+          HEALTH_URL: ${{ vars.HEALTH_URL }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$HEALTH_URL" ]; then
+            echo "::warning::Health check skipped: set the HEALTH_URL repository variable to the app's /v1/health URL."
+            exit 0
+          fi
+          # Passenger starts the app on the first request after restart, so allow time to boot.
+          for attempt in $(seq 1 12); do
+            body="$(curl -fsS --max-time 20 "$HEALTH_URL" 2>/dev/null || true)"
+            status="$(printf '%s' "$body" | jq -r '.status // empty' 2>/dev/null || true)"
+            revision="$(printf '%s' "$body" | jq -r '.revision // empty' 2>/dev/null || true)"
+            echo "Attempt $attempt: status=${status:-none} revision=${revision:-none}"
+            if [ "$status" = "healthy" ] && [ "$revision" = "$EXPECTED_SHA" ]; then
+              echo "Release $EXPECTED_SHA is live and healthy."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$HEALTH_URL did not report healthy revision $EXPECTED_SHA within 2 minutes. See the deploy step log for the rollback command."
+          exit 1
