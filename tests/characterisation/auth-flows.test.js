@@ -160,6 +160,9 @@ async function runFlows(baseUrl) {
   await call('analyst cannot list users', 'GET', '/v1/auth/users', { token: aToken });
   await call('analyst sees only their starter system', 'GET', '/v1/systems', { token: aToken });
   await call('analyst cannot read admin system', 'GET', `/v1/systems/${sysId}/readiness-summary`, { token: aToken });
+  await call('analyst cannot overwrite admin mapping', 'POST', '/v1/mappings', {
+    token: aToken, body: { source_framework: 'NIST', source_id: 'AC-1', target_framework: 'PSPF', target_id: 'GOV-001', relationship: 'Equivalent', notes: 'overwritten' },
+  });
   await call('analyst cannot delete admin mapping', 'DELETE', `/v1/mappings/${mapping.body.id}`, { token: aToken });
   await call('admin resets analyst password (too short)', 'PATCH', `/v1/auth/users/${analyst.body.id}`, { token, body: { password: 'short' } });
   await call('admin deactivates analyst', 'PATCH', `/v1/auth/users/${analyst.body.id}`, { token, body: { is_active: false } });
