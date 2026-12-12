@@ -158,3 +158,32 @@ test('CSV cells that would start a formula are prefixed with an apostrophe', () 
   assert.equal(csvEscape('a\nb'), '"a b"');
   assert.equal(csvEscape(null), '""');
 });
+
+// ---- Settings file (the cPanel host passes no environment variables) ----
+
+test('switches can be set in ~/.nism/settings.json, and the environment wins', () => {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const { isOn, isOff, resetSettingsCache } = require('../serverSettings');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nism-settings-'));
+  const file = path.join(dir, 'settings.json');
+  fs.writeFileSync(file, JSON.stringify({ OSCAL_PROXY_AUTH: 'off', CSP_ENFORCE: 'on' }));
+  const saved = { NISM_SETTINGS: process.env.NISM_SETTINGS, CSP_ENFORCE: process.env.CSP_ENFORCE, OSCAL_PROXY_AUTH: process.env.OSCAL_PROXY_AUTH };
+  try {
+    process.env.NISM_SETTINGS = file;
+    delete process.env.CSP_ENFORCE;
+    delete process.env.OSCAL_PROXY_AUTH;
+    resetSettingsCache();
+    assert.equal(isOff('OSCAL_PROXY_AUTH'), true);
+    assert.equal(isOn('CSP_ENFORCE'), true);
+    process.env.CSP_ENFORCE = 'off';
+    assert.equal(isOn('CSP_ENFORCE'), false);
+  } finally {
+    for (const [k, v] of Object.entries(saved)) {
+      if (v === undefined) delete process.env[k]; else process.env[k] = v;
+    }
+    resetSettingsCache();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

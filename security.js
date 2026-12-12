@@ -1,3 +1,5 @@
+const { isOn } = require('./serverSettings');
+
 const ALLOWED_ORIGINS = new Set([
   'https://calmapit.com',
   'https://www.calmapit.com',
@@ -56,7 +58,7 @@ const TARGET_CSP_DIRECTIVES = [
 ];
 
 function cspEnforced() {
-  return ['on', '1', 'true', 'yes'].includes(String(process.env.CSP_ENFORCE || '').toLowerCase());
+  return isOn('CSP_ENFORCE');
 }
 
 function cspReportPath(req) {

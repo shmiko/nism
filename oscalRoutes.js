@@ -7,6 +7,7 @@ const http = require('node:http');
 const https = require('node:https');
 const { createRateLimiter } = require('./security');
 const { requireAuth } = require('./auth');
+const { isOn, isOff } = require('./serverSettings');
 
 const MAX_PROXY_BODY_BYTES = 4096;
 const MAX_UPSTREAM_BYTES = 20 * 1024 * 1024; // 20 MB cap
@@ -63,12 +64,14 @@ function isPrivateOrReservedIp(ip) {
   return true;
 }
 
+// Both read the environment and then ~/.nism/settings.json (see serverSettings.js),
+// since the cPanel host does not pass environment variables to the app.
 function allowPlainHttp() {
-  return ['on', '1', 'true', 'yes'].includes(String(process.env.OSCAL_PROXY_ALLOW_HTTP || '').toLowerCase());
+  return isOn('OSCAL_PROXY_ALLOW_HTTP');
 }
 
 function proxyAuthEnabled() {
-  return String(process.env.OSCAL_PROXY_AUTH || '').toLowerCase() !== 'off';
+  return !isOff('OSCAL_PROXY_AUTH');
 }
 
 /**

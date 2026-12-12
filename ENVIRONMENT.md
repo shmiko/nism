@@ -20,6 +20,14 @@ Outside production with no `SETUP_TOKEN` (local development, tests), setup stays
 |---|---|---|
 | `GLOSSARY_AUTH` | on | Reading the glossary is always public. Adding or deleting terms and the AI detect/define tools need a signed-in user. `GLOSSARY_AUTH=off` restores anonymous writes; it is a rollback switch only. |
 
+## Where the settings below can be set
+
+On the cPanel host, variables set in "Setup Node.js App" do not reach the app. `CSP_ENFORCE`, `OSCAL_PROXY_AUTH` and `OSCAL_PROXY_ALLOW_HTTP` are therefore also read from a JSON file outside the repository, `~/.nism/settings.json` (or the path in `$NISM_SETTINGS`), next to `dbConfig.json`. An environment variable, where one does reach the app, wins over the file. The file is read at start-up, so restart the app after changing it. Example:
+
+```json
+{ "OSCAL_PROXY_AUTH": "off", "CSP_ENFORCE": "off" }
+```
+
 ## Browser security headers
 
 | Variable | Default | What it does |
