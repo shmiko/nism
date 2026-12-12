@@ -1,0 +1,94 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2026",
+    "total": 44,
+    "limit": 5,
+    "offset": 2,
+    "count": 5,
+    "results": [
+      {
+        "id": "IRAP-GOV-03",
+        "standard": "IRAP-GOV",
+        "standardName": "Program Governance, Ethics & Assessor Obligations",
+        "category": "Personnel Vetting",
+        "section": "PSPF / AGSVA — Security Clearance Matching",
+        "title": "Validate Assessor Security Clearance Level (AGSVA)",
+        "levels": [
+          "PROTECTED",
+          "SECRET+"
+        ],
+        "description": "Verify that every IRAP assessor accessing system documentation, facilities, or classified architecture holds an active AGSVA security clearance commensurate with the highest security classification of the system.",
+        "guidance": "PROTECTED systems typically require at least Baseline or NV1 clearance per agency policy and need-to-know briefing; SECRET and TOP SECRET assessments mandate NV1/NV2 or Positive Vetting respectively.",
+        "references": "PSPF Policy 12; AGSVA Clearance Sponsorship; ISM-0434"
+      },
+      {
+        "id": "IRAP-GOV-04",
+        "standard": "IRAP-GOV",
+        "standardName": "Program Governance, Ethics & Assessor Obligations",
+        "category": "Information Handling",
+        "section": "Australian Government Protective Markings",
+        "title": "Handle Assessment Artifacts According to Classification & DLM",
+        "levels": [
+          "OFFICIAL: Sensitive",
+          "PROTECTED",
+          "SECRET+",
+          "Cloud / HCF"
+        ],
+        "description": "Store, transmit, and process all SSPs, vulnerability scans, network diagrams, and draft IRAP reports strictly within accredited environments matching their protective marking and Dissemination Limiting Markers (DLMs).",
+        "guidance": "Never store PROTECTED or SECRET evidence on unaccredited personal devices or unapproved public SaaS tools. Apply correct headers/footers and encryption in transit and at rest throughout the engagement.",
+        "references": "PSPF Policy 8; ISM-0270; ISM-1080"
+      },
+      {
+        "id": "IRAP-GOV-05",
+        "standard": "IRAP-GOV",
+        "standardName": "Program Governance, Ethics & Assessor Obligations",
+        "category": "Quality Assurance",
+        "section": "IRAP Engagement Governance — Peer Review",
+        "title": "Conduct Independent Quality Assurance & Peer Review",
+        "levels": [
+          "PROTECTED",
+          "SECRET+",
+          "Cloud / HCF"
+        ],
+        "description": "Subject draft IRAP Assessment Reports, control sampling rationales, and risk ratings to structured technical peer review before formal release to the System Owner and Authorising Officer.",
+        "guidance": "Verify consistency between control test results, evidence references, severity ratings, and executive conclusions so the Authorising Officer receives defensible, decision-ready assurance.",
+        "references": "ASD IRAP Assessment Guide; ISO/IEC 19011"
+      },
+      {
+        "id": "IRAP-GOV-06",
+        "standard": "IRAP-GOV",
+        "standardName": "Program Governance, Ethics & Assessor Obligations",
+        "category": "Incident Escalation",
+        "section": "Critical Compromise Discovery Protocol",
+        "title": "Escalate Active Compromise or Critical Exposure Immediately",
+        "levels": [
+          "OFFICIAL: Sensitive",
+          "PROTECTED",
+          "SECRET+",
+          "Cloud / HCF"
+        ],
+        "description": "If evidence of an active cyber security incident, unauthorised access, or imminent high-severity exposure is uncovered during testing, immediately notify the System Owner, CISO, and ASD per statutory timelines.",
+        "guidance": "Do not wait for the final IRAP report to disclose active compromises or exposed credentials. Document the immediate escalation notice and preservation of forensic logs.",
+        "references": "ISM-0123; SOCI Act Mandatory Reporting; ASD Incident Reporting"
+      },
+      {
+        "id": "IRAP-GOV-07",
+        "standard": "IRAP-GOV",
+        "standardName": "Program Governance, Ethics & Assessor Obligations",
+        "category": "Assessor Records",
+        "section": "Evidence Retention & Audit Traceability",
+        "title": "Maintain Workpapers & Traceable Evidence Logs",
+        "levels": [
+          "OFFICIAL: Sensitive",
+          "PROTECTED",
+          "SECRET+"
+        ],
+        "description": "Retain structured assessment workpapers mapping every tested control ID to interviewed personnel, inspected configurations, and artifact timestamps per contractual retention obligations.",
+        "guidance": "Use secure client-owned repositories where possible for higher-classification artifacts and retain sanitised cross-reference logs only as authorised.",
+        "references": "ASD IRAP Assessor Guidelines; Archives Act 1983"
+      }
+    ]
+  }
+}

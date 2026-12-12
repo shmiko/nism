@@ -1,0 +1,85 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "v2",
+    "domains": [
+      {
+        "code": "RISK",
+        "name": "Risk Management",
+        "summary": "Establish, operate, and maintain an enterprise cyber security risk management program covering IT and OT energy infrastructure.",
+        "count": 4
+      },
+      {
+        "code": "ASSET",
+        "name": "Asset, Change, and Configuration Management",
+        "summary": "Maintain accurate IT and OT asset inventories and control hardware, software, and configuration changes.",
+        "count": 4
+      },
+      {
+        "code": "ACCESS",
+        "name": "Identity and Access Management",
+        "summary": "Control human and non-human identities, authentication, and least-privilege logical and physical access across IT and OT.",
+        "count": 4
+      },
+      {
+        "code": "THREAT",
+        "name": "Threat and Vulnerability Management",
+        "summary": "Identify, analyze, and mitigate cyber threats and software/firmware vulnerabilities across enterprise and energy control environments.",
+        "count": 3
+      },
+      {
+        "code": "INCIDENT",
+        "name": "Cyber Incident Response, Continuity, and Recovery",
+        "summary": "Detect, respond to, contain, and recover from cyber incidents affecting energy delivery and business operations.",
+        "count": 4
+      },
+      {
+        "code": "SITUATION",
+        "name": "Situational Awareness",
+        "summary": "Collect, correlate, and monitor telemetry across IT and OT environments to detect anomalous and malicious behavior.",
+        "count": 3
+      },
+      {
+        "code": "EXTERNAL",
+        "name": "Dependency on External Services",
+        "summary": "Identify, assess, and govern cyber supply-chain and third-party service provider risks.",
+        "count": 3
+      },
+      {
+        "code": "WORKFORCE",
+        "name": "Workforce Management, Training, and Culture",
+        "summary": "Ensure personnel, contractors, and OT/IT specialists possess the vetting, skills, and security awareness required for their roles.",
+        "count": 3
+      },
+      {
+        "code": "ARCH",
+        "name": "Cybersecurity Architecture",
+        "summary": "Design and enforce defense-in-depth, network segmentation, cryptographic protection, and resilient IT/OT boundaries.",
+        "count": 4
+      },
+      {
+        "code": "GOV",
+        "name": "Governance",
+        "summary": "Provide executive sponsorship, cyber security policies, accountability, and resources for the AESCSF program.",
+        "count": 3
+      },
+      {
+        "code": "PRIVACY",
+        "name": "Australian Privacy Management",
+        "summary": "Protect personal information in accordance with the Australian Privacy Act 1988 and Australian Privacy Principles (APPs).",
+        "count": 3
+      }
+    ],
+    "mils": [
+      "MIL-1",
+      "MIL-2",
+      "MIL-3"
+    ],
+    "profiles": [
+      "SP-1",
+      "SP-2",
+      "SP-3"
+    ]
+  }
+}

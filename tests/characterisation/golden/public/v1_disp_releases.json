@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "latest": "2024",
+    "count": 1,
+    "releases": [
+      {
+        "release": "2024",
+        "title": "Defence Industry Security Program (DISP)",
+        "totalPillars": 4,
+        "totalRequirements": 19
+      }
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "v14.1",
+    "standards": [
+      {
+        "code": "TA0001",
+        "name": "Initial Access",
+        "summary": "Techniques that adversaries use to gain an initial foothold within a network (e.g. Phishing, Exploit Public-Facing Application, Valid Accounts).",
+        "count": 3
+      },
+      {
+        "code": "TA0002",
+        "name": "Execution",
+        "summary": "Techniques that result in running adversary-controlled code on a local or remote system (e.g. Command and Scripting Interpreter, Native API).",
+        "count": 2
+      },
+      {
+        "code": "TA0003",
+        "name": "Persistence",
+        "summary": "Techniques that adversaries use to keep access to systems across restarts, credential changes, or other interruptions (e.g. Scheduled Task/Job, Boot or Logon Autostart Execution).",
+        "count": 2
+      },
+      {
+        "code": "TA0004",
+        "name": "Privilege Escalation",
+        "summary": "Techniques that adversaries use to gain higher-level permissions on a system or network (e.g. Process Injection, Access Token Manipulation).",
+        "count": 2
+      },
+      {
+        "code": "TA0005",
+        "name": "Defense Evasion",
+        "summary": "Techniques that adversaries use to avoid detection throughout their compromise (e.g. Masquerading, Obfuscated Files or Information, Indicator Removal).",
+        "count": 2
+      },
+      {
+        "code": "TA0006",
+        "name": "Credential Access",
+        "summary": "Techniques for stealing credentials like account names and passwords (e.g. Brute Force, OS Credential Dumping, Adversary-in-the-Middle).",
+        "count": 2
+      },
+      {
+        "code": "TA0007",
+        "name": "Discovery",
+        "summary": "Techniques that adversaries use to gain knowledge about the internal network and system configuration (e.g. Account Discovery, System Information Discovery).",
+        "count": 2
+      },
+      {
+        "code": "TA0008",
+        "name": "Lateral Movement",
+        "summary": "Techniques that adversaries use to enter and control remote systems across a network (e.g. Remote Services, Lateral Tool Transfer).",
+        "count": 2
+      },
+      {
+        "code": "TA0009",
+        "name": "Collection",
+        "summary": "Techniques adversaries use to gather information relevant to their objective (e.g. Data from Local System, Screen Capture, Email Collection).",
+        "count": 2
+      },
+      {
+        "code": "TA0011",
+        "name": "Command and Control",
+        "summary": "Techniques adversaries use to communicate with systems under their control within a victim network (e.g. Application Layer Protocol, Web Protocols).",
+        "count": 2
+      },
+      {
+        "code": "TA0010",
+        "name": "Exfiltration",
+        "summary": "Techniques that adversaries use to steal data from your network (e.g. Exfiltration Over C2 Channel, Transfer to Cloud Storage).",
+        "count": 2
+      },
+      {
+        "code": "TA0040",
+        "name": "Impact",
+        "summary": "Techniques that adversaries use to manipulate, interrupt, or destroy systems and data (e.g. Data Encrypted for Impact, Disk Wipe, Endpoint Denial of Service).",
+        "count": 2
+      }
+    ],
+    "categories": [
+      {
+        "category": "Initial Access",
+        "standard": "TA0001",
+        "count": 3
+      },
+      {
+        "category": "Execution",
+        "standard": "TA0002",
+        "count": 2
+      },
+      {
+        "category": "Persistence",
+        "standard": "TA0003",
+        "count": 2
+      },
+      {
+        "category": "Privilege Escalation",
+        "standard": "TA0004",
+        "count": 2
+      },
+      {
+        "category": "Defense Evasion",
+        "standard": "TA0005",
+        "count": 2
+      },
+      {
+        "category": "Credential Access",
+        "standard": "TA0006",
+        "count": 2
+      },
+      {
+        "category": "Discovery",
+        "standard": "TA0007",
+        "count": 2
+      },
+      {
+        "category": "Lateral Movement",
+        "standard": "TA0008",
+        "count": 2
+      },
+      {
+        "category": "Collection",
+        "standard": "TA0009",
+        "count": 2
+      },
+      {
+        "category": "Command and Control",
+        "standard": "TA0011",
+        "count": 2
+      },
+      {
+        "category": "Exfiltration",
+        "standard": "TA0010",
+        "count": 2
+      },
+      {
+        "category": "Impact",
+        "standard": "TA0040",
+        "count": 2
+      }
+    ],
+    "levels": [
+      "Enterprise",
+      "Cloud",
+      "ICS"
+    ]
+  }
+}

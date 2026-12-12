@@ -1,0 +1,86 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "v14.1",
+    "total": 25,
+    "limit": 5,
+    "offset": 2,
+    "count": 5,
+    "results": [
+      {
+        "id": "T1078",
+        "standard": "TA0001",
+        "standardName": "Initial Access",
+        "category": "Initial Access",
+        "section": "T1078 — Valid Accounts",
+        "title": "Valid Accounts (Default, Local & Domain Accounts)",
+        "levels": [
+          "Enterprise",
+          "Cloud"
+        ],
+        "description": "Adversaries may steal or abuse credentials of existing accounts (local, domain, cloud service accounts) to bypass access controls and blend in with normal administrative activity.",
+        "guidance": "Enforce mandatory Phishing-Resistant MFA, disable default/dormant accounts, monitor anomalous login locations/times, and implement PAM (Privileged Access Management).",
+        "references": "MITRE ATT&CK T1078; Essential Eight MFA"
+      },
+      {
+        "id": "T1059",
+        "standard": "TA0002",
+        "standardName": "Execution",
+        "category": "Execution",
+        "section": "T1059 — Command and Scripting Interpreter",
+        "title": "Command and Scripting Interpreter (PowerShell, Python, Bash, Cmd)",
+        "levels": [
+          "Enterprise",
+          "Cloud"
+        ],
+        "description": "Adversaries may abuse command and script interpreters (PowerShell, Bash, Python, AppleScript, Windows Command Shell) to execute commands, scripts, or binaries.",
+        "guidance": "Enable Constrained Language Mode for PowerShell, log script block invocations (Event ID 4104), and deploy Application Control (e.g. AppLocker / WDAC).",
+        "references": "MITRE ATT&CK T1059; Essential Eight Application Control"
+      },
+      {
+        "id": "T1204",
+        "standard": "TA0002",
+        "standardName": "Execution",
+        "category": "Execution",
+        "section": "T1204 — User Execution",
+        "title": "User Execution (Malicious File / Link)",
+        "levels": [
+          "Enterprise"
+        ],
+        "description": "An adversary may rely upon a user opening a malicious file or clicking a link in order to gain execution. This is often paired with spearphishing or drive-by downloads.",
+        "guidance": "Block execution of high-risk file types from email/web downloads, enable Office macro security (block untrusted macros), and train users.",
+        "references": "MITRE ATT&CK T1204; Essential Eight User Training"
+      },
+      {
+        "id": "T1547",
+        "standard": "TA0003",
+        "standardName": "Persistence",
+        "category": "Persistence",
+        "section": "T1547 — Boot or Logon Autostart Execution",
+        "title": "Boot or Logon Autostart Execution (Registry Run Keys, Startup Folder)",
+        "levels": [
+          "Enterprise"
+        ],
+        "description": "Adversaries may configure system settings to automatically execute programs during system boot or user login to maintain persistence.",
+        "guidance": "Monitor Windows Registry Run keys (`HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run`), startup folder changes, and service creation via EDR tooling.",
+        "references": "MITRE ATT&CK T1547; NIST SI-4"
+      },
+      {
+        "id": "T1053",
+        "standard": "TA0003",
+        "standardName": "Persistence",
+        "category": "Persistence",
+        "section": "T1053 — Scheduled Task/Job",
+        "title": "Scheduled Task or Job (cron, at, schtasks)",
+        "levels": [
+          "Enterprise",
+          "Cloud"
+        ],
+        "description": "Adversaries may abuse task scheduling facilities (e.g., Windows Task Scheduler, cron) to repetitively execute malicious payloads at specified dates or times.",
+        "guidance": "Audit scheduled task creation events (Windows Security Event ID 4698), restrict task creation permissions to administrators, and inspect suspicious task actions.",
+        "references": "MITRE ATT&CK T1053; CIS Control 8"
+      }
+    ]
+  }
+}

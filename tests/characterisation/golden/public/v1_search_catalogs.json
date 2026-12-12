@@ -1,0 +1,255 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "totalCatalogs": 14,
+    "totalControls": 1915,
+    "statsSource": "database",
+    "recent": [
+      {
+        "key": "ZTA",
+        "label": "NIST 800-207 (ZTA)",
+        "kind": "Standard",
+        "tab": "zta",
+        "release": null,
+        "count": 49,
+        "addedOrder": 15,
+        "addedAt": "2026-12-11 01:05:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "ISO",
+        "label": "ISO 27001 / 27002",
+        "kind": "Standard",
+        "tab": "iso",
+        "release": null,
+        "count": 118,
+        "addedOrder": 14,
+        "addedAt": "2026-12-10 12:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "CPS234",
+        "label": "APRA CPS 234",
+        "kind": "Standard",
+        "tab": "cps234",
+        "release": null,
+        "count": 28,
+        "addedOrder": 13,
+        "addedAt": "2026-12-10 02:30:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      }
+    ],
+    "popular": [
+      {
+        "key": "NIST",
+        "label": "NIST 800-53",
+        "kind": "Standard",
+        "tab": "nist",
+        "release": null,
+        "count": 1196,
+        "addedOrder": 3,
+        "addedAt": "2025-03-15 00:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "PSPF",
+        "label": "PSPF",
+        "kind": "Policy",
+        "tab": "pspf",
+        "release": null,
+        "count": 209,
+        "addedOrder": 2,
+        "addedAt": "2025-02-15 00:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "SOC2",
+        "label": "SOC 2",
+        "kind": "Standard",
+        "tab": "soc2",
+        "release": null,
+        "count": 61,
+        "addedOrder": 12,
+        "addedAt": "2026-12-10 01:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      }
+    ],
+    "catalogs": [
+      {
+        "key": "PSPF",
+        "label": "PSPF",
+        "kind": "Policy",
+        "tab": "pspf",
+        "release": null,
+        "count": 209,
+        "addedOrder": 2,
+        "addedAt": "2025-02-15 00:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "NIST",
+        "label": "NIST 800-53",
+        "kind": "Standard",
+        "tab": "nist",
+        "release": null,
+        "count": 1196,
+        "addedOrder": 3,
+        "addedAt": "2025-03-15 00:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "E8",
+        "label": "Essential Eight (2024)",
+        "kind": "Framework",
+        "tab": "e8",
+        "release": "2024",
+        "count": 24,
+        "addedOrder": 4,
+        "addedAt": "2025-04-15 00:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "DISP",
+        "label": "DISP",
+        "kind": "Policy",
+        "tab": "disp",
+        "release": null,
+        "count": 19,
+        "addedOrder": 5,
+        "addedAt": "2025-05-15 00:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "FIPS",
+        "label": "FIPS",
+        "kind": "Standard",
+        "tab": "fips",
+        "release": null,
+        "count": 40,
+        "addedOrder": 6,
+        "addedAt": "2025-06-15 00:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "AESCSF",
+        "label": "AESCSF v2",
+        "kind": "Framework",
+        "tab": "aescsf",
+        "release": null,
+        "count": 38,
+        "addedOrder": 7,
+        "addedAt": "2025-07-15 00:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "ASD_ESSENTIALS",
+        "label": "ASD Essentials (2026)",
+        "kind": "Framework",
+        "tab": "e8",
+        "release": "2026-essentials",
+        "count": 35,
+        "addedOrder": 8,
+        "addedAt": "2026-10-15 00:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "NATO",
+        "label": "NATO Standards",
+        "kind": "Standard",
+        "tab": "nato",
+        "release": null,
+        "count": 29,
+        "addedOrder": 9,
+        "addedAt": "2026-12-01 00:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "MITRE",
+        "label": "MITRE ATT&CK",
+        "kind": "Framework",
+        "tab": "mitre",
+        "release": null,
+        "count": 25,
+        "addedOrder": 10,
+        "addedAt": "2026-12-09 00:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "IRAP",
+        "label": "IRAP",
+        "kind": "Framework",
+        "tab": "irap",
+        "release": null,
+        "count": 44,
+        "addedOrder": 11,
+        "addedAt": "2026-12-10 00:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "SOC2",
+        "label": "SOC 2",
+        "kind": "Standard",
+        "tab": "soc2",
+        "release": null,
+        "count": 61,
+        "addedOrder": 12,
+        "addedAt": "2026-12-10 01:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "CPS234",
+        "label": "APRA CPS 234",
+        "kind": "Standard",
+        "tab": "cps234",
+        "release": null,
+        "count": 28,
+        "addedOrder": 13,
+        "addedAt": "2026-12-10 02:30:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "ISO",
+        "label": "ISO 27001 / 27002",
+        "kind": "Standard",
+        "tab": "iso",
+        "release": null,
+        "count": 118,
+        "addedOrder": 14,
+        "addedAt": "2026-12-10 12:00:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "ZTA",
+        "label": "NIST 800-207 (ZTA)",
+        "kind": "Standard",
+        "tab": "zta",
+        "release": null,
+        "count": 49,
+        "addedOrder": 15,
+        "addedAt": "2026-12-11 01:05:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      }
+    ]
+  }
+}

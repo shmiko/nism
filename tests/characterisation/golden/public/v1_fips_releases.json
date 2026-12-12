@@ -1,0 +1,164 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "latest": "2024",
+    "count": 1,
+    "releases": [
+      {
+        "release": "2024",
+        "title": "Federal Information Processing Standards (FIPS) Suite",
+        "filename": "fips_requirements.json",
+        "totalControls": 40,
+        "standards": [
+          {
+            "code": "FIPS 140-3",
+            "name": "FIPS 140-3: Security Requirements for Cryptographic Modules",
+            "summary": "Specifies security requirements for cryptographic modules used to protect sensitive information across Security Levels 1 to 4, aligned with ISO/IEC 19790:2012 and ISO/IEC 24759.",
+            "count": 11
+          },
+          {
+            "code": "FIPS 199",
+            "name": "FIPS 199: Standards for Security Categorization",
+            "summary": "Establishes mandatory security categorization of federal information and information systems based on potential adverse impact across Confidentiality, Integrity, and Availability.",
+            "count": 5
+          },
+          {
+            "code": "FIPS 200",
+            "name": "FIPS 200: Minimum Security Requirements",
+            "summary": "Specifies minimum security requirements in 17 security-related areas for federal information and information systems, satisfied by selecting and tailoring NIST SP 800-53 baselines.",
+            "count": 18
+          },
+          {
+            "code": "FIPS 201-3",
+            "name": "FIPS 201-3: Personal Identity Verification (PIV)",
+            "summary": "Defines technical and operational requirements for Personal Identity Verification (PIV) credentials, identity proofing, cryptographic authentication, and federated identity assurance.",
+            "count": 6
+          }
+        ],
+        "categories": [
+          {
+            "category": "Cryptographic Module Specification",
+            "standard": "FIPS 140-3",
+            "count": 1
+          },
+          {
+            "category": "Cryptographic Module Interfaces",
+            "standard": "FIPS 140-3",
+            "count": 1
+          },
+          {
+            "category": "Roles, Services & Authentication",
+            "standard": "FIPS 140-3",
+            "count": 1
+          },
+          {
+            "category": "Software / Firmware Security",
+            "standard": "FIPS 140-3",
+            "count": 1
+          },
+          {
+            "category": "Operational Environment",
+            "standard": "FIPS 140-3",
+            "count": 1
+          },
+          {
+            "category": "Physical Security",
+            "standard": "FIPS 140-3",
+            "count": 1
+          },
+          {
+            "category": "Non-Invasive Security",
+            "standard": "FIPS 140-3",
+            "count": 1
+          },
+          {
+            "category": "Sensitive Security Parameter Management",
+            "standard": "FIPS 140-3",
+            "count": 1
+          },
+          {
+            "category": "Self-Tests",
+            "standard": "FIPS 140-3",
+            "count": 1
+          },
+          {
+            "category": "Life-Cycle Assurance",
+            "standard": "FIPS 140-3",
+            "count": 1
+          },
+          {
+            "category": "Mitigation of Other Attacks",
+            "standard": "FIPS 140-3",
+            "count": 1
+          },
+          {
+            "category": "Security Objectives",
+            "standard": "FIPS 199",
+            "count": 3
+          },
+          {
+            "category": "Information Type Categorization",
+            "standard": "FIPS 199",
+            "count": 1
+          },
+          {
+            "category": "System Categorization",
+            "standard": "FIPS 199",
+            "count": 1
+          },
+          {
+            "category": "Minimum Security Requirements",
+            "standard": "FIPS 200",
+            "count": 17
+          },
+          {
+            "category": "Baseline Selection & Tailoring",
+            "standard": "FIPS 200",
+            "count": 1
+          },
+          {
+            "category": "Identity Proofing & Registration",
+            "standard": "FIPS 201-3",
+            "count": 1
+          },
+          {
+            "category": "Credential Lifecycle & Revocation",
+            "standard": "FIPS 201-3",
+            "count": 1
+          },
+          {
+            "category": "PIV Card & Cryptographic Keys",
+            "standard": "FIPS 201-3",
+            "count": 1
+          },
+          {
+            "category": "Biometrics & Cardholder Binding",
+            "standard": "FIPS 201-3",
+            "count": 1
+          },
+          {
+            "category": "Physical & Logical Access Integration",
+            "standard": "FIPS 201-3",
+            "count": 1
+          },
+          {
+            "category": "Federation & Enterprise Governance",
+            "standard": "FIPS 201-3",
+            "count": 1
+          }
+        ],
+        "levels": [
+          "Level 1",
+          "Level 2",
+          "Level 3",
+          "Level 4",
+          "Low",
+          "Moderate",
+          "High",
+          "All"
+        ]
+      }
+    ]
+  }
+}

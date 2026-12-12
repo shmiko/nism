@@ -1,0 +1,73 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "ISM-0123",
+    "title": "Control: ism-0123",
+    "revision": 4,
+    "updated": "Jun-23",
+    "guideline": "Guidelines for cyber security incidents",
+    "section": "Managing cyber security incidents",
+    "topic": "Reporting cyber security incidents",
+    "groupPath": [
+      "Guidelines for cyber security incidents",
+      "Managing cyber security incidents",
+      "Reporting cyber security incidents"
+    ],
+    "applicability": [
+      "NC",
+      "OS",
+      "P",
+      "S",
+      "TS"
+    ],
+    "description": "Cyber security incidents are reported to the chief information security officer, or one of their delegates, as soon as possible after they occur or are discovered.",
+    "guidance": null,
+    "props": [
+      {
+        "name": "sort-id",
+        "value": "catalog[1].group[04].group[1].group[4].control[1]"
+      },
+      {
+        "name": "revision",
+        "value": "4"
+      },
+      {
+        "name": "updated",
+        "value": "Jun-23"
+      },
+      {
+        "name": "applicability",
+        "value": "NC"
+      },
+      {
+        "name": "applicability",
+        "value": "OS"
+      },
+      {
+        "name": "applicability",
+        "value": "P"
+      },
+      {
+        "name": "applicability",
+        "value": "S"
+      },
+      {
+        "name": "applicability",
+        "value": "TS"
+      },
+      {
+        "name": "essential-eight-applicability",
+        "value": "ML2"
+      },
+      {
+        "name": "essential-eight-applicability",
+        "value": "ML3"
+      }
+    ],
+    "maturityLevels": [
+      "ML2",
+      "ML3"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2025",
+    "total": 3,
+    "limit": 10,
+    "offset": 0,
+    "count": 3,
+    "results": [
+      {
+        "id": "NATO-5678-01",
+        "standard": "DCS (STANAG 4774/4778/5678)",
+        "standardName": "NATO Data-Centric Security Trinity (STANAG 4774, 4778 & 5678)",
+        "category": "Access Control (CMBAC/ABAC)",
+        "section": "STANAG 5678 — Confidentiality Metadata-Based Access Control",
+        "title": "Dynamic Attribute-Based Access Control (ABAC) Evaluation Against Labels",
+        "levels": [
+          "NATO RESTRICTED+",
+          "DCS-2 (ABAC / Binding)"
+        ],
+        "description": "Evaluate ADatP-4774/4778 bound data labels against authenticated subject attributes (nationality, security clearance, mission affiliation, and endpoint trust) at Policy Enforcement Points (PEPs) prior to data release.",
+        "guidance": "Deploy Policy Decision Points (PDPs) implementing STANAG 5678 comparison logic over SPIF clearance hierarchies. Enforce fail-closed defaults when subject clearance attributes or object metadata bindings cannot be cryptographically verified.",
+        "references": "STANAG 5678; NIST SP 800-162 ABAC; FMN DCI"
+      },
+      {
+        "id": "NATO-FMN-03",
+        "standard": "NISP & FMN (STANAG 5524/ADatP-34)",
+        "standardName": "NATO Interoperability Standards (NISP) & Federated Mission Networking (FMN)",
+        "category": "Federated Identity",
+        "section": "FMN CIS Security — Coalition Identity & Federation",
+        "title": "Federated Authentication, Clearance Assertions & Zero Trust Edge",
+        "levels": [
+          "NATO RESTRICTED+"
+        ],
+        "description": "Exchange cryptographically signed identity, organizational, and security clearance assertions across mission partners using FMN-approved federation protocols (SAML 2.0 / OIDC profiles) and strong multi-factor authentication.",
+        "guidance": "Standardize Security Assertion attributes to convey nationality, clearance level, and need-to-know communities cleanly to STANAG 5678 PDPs. Apply hardware-backed or phishing-resistant MFA for privileged and cross-boundary access.",
+        "references": "FMN Identity & Access Management Profile; STANAG 5678"
+      },
+      {
+        "id": "NATO-AC35-01",
+        "standard": "CIS Security (C-M(2002)49/AC/322)",
+        "standardName": "NATO Security Policy (C-M(2002)49) & AC/322 CIS Security Directives",
+        "category": "Personnel, Physical & Industrial",
+        "section": "AC/35 Directives — Clearances & Facility Security",
+        "title": "Personnel Security Clearances (PSC) & Facility Security Clearances (FSC)",
+        "levels": [
+          "NATO CONFIDENTIAL+"
+        ],
+        "description": "Verify valid Personnel Security Clearances (NATO PSCs) for staff and Facility Security Clearances (FSCs) for defense contractors prior to granting access to classified CIS spaces, contracts, or system admin roles.",
+        "guidance": "Integrate PSC/FSC verification into onboarding, privileged account provisioning, and defense procurement workflows. Enforce dual-person integrity and access logs for Class I/II Security Areas.",
+        "references": "C-M(2002)49 Enclosures C/D/G; AC/35 Personnel & Industrial Security Directives"
+      }
+    ]
+  }
+}

@@ -1,0 +1,626 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "v2",
+    "total": 38,
+    "limit": 50,
+    "offset": 0,
+    "count": 38,
+    "results": [
+      {
+        "id": "AESCSF-RISK-01",
+        "domain": "RISK",
+        "domainName": "Risk Management",
+        "type": "Practice",
+        "objective": "Establish Cyber Risk Strategy",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Identify & Document Cyber Risks to Energy Operations",
+        "description": "Identify, document, and evaluate cyber security risks to critical energy systems, operational technology (OT), and supporting IT infrastructure.",
+        "guidance": "Maintain an up-to-date cyber risk register aligned with organizational risk appetite and SOCI Act Critical Infrastructure Risk Management Program (CIRMP) obligations.",
+        "references": "AESCSF v2 RISK-1a; C2M2 RISK-1a; SOCI CIRMP Rules"
+      },
+      {
+        "id": "AESCSF-RISK-02",
+        "domain": "RISK",
+        "domainName": "Risk Management",
+        "type": "Practice",
+        "objective": "Manage Cyber Risk Program",
+        "mil": "MIL-2",
+        "profiles": [
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Formal Risk Assessment Methodology & Mitigation Tracking",
+        "description": "Perform repeatable cyber risk assessments using a documented methodology, assign risk owners, and track treatment plans to closure.",
+        "guidance": "Ensure risk assessments incorporate likelihood, operational/safety consequence (e.g., loss of generation, transmission, or market dispatch), and residual risk sign-off.",
+        "references": "AESCSF v2 RISK-2a; ISO/IEC 27005; NIST SP 800-30"
+      },
+      {
+        "id": "AESCSF-RISK-03",
+        "domain": "RISK",
+        "domainName": "Risk Management",
+        "type": "Practice",
+        "objective": "Govern & Review Cyber Risk",
+        "mil": "MIL-3",
+        "profiles": [
+          "SP-3"
+        ],
+        "title": "Continuous Risk Monitoring & Executive Reporting",
+        "description": "Integrate cyber security risk metrics into enterprise risk management, periodically review risk treatments against changing threats, and report to executive leadership and the board.",
+        "guidance": "Review key risk indicators (KRIs) quarterly and re-evaluate critical risk scenarios following major incidents, architecture changes, or threat advisories.",
+        "references": "AESCSF v2 RISK-3a; AESCSF CAT"
+      },
+      {
+        "id": "AESCSF-RISK-AP1",
+        "domain": "RISK",
+        "domainName": "Risk Management",
+        "type": "Anti-Pattern",
+        "objective": "Risk Anti-Pattern",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Anti-Pattern: Unmanaged Risk Register or Compliance-Only Framing",
+        "description": "Treating cyber risk management as a one-off checkbox exercise without assigned owners, treatment deadlines, or OT operational impact analysis.",
+        "guidance": "Eliminate stale risk registers; ensure every high/extreme OT and IT risk has a named accountable owner and funded remediation or formal executive acceptance.",
+        "references": "AESCSF v2 RISK Anti-Patterns"
+      },
+      {
+        "id": "AESCSF-ASSET-01",
+        "domain": "ASSET",
+        "domainName": "Asset, Change, and Configuration Management",
+        "type": "Practice",
+        "objective": "Inventory IT & OT Assets",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Maintain Hardware, Software & OT Device Inventory",
+        "description": "Identify and record IT and OT assets—including SCADA, RTUs, PLCs, IEDs, network devices, and cloud workloads—along with criticality and ownership.",
+        "guidance": "Capture asset owner, physical/logical location, firmware/OS version, network addresses, and criticality classification without disrupting sensitive OT equipment.",
+        "references": "AESCSF v2 ASSET-1a; C2M2 ASSET-1a"
+      },
+      {
+        "id": "AESCSF-ASSET-02",
+        "domain": "ASSET",
+        "domainName": "Asset, Change, and Configuration Management",
+        "type": "Practice",
+        "objective": "Manage Configurations & Changes",
+        "mil": "MIL-2",
+        "profiles": [
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Baseline Configurations & Formal Change Control",
+        "description": "Establish secure baseline configurations for IT/OT assets and enforce a formal change management process (testing, approval, and rollback) before applying changes.",
+        "guidance": "Harden default configurations, disable unused ports/services, and test OT/SCADA firmware or configuration changes in a staging environment prior to production deployment.",
+        "references": "AESCSF v2 ASSET-2a; IEC 62443-2-1"
+      },
+      {
+        "id": "AESCSF-ASSET-03",
+        "domain": "ASSET",
+        "domainName": "Asset, Change, and Configuration Management",
+        "type": "Practice",
+        "objective": "Automate Asset & Drift Detection",
+        "mil": "MIL-3",
+        "profiles": [
+          "SP-3"
+        ],
+        "title": "Continuous Configuration Drift & Rogue Asset Detection",
+        "description": "Continuously monitor IT and OT environments to detect unauthorized hardware connections, unapproved software, and configuration drift from approved baselines.",
+        "guidance": "Use passive OT network discovery tools and automated CMDB reconciliation to alert operations immediately on unauthorized devices or baseline deviations.",
+        "references": "AESCSF v2 ASSET-3a"
+      },
+      {
+        "id": "AESCSF-ASSET-AP1",
+        "domain": "ASSET",
+        "domainName": "Asset, Change, and Configuration Management",
+        "type": "Anti-Pattern",
+        "objective": "Asset Anti-Pattern",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Anti-Pattern: Shadow OT Assets or Active Scanning Breaking PLCs",
+        "description": "Lack of visibility into field OT/IIoT devices or running aggressive active vulnerability scans against legacy control-system devices without testing.",
+        "guidance": "Prefer passive OT monitoring and scheduled maintenance-window verification for sensitive industrial controllers.",
+        "references": "AESCSF v2 ASSET Anti-Patterns"
+      },
+      {
+        "id": "AESCSF-ACCESS-01",
+        "domain": "ACCESS",
+        "domainName": "Identity and Access Management",
+        "type": "Practice",
+        "objective": "Establish Identity & Access Controls",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Unique User Accounts & Least Privilege Access",
+        "description": "Issue unique identities for users and services, enforce least privilege and separation of duties, and promptly revoke access upon role change or termination.",
+        "guidance": "Eliminate shared generic accounts wherever technically feasible; where legacy OT HMIs require shared operational logins, wrap access in jump-host authentication and audit trails.",
+        "references": "AESCSF v2 ACCESS-1a; ISM-0405, ISM-1175"
+      },
+      {
+        "id": "AESCSF-ACCESS-02",
+        "domain": "ACCESS",
+        "domainName": "Identity and Access Management",
+        "type": "Practice",
+        "objective": "Strengthen Authentication & Remote Access",
+        "mil": "MIL-2",
+        "profiles": [
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Enforce Multi-Factor Authentication & Privileged Access Control",
+        "description": "Enforce MFA (preferring phishing-resistant MFA) for all remote access, cloud portals, privileged sessions, and IT-to-OT boundary crossings, with periodic access reviews.",
+        "guidance": "Use dedicated Privileged Access Management (PAM) / jump servers with session recording for vendor and engineer remote maintenance into OT networks.",
+        "references": "AESCSF v2 ACCESS-2a; Essential Eight MFA"
+      },
+      {
+        "id": "AESCSF-ACCESS-03",
+        "domain": "ACCESS",
+        "domainName": "Identity and Access Management",
+        "type": "Practice",
+        "objective": "Govern & Audit Access Lifecycle",
+        "mil": "MIL-3",
+        "profiles": [
+          "SP-3"
+        ],
+        "title": "Automated Access Recertification & Cryptographic Identity",
+        "description": "Automate identity lifecycle provisioning/deprovisioning, enforce hardware-backed cryptographic authentication for high-privilege roles, and review privileged access quarterly.",
+        "guidance": "Integrate HR lifecycle triggers with IAM/PAM and enforce Just-In-Time (JIT) elevation with break-glass emergency procedures tested regularly.",
+        "references": "AESCSF v2 ACCESS-3a"
+      },
+      {
+        "id": "AESCSF-ACCESS-AP1",
+        "domain": "ACCESS",
+        "domainName": "Identity and Access Management",
+        "type": "Anti-Pattern",
+        "objective": "Access Anti-Pattern",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Anti-Pattern: Direct Vendor VPNs or Default Credentials in OT",
+        "description": "Leaving vendor default passwords on field devices/RTUs or allowing direct unmanaged vendor remote access into control networks without MFA.",
+        "guidance": "Rotate all default credentials during commissioning and route all remote vendor maintenance through controlled, time-bound MFA jump hosts.",
+        "references": "AESCSF v2 ACCESS Anti-Patterns"
+      },
+      {
+        "id": "AESCSF-THREAT-01",
+        "domain": "THREAT",
+        "domainName": "Threat and Vulnerability Management",
+        "type": "Practice",
+        "objective": "Identify Threats & Vulnerabilities",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Monitor Threat Advisories & Known Vulnerabilities",
+        "description": "Monitor authoritative cyber threat intelligence and vulnerability advisories (e.g., ACSC, ICS-CERT, vendor bulletins) relevant to energy sector IT and OT assets.",
+        "guidance": "Subscribe to ACSC/CI-ISAC alerts and map advisories against the IT/OT asset inventory to identify exposed systems rapidly.",
+        "references": "AESCSF v2 THREAT-1a"
+      },
+      {
+        "id": "AESCSF-THREAT-02",
+        "domain": "THREAT",
+        "domainName": "Threat and Vulnerability Management",
+        "type": "Practice",
+        "objective": "Remediate & Mitigate Vulnerabilities",
+        "mil": "MIL-2",
+        "profiles": [
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Risk-Prioritized Patching & Compensating OT Controls",
+        "description": "Prioritize and remediate vulnerabilities within defined SLAs, or implement documented compensating controls (segmentation, virtual patching, allowlisting) where OT systems cannot be immediately patched.",
+        "guidance": "Apply Essential Eight patching timelines on IT/internet-facing systems and establish formal compensating controls for unpatchable SCADA/PLC systems.",
+        "references": "AESCSF v2 THREAT-2a; Essential Eight Patching"
+      },
+      {
+        "id": "AESCSF-THREAT-03",
+        "domain": "THREAT",
+        "domainName": "Threat and Vulnerability Management",
+        "type": "Practice",
+        "objective": "Proactive Threat Hunting & Testing",
+        "mil": "MIL-3",
+        "profiles": [
+          "SP-3"
+        ],
+        "title": "Regular Penetration Testing & Sector Threat Intelligence Integration",
+        "description": "Conduct regular penetration testing, red/purple team exercises, and proactive threat hunting informed by energy-sector adversary TTPs.",
+        "guidance": "Include OT boundary testing, active directory attack-path analysis, and threat-led exercises aligned with MITRE ATT&CK for ICS.",
+        "references": "AESCSF v2 THREAT-3a; MITRE ATT&CK for ICS"
+      },
+      {
+        "id": "AESCSF-INCIDENT-01",
+        "domain": "INCIDENT",
+        "domainName": "Cyber Incident Response, Continuity, and Recovery",
+        "type": "Practice",
+        "objective": "Establish Incident Response & Backups",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Incident Response Plan & Regular System Backups",
+        "description": "Maintain a documented cyber incident response plan, escalation contacts (including ACSC/AEMO regulatory reporting), and regular backups of critical IT and OT configurations.",
+        "guidance": "Include mandatory SOCI Act cyber incident reporting timeframes (12 hours for critical incidents, 72 hours for others) in IR playbooks.",
+        "references": "AESCSF v2 INCIDENT-1a; SOCI Act Incident Reporting"
+      },
+      {
+        "id": "AESCSF-INCIDENT-02",
+        "domain": "INCIDENT",
+        "domainName": "Cyber Incident Response, Continuity, and Recovery",
+        "type": "Practice",
+        "objective": "Exercise Response & Immutable Recovery",
+        "mil": "MIL-2",
+        "profiles": [
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "OT/IT Tabletop Exercises & Segregated Immutable Backups",
+        "description": "Conduct periodic incident response exercises involving both IT and OT engineering teams, and store immutable/offline backups for SCADA, engineering workstations, and core infrastructure.",
+        "guidance": "Test manual/islanded operational fallback procedures in case SCADA or market dispatch communications are degraded or isolated.",
+        "references": "AESCSF v2 INCIDENT-2a; Essential Eight Regular Backups"
+      },
+      {
+        "id": "AESCSF-INCIDENT-03",
+        "domain": "INCIDENT",
+        "domainName": "Cyber Incident Response, Continuity, and Recovery",
+        "type": "Practice",
+        "objective": "Automated Containment & Full Recovery Testing",
+        "mil": "MIL-3",
+        "profiles": [
+          "SP-3"
+        ],
+        "title": "Full Clean-Room Restoration Testing & Post-Incident Learning",
+        "description": "Test full IT and OT recovery plans against defined RTO/RPO targets at least annually, maintain forensic readiness, and feed post-incident lessons back into architecture and controls.",
+        "guidance": "Verify golden images for HMIs/PLCs and test isolated IT-to-OT severing ('break-glass' isolation) without causing unsafe physical grid/plant states.",
+        "references": "AESCSF v2 INCIDENT-3a"
+      },
+      {
+        "id": "AESCSF-INCIDENT-AP1",
+        "domain": "INCIDENT",
+        "domainName": "Cyber Incident Response, Continuity, and Recovery",
+        "type": "Anti-Pattern",
+        "objective": "Incident Anti-Pattern",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Anti-Pattern: Backups Reachable via Domain Credentials or Untested IR",
+        "description": "Storing OT/IT backups on domain-joined shares vulnerable to ransomware encryption or never testing an incident plan with OT operators.",
+        "guidance": "Air-gap or enforce immutable storage with separate credentials and run joint IT/OT crisis simulations annually.",
+        "references": "AESCSF v2 INCIDENT Anti-Patterns"
+      },
+      {
+        "id": "AESCSF-SITUATION-01",
+        "domain": "SITUATION",
+        "domainName": "Situational Awareness",
+        "type": "Practice",
+        "objective": "Collect Security Telemetry",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Centralized Security Logging & Time Synchronization",
+        "description": "Enable security event logging on critical IT, network boundary, and OT systems, synchronize clocks via trusted NTP, and protect logs from unauthorized tampering.",
+        "guidance": "Capture authentication, firewall/DMZ boundary, privileged activity, and engineering workstation logs in a centralized log repository.",
+        "references": "AESCSF v2 SITUATION-1a; ISM-0580"
+      },
+      {
+        "id": "AESCSF-SITUATION-02",
+        "domain": "SITUATION",
+        "domainName": "Situational Awareness",
+        "type": "Practice",
+        "objective": "Monitor & Detect Anomalies",
+        "mil": "MIL-2",
+        "profiles": [
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "24/7 SIEM / OT Anomaly Monitoring & Alerting",
+        "description": "Correlate IT and passive OT network telemetry in a SIEM/SOC to detect anomalous protocol commands, lateral movement, and unauthorized boundary traffic.",
+        "guidance": "Deploy passive ICS/SCADA protocol inspection (e.g., DNP3, IEC 61850, Modbus) at key OT aggregation points to detect unauthorized PLC/RTU writes.",
+        "references": "AESCSF v2 SITUATION-2a"
+      },
+      {
+        "id": "AESCSF-SITUATION-03",
+        "domain": "SITUATION",
+        "domainName": "Situational Awareness",
+        "type": "Practice",
+        "objective": "Establish Operational Cyber Common Picture",
+        "mil": "MIL-3",
+        "profiles": [
+          "SP-3"
+        ],
+        "title": "Real-Time Threat-Informed Detection & Operational Telemetry Fusion",
+        "description": "Continuously tune detection rules against energy-sector threat intelligence and maintain a shared cyber situational awareness picture across IT SOC and OT control rooms.",
+        "guidance": "Establish automated alert enrichment, SOAR playbooks, and joint SOC–Control Room escalation thresholds.",
+        "references": "AESCSF v2 SITUATION-3a"
+      },
+      {
+        "id": "AESCSF-EXTERNAL-01",
+        "domain": "EXTERNAL",
+        "domainName": "Dependency on External Services",
+        "type": "Practice",
+        "objective": "Identify External Dependencies",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Inventory Critical Vendors, Cloud Services & Supply Chain Links",
+        "description": "Identify and prioritize external service providers, OT equipment OEMs, cloud platforms, and telecommunications dependencies supporting critical operations.",
+        "guidance": "Document data flows, remote support paths, and operational impact if a third-party vendor or cloud provider is compromised or unavailable.",
+        "references": "AESCSF v2 EXTERNAL-1a; C2M2 THIRD-PARTIES-1a"
+      },
+      {
+        "id": "AESCSF-EXTERNAL-02",
+        "domain": "EXTERNAL",
+        "domainName": "Dependency on External Services",
+        "type": "Practice",
+        "objective": "Control & Assure Third Parties",
+        "mil": "MIL-2",
+        "profiles": [
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Contractual Security Clauses & Vendor Risk Assessments",
+        "description": "Include enforceable cyber security, incident notification, data sovereignty, and access-control obligations in vendor contracts and assess high-risk suppliers periodically.",
+        "guidance": "Verify vendor security posture (e.g., ISO 27001, SOC 2, IRAP, or AESCSF alignment) prior to onboarding and enforce MFA/PAM for all vendor remote access.",
+        "references": "AESCSF v2 EXTERNAL-2a; SOCI Supply Chain Risk"
+      },
+      {
+        "id": "AESCSF-EXTERNAL-03",
+        "domain": "EXTERNAL",
+        "domainName": "Dependency on External Services",
+        "type": "Practice",
+        "objective": "Manage Supply-Chain Resilience",
+        "mil": "MIL-3",
+        "profiles": [
+          "SP-3"
+        ],
+        "title": "Continuous Supplier Monitoring & Contingency Exit Plans",
+        "description": "Continuously monitor critical suppliers for security posture changes or breaches, verify software/firmware provenance (SBOMs/signatures), and maintain supplier failure contingency plans.",
+        "guidance": "Validate vendor firmware signatures before applying OT updates and conduct joint supply-chain disruption exercises.",
+        "references": "AESCSF v2 EXTERNAL-3a"
+      },
+      {
+        "id": "AESCSF-WORKFORCE-01",
+        "domain": "WORKFORCE",
+        "domainName": "Workforce Management, Training, and Culture",
+        "type": "Practice",
+        "objective": "Security Awareness & Screening",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Pre-Employment Screening & Annual Cyber Awareness Training",
+        "description": "Perform background/identity vetting commensurate with access sensitivity and deliver annual cyber security awareness training to all staff and contractors.",
+        "guidance": "Cover phishing, removable media handling (especially USB drives near OT substations/plants), and incident reporting channels.",
+        "references": "AESCSF v2 WORKFORCE-1a; PSPF Personnel Security"
+      },
+      {
+        "id": "AESCSF-WORKFORCE-02",
+        "domain": "WORKFORCE",
+        "domainName": "Workforce Management, Training, and Culture",
+        "type": "Practice",
+        "objective": "Role-Based OT/IT Training",
+        "mil": "MIL-2",
+        "profiles": [
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Role-Specific Training for OT Engineers, Admins & Developers",
+        "description": "Provide specialized cyber security training for OT engineers, privileged administrators, incident responders, and software developers.",
+        "guidance": "Include secure ICS/SCADA engineering practices, phishing-simulation exercises, and safe transient-media procedures for field technicians.",
+        "references": "AESCSF v2 WORKFORCE-2a"
+      },
+      {
+        "id": "AESCSF-WORKFORCE-03",
+        "domain": "WORKFORCE",
+        "domainName": "Workforce Management, Training, and Culture",
+        "type": "Practice",
+        "objective": "Measure Security Culture & Competency",
+        "mil": "MIL-3",
+        "profiles": [
+          "SP-3"
+        ],
+        "title": "Competency Verification & Cyber Culture Metrics",
+        "description": "Measure training effectiveness, track workforce cyber skill gaps across critical OT/IT roles, and embed positive cyber safety culture metrics into leadership reviews.",
+        "guidance": "Ensure critical operational roles have succession/backup coverage and verify practical readiness through live drills.",
+        "references": "AESCSF v2 WORKFORCE-3a"
+      },
+      {
+        "id": "AESCSF-ARCH-01",
+        "domain": "ARCH",
+        "domainName": "Cybersecurity Architecture",
+        "type": "Practice",
+        "objective": "Segment IT & OT Networks",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "IT/OT Boundary Isolation & Purdue-Aligned Segmentation",
+        "description": "Separate corporate IT networks from OT/control-system networks using dedicated boundary firewalls/DMZs and restrict traffic to explicitly authorized ports and protocols.",
+        "guidance": "Ensure no direct routing exists between corporate/internet networks and Level 0–2 control devices; terminate remote connections in an IDMZ.",
+        "references": "AESCSF v2 ARCH-1a; IEC 62443-3-2 Zones & Conduits"
+      },
+      {
+        "id": "AESCSF-ARCH-02",
+        "domain": "ARCH",
+        "domainName": "Cybersecurity Architecture",
+        "type": "Practice",
+        "objective": "Harden Systems & Communications",
+        "mil": "MIL-2",
+        "profiles": [
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Cryptographic Data Protection, Endpoint Hardening & Allowlisting",
+        "description": "Protect data in transit and at rest using approved cryptography, deploy endpoint protection/application allowlisting, and control removable media across OT boundaries.",
+        "guidance": "Use clean-USB scanning kiosks before transferring files into air-gapped or segmented OT zones and enforce TLS/IPsec on WAN links.",
+        "references": "AESCSF v2 ARCH-2a; Essential Eight Application Control"
+      },
+      {
+        "id": "AESCSF-ARCH-03",
+        "domain": "ARCH",
+        "domainName": "Cybersecurity Architecture",
+        "type": "Practice",
+        "objective": "Assure High-Resilience Architecture",
+        "mil": "MIL-3",
+        "profiles": [
+          "SP-3"
+        ],
+        "title": "Micro-Segmentation, Unidirectional Gateways & Architecture Reviews",
+        "description": "Implement micro-segmentation or unidirectional security gateways (data diodes) for highest-criticality OT zones and review architecture against evolving threats annually.",
+        "guidance": "Maintain formal security architecture blueprints for all critical energy assets and validate network segmentation rules via automated testing.",
+        "references": "AESCSF v2 ARCH-3a"
+      },
+      {
+        "id": "AESCSF-ARCH-AP1",
+        "domain": "ARCH",
+        "domainName": "Cybersecurity Architecture",
+        "type": "Anti-Pattern",
+        "objective": "Architecture Anti-Pattern",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Anti-Pattern: Flat IT/OT Networks or Shared Active Directory",
+        "description": "Stretching corporate Active Directory domains directly into OT control networks or maintaining flat networks where an IT workstation compromise can reach PLCs/SCADA.",
+        "guidance": "Use separate identity stores and DMZ jump-host mediation between corporate IT AD and OT control networks.",
+        "references": "AESCSF v2 ARCH Anti-Patterns"
+      },
+      {
+        "id": "AESCSF-GOV-01",
+        "domain": "GOV",
+        "domainName": "Governance",
+        "type": "Practice",
+        "objective": "Establish Cyber Governance",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Cyber Security Policy, Accountability & Leadership Sponsorship",
+        "description": "Maintain board/executive-sponsored cyber security policies and assign clear accountability for IT and OT cyber security governance.",
+        "guidance": "Designate an accountable executive/CISO and align governance charters with AEMO AESCSF self-assessment and SOCI Act obligations.",
+        "references": "AESCSF v2 GOV-1a; C2M2 PROGRAM-1a"
+      },
+      {
+        "id": "AESCSF-GOV-02",
+        "domain": "GOV",
+        "domainName": "Governance",
+        "type": "Practice",
+        "objective": "Resource & Standardize Program",
+        "mil": "MIL-2",
+        "profiles": [
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "Documented Standards, Dedicated Budget & Target Security Profile",
+        "description": "Establish documented cyber security standards across IT and OT, allocate dedicated funding/resources, and determine target Security Profiles (SP-1/SP-2/SP-3) via the AESCSF CAT.",
+        "guidance": "Review target SPs annually and map uplift roadmaps with measurable milestones for every gap below the target MIL.",
+        "references": "AESCSF v2 GOV-2a; AESCSF Criticality Assessment Tool"
+      },
+      {
+        "id": "AESCSF-GOV-03",
+        "domain": "GOV",
+        "domainName": "Governance",
+        "type": "Practice",
+        "objective": "Assure & Continuously Improve",
+        "mil": "MIL-3",
+        "profiles": [
+          "SP-3"
+        ],
+        "title": "Independent Assurance Audits & Continuous Program Improvement",
+        "description": "Subject the cyber security program to periodic independent assessments/audits, track maturity KPIs at executive/board level, and drive continuous improvement.",
+        "guidance": "Retain evidence artifacts for AEMO/regulator audits and validate maturity ratings annually.",
+        "references": "AESCSF v2 GOV-3a"
+      },
+      {
+        "id": "AESCSF-PRIVACY-01",
+        "domain": "PRIVACY",
+        "domainName": "Australian Privacy Management",
+        "type": "Practice",
+        "objective": "Establish Privacy Governance",
+        "mil": "MIL-1",
+        "profiles": [
+          "SP-1",
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "APP Privacy Policy, Collection Notice & Personal Data Inventory",
+        "description": "Maintain an up-to-date Australian Privacy Principles (APP) privacy policy, document personal information holdings (e.g., smart meter, customer, and workforce PII), and collect only necessary data.",
+        "guidance": "Ensure collection notices inform individuals of purpose, disclosures, and access/correction rights under APPs 1, 3, and 5.",
+        "references": "AESCSF v2 PRIVACY-1a; Privacy Act 1988 (Cth) APP 1, 3, 5"
+      },
+      {
+        "id": "AESCSF-PRIVACY-02",
+        "domain": "PRIVACY",
+        "domainName": "Australian Privacy Management",
+        "type": "Practice",
+        "objective": "Protect & Govern Personal Information",
+        "mil": "MIL-2",
+        "profiles": [
+          "SP-2",
+          "SP-3"
+        ],
+        "title": "APP 11 Security Safeguards, PIAs & Notifiable Data Breach Readiness",
+        "description": "Protect personal information from misuse, interference, loss, and unauthorized access (APP 11), conduct Privacy Impact Assessments (PIAs) for high-risk projects, and maintain an NDB response plan.",
+        "guidance": "Include OAIC Notifiable Data Breaches (NDB) assessment and 30-day evaluation workflow inside the cyber incident response plan.",
+        "references": "AESCSF v2 PRIVACY-2a; APP 11; OAIC NDB Scheme"
+      },
+      {
+        "id": "AESCSF-PRIVACY-03",
+        "domain": "PRIVACY",
+        "domainName": "Australian Privacy Management",
+        "type": "Practice",
+        "objective": "Assure Privacy Lifecycle & Retention",
+        "mil": "MIL-3",
+        "profiles": [
+          "SP-3"
+        ],
+        "title": "Automated Data Minimization, De-identification & Retention Audits",
+        "description": "Enforce automated retention/destruction schedules (APP 11.2), audit cross-border disclosures (APP 8), and regularly verify privacy compliance across smart metering and digital platforms.",
+        "guidance": "De-identify or securely destroy personal information once no longer legally or operationally required.",
+        "references": "AESCSF v2 PRIVACY-3a; APP 8, APP 11.2"
+      }
+    ]
+  }
+}

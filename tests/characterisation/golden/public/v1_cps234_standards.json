@@ -1,0 +1,213 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2019-2025",
+    "standards": [
+      {
+        "code": "SCOPE",
+        "name": "Part 1: Application, Materiality & Core Scope (Paras 1–12)",
+        "summary": "Statutory authority, regulated entity applicability across ADIs, insurers, and RSE licensees, materiality thresholds, and third-party boundary definitions.",
+        "count": 3
+      },
+      {
+        "code": "ROLES",
+        "name": "Part 2: Roles & Responsibilities (Paras 13–15)",
+        "summary": "Ultimate Board accountability for information security, senior management ownership, and clear delineation of responsibilities including outsourced and related parties.",
+        "count": 3
+      },
+      {
+        "code": "CAP",
+        "name": "Part 3: Information Security Capability (Paras 16–18)",
+        "summary": "Maintaining technical, people, and process capability commensurate with evolving threats, assessing third-party capability, and re-evaluating capability upon material change.",
+        "count": 3
+      },
+      {
+        "code": "POL",
+        "name": "Part 4: Policy Framework (Paras 19–20)",
+        "summary": "Maintaining a documented, Board/executive-endorsed information security policy framework calibrated to business risks, vulnerabilities, and threats.",
+        "count": 2
+      },
+      {
+        "code": "ASSET",
+        "name": "Part 5: Information Asset Identification & Classification (Paras 21–22)",
+        "summary": "Identifying and classifying all internal and third-party information assets by criticality and sensitivity to determine proportional security controls.",
+        "count": 2
+      },
+      {
+        "code": "CTRL",
+        "name": "Part 6: Implementation of Controls (Paras 23–25)",
+        "summary": "Deploying preventive, detective, and corrective controls commensurate with asset criticality/sensitivity, and evaluating third-party and related-party control execution.",
+        "count": 3
+      },
+      {
+        "code": "INC",
+        "name": "Part 7: Incident Management (Paras 26–29)",
+        "summary": "Detecting, triaging, responding to, and recovering from security incidents rapidly, supported by tested response plans reviewed at least annually.",
+        "count": 4
+      },
+      {
+        "code": "TEST",
+        "name": "Part 8: Testing Control Effectiveness (Paras 30–33)",
+        "summary": "Systematic, independent, and appropriately frequent technical testing (VA, pentesting, red teaming, control validation) with executive/Board escalation.",
+        "count": 4
+      },
+      {
+        "code": "AUDIT",
+        "name": "Part 9: Internal Audit (Paras 34–35)",
+        "summary": "Independent Third-Line Internal Audit assurance over control effectiveness and assurance mechanisms across internal and third-party managed assets.",
+        "count": 2
+      },
+      {
+        "code": "NOTIFY",
+        "name": "Part 10: APRA Notification (Paras 36–37)",
+        "summary": "Mandatory statutory notifications to APRA within 72 hours for material information security incidents and within 10 business days for material control weaknesses.",
+        "count": 2
+      }
+    ],
+    "categories": [
+      {
+        "category": "Statutory Authority & Scope",
+        "standard": "SCOPE",
+        "count": 2
+      },
+      {
+        "category": "Materiality & Third-Party Scope",
+        "standard": "SCOPE",
+        "count": 1
+      },
+      {
+        "category": "Board Accountability",
+        "standard": "ROLES",
+        "count": 1
+      },
+      {
+        "category": "Governance & Ownership",
+        "standard": "ROLES",
+        "count": 1
+      },
+      {
+        "category": "Third-Party Governance",
+        "standard": "ROLES",
+        "count": 1
+      },
+      {
+        "category": "Capability Management",
+        "standard": "CAP",
+        "count": 1
+      },
+      {
+        "category": "Third-Party Capability",
+        "standard": "CAP",
+        "count": 1
+      },
+      {
+        "category": "Change & Threat Adaptation",
+        "standard": "CAP",
+        "count": 1
+      },
+      {
+        "category": "Policy Governance",
+        "standard": "POL",
+        "count": 1
+      },
+      {
+        "category": "Policy Alignment",
+        "standard": "POL",
+        "count": 1
+      },
+      {
+        "category": "Asset Inventory & Classification",
+        "standard": "ASSET",
+        "count": 1
+      },
+      {
+        "category": "Third-Party Asset Classification",
+        "standard": "ASSET",
+        "count": 1
+      },
+      {
+        "category": "Control Implementation",
+        "standard": "CTRL",
+        "count": 1
+      },
+      {
+        "category": "Third-Party Control Evaluation",
+        "standard": "CTRL",
+        "count": 1
+      },
+      {
+        "category": "Related-Party Controls",
+        "standard": "CTRL",
+        "count": 1
+      },
+      {
+        "category": "Detection & Response Mechanisms",
+        "standard": "INC",
+        "count": 1
+      },
+      {
+        "category": "Incident Assessment & Escalation",
+        "standard": "INC",
+        "count": 1
+      },
+      {
+        "category": "Incident Response Plans",
+        "standard": "INC",
+        "count": 1
+      },
+      {
+        "category": "Response Plan Testing",
+        "standard": "INC",
+        "count": 1
+      },
+      {
+        "category": "Systematic Testing Program",
+        "standard": "TEST",
+        "count": 1
+      },
+      {
+        "category": "Testing Frequency & Triggers",
+        "standard": "TEST",
+        "count": 1
+      },
+      {
+        "category": "Tester Independence & Competence",
+        "standard": "TEST",
+        "count": 1
+      },
+      {
+        "category": "Testing Escalation & Remediation",
+        "standard": "TEST",
+        "count": 1
+      },
+      {
+        "category": "Internal Audit Assurance",
+        "standard": "AUDIT",
+        "count": 1
+      },
+      {
+        "category": "Third-Party Audit Reliance",
+        "standard": "AUDIT",
+        "count": 1
+      },
+      {
+        "category": "72-Hour Incident Notification",
+        "standard": "NOTIFY",
+        "count": 1
+      },
+      {
+        "category": "10-Day Control Weakness Notification",
+        "standard": "NOTIFY",
+        "count": 1
+      }
+    ],
+    "levels": [
+      "Board & Executive",
+      "InfoSec & Technology",
+      "Third-Party & Supply Chain",
+      "Internal Audit",
+      "APRA Reporting"
+    ]
+  }
+}

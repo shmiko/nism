@@ -1,0 +1,424 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2026-09-04",
+    "total": 23,
+    "limit": 20,
+    "offset": 0,
+    "count": 20,
+    "results": [
+      {
+        "id": "ISM-1504",
+        "title": "Control: ism-1504",
+        "revision": 4,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML1",
+          "ML2",
+          "ML3"
+        ],
+        "description": "Multi-factor authentication is used to authenticate human users to their organisation’s online services that process, store or communicate their organisation’s sensitive data."
+      },
+      {
+        "id": "ISM-1679",
+        "title": "Control: ism-1679",
+        "revision": 2,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML1",
+          "ML2",
+          "ML3"
+        ],
+        "description": "Multi-factor authentication is used to authenticate human users to third-party online services that process, store or communicate their organisation’s sensitive data."
+      },
+      {
+        "id": "ISM-1680",
+        "title": "Control: ism-1680",
+        "revision": 2,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML1",
+          "ML2",
+          "ML3"
+        ],
+        "description": "Multi-factor authentication (where available) is used to authenticate human users to third-party online services that process, store or communicate their organisation’s non-sensitive data."
+      },
+      {
+        "id": "ISM-1892",
+        "title": "Control: ism-1892",
+        "revision": 1,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML1",
+          "ML2",
+          "ML3"
+        ],
+        "description": "Multi-factor authentication is used to authenticate human users to their organisation’s online customer services that process, store or communicate their organisation’s sensitive customer data."
+      },
+      {
+        "id": "ISM-1893",
+        "title": "Control: ism-1893",
+        "revision": 1,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML1",
+          "ML2",
+          "ML3"
+        ],
+        "description": "Multi-factor authentication is used to authenticate human users to third-party online customer services that process, store or communicate their organisation’s sensitive customer data."
+      },
+      {
+        "id": "ISM-1681",
+        "title": "Control: ism-1681",
+        "revision": 3,
+        "updated": "Dec-23",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML1",
+          "ML2",
+          "ML3"
+        ],
+        "description": "Multi-factor authentication is used to authenticate customers to online customer services that process, store or communicate sensitive customer data."
+      },
+      {
+        "id": "ISM-1919",
+        "title": "Control: ism-1919",
+        "revision": 1,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "When multi-factor authentication is used to authenticate human users or customers to online services or online customer services, all other authentication protocols that do not support multi-factor authentication are disabled."
+      },
+      {
+        "id": "ISM-1173",
+        "title": "Control: ism-1173",
+        "revision": 5,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML2",
+          "ML3"
+        ],
+        "description": "Multi-factor authentication is used to authenticate privileged human users of systems."
+      },
+      {
+        "id": "ISM-0974",
+        "title": "Control: ism-0974",
+        "revision": 7,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML2",
+          "ML3"
+        ],
+        "description": "Multi-factor authentication is used to authenticate unprivileged human users of systems."
+      },
+      {
+        "id": "ISM-1505",
+        "title": "Control: ism-1505",
+        "revision": 4,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML3"
+        ],
+        "description": "Multi-factor authentication is used to authenticate human users of data repositories."
+      },
+      {
+        "id": "ISM-1401",
+        "title": "Control: ism-1401",
+        "revision": 6,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML1",
+          "ML2",
+          "ML3"
+        ],
+        "description": "Multi-factor authentication uses either: something people have and something people know, or something people have that is unlocked by something people know or are."
+      },
+      {
+        "id": "ISM-1872",
+        "title": "Control: ism-1872",
+        "revision": 2,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML2",
+          "ML3"
+        ],
+        "description": "Multi-factor authentication used for authenticating human users of online services is phishing-resistant."
+      },
+      {
+        "id": "ISM-1873",
+        "title": "Control: ism-1873",
+        "revision": 1,
+        "updated": "Dec-23",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML2"
+        ],
+        "description": "Multi-factor authentication used for authenticating customers of online customer services provides a phishing-resistant option."
+      },
+      {
+        "id": "ISM-1874",
+        "title": "Control: ism-1874",
+        "revision": 1,
+        "updated": "Dec-23",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML3"
+        ],
+        "description": "Multi-factor authentication used for authenticating customers of online customer services is phishing-resistant."
+      },
+      {
+        "id": "ISM-1682",
+        "title": "Control: ism-1682",
+        "revision": 4,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML2",
+          "ML3"
+        ],
+        "description": "Multi-factor authentication used for authenticating human users of systems is phishing-resistant."
+      },
+      {
+        "id": "ISM-1894",
+        "title": "Control: ism-1894",
+        "revision": 1,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML3"
+        ],
+        "description": "Multi-factor authentication used for authenticating human users of data repositories is phishing-resistant."
+      },
+      {
+        "id": "ISM-2011",
+        "title": "Control: ism-2011",
+        "revision": 1,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "When phishing-resistant multi-factor authentication is used by human users, other non-phishing-resistant multi-factor authentication options are disabled for their user accounts."
+      },
+      {
+        "id": "ISM-1920",
+        "title": "Control: ism-1920",
+        "revision": 1,
+        "updated": "Sep-26",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "When multi-factor authentication is used to authenticate human users to online services, online customer services, systems or data repositories – that process, store or communicate their organisation’s sensitive data or sensitive customer data – human users are prevented from self-enrolling into multi-factor authentication from untrustworthy devices."
+      },
+      {
+        "id": "ISM-1683",
+        "title": "Control: ism-1683",
+        "revision": 2,
+        "updated": "Dec-23",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Multi-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [
+          "ML2",
+          "ML3"
+        ],
+        "description": "Successful and unsuccessful multi-factor authentication events are centrally logged."
+      },
+      {
+        "id": "ISM-0417",
+        "title": "Control: ism-0417",
+        "revision": 6,
+        "updated": "Dec-25",
+        "guideline": "Guidelines for system access",
+        "section": "Identity and access management",
+        "topic": "Single-factor authentication",
+        "applicability": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "maturityLevels": [],
+        "description": "When systems cannot support multi-factor authentication, single-factor authentication using passwords is implemented instead."
+      }
+    ]
+  }
+}

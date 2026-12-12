@@ -1,0 +1,133 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2022",
+    "standards": [
+      {
+        "code": "ISO27001-ISMS",
+        "name": "ISO/IEC 27001:2022 ISMS Clauses 4–10 (Management System Requirements)",
+        "summary": "Mandatory clauses for establishing, implementing, maintaining, and continually improving an Information Security Management System (ISMS).",
+        "count": 25
+      },
+      {
+        "code": "ISO27002-ORG",
+        "name": "Theme 5: Organisational Controls (ISO 27002:2022 / Annex A.5)",
+        "summary": "37 organisational controls covering security policies, asset management, access governance, threat intelligence, cloud services, and supply chain.",
+        "count": 37
+      },
+      {
+        "code": "ISO27002-PEOPLE",
+        "name": "Theme 6: People Controls (ISO 27002:2022 / Annex A.6)",
+        "summary": "8 people controls covering screening, terms of employment, awareness training, disciplinary actions, remote work, and event reporting.",
+        "count": 8
+      },
+      {
+        "code": "ISO27002-PHYSICAL",
+        "name": "Theme 7: Physical Controls (ISO 27002:2022 / Annex A.7)",
+        "summary": "14 physical controls covering physical perimeters, entry controls, office security, environmental threats, clear desk, and equipment disposal.",
+        "count": 14
+      },
+      {
+        "code": "ISO27002-TECH",
+        "name": "Theme 8: Technological Controls (ISO 27002:2022 / Annex A.8)",
+        "summary": "34 technological controls covering endpoints, privileged access, malware defense, vulnerabilities, configuration, data masking, DLP, logging, and secure coding.",
+        "count": 34
+      }
+    ],
+    "categories": [
+      {
+        "category": "Clause 4 — Context",
+        "standard": "ISO27001-ISMS",
+        "count": 4
+      },
+      {
+        "category": "Clause 5 — Leadership",
+        "standard": "ISO27001-ISMS",
+        "count": 3
+      },
+      {
+        "category": "Clause 6 — Planning",
+        "standard": "ISO27001-ISMS",
+        "count": 5
+      },
+      {
+        "category": "Clause 7 — Support",
+        "standard": "ISO27001-ISMS",
+        "count": 5
+      },
+      {
+        "category": "Clause 8 — Operation",
+        "standard": "ISO27001-ISMS",
+        "count": 3
+      },
+      {
+        "category": "Clause 9 — Evaluation",
+        "standard": "ISO27001-ISMS",
+        "count": 3
+      },
+      {
+        "category": "Clause 10 — Improvement",
+        "standard": "ISO27001-ISMS",
+        "count": 2
+      },
+      {
+        "category": "Theme 5 — Organisational",
+        "standard": "ISO27002-ORG",
+        "count": 37
+      },
+      {
+        "category": "Theme 6 — People",
+        "standard": "ISO27002-PEOPLE",
+        "count": 8
+      },
+      {
+        "category": "Theme 7 — Physical",
+        "standard": "ISO27002-PHYSICAL",
+        "count": 14
+      },
+      {
+        "category": "Theme 8 — Technological",
+        "standard": "ISO27002-TECH",
+        "count": 34
+      }
+    ],
+    "levels": [
+      "ISO 27001 ISMS",
+      "Governance",
+      "Stakeholders",
+      "Scope Boundary",
+      "Lifecycle",
+      "Executive",
+      "Policy",
+      "Roles & RACI",
+      "Risk Management",
+      "Risk Assessment",
+      "SoA & Treatment",
+      "Objectives & KPIs",
+      "Change Planning",
+      "Resourcing",
+      "Skills & Training",
+      "Security Culture",
+      "Communications",
+      "Documentation",
+      "Operations",
+      "Risk Execution",
+      "Metrics & KPIs",
+      "Audit Assurance",
+      "Executive Review",
+      "Continual Improvement",
+      "Corrective Action",
+      "Organisational Controls",
+      "Supply Chain",
+      "Cloud Security",
+      "People Controls",
+      "Human Resources",
+      "Physical Controls",
+      "Premises & Facilities",
+      "Technological Controls",
+      "Technical Controls",
+      "AppSec & SDLC"
+    ]
+  }
+}

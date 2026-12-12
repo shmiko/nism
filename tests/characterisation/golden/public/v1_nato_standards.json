@@ -1,0 +1,176 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2025",
+    "standards": [
+      {
+        "code": "DCS (STANAG 4774/4778/5678)",
+        "name": "NATO Data-Centric Security Trinity (STANAG 4774, 4778 & 5678)",
+        "summary": "Core STANAGs governing machine-readable confidentiality metadata labels (ADatP-4774), cryptographic binding (ADatP-4778), metadata-based access control (5678), and C3 electronic marking (AC/322-D(2004)0021/0022).",
+        "count": 5
+      },
+      {
+        "code": "Data & NCMS (STANAG 5636/DCRA)",
+        "name": "NATO Data Strategy, Core Metadata (STANAG 5636) & DCRA",
+        "summary": "Enterprise data governance and interoperability standards anchored by the NATO Core Metadata Specification (STANAG 5636 / ADatP-5636), NATO Data Strategy, and Data-Centric Reference Architecture (DCRA).",
+        "count": 5
+      },
+      {
+        "code": "NISP & FMN (STANAG 5524/ADatP-34)",
+        "name": "NATO Interoperability Standards (NISP) & Federated Mission Networking (FMN)",
+        "summary": "Mandatory technical interoperability baselines (ADatP-34 / STANAG 5524), Federated Mission Networking (FMN) Spiral profiles, Cross-Domain Solutions (CDS), and coalition threat intelligence exchange.",
+        "count": 5
+      },
+      {
+        "code": "CIS Security (C-M(2002)49/AC/322)",
+        "name": "NATO Security Policy (C-M(2002)49) & AC/322 CIS Security Directives",
+        "summary": "Foundational NATO security governance established by NAC policy C-M(2002)49, AC/35 security committees, and AC/322 Primary & Technical Directives on Communication and Information Systems (CIS) Security.",
+        "count": 5
+      },
+      {
+        "code": "Cyber Defence (CDC/AJP-3.20)",
+        "name": "NATO Cyber Defence Committee (CDC), Resilience & AJP-3.20 Doctrine",
+        "summary": "Strategic and operational cyber defence governance steered by the NATO Cyber Defence Committee (CDC), Enhanced Cyber Defence Policy, Cyber Defence Pledge, NCSC/NCIRC operations, and AJP-3.20 / STANAG 6514.",
+        "count": 5
+      },
+      {
+        "code": "UAS & Tactical (STANAG 4586)",
+        "name": "NATO Unmanned Systems & Tactical Interoperability (STANAG 4586)",
+        "summary": "Unmanned Control System (UCS) interoperability architecture, Command & Control (C2) security, and ISR data dissemination standards for coalition Unmanned Aircraft Systems (UAS).",
+        "count": 4
+      }
+    ],
+    "categories": [
+      {
+        "category": "Confidentiality Labelling",
+        "standard": "DCS (STANAG 4774/4778/5678)",
+        "count": 2
+      },
+      {
+        "category": "Metadata Binding",
+        "standard": "DCS (STANAG 4774/4778/5678)",
+        "count": 2
+      },
+      {
+        "category": "Access Control (CMBAC/ABAC)",
+        "standard": "DCS (STANAG 4774/4778/5678)",
+        "count": 1
+      },
+      {
+        "category": "Core Metadata (NCMS)",
+        "standard": "Data & NCMS (STANAG 5636/DCRA)",
+        "count": 2
+      },
+      {
+        "category": "Data Architecture (DCRA)",
+        "standard": "Data & NCMS (STANAG 5636/DCRA)",
+        "count": 3
+      },
+      {
+        "category": "NISP Baseline",
+        "standard": "NISP & FMN (STANAG 5524/ADatP-34)",
+        "count": 1
+      },
+      {
+        "category": "FMN Interoperability",
+        "standard": "NISP & FMN (STANAG 5524/ADatP-34)",
+        "count": 1
+      },
+      {
+        "category": "Cross-Domain Solutions",
+        "standard": "NISP & FMN (STANAG 5524/ADatP-34)",
+        "count": 1
+      },
+      {
+        "category": "Federated Identity",
+        "standard": "NISP & FMN (STANAG 5524/ADatP-34)",
+        "count": 1
+      },
+      {
+        "category": "Threat Intelligence Sharing",
+        "standard": "NISP & FMN (STANAG 5524/ADatP-34)",
+        "count": 1
+      },
+      {
+        "category": "Security Governance",
+        "standard": "CIS Security (C-M(2002)49/AC/322)",
+        "count": 1
+      },
+      {
+        "category": "CIS Security Management",
+        "standard": "CIS Security (C-M(2002)49/AC/322)",
+        "count": 1
+      },
+      {
+        "category": "Cryptographic Security",
+        "standard": "CIS Security (C-M(2002)49/AC/322)",
+        "count": 1
+      },
+      {
+        "category": "TRANSEC & TEMPEST",
+        "standard": "CIS Security (C-M(2002)49/AC/322)",
+        "count": 1
+      },
+      {
+        "category": "Personnel, Physical & Industrial",
+        "standard": "CIS Security (C-M(2002)49/AC/322)",
+        "count": 1
+      },
+      {
+        "category": "CDC Policy & Governance",
+        "standard": "Cyber Defence (CDC/AJP-3.20)",
+        "count": 1
+      },
+      {
+        "category": "Cyber Defence Pledge",
+        "standard": "Cyber Defence (CDC/AJP-3.20)",
+        "count": 1
+      },
+      {
+        "category": "Incident Response (NCSC)",
+        "standard": "Cyber Defence (CDC/AJP-3.20)",
+        "count": 1
+      },
+      {
+        "category": "Cyberspace Doctrine",
+        "standard": "Cyber Defence (CDC/AJP-3.20)",
+        "count": 1
+      },
+      {
+        "category": "Supply Chain & Cloud",
+        "standard": "Cyber Defence (CDC/AJP-3.20)",
+        "count": 1
+      },
+      {
+        "category": "UAS Architecture",
+        "standard": "UAS & Tactical (STANAG 4586)",
+        "count": 1
+      },
+      {
+        "category": "Levels of Interoperability",
+        "standard": "UAS & Tactical (STANAG 4586)",
+        "count": 1
+      },
+      {
+        "category": "Tactical C2 Link Security",
+        "standard": "UAS & Tactical (STANAG 4586)",
+        "count": 1
+      },
+      {
+        "category": "ISR Data Labelling",
+        "standard": "UAS & Tactical (STANAG 4586)",
+        "count": 1
+      }
+    ],
+    "levels": [
+      "All Classifications",
+      "DCS-1 (Labelling)",
+      "NATO RESTRICTED+",
+      "NATO CONFIDENTIAL+",
+      "DCS-2 (ABAC / Binding)",
+      "NATO SECRET+",
+      "DCS-3 (Federated Crypto)"
+    ]
+  }
+}

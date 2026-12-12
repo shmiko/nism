@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "glossary",
+    "total": 0,
+    "limit": 50,
+    "offset": 0,
+    "count": 0,
+    "results": []
+  }
+}

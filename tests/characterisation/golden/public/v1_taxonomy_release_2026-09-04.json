@@ -1,0 +1,2449 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2026-09-04",
+    "guidelines": [
+      {
+        "guideline": "Cyber security principles",
+        "controlCount": 49,
+        "sections": [
+          {
+            "section": "The cyber security principles",
+            "controlCount": 49,
+            "topics": [
+              {
+                "topic": "Govern cyber security principles",
+                "controlCount": 14
+              },
+              {
+                "topic": "Identify cyber security principles",
+                "controlCount": 6
+              },
+              {
+                "topic": "Protect cyber security principles",
+                "controlCount": 17
+              },
+              {
+                "topic": "Detect cyber security principles",
+                "controlCount": 5
+              },
+              {
+                "topic": "Respond cyber security principles",
+                "controlCount": 5
+              },
+              {
+                "topic": "Recover cyber security principles",
+                "controlCount": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for cyber security roles",
+        "controlCount": 42,
+        "sections": [
+          {
+            "section": "Board of directors and executive committee",
+            "controlCount": 10,
+            "topics": [
+              {
+                "topic": "Embedding cyber security",
+                "controlCount": 4
+              },
+              {
+                "topic": "Championing a positive cyber security culture",
+                "controlCount": 1
+              },
+              {
+                "topic": "Building cyber security expertise",
+                "controlCount": 3
+              },
+              {
+                "topic": "Identifying critical business assets",
+                "controlCount": 1
+              },
+              {
+                "topic": "Planning for major cyber security incidents",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Chief information security officer",
+            "controlCount": 18,
+            "topics": [
+              {
+                "topic": "Providing cyber security leadership and guidance",
+                "controlCount": 1
+              },
+              {
+                "topic": "Overseeing the cyber security program",
+                "controlCount": 4
+              },
+              {
+                "topic": "Coordinating cyber security",
+                "controlCount": 2
+              },
+              {
+                "topic": "Reporting on cyber security",
+                "controlCount": 2
+              },
+              {
+                "topic": "Overseeing cyber security incident response activities",
+                "controlCount": 2
+              },
+              {
+                "topic": "Contributing to business continuity and disaster recovery planning",
+                "controlCount": 1
+              },
+              {
+                "topic": "Communicating a cyber security vision and strategy",
+                "controlCount": 1
+              },
+              {
+                "topic": "Working with suppliers",
+                "controlCount": 1
+              },
+              {
+                "topic": "Receiving and managing a dedicated cyber security budget",
+                "controlCount": 1
+              },
+              {
+                "topic": "Overseeing cyber security personnel",
+                "controlCount": 2
+              },
+              {
+                "topic": "Overseeing cyber security awareness training",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "System owners",
+            "controlCount": 14,
+            "topics": [
+              {
+                "topic": "System ownership and oversight",
+                "controlCount": 2
+              },
+              {
+                "topic": "Protecting systems and their resources",
+                "controlCount": 11
+              },
+              {
+                "topic": "Annual reporting of system security status",
+                "controlCount": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for cyber security incidents",
+        "controlCount": 21,
+        "sections": [
+          {
+            "section": "Managing cyber security incidents",
+            "controlCount": 10,
+            "topics": [
+              {
+                "topic": "Cyber security incident management policy",
+                "controlCount": 2
+              },
+              {
+                "topic": "Cyber security incident register",
+                "controlCount": 2
+              },
+              {
+                "topic": "Insider threat mitigation program",
+                "controlCount": 2
+              },
+              {
+                "topic": "Reporting cyber security incidents",
+                "controlCount": 1
+              },
+              {
+                "topic": "Reporting cyber security incidents to ASD",
+                "controlCount": 1
+              },
+              {
+                "topic": "Reporting cyber security incidents to customers and the public",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Responding to cyber security incidents",
+            "controlCount": 11,
+            "topics": [
+              {
+                "topic": "Enacting cyber security incident response plans",
+                "controlCount": 1
+              },
+              {
+                "topic": "Handling and containing data spills",
+                "controlCount": 1
+              },
+              {
+                "topic": "Handling and containing malicious code infections",
+                "controlCount": 3
+              },
+              {
+                "topic": "Handling and containing intrusions",
+                "controlCount": 5
+              },
+              {
+                "topic": "Maintaining the integrity of evidence",
+                "controlCount": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for procurement and outsourcing",
+        "controlCount": 40,
+        "sections": [
+          {
+            "section": "Cyber supply chain risk management",
+            "controlCount": 15,
+            "topics": [
+              {
+                "topic": "Cyber supply chain risk management activities",
+                "controlCount": 7
+              },
+              {
+                "topic": "Supplier relationship management",
+                "controlCount": 2
+              },
+              {
+                "topic": "Sourcing operating systems, applications, IT equipment, OT equipment and services",
+                "controlCount": 3
+              },
+              {
+                "topic": "Delivery of operating systems, applications, IT equipment, OT equipment and services",
+                "controlCount": 3
+              }
+            ]
+          },
+          {
+            "section": "Managed services and cloud services",
+            "controlCount": 25,
+            "topics": [
+              {
+                "topic": "Managed services",
+                "controlCount": 2
+              },
+              {
+                "topic": "Assessment of managed service providers",
+                "controlCount": 2
+              },
+              {
+                "topic": "Outsourced cloud services",
+                "controlCount": 3
+              },
+              {
+                "topic": "Assessment of outsourced cloud service providers",
+                "controlCount": 2
+              },
+              {
+                "topic": "Contractual security requirements with service providers",
+                "controlCount": 12
+              },
+              {
+                "topic": "Access to systems by service providers",
+                "controlCount": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for cyber security documentation",
+        "controlCount": 11,
+        "sections": [
+          {
+            "section": "Development and maintenance of cyber security documentation",
+            "controlCount": 5,
+            "topics": [
+              {
+                "topic": "Cyber security strategy",
+                "controlCount": 1
+              },
+              {
+                "topic": "Approval of cyber security documentation",
+                "controlCount": 2
+              },
+              {
+                "topic": "Maintenance of cyber security documentation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Communication of cyber security documentation",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "System-specific cyber security documentation",
+            "controlCount": 6,
+            "topics": [
+              {
+                "topic": "System security plan",
+                "controlCount": 1
+              },
+              {
+                "topic": "Cyber security incident response plan",
+                "controlCount": 1
+              },
+              {
+                "topic": "Change and configuration management plan",
+                "controlCount": 1
+              },
+              {
+                "topic": "Continuous monitoring plan",
+                "controlCount": 1
+              },
+              {
+                "topic": "Security assessment report",
+                "controlCount": 1
+              },
+              {
+                "topic": "Plan of action and milestones",
+                "controlCount": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for physical security",
+        "controlCount": 19,
+        "sections": [
+          {
+            "section": "Facilities and systems",
+            "controlCount": 18,
+            "topics": [
+              {
+                "topic": "Physical access to systems",
+                "controlCount": 2
+              },
+              {
+                "topic": "Physical access to servers, network devices and cryptographic equipment",
+                "controlCount": 6
+              },
+              {
+                "topic": "Physical access to network devices in public areas",
+                "controlCount": 1
+              },
+              {
+                "topic": "Bringing radio frequency and infrared devices into facilities",
+                "controlCount": 3
+              },
+              {
+                "topic": "Bringing photographic and video recording devices into facilities",
+                "controlCount": 2
+              },
+              {
+                "topic": "Bringing medical devices into facilities",
+                "controlCount": 3
+              },
+              {
+                "topic": "Preventing observation by unauthorised people",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "IT equipment and media",
+            "controlCount": 1,
+            "topics": [
+              {
+                "topic": "Securing IT equipment and media",
+                "controlCount": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for personnel security",
+        "controlCount": 17,
+        "sections": [
+          {
+            "section": "Cyber security awareness training",
+            "controlCount": 17,
+            "topics": [
+              {
+                "topic": "Providing cyber security awareness training",
+                "controlCount": 3
+              },
+              {
+                "topic": "General-purpose artificial intelligence usage policy",
+                "controlCount": 1
+              },
+              {
+                "topic": "Web usage policy",
+                "controlCount": 1
+              },
+              {
+                "topic": "Managing requests to change banking details or transfer funds",
+                "controlCount": 1
+              },
+              {
+                "topic": "Managing requests to modify user accounts",
+                "controlCount": 1
+              },
+              {
+                "topic": "Synthetic impersonation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Reporting suspicious contact via online services",
+                "controlCount": 1
+              },
+              {
+                "topic": "Posting work-related information on online services",
+                "controlCount": 4
+              },
+              {
+                "topic": "Posting personal information on online services",
+                "controlCount": 3
+              },
+              {
+                "topic": "Sending and receiving files via online services",
+                "controlCount": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for communications infrastructure",
+        "controlCount": 53,
+        "sections": [
+          {
+            "section": "Cabling infrastructure",
+            "controlCount": 47,
+            "topics": [
+              {
+                "topic": "Cabling infrastructure standards",
+                "controlCount": 1
+              },
+              {
+                "topic": "Use of fibre-optic cables",
+                "controlCount": 1
+              },
+              {
+                "topic": "Cable register",
+                "controlCount": 2
+              },
+              {
+                "topic": "Floor plan diagrams",
+                "controlCount": 2
+              },
+              {
+                "topic": "Cable labelling processes and procedures",
+                "controlCount": 1
+              },
+              {
+                "topic": "Labelling cables",
+                "controlCount": 1
+              },
+              {
+                "topic": "Labelling building management cables",
+                "controlCount": 1
+              },
+              {
+                "topic": "Labelling cables for foreign systems in Australian facilities",
+                "controlCount": 1
+              },
+              {
+                "topic": "Cable colours",
+                "controlCount": 4
+              },
+              {
+                "topic": "Cable colour non-conformance",
+                "controlCount": 1
+              },
+              {
+                "topic": "Cable inspectability",
+                "controlCount": 2
+              },
+              {
+                "topic": "Common cable bundles and conduits",
+                "controlCount": 2
+              },
+              {
+                "topic": "Common cable reticulation systems",
+                "controlCount": 1
+              },
+              {
+                "topic": "Enclosed cable reticulation systems",
+                "controlCount": 1
+              },
+              {
+                "topic": "Covers for enclosed cable reticulation systems",
+                "controlCount": 1
+              },
+              {
+                "topic": "Sealing cable reticulation systems and conduits",
+                "controlCount": 2
+              },
+              {
+                "topic": "Labelling conduits",
+                "controlCount": 1
+              },
+              {
+                "topic": "Cables in walls",
+                "controlCount": 1
+              },
+              {
+                "topic": "Cables in party walls",
+                "controlCount": 1
+              },
+              {
+                "topic": "Wall penetrations",
+                "controlCount": 1
+              },
+              {
+                "topic": "Wall outlet boxes",
+                "controlCount": 1
+              },
+              {
+                "topic": "Labelling wall outlet boxes",
+                "controlCount": 1
+              },
+              {
+                "topic": "Wall outlet box colours",
+                "controlCount": 4
+              },
+              {
+                "topic": "Wall outlet box covers",
+                "controlCount": 1
+              },
+              {
+                "topic": "Fly lead installation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Connecting cable reticulation systems to cabinets",
+                "controlCount": 3
+              },
+              {
+                "topic": "Terminating cables in cabinets",
+                "controlCount": 2
+              },
+              {
+                "topic": "Terminating cables on patch panels",
+                "controlCount": 1
+              },
+              {
+                "topic": "Physical separation of cabinets and patch panels",
+                "controlCount": 3
+              },
+              {
+                "topic": "Audio secure rooms",
+                "controlCount": 1
+              },
+              {
+                "topic": "Power reticulation",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Emanation security",
+            "controlCount": 6,
+            "topics": [
+              {
+                "topic": "Electromagnetic interference/electromagnetic compatibility standards",
+                "controlCount": 1
+              },
+              {
+                "topic": "Emanation security doctrine",
+                "controlCount": 1
+              },
+              {
+                "topic": "Emanation security risk assessments",
+                "controlCount": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for communications systems",
+        "controlCount": 33,
+        "sections": [
+          {
+            "section": "Telephone systems",
+            "controlCount": 9,
+            "topics": [
+              {
+                "topic": "Telephone system usage policy",
+                "controlCount": 1
+              },
+              {
+                "topic": "Personnel awareness",
+                "controlCount": 3
+              },
+              {
+                "topic": "Protecting conversations",
+                "controlCount": 1
+              },
+              {
+                "topic": "Cordless telephone systems",
+                "controlCount": 1
+              },
+              {
+                "topic": "Speakerphones",
+                "controlCount": 1
+              },
+              {
+                "topic": "Off-hook audio protection",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Video conferencing and Internet Protocol telephony",
+            "controlCount": 16,
+            "topics": [
+              {
+                "topic": "Video conferencing and Internet Protocol telephony infrastructure hardening",
+                "controlCount": 1
+              },
+              {
+                "topic": "Video-aware and voice-aware firewalls and proxies",
+                "controlCount": 1
+              },
+              {
+                "topic": "Protecting video conferencing and Internet Protocol telephony traffic",
+                "controlCount": 2
+              },
+              {
+                "topic": "Video conferencing unit and Internet Protocol phone authentication",
+                "controlCount": 5
+              },
+              {
+                "topic": "Traffic separation",
+                "controlCount": 2
+              },
+              {
+                "topic": "Internet Protocol phones in public areas",
+                "controlCount": 1
+              },
+              {
+                "topic": "Microphones and webcams",
+                "controlCount": 2
+              },
+              {
+                "topic": "Denial of service response plan",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Multifunction devices",
+            "controlCount": 7,
+            "topics": [
+              {
+                "topic": "Multifunction device usage policy",
+                "controlCount": 1
+              },
+              {
+                "topic": "Connecting multifunction devices to digital telephone systems",
+                "controlCount": 1
+              },
+              {
+                "topic": "Authenticating to multifunction devices",
+                "controlCount": 2
+              },
+              {
+                "topic": "Scanning and copying documents on multifunction devices",
+                "controlCount": 1
+              },
+              {
+                "topic": "Logging multifunction device use",
+                "controlCount": 1
+              },
+              {
+                "topic": "Observing multifunction device use",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Fax machines and services",
+            "controlCount": 1,
+            "topics": [
+              {
+                "topic": "Sending and receiving fax messages",
+                "controlCount": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for enterprise mobility",
+        "controlCount": 51,
+        "sections": [
+          {
+            "section": "Enterprise mobility",
+            "controlCount": 8,
+            "topics": [
+              {
+                "topic": "Privately owned mobile devices and desktop computers",
+                "controlCount": 5
+              },
+              {
+                "topic": "Organisation-owned mobile devices and desktop computers",
+                "controlCount": 1
+              },
+              {
+                "topic": "Mobile devices and desktop computers accessing the internet",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Mobile device management",
+            "controlCount": 17,
+            "topics": [
+              {
+                "topic": "Mobile device management policy",
+                "controlCount": 2
+              },
+              {
+                "topic": "Approved mobile platforms",
+                "controlCount": 2
+              },
+              {
+                "topic": "Encrypted storage",
+                "controlCount": 2
+              },
+              {
+                "topic": "Encrypted communications",
+                "controlCount": 2
+              },
+              {
+                "topic": "Maintaining mobile device security",
+                "controlCount": 9
+              }
+            ]
+          },
+          {
+            "section": "Mobile device usage",
+            "controlCount": 26,
+            "topics": [
+              {
+                "topic": "Mobile device usage policy",
+                "controlCount": 1
+              },
+              {
+                "topic": "Personnel awareness",
+                "controlCount": 2
+              },
+              {
+                "topic": "Using paging, message services and messaging apps",
+                "controlCount": 1
+              },
+              {
+                "topic": "Using Bluetooth functionality",
+                "controlCount": 5
+              },
+              {
+                "topic": "Connecting mobile devices to connected vehicles",
+                "controlCount": 1
+              },
+              {
+                "topic": "Using mobile devices within or near connected vehicles",
+                "controlCount": 2
+              },
+              {
+                "topic": "Using mobile devices in public spaces",
+                "controlCount": 3
+              },
+              {
+                "topic": "Maintaining control of mobile devices",
+                "controlCount": 3
+              },
+              {
+                "topic": "Mobile device emergency sanitisation processes and procedures",
+                "controlCount": 2
+              },
+              {
+                "topic": "Before travelling overseas with mobile devices",
+                "controlCount": 3
+              },
+              {
+                "topic": "While travelling overseas with mobile devices",
+                "controlCount": 1
+              },
+              {
+                "topic": "After travelling overseas with mobile devices",
+                "controlCount": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for evaluated products",
+        "controlCount": 5,
+        "sections": [
+          {
+            "section": "Evaluated product procurement",
+            "controlCount": 3,
+            "topics": [
+              {
+                "topic": "Evaluated product selection",
+                "controlCount": 1
+              },
+              {
+                "topic": "Delivery of evaluated products",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Evaluated product usage",
+            "controlCount": 2,
+            "topics": [
+              {
+                "topic": "Using evaluated products",
+                "controlCount": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for information technology equipment",
+        "controlCount": 35,
+        "sections": [
+          {
+            "section": "IT equipment usage",
+            "controlCount": 9,
+            "topics": [
+              {
+                "topic": "IT equipment management policy",
+                "controlCount": 1
+              },
+              {
+                "topic": "Hardening IT equipment configurations",
+                "controlCount": 2
+              },
+              {
+                "topic": "IT equipment registers",
+                "controlCount": 2
+              },
+              {
+                "topic": "Labelling IT equipment",
+                "controlCount": 1
+              },
+              {
+                "topic": "Labelling high assurance IT equipment",
+                "controlCount": 1
+              },
+              {
+                "topic": "Classifying IT equipment",
+                "controlCount": 1
+              },
+              {
+                "topic": "Handling IT equipment",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "IT equipment maintenance or repairs",
+            "controlCount": 6,
+            "topics": [
+              {
+                "topic": "Maintenance or repairs of high assurance IT equipment",
+                "controlCount": 1
+              },
+              {
+                "topic": "On-site maintenance or repairs",
+                "controlCount": 3
+              },
+              {
+                "topic": "Off-site maintenance or repairs",
+                "controlCount": 1
+              },
+              {
+                "topic": "Inspection of IT equipment following maintenance or repairs",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "IT equipment sanitisation and destruction",
+            "controlCount": 16,
+            "topics": [
+              {
+                "topic": "IT equipment sanitisation processes and procedures",
+                "controlCount": 1
+              },
+              {
+                "topic": "IT equipment destruction processes and procedures",
+                "controlCount": 1
+              },
+              {
+                "topic": "Sanitising IT equipment",
+                "controlCount": 2
+              },
+              {
+                "topic": "Sanitising highly sensitive IT equipment",
+                "controlCount": 2
+              },
+              {
+                "topic": "Destroying high assurance IT equipment",
+                "controlCount": 1
+              },
+              {
+                "topic": "Sanitising printers and multifunction devices",
+                "controlCount": 6
+              },
+              {
+                "topic": "Sanitising televisions and computer monitors",
+                "controlCount": 2
+              },
+              {
+                "topic": "Sanitising network devices",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "IT equipment disposal",
+            "controlCount": 4,
+            "topics": [
+              {
+                "topic": "IT equipment disposal processes and procedures",
+                "controlCount": 1
+              },
+              {
+                "topic": "Disposal of IT equipment",
+                "controlCount": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for media",
+        "controlCount": 56,
+        "sections": [
+          {
+            "section": "Media usage",
+            "controlCount": 16,
+            "topics": [
+              {
+                "topic": "Media management policy",
+                "controlCount": 1
+              },
+              {
+                "topic": "Removable media usage policy",
+                "controlCount": 1
+              },
+              {
+                "topic": "Removable media register",
+                "controlCount": 1
+              },
+              {
+                "topic": "Labelling media",
+                "controlCount": 1
+              },
+              {
+                "topic": "Classifying media",
+                "controlCount": 2
+              },
+              {
+                "topic": "Reclassifying media",
+                "controlCount": 2
+              },
+              {
+                "topic": "Encrypting media",
+                "controlCount": 3
+              },
+              {
+                "topic": "Handling media",
+                "controlCount": 1
+              },
+              {
+                "topic": "Sanitising media before first use",
+                "controlCount": 2
+              },
+              {
+                "topic": "Using media for data transfers",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Media sanitisation",
+            "controlCount": 14,
+            "topics": [
+              {
+                "topic": "Media sanitisation processes and procedures",
+                "controlCount": 1
+              },
+              {
+                "topic": "Volatile media sanitisation",
+                "controlCount": 2
+              },
+              {
+                "topic": "Treatment of volatile media following sanitisation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Non-volatile magnetic media sanitisation",
+                "controlCount": 3
+              },
+              {
+                "topic": "Treatment of non-volatile magnetic media following sanitisation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Non-volatile erasable programmable read-only memory media sanitisation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Non-volatile electrically erasable programmable read-only memory media sanitisation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Treatment of non-volatile erasable and electrically erasable programmable read-only memory media following sanitisation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Non-volatile flash memory media sanitisation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Treatment of non-volatile flash memory media following sanitisation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Media that cannot be successfully sanitised",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Media destruction",
+            "controlCount": 23,
+            "topics": [
+              {
+                "topic": "Media destruction processes and procedures",
+                "controlCount": 1
+              },
+              {
+                "topic": "Media that cannot be sanitised",
+                "controlCount": 1
+              },
+              {
+                "topic": "Media destruction equipment",
+                "controlCount": 2
+              },
+              {
+                "topic": "Media destruction methods",
+                "controlCount": 8
+              },
+              {
+                "topic": "Treatment of media waste particles",
+                "controlCount": 2
+              },
+              {
+                "topic": "Degaussing magnetic media",
+                "controlCount": 3
+              },
+              {
+                "topic": "Supervision of destruction",
+                "controlCount": 2
+              },
+              {
+                "topic": "Supervision of accountable material destruction",
+                "controlCount": 2
+              },
+              {
+                "topic": "Outsourcing media destruction",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Media disposal",
+            "controlCount": 3,
+            "topics": [
+              {
+                "topic": "Media disposal processes and procedures",
+                "controlCount": 1
+              },
+              {
+                "topic": "Disposal of media",
+                "controlCount": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for system hardening",
+        "controlCount": 161,
+        "sections": [
+          {
+            "section": "Operating system hardening",
+            "controlCount": 55,
+            "topics": [
+              {
+                "topic": "Operating system selection",
+                "controlCount": 1
+              },
+              {
+                "topic": "Operating system releases and versions",
+                "controlCount": 2
+              },
+              {
+                "topic": "Standard operating environments",
+                "controlCount": 3
+              },
+              {
+                "topic": "Hardening operating system configurations",
+                "controlCount": 15
+              },
+              {
+                "topic": "Application management",
+                "controlCount": 2
+              },
+              {
+                "topic": "Application control",
+                "controlCount": 16
+              },
+              {
+                "topic": "Command Shell",
+                "controlCount": 1
+              },
+              {
+                "topic": "PowerShell",
+                "controlCount": 4
+              },
+              {
+                "topic": "Windows Management Instrumentation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Host-based intrusion detection and response solution",
+                "controlCount": 2
+              },
+              {
+                "topic": "Software firewall",
+                "controlCount": 1
+              },
+              {
+                "topic": "Antivirus application",
+                "controlCount": 1
+              },
+              {
+                "topic": "Device access control",
+                "controlCount": 3
+              },
+              {
+                "topic": "Operating system event logging",
+                "controlCount": 3
+              }
+            ]
+          },
+          {
+            "section": "User application hardening",
+            "controlCount": 37,
+            "topics": [
+              {
+                "topic": "User application selection",
+                "controlCount": 1
+              },
+              {
+                "topic": "User application releases",
+                "controlCount": 1
+              },
+              {
+                "topic": "Hardening user application configurations",
+                "controlCount": 6
+              },
+              {
+                "topic": "Artificial intelligence applications",
+                "controlCount": 3
+              },
+              {
+                "topic": "Email clients",
+                "controlCount": 1
+              },
+              {
+                "topic": "Office productivity suites",
+                "controlCount": 17
+              },
+              {
+                "topic": "Portable Document Format applications",
+                "controlCount": 3
+              },
+              {
+                "topic": "Security products",
+                "controlCount": 1
+              },
+              {
+                "topic": "Web browsers",
+                "controlCount": 4
+              }
+            ]
+          },
+          {
+            "section": "Server application hardening",
+            "controlCount": 62,
+            "topics": [
+              {
+                "topic": "Server application selection",
+                "controlCount": 1
+              },
+              {
+                "topic": "Server application releases",
+                "controlCount": 1
+              },
+              {
+                "topic": "Hardening server application configurations",
+                "controlCount": 6
+              },
+              {
+                "topic": "Restricting privileges for server applications",
+                "controlCount": 2
+              },
+              {
+                "topic": "Microsoft Active Directory services",
+                "controlCount": 4
+              },
+              {
+                "topic": "Microsoft Active Directory Domain Services",
+                "controlCount": 6
+              },
+              {
+                "topic": "Microsoft Active Directory Domain Services account hardening",
+                "controlCount": 20
+              },
+              {
+                "topic": "Microsoft Active Directory Domain Services security group memberships",
+                "controlCount": 7
+              },
+              {
+                "topic": "Microsoft Active Directory Certificate Services",
+                "controlCount": 9
+              },
+              {
+                "topic": "Microsoft Active Directory Federation Services",
+                "controlCount": 1
+              },
+              {
+                "topic": "Microsoft Entra Connect",
+                "controlCount": 3
+              },
+              {
+                "topic": "Server application event logging",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Virtualisation hardening",
+            "controlCount": 7,
+            "topics": [
+              {
+                "topic": "Functional separation between operating environments",
+                "controlCount": 7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for system access",
+        "controlCount": 123,
+        "sections": [
+          {
+            "section": "Identity and access management",
+            "controlCount": 80,
+            "topics": [
+              {
+                "topic": "System usage policy",
+                "controlCount": 1
+              },
+              {
+                "topic": "System access requirements",
+                "controlCount": 5
+              },
+              {
+                "topic": "User identification",
+                "controlCount": 4
+              },
+              {
+                "topic": "Artificial intelligence agent identification",
+                "controlCount": 1
+              },
+              {
+                "topic": "Unprivileged access to systems",
+                "controlCount": 3
+              },
+              {
+                "topic": "Unprivileged access to systems by foreign nationals",
+                "controlCount": 2
+              },
+              {
+                "topic": "Privileged access to systems",
+                "controlCount": 9
+              },
+              {
+                "topic": "Privileged access to systems by foreign nationals",
+                "controlCount": 2
+              },
+              {
+                "topic": "Recording authorisation for personnel to access systems",
+                "controlCount": 1
+              },
+              {
+                "topic": "Artificial intelligence agent register",
+                "controlCount": 2
+              },
+              {
+                "topic": "Suspension of access to systems",
+                "controlCount": 5
+              },
+              {
+                "topic": "Temporary access to systems",
+                "controlCount": 2
+              },
+              {
+                "topic": "Emergency access to systems",
+                "controlCount": 6
+              },
+              {
+                "topic": "Control of Australian systems",
+                "controlCount": 2
+              },
+              {
+                "topic": "Authenticating to systems",
+                "controlCount": 2
+              },
+              {
+                "topic": "Insecure authentication methods",
+                "controlCount": 4
+              },
+              {
+                "topic": "Multi-factor authentication",
+                "controlCount": 19
+              },
+              {
+                "topic": "Single-factor authentication",
+                "controlCount": 2
+              },
+              {
+                "topic": "User account lockouts",
+                "controlCount": 1
+              },
+              {
+                "topic": "Session locking",
+                "controlCount": 1
+              },
+              {
+                "topic": "Screen locking",
+                "controlCount": 1
+              },
+              {
+                "topic": "Session termination",
+                "controlCount": 1
+              },
+              {
+                "topic": "Third-party application access and device code authentication",
+                "controlCount": 4
+              }
+            ]
+          },
+          {
+            "section": "Credential management",
+            "controlCount": 43,
+            "topics": [
+              {
+                "topic": "Password strength",
+                "controlCount": 11
+              },
+              {
+                "topic": "Setting credentials for user accounts",
+                "controlCount": 5
+              },
+              {
+                "topic": "Setting credentials for built-in Administrator accounts, break glass accounts, local administrator accounts and service accounts",
+                "controlCount": 5
+              },
+              {
+                "topic": "Application and workload credentials",
+                "controlCount": 3
+              },
+              {
+                "topic": "Changing credentials",
+                "controlCount": 5
+              },
+              {
+                "topic": "Revoking credentials",
+                "controlCount": 2
+              },
+              {
+                "topic": "Protecting credentials",
+                "controlCount": 10
+              },
+              {
+                "topic": "Protecting authentication artefacts",
+                "controlCount": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for system management",
+        "controlCount": 61,
+        "sections": [
+          {
+            "section": "System administration",
+            "controlCount": 17,
+            "topics": [
+              {
+                "topic": "System administration processes and procedures",
+                "controlCount": 2
+              },
+              {
+                "topic": "Separate privileged operating environments",
+                "controlCount": 6
+              },
+              {
+                "topic": "Administrative infrastructure",
+                "controlCount": 5
+              },
+              {
+                "topic": "Administrative tools",
+                "controlCount": 2
+              },
+              {
+                "topic": "Software registers",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "System maintenance",
+            "controlCount": 28,
+            "topics": [
+              {
+                "topic": "Patch management processes and procedures",
+                "controlCount": 2
+              },
+              {
+                "topic": "Mitigating known vulnerabilities",
+                "controlCount": 18
+              },
+              {
+                "topic": "Cessation of support",
+                "controlCount": 8
+              }
+            ]
+          },
+          {
+            "section": "Data backup and restoration",
+            "controlCount": 16,
+            "topics": [
+              {
+                "topic": "Digital preservation policy",
+                "controlCount": 1
+              },
+              {
+                "topic": "Data backup and restoration processes and procedures",
+                "controlCount": 2
+              },
+              {
+                "topic": "Performing and retaining backups",
+                "controlCount": 3
+              },
+              {
+                "topic": "Backup access",
+                "controlCount": 4
+              },
+              {
+                "topic": "Backup modification and deletion",
+                "controlCount": 5
+              },
+              {
+                "topic": "Testing restoration of backups",
+                "controlCount": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for security assurance",
+        "controlCount": 36,
+        "sections": [
+          {
+            "section": "Security monitoring",
+            "controlCount": 23,
+            "topics": [
+              {
+                "topic": "Security monitoring policy",
+                "controlCount": 1
+              },
+              {
+                "topic": "Centralised event logging facility",
+                "controlCount": 6
+              },
+              {
+                "topic": "Event log details",
+                "controlCount": 2
+              },
+              {
+                "topic": "Event log monitoring",
+                "controlCount": 11
+              },
+              {
+                "topic": "Threat hunting",
+                "controlCount": 1
+              },
+              {
+                "topic": "Event log retention",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Security assessments",
+            "controlCount": 13,
+            "topics": [
+              {
+                "topic": "Vulnerability scanning",
+                "controlCount": 11
+              },
+              {
+                "topic": "Vulnerability assessments and penetration tests",
+                "controlCount": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for software development",
+        "controlCount": 114,
+        "sections": [
+          {
+            "section": "Software development fundamentals",
+            "controlCount": 81,
+            "topics": [
+              {
+                "topic": "Development, testing, staging and production environments",
+                "controlCount": 3
+              },
+              {
+                "topic": "Authoritative source for software",
+                "controlCount": 4
+              },
+              {
+                "topic": "Issue tracking",
+                "controlCount": 1
+              },
+              {
+                "topic": "Secure software development",
+                "controlCount": 29
+              },
+              {
+                "topic": "Software artefacts",
+                "controlCount": 7
+              },
+              {
+                "topic": "Build solution",
+                "controlCount": 3
+              },
+              {
+                "topic": "Software bill of materials",
+                "controlCount": 2
+              },
+              {
+                "topic": "Cryptographic bill of materials",
+                "controlCount": 2
+              },
+              {
+                "topic": "Software build provenance",
+                "controlCount": 2
+              },
+              {
+                "topic": "Network application programming interfaces",
+                "controlCount": 6
+              },
+              {
+                "topic": "Software input handling",
+                "controlCount": 5
+              },
+              {
+                "topic": "Software interaction with databases",
+                "controlCount": 4
+              },
+              {
+                "topic": "Software security testing",
+                "controlCount": 5
+              },
+              {
+                "topic": "Vulnerability disclosure program",
+                "controlCount": 4
+              },
+              {
+                "topic": "Reporting and resolving vulnerabilities",
+                "controlCount": 3
+              },
+              {
+                "topic": "Software event logging",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Artificial intelligence application development",
+            "controlCount": 19,
+            "topics": [
+              {
+                "topic": "Secure artificial intelligence application development",
+                "controlCount": 3
+              },
+              {
+                "topic": "Data collection, retention and use",
+                "controlCount": 2
+              },
+              {
+                "topic": "Artificial intelligence model poisoning",
+                "controlCount": 3
+              },
+              {
+                "topic": "Unbounded consumption",
+                "controlCount": 3
+              },
+              {
+                "topic": "Excessive agency",
+                "controlCount": 6
+              },
+              {
+                "topic": "Prompt injection",
+                "controlCount": 1
+              },
+              {
+                "topic": "Sensitive data exposure and improper output",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Mobile application development",
+            "controlCount": 1,
+            "topics": [
+              {
+                "topic": "Secure mobile application development",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Web application development",
+            "controlCount": 13,
+            "topics": [
+              {
+                "topic": "Secure web application design and development",
+                "controlCount": 9
+              },
+              {
+                "topic": "Web security policy response headers",
+                "controlCount": 1
+              },
+              {
+                "topic": "Web application interactions",
+                "controlCount": 1
+              },
+              {
+                "topic": "Web application programming interfaces",
+                "controlCount": 1
+              },
+              {
+                "topic": "Web application output encoding",
+                "controlCount": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for database systems",
+        "controlCount": 13,
+        "sections": [
+          {
+            "section": "Database servers",
+            "controlCount": 6,
+            "topics": [
+              {
+                "topic": "Functional separation between database servers and web servers",
+                "controlCount": 1
+              },
+              {
+                "topic": "Communications between database servers and web servers",
+                "controlCount": 1
+              },
+              {
+                "topic": "Network environment",
+                "controlCount": 3
+              },
+              {
+                "topic": "Segregation of development, testing, staging and production database servers",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Databases",
+            "controlCount": 7,
+            "topics": [
+              {
+                "topic": "Database register",
+                "controlCount": 1
+              },
+              {
+                "topic": "Protecting databases",
+                "controlCount": 1
+              },
+              {
+                "topic": "Protecting database contents",
+                "controlCount": 3
+              },
+              {
+                "topic": "Segregation of development, testing, staging and production databases",
+                "controlCount": 1
+              },
+              {
+                "topic": "Database event logging",
+                "controlCount": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for email",
+        "controlCount": 26,
+        "sections": [
+          {
+            "section": "Email usage",
+            "controlCount": 9,
+            "topics": [
+              {
+                "topic": "Email usage policy",
+                "controlCount": 1
+              },
+              {
+                "topic": "Webmail services",
+                "controlCount": 1
+              },
+              {
+                "topic": "Protective markings for emails",
+                "controlCount": 1
+              },
+              {
+                "topic": "Protective marking tools",
+                "controlCount": 3
+              },
+              {
+                "topic": "Handling emails with inappropriate, invalid or missing protective markings",
+                "controlCount": 2
+              },
+              {
+                "topic": "Email distribution lists",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Email gateways and servers",
+            "controlCount": 17,
+            "topics": [
+              {
+                "topic": "Centralised email gateways",
+                "controlCount": 2
+              },
+              {
+                "topic": "Email gateway maintenance activities",
+                "controlCount": 1
+              },
+              {
+                "topic": "Open relay email servers",
+                "controlCount": 1
+              },
+              {
+                "topic": "Email server transport encryption",
+                "controlCount": 2
+              },
+              {
+                "topic": "Sender Policy Framework",
+                "controlCount": 3
+              },
+              {
+                "topic": "DomainKeys Identified Mail",
+                "controlCount": 3
+              },
+              {
+                "topic": "Domain-based Message Authentication, Reporting and Conformance",
+                "controlCount": 2
+              },
+              {
+                "topic": "Email content filtering",
+                "controlCount": 1
+              },
+              {
+                "topic": "Blocking suspicious emails",
+                "controlCount": 1
+              },
+              {
+                "topic": "Notifications of undeliverable emails",
+                "controlCount": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for networking",
+        "controlCount": 78,
+        "sections": [
+          {
+            "section": "Network design and configuration",
+            "controlCount": 48,
+            "topics": [
+              {
+                "topic": "Network documentation",
+                "controlCount": 4
+              },
+              {
+                "topic": "Network segmentation and segregation",
+                "controlCount": 2
+              },
+              {
+                "topic": "Using virtual local area networks",
+                "controlCount": 5
+              },
+              {
+                "topic": "Functional separation between networked devices and the internet",
+                "controlCount": 1
+              },
+              {
+                "topic": "Networked management interfaces",
+                "controlCount": 2
+              },
+              {
+                "topic": "Functional separation between servers",
+                "controlCount": 2
+              },
+              {
+                "topic": "Network encryption",
+                "controlCount": 1
+              },
+              {
+                "topic": "Using Internet Protocol version 6",
+                "controlCount": 4
+              },
+              {
+                "topic": "Network access controls",
+                "controlCount": 2
+              },
+              {
+                "topic": "802.1X authentication and key exchange",
+                "controlCount": 2
+              },
+              {
+                "topic": "Evaluation of 802.1X implementations",
+                "controlCount": 1
+              },
+              {
+                "topic": "Generating and issuing X.509 certificates for authentication",
+                "controlCount": 3
+              },
+              {
+                "topic": "Remote Authentication Dial-In User Service authentication",
+                "controlCount": 1
+              },
+              {
+                "topic": "Network management traffic",
+                "controlCount": 1
+              },
+              {
+                "topic": "Using the Server Message Block protocol",
+                "controlCount": 1
+              },
+              {
+                "topic": "Using the Simple Network Management Protocol",
+                "controlCount": 2
+              },
+              {
+                "topic": "Using network-based intrusion detection and prevention systems",
+                "controlCount": 2
+              },
+              {
+                "topic": "Blocking anonymity network traffic",
+                "controlCount": 2
+              },
+              {
+                "topic": "Encrypted Domain Name System Services",
+                "controlCount": 1
+              },
+              {
+                "topic": "Protective Domain Name System Services",
+                "controlCount": 1
+              },
+              {
+                "topic": "Network device integrity",
+                "controlCount": 2
+              },
+              {
+                "topic": "Network device hardening",
+                "controlCount": 2
+              },
+              {
+                "topic": "Disabling unused physical ports on network devices",
+                "controlCount": 1
+              },
+              {
+                "topic": "Regularly restarting network devices",
+                "controlCount": 1
+              },
+              {
+                "topic": "Network device event logging",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Wired networks",
+            "controlCount": 5,
+            "topics": [
+              {
+                "topic": "Media Access Control Security",
+                "controlCount": 5
+              }
+            ]
+          },
+          {
+            "section": "Wireless networks",
+            "controlCount": 16,
+            "topics": [
+              {
+                "topic": "Choosing wireless devices",
+                "controlCount": 1
+              },
+              {
+                "topic": "Public wireless networks",
+                "controlCount": 1
+              },
+              {
+                "topic": "Administrative interfaces for wireless access points",
+                "controlCount": 1
+              },
+              {
+                "topic": "Default settings",
+                "controlCount": 4
+              },
+              {
+                "topic": "Media Access Control address filtering",
+                "controlCount": 1
+              },
+              {
+                "topic": "Static addressing",
+                "controlCount": 1
+              },
+              {
+                "topic": "Confidentiality and integrity of wireless network traffic",
+                "controlCount": 1
+              },
+              {
+                "topic": "Caching 802.1X authentication outcomes",
+                "controlCount": 1
+              },
+              {
+                "topic": "Fast Basic Service Set Transition",
+                "controlCount": 1
+              },
+              {
+                "topic": "Interference between wireless networks",
+                "controlCount": 1
+              },
+              {
+                "topic": "Protecting management frames on wireless networks",
+                "controlCount": 1
+              },
+              {
+                "topic": "Wireless network footprint",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Service continuity for online services",
+            "controlCount": 9,
+            "topics": [
+              {
+                "topic": "Cloud-based hosting of online services",
+                "controlCount": 1
+              },
+              {
+                "topic": "Capacity and availability planning and monitoring for online services",
+                "controlCount": 3
+              },
+              {
+                "topic": "Using content delivery networks",
+                "controlCount": 2
+              },
+              {
+                "topic": "Denial-of-service attack mitigation strategies",
+                "controlCount": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for cryptography",
+        "controlCount": 71,
+        "sections": [
+          {
+            "section": "Cryptographic fundamentals",
+            "controlCount": 12,
+            "topics": [
+              {
+                "topic": "Communications security doctrine",
+                "controlCount": 1
+              },
+              {
+                "topic": "High Assurance Cryptographic Equipment",
+                "controlCount": 1
+              },
+              {
+                "topic": "Cryptographic key management processes and procedures",
+                "controlCount": 1
+              },
+              {
+                "topic": "Cryptographic implementation assurance",
+                "controlCount": 4
+              },
+              {
+                "topic": "Data recovery",
+                "controlCount": 1
+              },
+              {
+                "topic": "Handling encrypted IT equipment and media",
+                "controlCount": 1
+              },
+              {
+                "topic": "Transporting cryptographic equipment",
+                "controlCount": 1
+              },
+              {
+                "topic": "Reporting cryptographic-related cyber security incidents",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Cryptographic algorithms",
+            "controlCount": 31,
+            "topics": [
+              {
+                "topic": "Using cryptographic algorithms",
+                "controlCount": 2
+              },
+              {
+                "topic": "Asymmetric cryptographic algorithms",
+                "controlCount": 1
+              },
+              {
+                "topic": "Using Diffie-Hellman",
+                "controlCount": 3
+              },
+              {
+                "topic": "Using Elliptic Curve Cryptography",
+                "controlCount": 1
+              },
+              {
+                "topic": "Using Elliptic Curve Diffie-Hellman",
+                "controlCount": 3
+              },
+              {
+                "topic": "Using the Elliptic Curve Digital Signature Algorithm",
+                "controlCount": 3
+              },
+              {
+                "topic": "Using post-quantum cryptographic algorithms",
+                "controlCount": 1
+              },
+              {
+                "topic": "Using the Module-Lattice-Based Digital Signature Algorithm",
+                "controlCount": 4
+              },
+              {
+                "topic": "Using the Module-Lattice-Based Key Encapsulation Mechanism",
+                "controlCount": 1
+              },
+              {
+                "topic": "Using Rivest-Shamir-Adleman",
+                "controlCount": 3
+              },
+              {
+                "topic": "Using Secure Hashing Algorithms",
+                "controlCount": 3
+              },
+              {
+                "topic": "Using symmetric cryptographic algorithms",
+                "controlCount": 3
+              },
+              {
+                "topic": "Transitioning to post-quantum cryptography",
+                "controlCount": 2
+              },
+              {
+                "topic": "Post-quantum traditional hybrid schemes",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Cryptographic protocols",
+            "controlCount": 2,
+            "topics": [
+              {
+                "topic": "Using cryptographic protocols",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Internet Protocol Security",
+            "controlCount": 9,
+            "topics": [
+              {
+                "topic": "Mode of operation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Protocol selection",
+                "controlCount": 1
+              },
+              {
+                "topic": "Key exchange",
+                "controlCount": 1
+              },
+              {
+                "topic": "Encryption algorithms",
+                "controlCount": 1
+              },
+              {
+                "topic": "Pseudorandom function",
+                "controlCount": 1
+              },
+              {
+                "topic": "Integrity algorithms",
+                "controlCount": 1
+              },
+              {
+                "topic": "Diffie-Hellman groups",
+                "controlCount": 1
+              },
+              {
+                "topic": "Security association lifetimes",
+                "controlCount": 1
+              },
+              {
+                "topic": "Perfect Forward Secrecy",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Secure Shell",
+            "controlCount": 7,
+            "topics": [
+              {
+                "topic": "Configuring Secure Shell",
+                "controlCount": 2
+              },
+              {
+                "topic": "Authentication mechanisms",
+                "controlCount": 2
+              },
+              {
+                "topic": "Automated remote access",
+                "controlCount": 2
+              },
+              {
+                "topic": "SSH-agent",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Secure/Multipurpose Internet Mail Extensions",
+            "controlCount": 1,
+            "topics": [
+              {
+                "topic": "Configuring Secure/Multipurpose Internet Mail Extensions",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Transport Layer Security",
+            "controlCount": 9,
+            "topics": [
+              {
+                "topic": "Configuring Transport Layer Security",
+                "controlCount": 9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for gateways",
+        "controlCount": 63,
+        "sections": [
+          {
+            "section": "Gateways",
+            "controlCount": 21,
+            "topics": [
+              {
+                "topic": "Implementing gateways",
+                "controlCount": 5
+              },
+              {
+                "topic": "System administrators for gateways",
+                "controlCount": 6
+              },
+              {
+                "topic": "System administration of gateways",
+                "controlCount": 2
+              },
+              {
+                "topic": "Authenticating to networks accessed via gateways",
+                "controlCount": 2
+              },
+              {
+                "topic": "Border Gateway Protocol routing security",
+                "controlCount": 2
+              },
+              {
+                "topic": "Gateway event logging",
+                "controlCount": 1
+              },
+              {
+                "topic": "Assessment of gateways",
+                "controlCount": 3
+              }
+            ]
+          },
+          {
+            "section": "Cross domain solutions",
+            "controlCount": 8,
+            "topics": [
+              {
+                "topic": "Implementing cross domain solutions",
+                "controlCount": 1
+              },
+              {
+                "topic": "Consultation on cross domain solutions",
+                "controlCount": 1
+              },
+              {
+                "topic": "Separation of data flows",
+                "controlCount": 3
+              },
+              {
+                "topic": "Cross domain solution use",
+                "controlCount": 1
+              },
+              {
+                "topic": "Cross domain solution event logging",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Firewalls",
+            "controlCount": 2,
+            "topics": [
+              {
+                "topic": "Using firewalls",
+                "controlCount": 2
+              }
+            ]
+          },
+          {
+            "section": "Web application firewalls",
+            "controlCount": 1,
+            "topics": [
+              {
+                "topic": "Using web application firewalls",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Diodes",
+            "controlCount": 4,
+            "topics": [
+              {
+                "topic": "Using diodes",
+                "controlCount": 4
+              }
+            ]
+          },
+          {
+            "section": "Web proxies",
+            "controlCount": 2,
+            "topics": [
+              {
+                "topic": "Using web proxies",
+                "controlCount": 1
+              },
+              {
+                "topic": "Web proxy event logging",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Web content filters",
+            "controlCount": 7,
+            "topics": [
+              {
+                "topic": "Using web content filters",
+                "controlCount": 3
+              },
+              {
+                "topic": "Transport Layer Security filtering",
+                "controlCount": 1
+              },
+              {
+                "topic": "Allowing and blocking access to domain names",
+                "controlCount": 3
+              }
+            ]
+          },
+          {
+            "section": "Content filtering",
+            "controlCount": 15,
+            "topics": [
+              {
+                "topic": "Performing content filtering",
+                "controlCount": 4
+              },
+              {
+                "topic": "Encrypted files",
+                "controlCount": 1
+              },
+              {
+                "topic": "Archive files",
+                "controlCount": 2
+              },
+              {
+                "topic": "Antivirus scanning",
+                "controlCount": 1
+              },
+              {
+                "topic": "Automated dynamic analysis",
+                "controlCount": 1
+              },
+              {
+                "topic": "Allowing specific content types",
+                "controlCount": 1
+              },
+              {
+                "topic": "Content validation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Content checking",
+                "controlCount": 1
+              },
+              {
+                "topic": "Content conversion",
+                "controlCount": 1
+              },
+              {
+                "topic": "Content sanitisation",
+                "controlCount": 1
+              },
+              {
+                "topic": "Validating file integrity",
+                "controlCount": 1
+              }
+            ]
+          },
+          {
+            "section": "Peripheral switches",
+            "controlCount": 3,
+            "topics": [
+              {
+                "topic": "Using peripheral switches",
+                "controlCount": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "guideline": "Guidelines for data transfers",
+        "controlCount": 14,
+        "sections": [
+          {
+            "section": "Data transfers",
+            "controlCount": 14,
+            "topics": [
+              {
+                "topic": "Data transfer processes and procedures",
+                "controlCount": 2
+              },
+              {
+                "topic": "Accountability for data transfers",
+                "controlCount": 1
+              },
+              {
+                "topic": "Manual import of data",
+                "controlCount": 2
+              },
+              {
+                "topic": "Authorising export of data",
+                "controlCount": 3
+              },
+              {
+                "topic": "Manual export of data",
+                "controlCount": 3
+              },
+              {
+                "topic": "Monitoring data import and export",
+                "controlCount": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

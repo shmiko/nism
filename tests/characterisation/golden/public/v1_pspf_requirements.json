@@ -1,0 +1,1013 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "2025",
+    "total": 209,
+    "limit": 50,
+    "offset": 0,
+    "count": 50,
+    "results": [
+      {
+        "id": "GOV-001",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "01. WoAG Protective Security Roles",
+        "title": "The Department of State supports portfolio entities to achieve and maintain a...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Department of State supports portfolio entities to achieve and maintain an acceptable level of protective security through advice and guidance on government security. (01. WoAG Protective Security Roles)"
+      },
+      {
+        "id": "GOV-002",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "01. WoAG Protective Security Roles",
+        "title": "The Accountable Authority complies with all Protective Security Directions.",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Accountable Authority complies with all Protective Security Directions. (01. WoAG Protective Security Roles)"
+      },
+      {
+        "id": "GOV-003",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "01. WoAG Protective Security Roles",
+        "title": "The Technical Authority Entity provides technical advice and guidance to supp...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Technical Authority Entity provides technical advice and guidance to support entities to achieve and maintain an acceptable level of protective security. (01. WoAG Protective Security Roles)"
+      },
+      {
+        "id": "GOV-004",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "01. WoAG Protective Security Roles",
+        "title": "The Shared Service Provider Entity supplies security services that help relev...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Shared Service Provider Entity supplies security services that help relevant entities achieve and maintain an acceptable level of security. (01. WoAG Protective Security Roles)"
+      },
+      {
+        "id": "GOV-005",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "01. WoAG Protective Security Roles",
+        "title": "The Shared Service Provider Entity develops, implements and maintains documen...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Shared Service Provider Entity develops, implements and maintains documented responsibilities and accountabilities for partnerships or security service arrangements with other entities. (01. WoAG Protective Security Roles)"
+      },
+      {
+        "id": "GOV-006",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "The Accountable Authority is answerable to their minister for the entity's pr...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Accountable Authority is answerable to their minister for the entity's protective security. (02. Entity Protective Security Roles and Responsibilities)"
+      },
+      {
+        "id": "GOV-007",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "The Accountable Authority is responsible for managing the security risks of t...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Accountable Authority is responsible for managing the security risks of their entity. (02. Entity Protective Security Roles and Responsibilities)"
+      },
+      {
+        "id": "GOV-008",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "A Chief Security Officer is appointed and empowered to oversee the entity's p...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "A Chief Security Officer is appointed and empowered to oversee the entity's protective security arrangements. (02. Entity Protective Security Roles and Responsibilities)"
+      },
+      {
+        "id": "GOV-010",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "The Chief Security Officer is accountable to the Accountable Authority for pr...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Chief Security Officer is accountable to the Accountable Authority for protective security matters. (02. Entity Protective Security Roles and Responsibilities)"
+      },
+      {
+        "id": "GOV-011",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "A Chief Information Security Officer is appointed to oversee the entity's cyb...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "A Chief Information Security Officer is appointed to oversee the entity's cyber security program and the cyber security for the entity’s most critical technology resources . (02. Entity Protective Security Roles and Responsibilities)"
+      },
+      {
+        "id": "GOV-012",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "The Chief Information Security Officer has the appropriate capability and exp...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Chief Information Security Officer has the appropriate capability and experience and holds a minimum security clearance of Negative Vetting 1. (02. Entity Protective Security Roles and Responsibilities)"
+      },
+      {
+        "id": "GOV-013",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "The Chief Information Security Officer is accountable to the Accountable Auth...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Chief Information Security Officer is accountable to the Accountable Authority for cyber security risks and how the entity’s cyber security program is managing these risks. (02. Entity Protective Security Roles and Responsibilities)"
+      },
+      {
+        "id": "GOV-014",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "Where appointed, security practitioners are appropriately skilled, empowered ...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Where appointed, security practitioners are appropriately skilled, empowered and resourced to perform their designated functions. (02. Entity Protective Security Roles and Responsibilities)"
+      },
+      {
+        "id": "GOV-015",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "Where appointed, security practitioners have access to training across govern...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Where appointed, security practitioners have access to training across government to maintain and upskill on new and emerging security issues. (02. Entity Protective Security Roles and Responsibilities)"
+      },
+      {
+        "id": "GOV-016",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "The Accountable Authority approves security governance arrangements that are ...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Accountable Authority approves security governance arrangements that are tailored to the entity’s size, complexity and risk environment. (02. Entity Protective Security Roles and Responsibilities)"
+      },
+      {
+        "id": "GOV-017",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "02. Entity Protective Security Roles and Responsibilities",
+        "title": "A dedicated security email address is established and monitored as the centra...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "A dedicated security email address is established and monitored as the central conduit for distribution of protective security-related information across the entity. (02. Entity Protective Security Roles and Responsibilities)"
+      },
+      {
+        "id": "GOV-018",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "03. Security Planning, Incidents and Training",
+        "title": "A security plan is developed, implemented and maintained to address the manda...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "A security plan is developed, implemented and maintained to address the mandatory elements of the plan. (03. Security Planning, Incidents and Training)"
+      },
+      {
+        "id": "GOV-019",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "03. Security Planning, Incidents and Training",
+        "title": "The Accountable Authority approves the entity's security plan.",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Accountable Authority approves the entity's security plan. (03. Security Planning, Incidents and Training)"
+      },
+      {
+        "id": "GOV-020",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "03. Security Planning, Incidents and Training",
+        "title": "The security plan is considered annually and reviewed at least every two year...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The security plan is considered annually and reviewed at least every two years to confirm its adequacy and ability to adapt to shifts in the entity's risk, threat or operating environment. (03. Security Planning, Incidents and Training)"
+      },
+      {
+        "id": "GOV-021",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "03. Security Planning, Incidents and Training",
+        "title": "Procedures are developed, implemented and maintained to ensure all elements o...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Procedures are developed, implemented and maintained to ensure all elements of the entity’s security plan are achieved. (03. Security Planning, Incidents and Training)"
+      },
+      {
+        "id": "GOV-022",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "03. Security Planning, Incidents and Training",
+        "title": "Develop, establish and implement security monitoring arrangements to identify...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Develop, establish and implement security monitoring arrangements to identify the effectiveness of the entity’s security plan and establish a continuous cycle of improvement. (03. Security Planning, Incidents and Training)"
+      },
+      {
+        "id": "GOV-023",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "03. Security Planning, Incidents and Training",
+        "title": "The Accountable Authority and Chief Security Officer develop, implement and m...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Accountable Authority and Chief Security Officer develop, implement and maintain a program to foster a positive security culture in the entity and support the secure delivery of government business. (03. Security Planning, Incidents and Training)"
+      },
+      {
+        "id": "GOV-024",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "03. Security Planning, Incidents and Training",
+        "title": "Security awareness training is provided to personnel, including contractors, ...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Security awareness training is provided to personnel, including contractors, at engagement and annually thereafter. (03. Security Planning, Incidents and Training)"
+      },
+      {
+        "id": "GOV-025",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "03. Security Planning, Incidents and Training",
+        "title": "Targeted security training is provided to personnel, including contractors, i...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Targeted security training is provided to personnel, including contractors, in specialist or high-risk positions. (03. Security Planning, Incidents and Training)"
+      },
+      {
+        "id": "GOV-026",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "03. Security Planning, Incidents and Training",
+        "title": "Procedures are developed, implemented and maintained to ensure security incid...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Procedures are developed, implemented and maintained to ensure security incidents are responded to and managed. (03. Security Planning, Incidents and Training)"
+      },
+      {
+        "id": "GOV-027",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "03. Security Planning, Incidents and Training",
+        "title": "Security incident management and response plans are incorporated into the ent...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Security incident management and response plans are incorporated into the entity’s business continuity arrangements. (03. Security Planning, Incidents and Training)"
+      },
+      {
+        "id": "GOV-028",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "03. Security Planning, Incidents and Training",
+        "title": "Significant or externally reportable security incidents and referral obligati...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Significant or externally reportable security incidents and referral obligations are reported to the relevant authority (or authorities) within the applicable timeframe. (03. Security Planning, Incidents and Training)"
+      },
+      {
+        "id": "GOV-029",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "03. Security Planning, Incidents and Training",
+        "title": "Procedures are developed, implemented and maintained to investigate security ...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Procedures are developed, implemented and maintained to investigate security incidents in accordance with the principles of the Australian Government Investigations Standards. (03. Security Planning, Incidents and Training)"
+      },
+      {
+        "id": "GOV-030",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "03. Security Planning, Incidents and Training",
+        "title": "The principles of procedural fairness are applied to all security investigati...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The principles of procedural fairness are applied to all security investigations, with due regard to national security considerations (03. Security Planning, Incidents and Training)"
+      },
+      {
+        "id": "GOV-031",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "04. Protective Security Reporting",
+        "title": "The annual protective security report is provided to the entity’s Minister.",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The annual protective security report is provided to the entity’s Minister. (04. Protective Security Reporting)"
+      },
+      {
+        "id": "GOV-032",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "04. Protective Security Reporting",
+        "title": "The annual protective security report is submitted to the Department of Home ...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The annual protective security report is submitted to the Department of Home Affairs. (04. Protective Security Reporting)"
+      },
+      {
+        "id": "GOV-033",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "04. Protective Security Reporting",
+        "title": "The Accountable Authority approves the entity’s annual protective security re...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Accountable Authority approves the entity’s annual protective security report and confirms that they have verified the report’s content. (04. Protective Security Reporting)"
+      },
+      {
+        "id": "GOV-034",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "04. Protective Security Reporting",
+        "title": "Entities cooperate with the Department of Home Affairs’ assurance activities ...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Entities cooperate with the Department of Home Affairs’ assurance activities to review annual protective security reports. (04. Protective Security Reporting)"
+      },
+      {
+        "id": "GOV-035",
+        "domain": "governance",
+        "domainLabel": "Governance",
+        "section": "04. Protective Security Reporting",
+        "title": "The annual Cyber Security Survey is submitted to the Australian Signals Direc...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The annual Cyber Security Survey is submitted to the Australian Signals Directorate. (04. Protective Security Reporting)"
+      },
+      {
+        "id": "RISK-036",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "05. Security Risk Management",
+        "title": "The Accountable Authority determines their entity’s tolerance for security ri...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Accountable Authority determines their entity’s tolerance for security risks and documents in the security plan. (05. Security Risk Management)"
+      },
+      {
+        "id": "RISK-037",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "05. Security Risk Management",
+        "title": "A risk steward (or manager) is identified for each security risk or category ...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "A risk steward (or manager) is identified for each security risk or category of security risk, including shared risks. (05. Security Risk Management)"
+      },
+      {
+        "id": "RISK-038",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "05. Security Risk Management",
+        "title": "The Accountable Authority considers the impact that their security risk manag...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The Accountable Authority considers the impact that their security risk management decisions could potentially have on other entities, and shares information on risks where appropriate. (05. Security Risk Management)"
+      },
+      {
+        "id": "RISK-039",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "06. Third Party Risk Management",
+        "title": "The entity is accountable for the management of security risks arising from p...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "The entity is accountable for the management of security risks arising from procuring goods and services and ensures procurement and contract decisions do not expose the entity or the Australian Government to an unacceptable level of risk. (06. Third Party Risk Management)"
+      },
+      {
+        "id": "RISK-040",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "06. Third Party Risk Management",
+        "title": "Procurement, contracts and third-party outsourced arrangements contain propor...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Procurement, contracts and third-party outsourced arrangements contain proportionate security terms and conditions to ensure service providers, contractors and subcontractors comply with relevant PSPF Requirements and avoid exposing the entity or the Australian Government to an unacceptable level of risk. (06. Third Party Risk Management)"
+      },
+      {
+        "id": "RISK-041",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "06. Third Party Risk Management",
+        "title": "Entity ensures service providers, contractors and subcontractors comply with ...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Entity ensures service providers, contractors and subcontractors comply with relevant PSPF Requirements as detailed by the entity. (06. Third Party Risk Management)"
+      },
+      {
+        "id": "RISK-042",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "06. Third Party Risk Management",
+        "title": "Contractual security terms and conditions require service providers to report...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Contractual security terms and conditions require service providers to report any actual or suspected security incidents to the entity, and follow reasonable direction from the entity arising from incident investigations. (06. Third Party Risk Management)"
+      },
+      {
+        "id": "RISK-043",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "06. Third Party Risk Management",
+        "title": "Government entities providing outsourced services provide IRAP assessment rep...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Government entities providing outsourced services provide IRAP assessment reports to the government entities consuming, or looking to consume, their services. (06. Third Party Risk Management)"
+      },
+      {
+        "id": "RISK-044",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "06. Third Party Risk Management",
+        "title": "Contract security terms and conditions are monitored and reviewed to ensure t...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Contract security terms and conditions are monitored and reviewed to ensure the specified security controls, terms and conditions are implemented, operated and maintained by the contracted provider, including any subcontractors, over the life of a contract. (06. Third Party Risk Management)"
+      },
+      {
+        "id": "RISK-045",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "06. Third Party Risk Management",
+        "title": "Contractual terms and conditions include appropriate security arrangements fo...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Contractual terms and conditions include appropriate security arrangements for the completion or termination of the contract. (06. Third Party Risk Management)"
+      },
+      {
+        "id": "RISK-046",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "06. Third Party Risk Management",
+        "title": "Procurement and contract decisions consider the security risks before engagin...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Procurement and contract decisions consider the security risks before engaging providers operating under foreign ownership, control or influence, and in response to any developments during the contract period that may give rise to foreign ownership, control or influence risks. (06. Third Party Risk Management)"
+      },
+      {
+        "id": "RISK-047",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "06. Third Party Risk Management",
+        "title": "Security risks arising from contractual arrangements for the provision of goo...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Security risks arising from contractual arrangements for the provision of goods and services are managed, reassessed and adjusted over the life of a contract. (06. Third Party Risk Management)"
+      },
+      {
+        "id": "RISK-048",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "06. Third Party Risk Management",
+        "title": "Secure and verifiable third-party vendors, providers, partners and associated...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Secure and verifiable third-party vendors, providers, partners and associated services are used unless business operations require use, and the residual risks are managed and approved by the Chief Information Security Officer (06. Third Party Risk Management)"
+      },
+      {
+        "id": "RISK-049",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "07. Countering Foreign Interference and Espionage",
+        "title": "Entities manage the security risks associated with engaging with foreign part...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Entities manage the security risks associated with engaging with foreign partners. (07. Countering Foreign Interference and Espionage)"
+      },
+      {
+        "id": "RISK-050",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "07. Countering Foreign Interference and Espionage",
+        "title": "Personnel do not publicise their security clearance level on social media pla...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "Personnel do not publicise their security clearance level on social media platforms, including employment-focused platforms such as LinkedIn. (07. Countering Foreign Interference and Espionage)"
+      },
+      {
+        "id": "RISK-051",
+        "domain": "risk",
+        "domainLabel": "Risk",
+        "section": "07. Countering Foreign Interference and Espionage",
+        "title": "An insider threat program is implemented by entities that manage Baseline to ...",
+        "revision": 1,
+        "updated": "2025",
+        "applicability": [
+          "ALL"
+        ],
+        "markings": [
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "An insider threat program is implemented by entities that manage Baseline to Positive Vetting security clearance subjects, to manage the risk of insider threat in the entity. (07. Countering Foreign Interference and Espionage)"
+      }
+    ]
+  }
+}
