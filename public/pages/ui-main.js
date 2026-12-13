@@ -286,7 +286,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // 5. Load script files sequentially (always advance idx to avoid infinite loops)
   var files = [
     'explorer.js', 'megaMenu.js', 'globalSearch.js', 'filterReset.js', 'cardActions.js', 'homeReadiness.js', 'vendor/qrcode.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
-    'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'cps234.js', 'iso.js', 'zta.js', 'asvs.js', 'glossary.js', 'reports.js'
+    'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'cps234.js', 'iso.js', 'zta.js', 'asvs.js', 'glossary.js', 'reports.js', 'guideWizard.js'
   ];
   var loadedFiles = 0;
 
@@ -302,7 +302,7 @@ document.addEventListener('DOMContentLoaded', function () {
   files.forEach(function (file) {
     var script = document.createElement('script');
     script.async = false;
-    script.src = apiBase + '/ui-assets/' + file + '?v=80';
+    script.src = apiBase + '/ui-assets/' + file + '?v=81';
     script.onload = onScriptSettled;
     script.onerror = onScriptSettled;
     document.body.appendChild(script);

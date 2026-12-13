@@ -229,7 +229,24 @@ test('/db-health reports only connected or error, never the driver message', asy
 });
 
 test('no backup pages or Windows download markers are served from the repository', () => {
-  const { execFileSync } = require('node:child_process');
-  const tracked = execFileSync('git', ['ls-files'], { cwd: require('node:path').join(__dirname, '..'), encoding: 'utf8' }).split('\n');
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.join(__dirname, '..');
+  let tracked = [];
+  try {
+    const { execFileSync } = require('node:child_process');
+    tracked = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split('\n');
+  } catch {
+    function walk(dir) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.name === 'node_modules' || entry.name === '.git') continue;
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else tracked.push(path.relative(root, full));
+      }
+    }
+    walk(root);
+  }
   assert.deepEqual(tracked.filter((f) => /Zone\.Identifier|_backup\.html$/i.test(f)), []);
 });
+

@@ -152,8 +152,16 @@ function bearerTokenFrom(req) {
 
 function cookieOptions(req) {
   const secure = Boolean(req.secure || req.headers['x-forwarded-proto'] === 'https');
+  const fwdHost = String(req.headers['x-forwarded-host'] || req.headers['host'] || '');
+  const isAiStudio = Boolean(
+    fwdHost.includes('.run.app') ||
+    req.headers['sec-fetch-dest'] === 'iframe'
+  );
   // The app answers at /nism (production) and / (local): scope the cookie to where it was set.
   const path = String(req.originalUrl || '').startsWith('/nism/') ? '/nism' : '/';
+  if (isAiStudio && secure) {
+    return { httpOnly: true, secure: true, sameSite: 'none', partitioned: true, path };
+  }
   return { httpOnly: true, secure, sameSite: 'strict', path };
 }
 

@@ -151,7 +151,7 @@ api.get(/^\/(ui|ui-classic|drone|api)\/$/, (req, res) => {
   res.redirect(301, `${req.baseUrl || ''}/${req.params[0]}${query}`);
 });
 api.get('/', (req, res) => res.redirect((req.baseUrl || '') + '/ui'));
-api.get('/ui', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index2.html')));
+api.get(['/ui', '/index.html'], (req, res) => res.sendFile(path.join(__dirname, 'public', 'index2.html')));
 api.get('/ui-classic', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index_classic.html')));
 api.get('/drone', (req, res) => res.sendFile(path.join(__dirname, 'public', 'drone.html')));
 api.use('/oscal', createOscalRouter());

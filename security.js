@@ -8,6 +8,11 @@ const ALLOWED_ORIGINS = new Set([
 
 function getAllowedOrigins() {
   const set = new Set(ALLOWED_ORIGINS);
+  if (process.env.APP_URL) {
+    try {
+      set.add(new URL(process.env.APP_URL).origin);
+    } catch {}
+  }
   if (process.env.ALLOWED_ORIGINS) {
     for (const o of process.env.ALLOWED_ORIGINS.split(',')) {
       const clean = o.trim();
@@ -15,6 +20,14 @@ function getAllowedOrigins() {
     }
   }
   return set;
+}
+
+function isOriginAllowed(origin, allowedOrigins) {
+  if (!origin) return false;
+  if (allowedOrigins.has(origin)) return true;
+  if (/^https:\/\/ais-(?:dev|pre)-[a-z0-9-]+\.[a-z0-9-]+\.run\.app$/i.test(origin)) return true;
+  if (origin === 'https://aistudio.google.com' || origin === 'https://makersuite.google.com') return true;
+  return false;
 }
 
 const AUTH_PATH_REGEX = /^\/(?:nism\/)?v1\/auth(?:\/|$)/i;
@@ -28,20 +41,40 @@ function isPublicReadRoute(req) {
 /**
  * Content-Security-Policy (ISM-1424, OWASP ASVS 5.0 V3.4).
  *
- * BASELINE_CSP is enforced now: it blocks framing (clickjacking), plugins, <base>
+ * BASELINE_CSP is enforced now: it blocks unauthorized framing (clickjacking), plugins, <base>
  * hijacking and form posts to other sites, none of which the app uses.
  *
- * TARGET_CSP is the full policy. The pages still use inline <script> blocks and
- * inline event handlers, so it is sent as Content-Security-Policy-Report-Only:
- * browsers report what it would block (to /v1/csp-report) without blocking it.
+ * When running inside AI Studio (or when FRAME_ANCESTORS is set), frame-ancestors is
+ * customized to allow AI Studio's host to embed the preview, and X-Frame-Options: DENY is
+ * omitted so the browser allows the iframe.
+ *
+ * TARGET_CSP is the full policy sent as Content-Security-Policy-Report-Only.
  * Once the reports show nothing, set CSP_ENFORCE=on to enforce it.
  */
-const BASELINE_CSP = [
-  "frame-ancestors 'none'",
+function getFrameAncestors(req) {
+  if (process.env.FRAME_ANCESTORS) {
+    return process.env.FRAME_ANCESTORS.trim().replace(/;$/, '');
+  }
+  const fwdHost = req ? String(req.headers['x-forwarded-host'] || req.headers['host'] || '') : '';
+  const isAiStudio = Boolean(
+    process.env.CSP_HEADER_VALUE &&
+    (
+      fwdHost.includes('.run.app') ||
+      (req && req.headers['sec-fetch-dest'] === 'iframe') ||
+      (process.env.APP_URL && process.env.APP_URL.includes('.run.app') && req && req.headers['x-forwarded-proto'])
+    )
+  );
+  if (isAiStudio && process.env.CSP_HEADER_VALUE) {
+    return process.env.CSP_HEADER_VALUE.trim().replace(/;$/, '');
+  }
+  return "frame-ancestors 'none'";
+}
+
+const BASE_CSP_DIRECTIVES = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-].join('; ');
+];
 
 const TARGET_CSP_DIRECTIVES = [
   "default-src 'self'",
@@ -55,8 +88,15 @@ const TARGET_CSP_DIRECTIVES = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  "frame-ancestors 'none'",
 ];
+
+function buildBaselineCsp(frameAncestors) {
+  return [frameAncestors, ...BASE_CSP_DIRECTIVES].join('; ');
+}
+
+function buildTargetCsp(frameAncestors, req) {
+  return [...TARGET_CSP_DIRECTIVES, frameAncestors, `report-uri ${cspReportPath(req)}`].join('; ');
+}
 
 function cspEnforced() {
   return isOn('CSP_ENFORCE');
@@ -68,11 +108,12 @@ function cspReportPath(req) {
 }
 
 function setContentSecurityPolicy(req, res) {
-  const target = TARGET_CSP_DIRECTIVES.concat(`report-uri ${cspReportPath(req)}`).join('; ');
+  const fa = getFrameAncestors(req);
+  const target = buildTargetCsp(fa, req);
   if (cspEnforced()) {
     res.setHeader('Content-Security-Policy', target);
   } else {
-    res.setHeader('Content-Security-Policy', BASELINE_CSP);
+    res.setHeader('Content-Security-Policy', buildBaselineCsp(fa));
     res.setHeader('Content-Security-Policy-Report-Only', target);
   }
 }
@@ -80,9 +121,18 @@ function setContentSecurityPolicy(req, res) {
 function securityHeaders(req, res, next) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+  const fa = getFrameAncestors(req);
+  const blocksFraming = fa === "frame-ancestors 'none'";
+
   // X-Frame-Options for browsers that predate CSP frame-ancestors (ISM-1424 names both).
-  res.setHeader('X-Frame-Options', 'DENY');
-  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  // When framing is allowed for specific ancestors (e.g. AI Studio preview), X-Frame-Options: DENY
+  // must not be set, as it would override CSP and prevent the allowed ancestor from embedding the app.
+  if (blocksFraming) {
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  }
+
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
   setContentSecurityPolicy(req, res);
   // A response to a request that carries a credential (or a cookie) is about that user, and the
@@ -98,7 +148,7 @@ function securityHeaders(req, res, next) {
   const origin = req.headers.origin;
   const allowedOrigins = getAllowedOrigins();
 
-  if (origin && allowedOrigins.has(origin)) {
+  if (origin && isOriginAllowed(origin, allowedOrigins)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   } else if (isPublicReadRoute(req)) {
@@ -222,4 +272,4 @@ function createCspReportHandler() {
   }];
 }
 
-module.exports = { securityHeaders, createRateLimiter, sendInternalError, createCspReportHandler };
+module.exports = { securityHeaders, createRateLimiter, sendInternalError, createCspReportHandler, getFrameAncestors };

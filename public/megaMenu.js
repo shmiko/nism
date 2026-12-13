@@ -591,6 +591,7 @@
 
         <div class="mega-quick-bar">
           <span class="mega-quick-lbl">Live Workspaces:</span>
+          <button type="button" class="mega-quick-chip guide-cta" id="megaGuideQuickBtn">Guided Setup &rarr;</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="explorer">ISM</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="pspf">PSPF</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="nist">NIST 800-53</button>
@@ -640,6 +641,13 @@
         if (window.switchGrcTab) window.switchGrcTab(chip.dataset.quickTab);
       });
     });
+    const guideChip = megaPanelEl.querySelector('#megaGuideQuickBtn');
+    if (guideChip) {
+      guideChip.addEventListener('click', () => {
+        closeMegaMenu();
+        if (window.openGuideWizard) window.openGuideWizard();
+      });
+    }
   }
 
   function renderMobileTaxonomy() {
@@ -647,6 +655,12 @@
     if (!host) return;
     const stats = countStats();
     host.innerHTML = `
+      <div class="mob-au-quick">
+        <div class="mob-tax-title">Need Help Choosing?</div>
+        <div class="mob-au-chips">
+          <button type="button" class="mob-au-chip guide-cta" id="mobGuideQuickBtn">Guided Setup &rarr;</button>
+        </div>
+      </div>
       <div class="mob-au-quick">
         <div class="mob-tax-title">AU Core Quick Access</div>
         <div class="mob-au-chips">
@@ -696,6 +710,15 @@
     host.querySelectorAll('[data-mob-id]').forEach((btn) => {
       btn.addEventListener('click', () => handleItemSelect(btn.dataset.mobId));
     });
+    const mobGuideBtn = host.querySelector('#mobGuideQuickBtn');
+    if (mobGuideBtn) {
+      mobGuideBtn.addEventListener('click', () => {
+        const topNav = document.querySelector('.top-nav');
+        const toggle = document.getElementById('navMenuToggle');
+        if (topNav && topNav.classList.contains('nav-open') && toggle) toggle.click();
+        if (window.openGuideWizard) window.openGuideWizard();
+      });
+    }
   }
 
   window.syncMegaMenuActive = function (tabName) {

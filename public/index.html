@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GRC Command Center</title>
+  <meta name="description" content="Multi-framework cybersecurity compliance and Statement of Applicability platform supporting ISM, PSPF, NIST 800-53, NIST 800-207 (ZTA), OWASP ASVS 5.0, E8, DISP, FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, APRA CPS 234, and ISO 27001/27002." />
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
+  <link id="mainStylesLink" rel="stylesheet" href="ui-assets/styles2.css?v=77" />
+  <script src="ui-assets/pages/base.js?v=1"></script>
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="top-nav">
+    <a id="brandHomeLink" href="#" class="brand" style="text-decoration:none; color:inherit;">
+      <img id="brandLogo" src="/nism/ui-assets/grccommand.svg" alt="Logo" style="width:28px;height:28px;">
+      <span>GRC Command Center</span>
+    </a>
+    <div id="primaryNavMenu" class="nav-tabs tabs">
+      <button class="tab-btn active" data-tab="home">Snapshot</button>
+      <div id="auCoreWrap" class="nav-dd-wrap">
+        <button type="button" id="auCoreBtn" class="tab-btn fw-mega-trigger" title="Quick access to Australian Core Frameworks (ISM, Essentials/E8, PSPF, DISP, AESCSF, IRAP)" aria-expanded="false" aria-controls="auMenuPanel">
+          <span>AU Core</span>
+          <span id="auCoreActiveTag" class="fw-mega-active-tag"></span>
+          <span class="fw-mega-caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <div id="auMenuPanel" class="au-menu-panel" aria-hidden="true"></div>
+      </div>
+      <button type="button" id="fwMegaBtn" class="tab-btn fw-mega-trigger" aria-expanded="false" aria-controls="fwMegaPanel">
+        <span>Frameworks</span>
+        <span id="fwMegaActiveTag" class="fw-mega-active-tag"></span>
+        <span class="fw-mega-caret" aria-hidden="true">&#9662;</span>
+      </button>
+      <button class="tab-btn" data-tab="soa">GRC Workspace</button>
+      <button class="tab-btn" data-tab="reports">Reports</button>
+      <button class="tab-btn" data-tab="glossary">Glossary</button>
+      <a id="navDroneLink" class="tab-btn ext-link" href="#">Drone</a>
+      <a id="navOscalLink" class="tab-btn ext-link" href="#">OSCAL Viewer</a>
+      <a id="navApiLink" class="tab-btn ext-link" href="#">API Docs</a>
+      <div id="mobileFrameworksTaxonomy" class="mob-tax-wrap"></div>
+    </div>
+    <button type="button" id="globalSearchTrigger" class="nav-search-btn" title="Search across all live catalogs (Ctrl+K or /)" aria-label="Search across all frameworks">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <span class="nav-search-label">Search All</span>
+      <kbd class="gs-kbd">Ctrl+K</kbd>
+    </button>
+    <button type="button" id="navMenuToggle" class="nav-menu-toggle" aria-expanded="false" aria-controls="primaryNavMenu" aria-label="Toggle navigation menu">
+      <span class="nav-toggle-label" id="navActiveLabel">Snapshot</span>
+      <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </header>
+
+  <main class="app-container">
+    <!-- TAB 0: MODERN INTRODUCTION / OVERVIEW -->
+    <div id="tab-home" class="tab-panel active">
+      <div class="intro-shell">
+        <section class="hero-banner">
+          <div class="hero-split">
+            <div class="hero-main">
+              <div class="hero-pill">&#9670; Multi-Framework Security &amp; Compliance Platform</div>
+              <h1 class="hero-title">GRC Command Center</h1>
+              <p class="hero-sub">
+                Search live frameworks, standards, and policies, track release changes, monitor system readiness, and manage Statements of Applicability (SoA), control crosswalks, RAID risks, and UAS fleets from one unified workspace.
+              </p>
+              <div class="hero-search-wrap">
+                <form id="heroGlobalSearchForm" class="hero-search-form">
+                  <input type="text" id="heroGlobalSearchInput" class="hero-search-input" placeholder='Search live frameworks, standards &amp; policies (e.g. "MFA", "ISM-1507", "AC-2")...' aria-label="Search across all live frameworks" />
+                  <button type="submit" id="heroGlobalSearchBtn" class="btn primary">Search Live</button>
+                </form>
+                <div class="hero-search-chips">
+                  <span>Quick topics:</span>
+                  <button type="button" class="hero-search-chip" data-hero-search="MFA">MFA</button>
+                  <button type="button" class="hero-search-chip" data-hero-search="encryption">Encryption</button>
+                  <button type="button" class="hero-search-chip" data-hero-search="logging">Logging</button>
+                  <button type="button" class="hero-search-chip" data-hero-search="patching">Patching</button>
+                  <button type="button" class="hero-search-chip" data-hero-search="OT">OT / ICS</button>
+                </div>
+              </div>
+              <div class="hero-actions">
+                <button type="button" class="hero-btn-primary" id="openGuideWizardBtn">Not sure where to start? Guided Setup &rarr;</button>
+                <button type="button" class="hero-btn-ghost" data-go-tab="soa">Open GRC Workspace (SoA)</button>
+                <button type="button" class="hero-btn-ghost" data-go-tab="explorer">Explore ISM</button>
+                <button type="button" class="hero-btn-ghost" data-go-tab="e8">E8 / Essentials</button>
+                <a id="introHeroDroneBtn" class="hero-btn-ghost" href="#">Drone Fleet</a>
+                <a id="introApiBtn" class="hero-btn-ghost" href="#">REST API Docs</a>
+              </div>
+            </div>
+            <aside id="heroLiveSearchScope" class="hero-live-panel" aria-label="Live Searchable Catalogs">
+              <div class="hero-live-panel-head">
+                <div class="hero-live-title-row">
+                  <span class="hero-live-badge"><span class="live-dot" aria-hidden="true"></span> Loading Live Index...</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="hero-metric-val" id="heroMetricLiveCount">Live Catalogs</div>
+              <div class="hero-metric-lbl" id="heroMetricLiveList">Auto-synced live controls index</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">Release Diffing</div>
+              <div class="hero-metric-lbl">Track Added, Updated &amp; Removed controls</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">SoA &amp; RAID Log</div>
+              <div class="hero-metric-lbl">Per-system assessments, risks &amp; mitigations</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">Fleet &amp; REST API</div>
+              <div class="hero-metric-lbl">UAS compliance, crosswalks &amp; CSV/JSON export</div>
+            </div>
+          </div>
+        </section>
+
+        <div id="snapshotReadiness"></div>
+
+        <div class="intro-section-head">
+          <h2>Security Frameworks &amp; Standards</h2>
+          <span>Browse requirements, filter by scope or maturity, and compare releases</span>
+        </div>
+
+        <section class="intro-grid-3">
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">Australian Cyber</span>
+                <span class="meta-line">OSCAL Catalogs</span>
+              </div>
+              <h3>ISM Explore &amp; Compare</h3>
+              <p>Browse Australian Information Security Manual publications, filter by marking and Essential Eight maturity, and compare changes between releases.</p>
+              <ul class="intro-list">
+                <li>Filter by <code>NC</code>, <code>OS</code>, <code>P</code>, <code>S</code>, <code>TS</code> &amp; <code>ML1–ML3</code></li>
+                <li>Diff Added, Updated &amp; Removed controls</li>
+                <li>Export filtered lists or diffs to CSV</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="explorer">Open ISM &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">Australian Gov</span>
+                <span class="meta-line">6 Domains</span>
+              </div>
+              <h3>PSPF Requirements</h3>
+              <p>Inspect Protective Security Policy Framework obligations across Governance, Risk, Information, Technology, Personnel, and Physical security.</p>
+              <ul class="intro-list">
+                <li>Filter by entity type (<code>ALL</code>, <code>NCE</code>, <code>CCE</code>)</li>
+                <li>Filter by domain, section &amp; security marking</li>
+                <li>Compare updates across PSPF releases</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="pspf">Open PSPF &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag purple">US Federal</span>
+                <span class="meta-line">SP 800-53 Rev. 5</span>
+              </div>
+              <h3>NIST 800-53</h3>
+              <p>Search NIST SP 800-53 control families, base controls, and control enhancements complete with resolved parameters and supplemental guidance.</p>
+              <ul class="intro-list">
+                <li>Filter by Control Family &amp; Baseline</li>
+                <li>Toggle control enhancements on/off</li>
+                <li>Direct JSON &amp; CSV export endpoints</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="nist">Open NIST 800-53 &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">ASD / ACSC</span>
+                <span class="meta-line">Essentials (2026) &amp; E8 (ML1–ML3)</span>
+              </div>
+              <h3>E8 / ASD Essentials</h3>
+              <p>Switch between ASD's new principles-based <b>ASD Essentials</b> framework (Enterprise IT, OT &amp; Cloud across 8 domains) and the legacy <b>Essential Eight</b> Maturity Model.</p>
+              <ul class="intro-list">
+                <li><b>ASD Essentials (Oct 2026):</b> 8 Domains, 5 Functions &amp; Priority Phases 1–3</li>
+                <li>Chapters for Enterprise IT, Operational Technology (OT) &amp; Cloud</li>
+                <li><b>Essential Eight (2024):</b> 8 mitigation strategies across <code>ML1</code>–<code>ML3</code> &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="e8">Open E8 / ASD Essentials &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag green">Defence Industry</span>
+                <span class="meta-line">Entry &bull; Levels 1–3</span>
+              </div>
+              <h3>DISP Framework</h3>
+              <p>Review Defence Industry Security Program requirements across Governance, Personnel, Physical, and Information &amp; Cyber Security pillars.</p>
+              <ul class="intro-list">
+                <li>Filter by Governance, Personnel, Physical &amp; Cyber</li>
+                <li>Filter by <code>Entry</code> and <code>Level 1–3</code> tiers</li>
+                <li>Keyword search &amp; JSON endpoint access</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="disp">Open DISP &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag purple">Cryptographic &amp; PIV</span>
+                <span class="meta-line">140-3 &bull; 199 &bull; 200 &bull; 201-3</span>
+              </div>
+              <h3>FIPS Suite</h3>
+              <p>Review Federal Information Processing Standards covering cryptographic modules, impact categorization, minimum baselines, and PIV identity.</p>
+              <ul class="intro-list">
+                <li>Interactive cards for each FIPS standard</li>
+                <li>Filter by Security Level 1–4 or Impact tier</li>
+                <li>Includes implementation guidance &amp; references</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="fips">Open FIPS &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag green">Australian Energy</span>
+                <span class="meta-line">11 Domains &bull; MIL 1–3</span>
+              </div>
+              <h3>AESCSF v2 Framework</h3>
+              <p>Inspect Australian Energy Sector Cyber Security Framework IT &amp; OT practices and anti-patterns across all 11 AEMO critical infrastructure domains.</p>
+              <ul class="intro-list">
+                <li>Filter by domain, <code>MIL-1–3</code> &amp; Security Profile (<code>SP-1–3</code>)</li>
+                <li>Separate Practice &amp; Anti-Pattern views</li>
+                <li>OT/IT guidance, SOCI refs &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="aescsf">Open AESCSF &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag purple">NATO Coalition &amp; DCS</span>
+                <span class="meta-line">STANAGs &bull; CDC &bull; C-M(2002)49</span>
+              </div>
+              <h3>NATO Standards &amp; Directives</h3>
+              <p>Inspect NATO Data-Centric Security (STANAG 4774/4778/5678), Core Metadata (5636), NISP &amp; FMN, CDC cyber defence, CIS security, and STANAG 4586 UAS.</p>
+              <ul class="intro-list">
+                <li>Filter by standard pillar, category &amp; DCS/classification tier</li>
+                <li>Covers CDC, AJP-3.20, DCRA &amp; AC/322 directives</li>
+                <li>One-click SoA linkage, guidance &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="nato">Open NATO &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">ASD Assessment</span>
+                <span class="meta-line">5 Stages &bull; HCF &amp; ATO</span>
+              </div>
+              <h3>IRAP (Australia)</h3>
+              <p>Track ASD Information Security Registered Assessors Program governance, Stage 1 scoping, Stage 2 testing, IRAP report findings, and 24-month re-assessments.</p>
+              <ul class="intro-list">
+                <li>Filter by stage, <code>PROTECTED</code>, <code>SECRET+</code> &amp; <code>Cloud / HCF</code></li>
+                <li>Includes assessor CoI, POA&amp;M &amp; AO guidance</li>
+                <li>One-click SoA assessment &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="irap">Open IRAP &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag purple">AICPA Audit</span>
+                <span class="meta-line">CC1&ndash;CC9 &bull; A &bull; PI &bull; C &bull; P</span>
+              </div>
+              <h3>SOC 2 (Trust Services)</h3>
+              <p>Browse AICPA Trust Services Criteria across Security (Common Criteria CC1&ndash;CC9), Availability, Processing Integrity, Confidentiality, and Privacy.</p>
+              <ul class="intro-list">
+                <li>Filter by TSC series (<code>CC6</code>, <code>CC7</code>, <code>A1</code>, <code>P1&ndash;P8</code>)</li>
+                <li>Type I / Type II audit evidence &amp; points of focus</li>
+                <li>One-click SoA assessment &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="soc2">Open SOC 2 &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">Australian Finance</span>
+                <span class="meta-line">Paras 1&ndash;37 &bull; CPG 234</span>
+              </div>
+              <h3>APRA CPS 234 (InfoSec)</h3>
+              <p>Inspect Australian Prudential Regulation Authority CPS 234 obligations across Board governance, asset classification, third-party controls, testing &amp; notifications.</p>
+              <ul class="intro-list">
+                <li>72-hour incident &amp; 10-day weakness notifications</li>
+                <li>CPG 234 guidance &amp; tripartite audit evidence</li>
+                <li>One-click SoA assessment &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="cps234">Open CPS 234 &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-card-body">
+              <div class="intro-card-top">
+                <span class="intro-tag">International Standard</span>
+                <span class="meta-line">118 Controls &bull; 2022</span>
+              </div>
+              <h3>ISO/IEC 27001 &amp; 27002</h3>
+              <p>Explore ISO/IEC 27001:2022 Clauses 4&ndash;10 ISMS requirements alongside all 93 Annex A controls across Organisational, People, Physical, and Technological themes.</p>
+              <ul class="intro-list">
+                <li>Clauses 4&ndash;10 (Context, Leadership, Risk, Operations, Improvement)</li>
+                <li>ISO 27002 Annex A 5.1&ndash;8.34 controls &amp; 5 attribute types</li>
+                <li>Statement of Applicability (SoA) tracking &amp; crosswalks</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="iso">Open ISO &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-card-body">
+              <div class="intro-card-top">
+                <span class="intro-tag purple">Zero Trust Reference</span>
+                <span class="meta-line">SP 800-207 &bull; 49 Items</span>
+              </div>
+              <h3>NIST SP 800-207 (ZTA)</h3>
+              <p>Reference model for Zero Trust Architecture covering the 7 tenets, PE/PA/PEP logical components, deployment models, trust algorithms, and 7-step migration.</p>
+              <ul class="intro-list">
+                <li>Control plane (<code>PE</code>, <code>PA</code>) vs. data plane (<code>PEP</code>)</li>
+                <li>EIG, Micro-Segmentation, SDP &amp; enclave models</li>
+                <li>Trust algorithm inputs, threats &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="zta">Open ZTA &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-card-body">
+              <div class="intro-card-top">
+                <span class="intro-tag purple">Application Security</span>
+                <span class="meta-line">ASVS 5.0.0 &bull; 345 Requirements</span>
+              </div>
+              <h3>OWASP ASVS 5.0</h3>
+              <p>The OWASP Application Security Verification Standard: testable security requirements for web applications and services, in 17 chapters at three levels. ISM-0971 names it for web application development.</p>
+              <ul class="intro-list">
+                <li>Level 1, 2 and 3 filters (levels are cumulative)</li>
+                <li>Encoding, authentication, sessions, cryptography, logging and more</li>
+                <li>Statement of Applicability, mappings &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="asvs">Open ASVS &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-card-body">
+              <div class="intro-card-top">
+                <span class="intro-tag" style="background:#fdf4ff;color:#a21caf;">AI Powered</span>
+                <span class="meta-line">Curated Terms &bull; Multi-Framework</span>
+              </div>
+              <h3>Cybersecurity &amp; GRC Glossary</h3>
+              <p>Interactive dictionary of industry acronyms, terms, and definitions across ISM, ISO, NIST, APRA CPS 234, SOC 2, and E8 with AI-driven extraction and definition.</p>
+              <ul class="intro-list">
+                <li>A&ndash;Z alphabetical &amp; framework category filtering</li>
+                <li>Direct cross-catalog control search per term</li>
+                <li>AI term extraction from policy text</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Interactive Tool</span>
+              <button type="button" class="btn primary" data-go-tab="glossary">Open Glossary &rarr;</button>
+            </div>
+          </article>
+        </section>
+
+        <div class="intro-section-head">
+          <h2>Workspaces, Reporting &amp; Integrations</h2>
+          <span>Assess systems, manage risks, audit UAS fleets, and query the REST API</span>
+        </div>
+
+        <section class="intro-grid">
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag green">MySQL Workspace</span>
+                <span class="meta-line">Auth Protected</span>
+              </div>
+              <h3>GRC Workspace (SoA)</h3>
+              <p>Manage system profiles, assess controls across ISM, PSPF, NIST, E8, DISP, FIPS, AESCSF, NATO, IRAP, SOC 2 &amp; APRA CPS 234, link crosswalk mappings, and maintain a live RAID log.</p>
+              <ul class="intro-list">
+                <li>Re-review alerts on updated revisions</li>
+                <li>Readiness bar &amp; E8 ML1–ML3 cards</li>
+                <li>Control-linked RAID items &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Sign-in Required</span>
+              <button type="button" class="btn primary" data-go-tab="soa">Open Workspace &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag amber">Executive Summary</span>
+                <span class="meta-line">Print / PDF</span>
+              </div>
+              <h3>Compliance Reports</h3>
+              <p>Generate a cross-framework compliance summary table for your active system across ISM, E8, PSPF, NIST, FIPS, AESCSF, NATO, IRAP, SOC 2 &amp; APRA CPS 234 with print/PDF output.</p>
+              <ul class="intro-list">
+                <li>Aggregates Compliant, Partial &amp; Non-Compliant</li>
+                <li>Highlights N/A and unassessed controls</li>
+                <li>One-click print / save as PDF report</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Requires Active System</span>
+              <button type="button" class="btn primary" data-go-tab="reports">Open Reports &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag amber">UAS / ISO 21384-3</span>
+                <span class="meta-line">Standalone App</span>
+              </div>
+              <h3>Drone &amp; UAS Fleet</h3>
+              <p>Track aircraft registrations, C2 encryption, and firmware versions, and assess UAS platforms against ISO 21384-3 and cyber checklists.</p>
+              <ul class="intro-list">
+                <li>Per-aircraft readiness &amp; compliance bar</li>
+                <li>Add custom clauses or bulk-import CSVs</li>
+                <li>Export audit-ready aircraft CSVs</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Sign-in Required</span>
+              <a id="introDroneBtn" class="btn primary" href="#">Open Drone Fleet &rarr;</a>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">REST API</span>
+                <span class="meta-line">JSON &amp; CSV</span>
+              </div>
+              <h3>API Documentation</h3>
+              <p>Explore public catalog endpoints for ISM, PSPF, NIST, FIPS, AESCSF, NATO, IRAP, SOC 2 &amp; APRA CPS 234, plus authenticated SoA endpoints using Bearer tokens or <code>X-API-Key</code>.</p>
+              <ul class="intro-list">
+                <li>Live clickable example URLs</li>
+                <li>Copy-ready <code>curl</code> snippets</li>
+                <li>CSV export &amp; release comparison routes</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Developer Docs</span>
+              <a id="introApiDocsBtn" class="btn primary" href="#">Open API Docs &rarr;</a>
+            </div>
+          </article>
+        </section>
+
+        <div class="intro-section-head">
+          <h2>Typical Workflow</h2>
+          <span>From standard discovery to audit-ready evidence</span>
+        </div>
+
+        <section class="workflow-grid">
+          <div class="workflow-step">
+            <div class="workflow-num">1</div>
+            <div>
+              <h4>Discover &amp; Compare</h4>
+              <p>Use <b>ISM</b>, <b>IRAP</b>, <b>APRA CPS 234</b>, <b>SOC 2</b>, <b>PSPF</b>, <b>NIST 800-53</b>, <b>E8 / ASD Essentials</b>, <b>DISP</b>, <b>FIPS</b>, <b>AESCSF</b>, and <b>NATO</b> to inspect control wording, applicability, and release deltas.</p>
+            </div>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-num">2</div>
+            <div>
+              <h4>Assess &amp; Crosswalk</h4>
+              <p>Create a system in <b>GRC Workspace</b> (or an aircraft in <b>Drone Fleet</b>), record compliance status and evidence, and link equivalent controls.</p>
+            </div>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-num">3</div>
+            <div>
+              <h4>Mitigate &amp; Export</h4>
+              <p>Log control-linked <b>RAID</b> items for gaps, monitor readiness dashboards, and export CSVs, REST API feeds, or printable <b>Reports</b>.</p>
+            </div>
+          </div>
+        </section>
+        <div class="intro-section-head">
+          <h2>Official Framework Sources &amp; Authorities</h2>
+          <span>Always verify requirements against the authoritative government or standards body</span>
+        </div>
+
+        <section class="intro-grid">
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">ASD / ACSC</span>
+                <span class="meta-line">ISM &bull; IRAP &bull; Essentials &bull; E8</span>
+              </div>
+              <h3>Australian Signals Directorate</h3>
+              <p>Authoritative source for the Information Security Manual (ISM), IRAP assessment program, ASD Essentials (Enterprise IT, OT &amp; Cloud), Essential Eight Maturity Model, and official ISM OSCAL catalogs.</p>
+            </div>
+            <div class="intro-card-foot">
+              <a class="btn" href="https://www.cyber.gov.au" target="_blank" rel="noopener noreferrer">cyber.gov.au &rarr;</a>
+              <a class="btn" href="https://github.com/AustralianCyberSecurityCentre/ism-oscal" target="_blank" rel="noopener noreferrer">ISM OSCAL GitHub &rarr;</a>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag">Home Affairs &amp; Defence</span>
+                <span class="meta-line">PSPF &amp; DISP</span>
+              </div>
+              <h3>Protective Security &amp; Defence</h3>
+              <p>Protective Security Policy Framework (PSPF) via Home Affairs, and Defence Industry Security Program (DISP) via Department of Defence.</p>
+            </div>
+            <div class="intro-card-foot">
+              <a class="btn" href="https://www.protectivesecurity.gov.au" target="_blank" rel="noopener noreferrer">PSPF (Home Affairs) &rarr;</a>
+              <a class="btn" href="https://www.defence.gov.au" target="_blank" rel="noopener noreferrer">DISP (Defence) &rarr;</a>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag purple">NIST</span>
+                <span class="meta-line">SP 800-53 &amp; FIPS</span>
+              </div>
+              <h3>NIST CSRC</h3>
+              <p>Official US National Institute of Standards and Technology publications for SP 800-53 Rev. 5, FIPS 140-3, 199, 200, 201-3, and OSCAL.</p>
+            </div>
+            <div class="intro-card-foot">
+              <a class="btn" href="https://csrc.nist.gov" target="_blank" rel="noopener noreferrer">csrc.nist.gov &rarr;</a>
+              <a class="btn" href="https://pages.nist.gov/OSCAL/" target="_blank" rel="noopener noreferrer">NIST OSCAL &rarr;</a>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag amber">UAS &amp; Aviation</span>
+                <span class="meta-line">ISO 21384-3 &amp; CASA</span>
+              </div>
+              <h3>Drone Standards &amp; Regulator</h3>
+              <p>ISO 21384-3 unmanned aircraft operational procedures (licensed standard) and Australian Civil Aviation Safety Authority (CASA) drone rules.</p>
+            </div>
+            <div class="intro-card-foot">
+              <a class="btn" href="https://www.iso.org" target="_blank" rel="noopener noreferrer">iso.org &rarr;</a>
+              <a class="btn" href="https://www.casa.gov.au" target="_blank" rel="noopener noreferrer">casa.gov.au &rarr;</a>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag green">AU Regulatory</span>
+                <span class="meta-line">SOCI, Privacy &amp; APRA</span>
+              </div>
+              <h3>Critical Infra, Privacy &amp; Finance</h3>
+              <p>Related Australian regulators: CISC (SOCI Act / CIRMP), OAIC (Privacy Act &amp; NDB), and APRA (CPS 234).</p>
+            </div>
+            <div class="intro-card-foot">
+              <a class="btn" href="https://www.cisc.gov.au" target="_blank" rel="noopener noreferrer">CISC &rarr;</a>
+              <a class="btn" href="https://www.oaic.gov.au" target="_blank" rel="noopener noreferrer">OAIC &rarr;</a>
+              <a class="btn" href="https://www.apra.gov.au" target="_blank" rel="noopener noreferrer">APRA &rarr;</a>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag green">Energy Sector</span>
+                <span class="meta-line">AESCSF v2</span>
+              </div>
+              <h3>AEMO Energy Security</h3>
+              <p>Authoritative source for the Australian Energy Sector Cyber Security Framework (AESCSF) covering IT and OT energy operations.</p>
+            </div>
+            <div class="intro-card-foot">
+              <a class="btn" href="https://www.aemo.com.au" target="_blank" rel="noopener noreferrer">aemo.com.au &rarr;</a>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div>
+              <div class="intro-card-top">
+                <span class="intro-tag purple">NATO Coalition</span>
+                <span class="meta-line">NISP &bull; CCDCOE</span>
+              </div>
+              <h3>NATO Standards &amp; Cyber Defence</h3>
+              <p>NATO Interoperability Standards &amp; Profiles (NISP / ADatP-34), STANAG 4774/4778/5636 Data-Centric Security, CDC policy, and CCDCOE research.</p>
+            </div>
+            <div class="intro-card-foot">
+              <a class="btn" href="https://www.nato.int/cps/en/natohq/topics_78170.htm" target="_blank" rel="noopener noreferrer">NATO Cyber &rarr;</a>
+              <a class="btn" href="https://ccdcoe.org/" target="_blank" rel="noopener noreferrer">CCDCOE &rarr;</a>
+            </div>
+          </article>
+        </section>  
+      </div>
+    </div>
+
+    <!-- TAB 1: ISM EXPLORE & COMPARE -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">Publications</div>
+            <div class="row">
+              <label class="inline" for="toRelease">Current:</label>
+              <select id="toRelease"></select>
+            </div>
+            <div class="meta-line" id="toDetails" style="margin-bottom:8px;"></div>
+            <div class="row">
+              <label class="inline" for="fromRelease">Compare to:</label>
+              <select id="fromRelease"></select>
+            </div>
+            <div class="meta-line" id="fromDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Search &amp; Filters</div>
+            <input type="text" id="searchInput" placeholder="Search ID or content..." style="margin-bottom:8px;" />
+            <div class="row"><select id="guidelineSelect"><option value="">All Guidelines</option></select></div>
+            <label class="inline">Marking</label>
+            <div class="check-group" id="markingGroup" style="margin-bottom:6px;"></div>
+            <label class="inline">Essential Eight</label>
+            <div class="check-group" id="maturityGroup"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Export</div>
+            <div class="row">
+              <a id="exportCurrentBtn" class="btn primary" style="flex:1;" href="#">Current CSV</a>
+              <a id="exportCompareBtn" class="btn" style="flex:1;" href="#">Diff CSV</a>
+            </div>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div id="statusRow" class="row"></div>
+            <div class="summary-bar">
+              <div id="matchCount">Loading controls...</div>
+              <div id="apiLink"></div>
+            </div>
+          </div>
+          <div id="controlsList"></div>
+          <div id="controlsPager" class="pager-host" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 2: GRC SOA WORKSPACE -->
+    <div id="tab-soa" class="tab-panel">
+      <div id="soaAuthArea"></div>
+      <div id="soaWorkspace" style="display:none;">
+        <div class="grc-grid">
+          <!-- Left Sidebar: Scope & Filters -->
+          <aside class="side-panel">
+            <div class="dash-card">
+              <div class="dash-card-title">System &amp; Scope</div>
+              <div class="row"><select id="soaSystem"></select></div>
+              <div class="row">
+                <button id="toggleNewSysBtn" class="btn" style="flex:1;">+ New System</button>
+              </div>
+              <div id="newSysBox" style="display:none;padding-top:8px;border-top:1px dashed var(--border);margin-top:6px;">
+                <input type="text" id="newSysName" placeholder="System name" style="margin-bottom:4px;" />
+                <select id="newSysClass" style="margin-bottom:4px;">
+                  <option value="NC">NC (Non-classified)</option><option value="OS">OS (OFFICIAL: Sensitive)</option>
+                  <option value="P" selected>P (PROTECTED)</option><option value="S">S (SECRET)</option><option value="TS">TS (TOP SECRET)</option>
+                </select>
+                <input type="text" id="newSysDesc" placeholder="Description" style="margin-bottom:4px;" />
+                <button id="createSysBtn" class="btn primary" style="width:100%;">Create System</button>
+              </div>
+              <div class="row" style="margin-top:6px;">
+                <label class="inline" for="soaFramework">Framework:</label>
+                <select id="soaFramework">
+                  <option value="ISM">ISM</option>
+                  <option value="E8">E8 / ASD Essentials</option>
+                  <option value="PSPF">PSPF</option>
+                  <option value="NIST">NIST 800-53</option>
+                  <option value="FIPS">FIPS</option>
+                  <option value="AESCSF">AESCSF (Energy)</option>
+                  <option value="NATO">NATO Standards</option>
+                  <option value="IRAP">IRAP (Australia)</option>
+                  <option value="SOC2">SOC 2 (Trust Services)</option>
+                  <option value="CPS234">APRA CPS 234 (InfoSec)</option>
+                  <option value="ISO">ISO 27001 &amp; 27002 (ISMS)</option>
+                  <option value="ZTA">NIST SP 800-207 (Zero Trust)</option>
+                  <option value="ASVS">OWASP ASVS 5.0</option>
+                  <option value="DISP">DISP</option>
+                </select>
+              </div>
+              <div class="row">
+                <label class="inline" for="soaRelease">Release:</label>
+                <select id="soaRelease"></select>
+              </div>
+              <label class="check-chip" style="margin-top:4px;"><input type="checkbox" id="soaScopeOnly" checked> Classification scope only</label>
+            </div>
+
+            <div class="dash-card">
+              <div class="dash-card-title">Filter Checklist</div>
+              <input type="text" id="soaSearch" placeholder="Search ID, text, owner, notes..." style="margin-bottom:6px;" />
+              <div class="row"><select id="soaStatusFilter">
+                <option value="">All Statuses</option><option value="Not Assessed">Not Assessed</option>
+                <option value="Compliant">Compliant</option><option value="Partially Compliant">Partially Compliant</option>
+                <option value="Non-Compliant">Non-Compliant</option><option value="Not Applicable">Not Applicable</option>
+              </select></div>
+              <div class="row"><select id="soaGuidelineFilter"><option value="">All Guidelines</option></select></div>
+              <label class="check-chip"><input type="checkbox" id="soaNeedsReview"> Needs Re-review only</label>
+              <button id="soaExportBtn" class="btn primary" style="width:100%;margin-top:8px;">Export SoA CSV</button>
+            </div>
+
+            <!-- Drawers for RAID & Crosswalk -->
+            <div id="soaRaidBox"></div>
+            <div id="soaMappingsBox"></div>
+          </aside>
+
+          <!-- Right Column: Dashboard Bars + Cards Stream -->
+          <section class="main-stream">
+            <div class="stats-grid" id="soaStats"></div>
+            <div id="soaDashboard"></div>
+            <div class="summary-bar"><div id="soaMatchCount">Loading SoA...</div></div>
+            <div id="soaList"></div>
+            <div id="soaPager" class="pager-host" style="display:none;"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: PSPF REQUIREMENTS -->
+    <div id="tab-pspf" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">PSPF Publication</div>
+            <div class="row"><label class="inline" for="pspfToRelease">Current:</label><select id="pspfToRelease"></select></div>
+            <div class="row"><label class="inline" for="pspfFromRelease">Previous:</label><select id="pspfFromRelease"></select></div>
+            <div class="meta-line" id="pspfDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="pspfSearch" placeholder="Search requirement..." style="margin-bottom:6px;" />
+            <div class="row"><select id="pspfSectionFilter"><option value="">All Sections</option></select></div>
+            <label class="inline">Domain</label>
+            <div class="check-group" id="pspfDomainGroup" style="margin-bottom:6px;"></div>
+            <label class="inline">Applicability</label>
+            <div class="check-group" id="pspfEntityGroup" style="margin-bottom:6px;"></div>
+            <label class="inline">Marking</label>
+            <div class="check-group" id="pspfMarkingGroup"></div>
+            <a id="pspfExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export PSPF CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="row" id="pspfStatusRow"></div>
+            <div class="summary-bar"><div id="pspfMatchCount">Loading PSPF...</div></div>
+          </div>
+          <div id="pspfList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 4: NIST 800-53 -->
+    <div id="tab-nist" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">NIST Publication</div>
+            <div class="row"><select id="nistRelease"></select></div>
+            <div class="meta-line" id="nistDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="nistSearch" placeholder="Search control..." style="margin-bottom:6px;" />
+            <div class="row"><select id="nistFamilyFilter"><option value="">All Families</option></select></div>
+            <label class="inline">Baselines</label>
+            <div class="check-group" id="nistBaselineGroup" style="margin-bottom:6px;"></div>
+            <label class="check-chip"><input type="checkbox" id="nistEnhCheck" checked> Include Enhancements</label>
+            <a id="nistExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export NIST CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div class="summary-bar"><div id="nistMatchCount">Loading NIST...</div></div>
+          <div id="nistList"></div>
+          <div id="nistPager" class="pager-host" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB: E8 / ASD ESSENTIALS -->
+    <div id="tab-e8" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">E8 / ASD Essentials</div>
+            <div class="row"><select id="e8Release"></select></div>
+            <div class="meta-line" id="e8Details">Loading ASD framework metadata...</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="e8Search" placeholder="Search ID, domain, principle, ISM ref..." style="margin-bottom:6px;" />
+            <div class="row" id="e8ChapterRow" style="display:none;"><select id="e8ChapterFilter"><option value="">All Chapters (IT, OT, Cloud)</option></select></div>
+            <div class="row"><select id="e8StrategyFilter"><option value="">All Domains / Strategies</option></select></div>
+            <div id="e8FunctionWrap" style="display:none;margin-bottom:6px;">
+              <label class="inline">Core Function</label>
+              <div class="check-group" id="e8FunctionGroup"></div>
+            </div>
+            <label class="inline" id="e8LevelLabel">Priority Phase</label>
+            <div class="check-group" id="e8LevelGroup" style="margin-bottom:6px;"></div>
+            <a id="e8ExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="e8ModeBar" class="row" style="margin-bottom:8px;"></div>
+          <div id="e8Overview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="e8MatchCount">Loading E8 / ASD Essentials...</div>
+              <div id="e8ApiLink"></div>
+            </div>
+          </div>
+          <div id="e8List"></div>
+          <div style="text-align:center;margin:16px 0;"><button id="e8ShowAllBtn" class="btn" style="display:none;">Show all matching controls</button></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB: DISP -->
+    <div id="tab-disp" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">DISP Framework</div>
+            <div class="meta-line" id="dispDetails">Loading DISP metadata...</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="dispSearch" placeholder="Search ID, pillar, title, text..." style="margin-bottom:6px;" />
+            <div class="row"><select id="dispPillarFilter"><option value="">All Pillars</option></select></div>
+            <label class="inline">Membership Level</label>
+            <div class="check-group" id="dispLevelGroup" style="margin-bottom:6px;">
+              <label class="check-chip"><input type="checkbox" data-displvl="Entry"> Entry</label>
+              <label class="check-chip"><input type="checkbox" data-displvl="Level 1"> Level 1</label>
+              <label class="check-chip"><input type="checkbox" data-displvl="Level 2"> Level 2</label>
+              <label class="check-chip"><input type="checkbox" data-displvl="Level 3"> Level 3</label>
+            </div>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="dispMatchCount">Loading DISP...</div>
+              <div id="dispApiLink"></div>
+            </div>
+          </div>
+          <div id="dispList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 5: FIPS SUITE -->
+    <div id="tab-fips" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">FIPS Publication</div>
+            <div class="row"><select id="fipsRelease"></select></div>
+            <div class="meta-line" id="fipsDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="fipsSearch" placeholder="Search FIPS requirement, level, guidance..." style="margin-bottom:6px;" />
+            <div class="row"><select id="fipsStandardFilter"><option value="">All FIPS Standards</option></select></div>
+            <div class="row"><select id="fipsCategoryFilter"><option value="">All Categories</option></select></div>
+            <label class="inline">Levels / Impact</label>
+            <div class="check-group" id="fipsLevelGroup" style="margin-bottom:6px;"></div>
+            <a id="fipsExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export FIPS CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="fipsOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="fipsMatchCount">Loading FIPS...</div>
+              <div id="fipsApiLink"></div>
+            </div>
+          </div>
+          <div id="fipsList"></div>
+          <div style="text-align:center;margin:16px 0;"><button id="fipsShowAllBtn" class="btn" style="display:none;">Show all matching FIPS items</button></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 6: AESCSF (AUSTRALIAN ENERGY SECTOR) -->
+    <div id="tab-aescsf" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">AESCSF Publication</div>
+            <div class="row"><select id="aescsfRelease"></select></div>
+            <div class="meta-line" id="aescsfDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="aescsfSearch" placeholder="Search domain, practice, anti-pattern, OT..." style="margin-bottom:6px;" />
+            <div class="row"><select id="aescsfDomainFilter"><option value="">All Domains</option></select></div>
+            <div class="row"><select id="aescsfTypeFilter"><option value="">All Types</option><option value="Practice">Practice</option><option value="Anti-Pattern">Anti-Pattern</option></select></div>
+            <label class="inline">Maturity Indicator Level (MIL)</label>
+            <div class="check-group" id="aescsfMilGroup" style="margin-bottom:6px;"></div>
+            <label class="inline">Security Profile</label>
+            <div class="check-group" id="aescsfProfileGroup" style="margin-bottom:6px;"></div>
+            <a id="aescsfExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export AESCSF CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="aescsfOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="aescsfMatchCount">Loading AESCSF...</div>
+              <div id="aescsfApiLink"></div>
+            </div>
+          </div>
+          <div id="aescsfList"></div>
+          <div style="text-align:center;margin:16px 0;"><button id="aescsfShowAllBtn" class="btn" style="display:none;">Show all matching AESCSF items</button></div>
+        </section>
+      </div>
+    </div>
+    
+    <!-- TAB 7: NATO STANDARDS & DIRECTIVES -->
+    <div id="tab-nato" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">NATO Publication</div>
+            <div class="row"><select id="natoRelease"></select></div>
+            <div class="meta-line" id="natoDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="natoSearch" placeholder="Search STANAG, DCS, CDC, C-M(2002)49..." style="margin-bottom:6px;" />
+            <div class="row"><select id="natoStandardFilter"><option value="">All NATO Standards &amp; Directives</option></select></div>
+            <div class="row"><select id="natoCategoryFilter"><option value="">All Categories</option></select></div>
+            <label class="inline">Classification / DCS Maturity</label>
+            <div class="check-group" id="natoLevelGroup" style="margin-bottom:6px;"></div>
+            <a id="natoExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export NATO CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="natoOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="natoMatchCount">Loading NATO standards...</div>
+              <div id="natoApiLink"></div>
+            </div>
+          </div>
+          <div id="natoList"></div>
+          <div style="text-align:center;margin:16px 0;"><button id="natoShowAllBtn" class="btn" style="display:none;">Show all matching NATO items</button></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 8: MITRE ATT&CK -->
+    <div id="tab-mitre" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">MITRE ATT&CK Publication</div>
+            <div class="row"><select id="mitreRelease"></select></div>
+            <div class="meta-line" id="mitreDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="mitreSearch" placeholder="Search technique, tactic, ID, guidance..." style="margin-bottom:6px;" />
+            <div class="row"><select id="mitreStandardFilter"><option value="">All MITRE Tactics</option></select></div>
+            <div class="row"><select id="mitreCategoryFilter"><option value="">All Categories</option></select></div>
+            <label class="inline">Tactical Domains</label>
+            <div class="check-group" id="mitreLevelGroup" style="margin-bottom:6px;"></div>
+            <a id="mitreExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export MITRE CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="mitreOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="mitreMatchCount">Loading MITRE ATT&CK...</div>
+              <div id="mitreApiLink"></div>
+            </div>
+          </div>
+          <div id="mitreList"></div>
+          <div style="text-align:center;margin:16px 0;"><button id="mitreShowAllBtn" class="btn" style="display:none;">Show all matching MITRE techniques</button></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 9: IRAP (AUSTRALIA) -->
+    <div id="tab-irap" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">IRAP Publication</div>
+            <div class="row"><select id="irapRelease"></select></div>
+            <div class="meta-line" id="irapDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="irapSearch" placeholder="Search IRAP ID, stage, HCF, POA&amp;M..." style="margin-bottom:6px;" />
+            <div class="row"><select id="irapStandardFilter"><option value="">All IRAP Stages</option></select></div>
+            <div class="row"><select id="irapCategoryFilter"><option value="">All Categories</option></select></div>
+            <label class="inline">Classification / Scope</label>
+            <div class="check-group" id="irapLevelGroup" style="margin-bottom:6px;"></div>
+            <a id="irapExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export IRAP CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="irapOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="irapMatchCount">Loading IRAP...</div>
+              <div id="irapApiLink"></div>
+            </div>
+          </div>
+          <div id="irapList"></div>
+          <div id="irapPager" class="pager-host" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 10: AICPA SOC 2 (TRUST SERVICES CRITERIA) -->
+    <div id="tab-soc2" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">SOC 2 Publication</div>
+            <div class="row"><select id="soc2Release"></select></div>
+            <div class="meta-line" id="soc2Details"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="soc2Search" placeholder="Search CC6.1, Type II, MFA, Privacy..." style="margin-bottom:6px;" />
+            <div class="row"><select id="soc2StandardFilter"><option value="">All TSC Series</option></select></div>
+            <div class="row"><select id="soc2CategoryFilter"><option value="">All Focus Areas</option></select></div>
+            <label class="inline">Trust Services Category</label>
+            <div class="check-group" id="soc2LevelGroup" style="margin-bottom:6px;"></div>
+            <a id="soc2ExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export SOC 2 CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="soc2Overview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="soc2MatchCount">Loading SOC 2...</div>
+              <div id="soc2ApiLink"></div>
+            </div>
+          </div>
+          <div id="soc2List"></div>
+          <div id="soc2Pager" class="pager-host" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 11: APRA CPS 234 (INFORMATION SECURITY) -->
+    <div id="tab-cps234" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">APRA CPS 234 Publication</div>
+            <div class="row"><select id="cps234Release"></select></div>
+            <div class="meta-line" id="cps234Details"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="cps234Search" placeholder="Search CPS234-36, 72 hours, Board, third-party..." style="margin-bottom:6px;" />
+            <div class="row"><select id="cps234StandardFilter"><option value="">All CPS 234 Parts</option></select></div>
+            <div class="row"><select id="cps234CategoryFilter"><option value="">All Focus Areas</option></select></div>
+            <label class="inline">Obligation Scope</label>
+            <div class="check-group" id="cps234LevelGroup" style="margin-bottom:6px;"></div>
+            <a id="cps234ExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export CPS 234 CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="cps234Overview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="cps234MatchCount">Loading APRA CPS 234...</div>
+              <div id="cps234ApiLink"></div>
+            </div>
+          </div>
+          <div id="cps234List"></div>
+          <div id="cps234Pager" class="pager-host" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 12: ISO/IEC 27001 & ISO/IEC 27002 -->
+    <div id="tab-iso" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">ISO/IEC Publication</div>
+            <div class="row"><select id="isoRelease"></select></div>
+            <div class="meta-line" id="isoDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="isoSearch" placeholder="Search A.5.1, MFA, cryptography, supplier..." style="margin-bottom:6px;" />
+            <div class="row"><select id="isoStandardFilter"><option value="">All Standards / Themes</option></select></div>
+            <div class="row"><select id="isoCategoryFilter"><option value="">All Categories / Clauses</option></select></div>
+            <label class="inline">Control Attributes</label>
+            <div class="check-group" id="isoLevelGroup" style="margin-bottom:6px;"></div>
+            <a id="isoExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export ISO CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="isoOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="isoMatchCount">Loading ISO 27001 &amp; 27002...</div>
+              <div id="isoApiLink"></div>
+            </div>
+          </div>
+          <div id="isoList"></div>
+          <div id="isoPager" class="pager-host" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 12B: NIST SP 800-207 ZERO TRUST ARCHITECTURE -->
+    <div id="tab-zta" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">NIST SP 800-207 Publication</div>
+            <div class="row"><select id="ztaRelease"></select></div>
+            <div class="meta-line" id="ztaDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="ztaSearch" placeholder="Search PEP, Policy Engine, tenet, micro-segmentation..." style="margin-bottom:6px;" />
+            <div class="row"><select id="ztaStandardFilter"><option value="">All ZTA Sections</option></select></div>
+            <div class="row"><select id="ztaCategoryFilter"><option value="">All Categories</option></select></div>
+            <label class="inline">Architectural Focus</label>
+            <div class="check-group" id="ztaLevelGroup" style="margin-bottom:6px;"></div>
+            <a id="ztaExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export NIST 800-207 CSV</a>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="ztaOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="ztaMatchCount">Loading NIST SP 800-207 (Zero Trust Architecture)...</div>
+              <div id="ztaApiLink"></div>
+            </div>
+          </div>
+          <div id="ztaList"></div>
+          <div id="ztaPager" class="pager-host" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 12C: OWASP APPLICATION SECURITY VERIFICATION STANDARD -->
+    <div id="tab-asvs" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">OWASP ASVS Version</div>
+            <div class="row"><select id="asvsRelease"></select></div>
+            <div class="meta-line" id="asvsDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="asvsSearch" placeholder="Search session, CSP, password, V6.3.1..." style="margin-bottom:6px;" />
+            <div class="row"><select id="asvsStandardFilter"><option value="">All ASVS Chapters</option></select></div>
+            <div class="row"><select id="asvsCategoryFilter"><option value="">All Categories</option></select></div>
+            <label class="inline">Verification Level</label>
+            <div class="check-group" id="asvsLevelGroup" style="margin-bottom:6px;"></div>
+            <a id="asvsExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export OWASP ASVS CSV</a>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">About this standard</div>
+            <div class="meta-line">OWASP Application Security Verification Standard 5.0.0 (May 2025), &copy; OWASP Foundation, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Requirement text is unchanged. <a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener noreferrer">OWASP ASVS project</a> &middot; <a href="security/asvs">How this app measures up</a></div>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="asvsOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="asvsMatchCount">Loading OWASP ASVS...</div>
+              <div id="asvsApiLink"></div>
+            </div>
+          </div>
+          <div id="asvsList"></div>
+          <div id="asvsPager" class="pager-host" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 13: CYBERSECURITY & GRC GLOSSARY (AI POWERED) -->
+    <div id="tab-glossary" class="tab-panel">
+      <div style="max-width:1200px;margin:0 auto;padding:0 8px;">
+        <!-- Top Title & Action Bar -->
+        <div class="dash-box" style="margin-bottom:14px;background:linear-gradient(135deg, rgba(240,249,255,0.8), rgba(253,244,255,0.7));border:1px solid var(--border);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <h2 style="margin:0;font-size:1.35rem;font-weight:800;color:var(--text);letter-spacing:-0.02em;">Cybersecurity &amp; GRC Glossary</h2>
+              </div>
+              <p class="meta-line" style="margin-top:4px;font-size:0.86rem;max-width:760px;line-height:1.4;">
+                Centralized multi-framework reference for acronyms, technical definitions, and control terminology across ISM, ISO 27001/27002, NIST SP 800-53, APRA CPS 234, SOC 2, E8, and PSPF.
+              </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="glossaryOpenAiDefineBtn" style="display:flex;align-items:center;gap:6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                Define Term with AI
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="glossaryOpenAiDetectBtn" style="display:flex;align-items:center;gap:6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                Detect Terms with AI
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div id="glossaryStatsBar" class="stats-grid" style="grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:10px;margin-bottom:12px;"></div>
+
+        <!-- Filter Bar -->
+        <div class="dash-box" style="margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <div style="flex:1;min-width:240px;position:relative;">
+              <input type="text" id="glossarySearchInput" placeholder="Search acronyms (MFA, ISMS, SOC, SIEM) or definitions..." style="width:100%;padding:7px 10px;" />
+            </div>
+            <div style="min-width:180px;">
+              <select id="glossaryCategoryFilter" style="width:100%;padding:7px 10px;">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+            <div style="min-width:170px;">
+              <select id="glossaryFrameworkFilter" style="width:100%;padding:7px 10px;">
+                <option value="">All Frameworks</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-ghost btn-sm" id="glossaryClearSearchBtn" title="Clear filters">Clear</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="glossaryExportCsvBtn" title="Download CSV">CSV</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="glossaryExportJsonBtn" title="Download JSON">JSON</button>
+            </div>
+          </div>
+
+          <!-- A-Z Alphabet Bar -->
+          <div id="glossaryAlphabetBar" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);"></div>
+        </div>
+
+        <!-- Summary & Card Grid -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 4px;">
+          <div id="glossaryCount" class="meta-line" style="font-weight:600;">Loading terms...</div>
+          <div class="meta-line">Click "Search Controls" on any term to find live requirements</div>
+        </div>
+
+        <div id="glossaryList"></div>
+        <div id="glossaryPagination" class="pager-host" style="margin-top:16px;"></div>
+      </div>
+    </div>
+
+    <!-- AI DETECT MODAL -->
+    <div id="glossaryAiDetectModal" class="modal-backdrop-custom" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="aiDetectModalTitle">
+      <div class="modal-dialog-custom">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border);background:var(--bg-subtle);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h3 id="aiDetectModalTitle" style="margin:0;font-size:1.1rem;font-weight:700;">Detect Acronyms &amp; Terms with AI</h3>
+            <span class="meta-line">Analyzes regulatory policy or audit text automatically using AI to identify terms &amp; definitions</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="glossaryCloseAiDetectBtn" style="font-size:1.2rem;line-height:1;padding:4px 8px;">&times;</button>
+        </div>
+        <div style="padding:16px 20px;overflow-y:auto;flex:1;">
+          <div style="margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <label for="aiDetectTextInput" style="font-weight:600;font-size:0.85rem;margin:0;">Policy Excerpt or Control Text:</label>
+              <button type="button" class="btn btn-ghost btn-sm" id="aiDetectInsertSampleBtn" style="font-size:0.75rem;padding:2px 6px;">Insert Sample Text</button>
+            </div>
+            <textarea id="aiDetectTextInput" rows="5" placeholder="Paste security policy text, control requirement, or audit finding here... (or leave empty to analyze standard controls)" style="width:100%;padding:8px 10px;font-family:inherit;font-size:0.85rem;resize:vertical;"></textarea>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="font-weight:600;font-size:0.85rem;display:block;margin-bottom:4px;">Target Frameworks Context:</label>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <label style="font-size:0.82rem;display:flex;align-items:center;gap:4px;"><input type="checkbox" class="ai-detect-fw-cb" value="ISO" checked /> ISO 27001/27002</label>
+              <label style="font-size:0.82rem;display:flex;align-items:center;gap:4px;"><input type="checkbox" class="ai-detect-fw-cb" value="CPS234" checked /> APRA CPS 234</label>
+              <label style="font-size:0.82rem;display:flex;align-items:center;gap:4px;"><input type="checkbox" class="ai-detect-fw-cb" value="SOC2" checked /> SOC 2</label>
+              <label style="font-size:0.82rem;display:flex;align-items:center;gap:4px;"><input type="checkbox" class="ai-detect-fw-cb" value="ISM" checked /> ASD ISM</label>
+              <label style="font-size:0.82rem;display:flex;align-items:center;gap:4px;"><input type="checkbox" class="ai-detect-fw-cb" value="NIST" checked /> NIST 800-53</label>
+            </div>
+          </div>
+          <div id="aiDetectStatusText" class="meta-line" style="margin-bottom:10px;font-weight:600;"></div>
+          <div id="aiDetectResultsBox"></div>
+        </div>
+        <div style="padding:12px 20px;border-top:1px solid var(--border);background:var(--bg-subtle);display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal="glossaryAiDetectModal">Close</button>
+          <button type="button" class="btn btn-primary btn-sm" id="aiDetectSubmitBtn">Analyze &amp; Detect Terms</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI DEFINE TERM MODAL -->
+    <div id="glossaryAiDefineModal" class="modal-backdrop-custom" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="aiDefineModalTitle">
+      <div class="modal-dialog-custom" style="max-width:540px;">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border);background:var(--bg-subtle);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h3 id="aiDefineModalTitle" style="margin:0;font-size:1.1rem;font-weight:700;">Define Term with AI</h3>
+            <span class="meta-line">Generate authoritative expansion and GRC application guidance</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="glossaryCloseAiDefineBtn" style="font-size:1.2rem;line-height:1;padding:4px 8px;">&times;</button>
+        </div>
+        <div style="padding:16px 20px;overflow-y:auto;flex:1;">
+          <div style="margin-bottom:12px;">
+            <label for="aiDefineTermInput" style="font-weight:600;font-size:0.85rem;display:block;margin-bottom:4px;">Term or Acronym:</label>
+            <input type="text" id="aiDefineTermInput" placeholder="e.g. SASE, ZTNA, CSAM, BCP, DRP, TPM..." style="width:100%;padding:8px 10px;" />
+          </div>
+          <div style="margin-bottom:12px;">
+            <label for="aiDefineContextInput" style="font-weight:600;font-size:0.85rem;display:block;margin-bottom:4px;">Optional Context or Domain Focus:</label>
+            <input type="text" id="aiDefineContextInput" placeholder="e.g. cloud architecture, identity, cryptography, banking..." style="width:100%;padding:8px 10px;" />
+          </div>
+          <div id="aiDefineStatusText" class="meta-line" style="margin-bottom:10px;font-weight:600;"></div>
+          <div id="aiDefineResultBox"></div>
+        </div>
+        <div style="padding:12px 20px;border-top:1px solid var(--border);background:var(--bg-subtle);display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal="glossaryAiDefineModal">Close</button>
+          <button type="button" class="btn btn-primary btn-sm" id="aiDefineSubmitBtn">Generate Definition</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-reports" class="tab-panel">
+      <div class="app-container" id="reportContent"></div>
+    </div>
+  </main>
+
+  <footer style="margin-top:40px;padding:16px 20px;border-top:1px solid var(--border);font-size:0.8rem;color:var(--muted);text-align:center;">
+    GRC Command Center tool - Inspired by <b>Joffy's ISM Project</b> (<a href="https://cyber.mouat.au/web/" target="_blank" rel="noopener noreferrer">https://cyber.mouat.au/web/</a>). Independently built using official sources and references by Paul Jones.
+    <div style="margin-top:6px;">
+      <button type="button" id="storageNoticeOpen" class="storage-notice-link">Privacy &amp; browser storage</button>
+      &middot; <a href="security/tls">TLS / SSL scan results</a>
+      &middot; <a href="security/asvs">OWASP ASVS assessment</a>
+    </div>
+  </footer>
+
+  <!-- Cookie & storage disclosure (ePrivacy Art. 5(3) / GDPR Art. 13 transparency).
+       Keep this list in step with every localStorage / sessionStorage / cookie the UI uses. -->
+  <style>
+    .storage-notice-link { background:none; border:0; padding:0; color:var(--accent); font:inherit; text-decoration:underline; cursor:pointer; }
+    #storageNotice { position:fixed; left:16px; right:16px; bottom:16px; z-index:9999; max-width:760px; margin:0 auto; background:var(--card); color:var(--text); border:1px solid var(--border-dark); border-radius:10px; box-shadow:0 10px 30px rgba(15,23,42,0.18); padding:14px 16px; font-size:0.85rem; line-height:1.5; max-height:calc(100vh - 32px); overflow:auto; }
+    #storageNotice[hidden] { display:none; }
+    #storageNotice h2 { font-size:0.95rem; margin:0 0 4px; }
+    #storageNotice p { margin:0 0 8px; }
+    #storageNotice table { width:100%; border-collapse:collapse; margin:6px 0 10px; font-size:0.8rem; }
+    #storageNotice th, #storageNotice td { text-align:left; vertical-align:top; padding:4px 6px; border-top:1px solid var(--border); }
+    #storageNotice code { font-size:0.78rem; }
+    #storageNotice .sn-actions { display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+  </style>
+  <section id="storageNotice" role="region" aria-labelledby="storageNoticeTitle" hidden>
+    <h2 id="storageNoticeTitle">Cookies &amp; browser storage</h2>
+    <p>This site uses no analytics, advertising or tracking. If you sign in, it sets <b>one cookie</b>, holding your session token, so you stay signed in. It is strictly necessary for the sign-in you asked for, so no consent is needed, but you should know it is there.</p>
+    <div id="storageNoticeDetails" hidden>
+      <table>
+        <thead><tr><th>Stored in your browser</th><th>Why</th><th>How long</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>nism_session</code><br>(cookie, HttpOnly, SameSite=Strict)</td>
+            <td>Your session token, sent with each request to prove you are signed in. Only set when you sign in. Scripts on the page cannot read it, and other sites cannot send it. Shared with the Drone workspace page on this site.</td>
+            <td>Removed when you sign out. The server stops accepting it after 15 minutes without activity, and 12 hours after sign-in.</td>
+          </tr>
+          <tr>
+            <td><code>nism_signed_in</code><br>(localStorage)</td>
+            <td>Remembers that you signed in, so the page can tell you when your session has ended. Holds no token or personal data.</td>
+            <td>Removed when you sign out or your session ends.</td>
+          </tr>
+          <tr>
+            <td><code>nism_account_changes</code><br>(sessionStorage)</td>
+            <td>Holds the list of changes to your account (password, multi-factor, API key) between signing in and showing them to you.</td>
+            <td>Removed as soon as it is shown, and when the tab closes.</td>
+          </tr>
+          <tr>
+            <td><code>nism_storage_notice</code><br>(localStorage)</td>
+            <td>Remembers that you have seen this notice, so it is not shown on every visit. Holds no personal data.</td>
+            <td>Until you clear your browser storage.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>On the server, signing in records a session (your user id, a scrambled copy of the token, its expiry, and the browser and address it came from) and your workspace data (systems, assessments, RAID items, drones, mappings you add).</p>
+      <p>If you turn on multi-factor sign-in, the server keeps your authenticator secret, encrypted, and your recovery codes, scrambled. A security log records sign-ins and failed sign-ins, password, multi-factor and API-key changes, admin actions on your account and refused access, with the address and browser each came from. It is kept for 365 days, also after an account is deleted, to investigate misuse.</p>
+      <p>Signed-in users can download all of it, their own security log included, or delete their account from the GRC workspace (<b>Export My Data</b>, <b>Delete Account</b>), or through <code>GET /v1/auth/export-my-data</code> and <code>DELETE /v1/auth/account</code>. Deleting an account removes its sessions and multi-factor enrolment. The OSCAL viewer at <code>/oscal/</code> has its own notice.</p>
+    </div>
+    <div class="sn-actions">
+      <button type="button" class="btn" id="storageNoticeMore" aria-expanded="false" aria-controls="storageNoticeDetails">Details</button>
+      <button type="button" class="btn primary" id="storageNoticeOk">Got it</button>
+    </div>
+  </section>
+  <script src="ui-assets/pages/ui-storage-notice.js?v=1"></script>
+
+ 
+  <script src="ui-assets/pages/ui-main.js?v=5"></script>
+</body>
+</html>
