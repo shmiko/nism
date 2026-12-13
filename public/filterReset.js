@@ -105,6 +105,12 @@
       checkboxGroups: [{ containerId: 'asvsLevelGroup', defaultChecked: false }],
     },
     {
+      panelSelector: '#tab-cis .side-panel',
+      textIds: ['cisSearch'],
+      selectIds: ['cisStandardFilter', 'cisCategoryFilter'],
+      checkboxGroups: [{ containerId: 'cisLevelGroup', defaultChecked: false }],
+    },
+    {
       panelSelector: '#droneWorkspace .side-panel',
       textIds: ['dSearch'],
       selectIds: ['dSourceFilter', 'dCatFilter', 'dStatusFilter'],

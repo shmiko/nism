@@ -6,7 +6,7 @@
   <title>GRC Command Center</title>
   <meta name="description" content="Multi-framework cybersecurity compliance and Statement of Applicability platform supporting ISM, PSPF, NIST 800-53, NIST 800-207 (ZTA), OWASP ASVS 5.0, E8, DISP, FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, APRA CPS 234, and ISO 27001/27002." />
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="/nism/ui-assets/grccommand.svgz" />
-  <link id="mainStylesLink" rel="stylesheet" href="ui-assets/styles2.css?v=77" />
+  <link id="mainStylesLink" rel="stylesheet" href="ui-assets/styles2.css?v=78" />
   <script src="ui-assets/pages/base.js?v=1"></script>
 </head>
 <body>
@@ -415,6 +415,26 @@
           <article class="intro-card">
             <div class="intro-card-body">
               <div class="intro-card-top">
+                <span class="intro-tag">Cyber Hygiene</span>
+                <span class="meta-line">v8.0.0 &bull; 18 Controls &bull; 153 Safeguards</span>
+              </div>
+              <h3>CIS Controls v8</h3>
+              <p>Prioritized set of 18 actionable security controls and 153 safeguards organized across Implementation Groups IG1, IG2, and IG3 to defend enterprise IT, cloud, and applications.</p>
+              <ul class="intro-list">
+                <li>Implementation Group filters (IG1, IG2, IG3)</li>
+                <li>Asset type &amp; security function filtering</li>
+                <li>Statement of Applicability, crosswalks &amp; CSV export</li>
+              </ul>
+            </div>
+            <div class="intro-card-foot">
+              <span class="meta-line">Public Explorer</span>
+              <button type="button" class="btn primary" data-go-tab="cis">Open CIS Controls &rarr;</button>
+            </div>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-card-body">
+              <div class="intro-card-top">
                 <span class="intro-tag" style="background:#fdf4ff;color:#a21caf;">AI Powered</span>
                 <span class="meta-line">Curated Terms &bull; Multi-Framework</span>
               </div>
@@ -748,6 +768,7 @@
                   <option value="ISO">ISO 27001 &amp; 27002 (ISMS)</option>
                   <option value="ZTA">NIST SP 800-207 (Zero Trust)</option>
                   <option value="ASVS">OWASP ASVS 5.0</option>
+                  <option value="CIS">CIS Controls v8</option>
                   <option value="DISP">DISP</option>
                 </select>
               </div>
@@ -1255,6 +1276,43 @@
       </div>
     </div>
 
+    <!-- TAB 12D: CIS CRITICAL SECURITY CONTROLS V8 -->
+    <div id="tab-cis" class="tab-panel">
+      <div class="grc-grid">
+        <aside class="side-panel">
+          <div class="dash-card">
+            <div class="dash-card-title">CIS Controls Version</div>
+            <div class="row"><select id="cisRelease"></select></div>
+            <div class="meta-line" id="cisDetails"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Filters</div>
+            <input type="text" id="cisSearch" placeholder="Search asset inventory, MFA, IG1, 5.2..." style="margin-bottom:6px;" />
+            <div class="row"><select id="cisStandardFilter"><option value="">All 18 CIS Controls</option></select></div>
+            <div class="row"><select id="cisCategoryFilter"><option value="">All Asset Types &amp; Functions</option></select></div>
+            <label class="inline">Implementation Group</label>
+            <div class="check-group" id="cisLevelGroup" style="margin-bottom:6px;"></div>
+            <a id="cisExportBtn" class="btn primary" style="width:100%;margin-top:8px;" href="#">Export CIS Controls CSV</a>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">About this framework</div>
+            <div class="meta-line">CIS Critical Security Controls Version 8 (CIS Controls v8), &copy; <a href="https://www.cisecurity.org/controls/v8" target="_blank" rel="noopener noreferrer">Center for Internet Security (CIS)</a>. Structured Safeguard summaries and IG1&ndash;IG3 metadata are provided for compliance mapping and internal reference; consult cisecurity.org for full authoritative text and licensing terms.</div>
+          </div>
+        </aside>
+        <section class="main-stream">
+          <div id="cisOverview"></div>
+          <div class="dash-card" style="margin-bottom:8px;">
+            <div class="summary-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div id="cisMatchCount">Loading CIS Controls v8...</div>
+              <div id="cisApiLink"></div>
+            </div>
+          </div>
+          <div id="cisList"></div>
+          <div id="cisPager" class="pager-host" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+
     <!-- TAB 13: CYBERSECURITY & GRC GLOSSARY (AI POWERED) -->
     <div id="tab-glossary" class="tab-panel">
       <div style="max-width:1200px;margin:0 auto;padding:0 8px;">
@@ -1458,6 +1516,6 @@
   <script src="ui-assets/pages/ui-storage-notice.js?v=1"></script>
 
  
-  <script src="ui-assets/pages/ui-main.js?v=5"></script>
+  <script src="ui-assets/pages/ui-main.js?v=6"></script>
 </body>
 </html>

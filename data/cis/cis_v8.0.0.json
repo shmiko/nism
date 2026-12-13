@@ -1,0 +1,1820 @@
+{
+  "release": "8.0.0",
+  "title": "CIS Critical Security Controls v8",
+  "source": {
+    "organization": "Center for Internet Security (CIS)",
+    "url": "https://www.cisecurity.org/controls/v8",
+    "attribution": "CIS Critical Security Controls Version 8 (CIS Controls v8), © Center for Internet Security (CIS). Structured Safeguard summaries and Implementation Group (IG1–IG3) metadata provided for compliance reference and mapping; consult cisecurity.org for full official CIS text and licensing terms."
+  },
+  "standards": [
+    {
+      "code": "CIS-01",
+      "name": "CIS Control 1: Inventory and Control of Enterprise Assets",
+      "summary": "Actively manage (inventory, track, and correct) all enterprise assets connected to the infrastructure physically, virtually, remotely, and within cloud environments. 5 Safeguards (IG1: 2; IG2: 4; IG3: 5).",
+      "requirements": [
+        {
+          "id": "1.1",
+          "category": "Devices — Identify",
+          "section": "Control 1",
+          "title": "Establish and Maintain Detailed Enterprise Asset Inventory",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain an accurate, detailed, and up-to-date inventory of all enterprise assets with the potential to store or process data, including end-user devices, network devices, IoT devices, and servers across physical, virtual, remote, and cloud environments.",
+          "guidance": "Record network addresses, hardware addresses, machine names, asset owners, department, and approval status; review and update the inventory at least semi-annually.",
+          "references": "CIS Controls v8 Safeguard 1.1 (IG1)"
+        },
+        {
+          "id": "1.2",
+          "category": "Devices — Respond",
+          "section": "Control 1",
+          "title": "Address Unauthorized Assets",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Ensure that a process exists to address unauthorized assets on a weekly basis, either by removing the asset from the network, denying it network connection, or quarantining it.",
+          "guidance": "Compare network discovery/DHCP logs against the approved enterprise asset inventory weekly and quarantine unknown devices via NAC or switch/VLAN controls.",
+          "references": "CIS Controls v8 Safeguard 1.2 (IG1)"
+        },
+        {
+          "id": "1.3",
+          "category": "Devices — Detect",
+          "section": "Control 1",
+          "title": "Utilize an Active Discovery Tool",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Utilize an active discovery tool to identify assets connected to the enterprise network, configured to execute daily or more frequently.",
+          "guidance": "Schedule daily authenticated or network-segment active scans across corporate subnets and cloud VPCs and reconcile results with the CMDB/asset inventory.",
+          "references": "CIS Controls v8 Safeguard 1.3 (IG2)"
+        },
+        {
+          "id": "1.4",
+          "category": "Devices — Identify",
+          "section": "Control 1",
+          "title": "Use Dynamic Host Configuration Protocol (DHCP) Logging to Update Enterprise Asset Inventory",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Use DHCP logging on all DHCP servers or IP address management tools to update the enterprise's asset inventory.",
+          "guidance": "Forward DHCP lease events to centralized logging or asset discovery pipelines and reconcile new MAC/IP pairs at least weekly.",
+          "references": "CIS Controls v8 Safeguard 1.4 (IG2)"
+        },
+        {
+          "id": "1.5",
+          "category": "Devices — Detect",
+          "section": "Control 1",
+          "title": "Use a Passive Asset Discovery Tool",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Use a passive discovery tool to identify assets connected to the enterprise's network and review updates to the asset inventory at least weekly.",
+          "guidance": "Deploy SPAN/TAP sensors or cloud VPC flow-log collectors to detect transient or non-scannable assets (such as OT/IoT devices) without active probing.",
+          "references": "CIS Controls v8 Safeguard 1.5 (IG3)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-02",
+      "name": "CIS Control 2: Inventory and Control of Software Assets",
+      "summary": "Actively manage (inventory, track, and correct) all software on the network so that only authorized software is installed and can execute. 7 Safeguards (IG1: 3; IG2: 6; IG3: 7).",
+      "requirements": [
+        {
+          "id": "2.1",
+          "category": "Applications — Identify",
+          "section": "Control 2",
+          "title": "Establish and Maintain a Software Inventory",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain a detailed inventory of all licensed software installed on enterprise assets, documented and reviewed semi-annually or more frequently.",
+          "guidance": "Track software title, publisher, initial install/use date, and business purpose using endpoint management or software inventory tools.",
+          "references": "CIS Controls v8 Safeguard 2.1 (IG1)"
+        },
+        {
+          "id": "2.2",
+          "category": "Applications — Identify",
+          "section": "Control 2",
+          "title": "Ensure Authorized Software is Currently Supported",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Ensure that only currently supported software is designated as authorized in the software inventory for enterprise assets; document exceptions for business-necessary unsupported software.",
+          "guidance": "Monitor vendor end-of-life/end-of-support schedules monthly and enforce risk-accepted isolation controls when legacy software cannot be retired immediately.",
+          "references": "CIS Controls v8 Safeguard 2.2 (IG1)"
+        },
+        {
+          "id": "2.3",
+          "category": "Applications — Respond",
+          "section": "Control 2",
+          "title": "Address Unauthorized Software",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Ensure that unauthorized software is either removed from use on enterprise assets or receives a documented exception, reviewed monthly or more frequently.",
+          "guidance": "Compare installed endpoint software reports against the approved catalog monthly and trigger automated uninstallation or exception review.",
+          "references": "CIS Controls v8 Safeguard 2.3 (IG1)"
+        },
+        {
+          "id": "2.4",
+          "category": "Applications — Detect",
+          "section": "Control 2",
+          "title": "Utilize Automated Software Inventory Tools",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Utilize software inventory tools, when possible, throughout the enterprise to automate the discovery and documentation of installed software.",
+          "guidance": "Use MDM, EDR, or configuration management agents across servers, workstations, and containers to continuously report installed packages and versions.",
+          "references": "CIS Controls v8 Safeguard 2.4 (IG2)"
+        },
+        {
+          "id": "2.5",
+          "category": "Applications — Protect",
+          "section": "Control 2",
+          "title": "Allowlist Authorized Software",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Use technical controls, such as application allowlisting, to ensure that only authorized software can execute or be accessed, re-evaluating monthly or more frequently.",
+          "guidance": "Deploy AppLocker, WDAC, Gatekeeper/MDM restrictions, or Linux fapolicyd using publisher signatures or cryptographic hashes.",
+          "references": "CIS Controls v8 Safeguard 2.5 (IG2)"
+        },
+        {
+          "id": "2.6",
+          "category": "Applications — Protect",
+          "section": "Control 2",
+          "title": "Allowlist Authorized Libraries",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Use technical controls to ensure that only authorized software libraries, such as specific .dll, .ocx, and .so files, are allowed to load into a system process.",
+          "guidance": "Block unauthorized DLL/shared-object loading from user-writable paths and monitor/block unapproved runtime library loads.",
+          "references": "CIS Controls v8 Safeguard 2.6 (IG2)"
+        },
+        {
+          "id": "2.7",
+          "category": "Applications — Protect",
+          "section": "Control 2",
+          "title": "Allowlist Authorized Scripts",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Use technical controls, such as digital signatures and version control, to ensure that only authorized scripts (e.g., .ps1, .py, macros) are allowed to execute.",
+          "guidance": "Enforce signed PowerShell execution policies, constrain script interpreters, and disable unapproved Office macros.",
+          "references": "CIS Controls v8 Safeguard 2.7 (IG3)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-03",
+      "name": "CIS Control 3: Data Protection",
+      "summary": "Develop processes and technical controls to identify, classify, securely handle, retain, and dispose of data. 14 Safeguards (IG1: 6; IG2: 12; IG3: 14).",
+      "requirements": [
+        {
+          "id": "3.1",
+          "category": "Data — Identify",
+          "section": "Control 3",
+          "title": "Establish and Maintain a Data Management Process",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain a documented data management process covering data sensitivity, data owners, handling requirements, retention limits, and disposal requirements, reviewed annually.",
+          "guidance": "Publish a formal Data Governance & Handling Policy specifying classification tiers, minimum storage protections, and retention schedules.",
+          "references": "CIS Controls v8 Safeguard 3.1 (IG1)"
+        },
+        {
+          "id": "3.2",
+          "category": "Data — Identify",
+          "section": "Control 3",
+          "title": "Establish and Maintain a Data Inventory",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain a data inventory based on the enterprise's data management process, prioritizing sensitive data and reviewing at least annually.",
+          "guidance": "Map repositories, SaaS stores, databases, and cloud buckets holding sensitive/regulated data to their owners and classification.",
+          "references": "CIS Controls v8 Safeguard 3.2 (IG1)"
+        },
+        {
+          "id": "3.3",
+          "category": "Data — Protect",
+          "section": "Control 3",
+          "title": "Configure Data Access Control Lists",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Configure data access control lists based on a user's need to know across local, remote, and cloud file systems and databases.",
+          "guidance": "Enforce least-privilege ACLs/RBAC on file shares, cloud storage buckets, and databases; eliminate world-readable or all-authenticated-users permissions.",
+          "references": "CIS Controls v8 Safeguard 3.3 (IG1)"
+        },
+        {
+          "id": "3.4",
+          "category": "Data — Protect",
+          "section": "Control 3",
+          "title": "Enforce Data Retention",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Retain data according to the enterprise's documented data management process, including minimum and maximum retention timeframes.",
+          "guidance": "Configure automated lifecycle and purge policies in email, file storage, backups, and databases so data is neither deleted prematurely nor held past expiry.",
+          "references": "CIS Controls v8 Safeguard 3.4 (IG1)"
+        },
+        {
+          "id": "3.5",
+          "category": "Data — Protect",
+          "section": "Control 3",
+          "title": "Securely Dispose of Data",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Securely dispose of data as outlined in the enterprise's data management process, ensuring the disposal method is commensurate with sensitivity.",
+          "guidance": "Follow NIST SP 800-88 / cryptographic erasure / physical destruction standards for decommissioned drives, backups, and retired cloud storage.",
+          "references": "CIS Controls v8 Safeguard 3.5 (IG1)"
+        },
+        {
+          "id": "3.6",
+          "category": "Data — Protect",
+          "section": "Control 3",
+          "title": "Encrypt Data on End-User Devices",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Encrypt data on end-user devices containing sensitive data using full-disk or container encryption such as BitLocker, FileVault, or dm-crypt.",
+          "guidance": "Enforce full-disk encryption via MDM/GPO on all laptops, mobile devices, and removable media with recovery keys stored centrally.",
+          "references": "CIS Controls v8 Safeguard 3.6 (IG1)"
+        },
+        {
+          "id": "3.7",
+          "category": "Data — Identify",
+          "section": "Control 3",
+          "title": "Establish and Maintain a Data Classification Scheme",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Establish and maintain an overall data classification scheme for the enterprise (e.g., Sensitive, Confidential, Public) reviewed at least annually.",
+          "guidance": "Define clear labeling criteria, ownership rules, and technical sensitivity labels integrated into documents and email.",
+          "references": "CIS Controls v8 Safeguard 3.7 (IG2)"
+        },
+        {
+          "id": "3.8",
+          "category": "Data — Identify",
+          "section": "Control 3",
+          "title": "Document Data Flows",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Document data flows including service provider data flows and update them annually or when significant changes occur.",
+          "guidance": "Maintain architecture diagrams and data flow maps showing ingress, storage, processing, third-party transfers, and egress of sensitive data.",
+          "references": "CIS Controls v8 Safeguard 3.8 (IG2)"
+        },
+        {
+          "id": "3.9",
+          "category": "Data — Protect",
+          "section": "Control 3",
+          "title": "Encrypt Data on Removable Media",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Encrypt data on removable media (USB drives, external disks) or restrict use of unencrypted removable storage.",
+          "guidance": "Enforce endpoint device-control rules blocking unencrypted removable media writes while permitting hardware-encrypted enterprise drives.",
+          "references": "CIS Controls v8 Safeguard 3.9 (IG2)"
+        },
+        {
+          "id": "3.10",
+          "category": "Data — Protect",
+          "section": "Control 3",
+          "title": "Encrypt Sensitive Data in Transit",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Encrypt sensitive data in transit using secure transport protocols such as TLS 1.2+ and OpenSSH.",
+          "guidance": "Disable plaintext protocols (HTTP, FTP, Telnet, SMBv1) and enforce modern TLS/cipher suites across internal and external links.",
+          "references": "CIS Controls v8 Safeguard 3.10 (IG2)"
+        },
+        {
+          "id": "3.11",
+          "category": "Data — Protect",
+          "section": "Control 3",
+          "title": "Encrypt Sensitive Data at Rest",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Encrypt sensitive data at rest on servers, applications, and databases containing sensitive data, using validated cryptography and secure key management.",
+          "guidance": "Enable server-side / TDE / storage-layer encryption with customer-managed or HSM-backed keys and automated rotation.",
+          "references": "CIS Controls v8 Safeguard 3.11 (IG2)"
+        },
+        {
+          "id": "3.12",
+          "category": "Data — Protect",
+          "section": "Control 3",
+          "title": "Segment Data Processing and Storage Based on Sensitivity",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Segment data processing and storage based on the sensitivity of the data, separating sensitive workloads from lower-trust zones.",
+          "guidance": "Isolate regulated/sensitive databases into dedicated VLANs, VPCs, or cloud accounts with strict firewall and IAM boundaries.",
+          "references": "CIS Controls v8 Safeguard 3.12 (IG2)"
+        },
+        {
+          "id": "3.13",
+          "category": "Data — Protect",
+          "section": "Control 3",
+          "title": "Deploy a Data Loss Prevention Solution",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Implement an automated tool, such as a host-based Data Loss Prevention (DLP) solution, to identify all sensitive data stored, processed, or transmitted and alert/block unauthorized exfiltration.",
+          "guidance": "Configure DLP policies across endpoints, email, and cloud/CASB channels for regulated identifiers, secrets, and intellectual property.",
+          "references": "CIS Controls v8 Safeguard 3.13 (IG3)"
+        },
+        {
+          "id": "3.14",
+          "category": "Data — Detect",
+          "section": "Control 3",
+          "title": "Log Sensitive Data Access",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Log sensitive data access, including modification and disposal, and centralize logs for audit and anomaly detection.",
+          "guidance": "Enable object-level read/write/delete audit logging on sensitive databases, S3/blob buckets, and file repositories.",
+          "references": "CIS Controls v8 Safeguard 3.14 (IG3)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-04",
+      "name": "CIS Control 4: Secure Configuration of Enterprise Assets and Software",
+      "summary": "Establish and maintain the secure configuration of enterprise assets (end-user devices, portable/mobile, network devices, servers) and software. 12 Safeguards (IG1: 7; IG2: 11; IG3: 12).",
+      "requirements": [
+        {
+          "id": "4.1",
+          "category": "Documentation — Protect",
+          "section": "Control 4",
+          "title": "Establish and Maintain a Secure Configuration Process",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain a secure configuration process for enterprise assets and software, reviewed and updated annually or when significant changes occur.",
+          "guidance": "Adopt recognized hardening baselines (e.g., CIS Benchmarks) for operating systems, cloud platforms, browsers, and server workloads.",
+          "references": "CIS Controls v8 Safeguard 4.1 (IG1)"
+        },
+        {
+          "id": "4.2",
+          "category": "Network — Protect",
+          "section": "Control 4",
+          "title": "Establish and Maintain a Secure Configuration Process for Network Infrastructure",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain a secure configuration process for network devices (firewalls, switches, routers, wireless APs), reviewed annually.",
+          "guidance": "Harden network OS baselines, disable unused management services, and store golden configs in version-controlled repositories.",
+          "references": "CIS Controls v8 Safeguard 4.2 (IG1)"
+        },
+        {
+          "id": "4.3",
+          "category": "Users — Protect",
+          "section": "Control 4",
+          "title": "Configure Automatic Session Locking on Enterprise Assets",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Configure automatic session locking on enterprise assets after a defined period of inactivity (e.g., 15 minutes for general OS, 2 minutes for mobile devices).",
+          "guidance": "Enforce idle screen-lock timeouts via MDM/GPO and disallow user override on managed laptops and mobile devices.",
+          "references": "CIS Controls v8 Safeguard 4.3 (IG1)"
+        },
+        {
+          "id": "4.4",
+          "category": "Devices — Protect",
+          "section": "Control 4",
+          "title": "Implement and Manage a Firewall on Servers",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Implement and manage a firewall on servers, where supported, using host-based firewalls or cloud security groups.",
+          "guidance": "Configure default-deny inbound policies on server OS firewalls (iptables/nftables/Windows Firewall) and cloud security groups.",
+          "references": "CIS Controls v8 Safeguard 4.4 (IG1)"
+        },
+        {
+          "id": "4.5",
+          "category": "Devices — Protect",
+          "section": "Control 4",
+          "title": "Implement and Manage a Firewall on End-User Devices",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Implement and manage a host-based firewall or port-filtering tool on end-user devices, with a default-deny rule that drops all traffic except authorized services.",
+          "guidance": "Enable and lock host firewall profiles via MDM/GPO across Windows, macOS, and Linux endpoints.",
+          "references": "CIS Controls v8 Safeguard 4.5 (IG1)"
+        },
+        {
+          "id": "4.6",
+          "category": "Network — Protect",
+          "section": "Control 4",
+          "title": "Securely Manage Enterprise Assets and Software",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Securely manage enterprise assets and software using encrypted administrative protocols (SSH, HTTPS, TLS) and dedicated management networks.",
+          "guidance": "Disable Telnet, HTTP, and SNMPv1/v2c management interfaces; restrict management ports to bastion/VPN IPs.",
+          "references": "CIS Controls v8 Safeguard 4.6 (IG1)"
+        },
+        {
+          "id": "4.7",
+          "category": "Users — Protect",
+          "section": "Control 4",
+          "title": "Manage Default Accounts on Enterprise Assets and Software",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Manage default accounts on enterprise assets and software, such as root, administrator, and vendor defaults, by disabling or renaming them and rotating credentials.",
+          "guidance": "Disable built-in guest/default vendor accounts during provisioning and store required break-glass passwords in a PAM vault.",
+          "references": "CIS Controls v8 Safeguard 4.7 (IG1)"
+        },
+        {
+          "id": "4.8",
+          "category": "Devices — Protect",
+          "section": "Control 4",
+          "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Uninstall or disable unnecessary services on enterprise assets and software, such as unused file sharing, print spoolers, or remote services.",
+          "guidance": "Audit listening ports and running daemons regularly against hardened server/workstation images and remove unused packages.",
+          "references": "CIS Controls v8 Safeguard 4.8 (IG2)"
+        },
+        {
+          "id": "4.9",
+          "category": "Devices — Protect",
+          "section": "Control 4",
+          "title": "Configure Trusted DNS Servers on Enterprise Assets",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Configure trusted DNS servers on enterprise assets, using enterprise-controlled or protective DNS resolvers.",
+          "guidance": "Enforce internal or protective DNS settings via DHCP/MDM and block unauthorized outbound DNS (port 53/DoH) where feasible.",
+          "references": "CIS Controls v8 Safeguard 4.9 (IG2)"
+        },
+        {
+          "id": "4.10",
+          "category": "Devices — Protect",
+          "section": "Control 4",
+          "title": "Enforce Automatic Device Lockout on Portable End-User Devices",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Enforce automatic device lockout following a predetermined threshold of local failed authentication attempts (e.g., max 20 attempts on laptops, 10 on mobile devices).",
+          "guidance": "Configure MDM/GPO account lockout and local wipe/lockout policies on portable and mobile devices.",
+          "references": "CIS Controls v8 Safeguard 4.10 (IG2)"
+        },
+        {
+          "id": "4.11",
+          "category": "Devices — Protect",
+          "section": "Control 4",
+          "title": "Enforce Remote Wipe Capability on Portable End-User Devices",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Remotely wipe enterprise data from enterprise-owned portable end-user devices when deemed appropriate such as lost or stolen devices, or when an individual no longer supports the enterprise.",
+          "guidance": "Enroll corporate laptops, tablets, and phones into MDM/UEM with tested remote-wipe capability.",
+          "references": "CIS Controls v8 Safeguard 4.11 (IG2)"
+        },
+        {
+          "id": "4.12",
+          "category": "Devices — Protect",
+          "section": "Control 4",
+          "title": "Separate Enterprise Workspaces on Mobile End-User Devices",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Ensure separate enterprise workspaces are used on mobile end-user devices, where supported, to isolate corporate data from personal apps.",
+          "guidance": "Use Android Work Profile, iOS managed app containers, or MAM policies preventing copy/paste or backup leakage to personal storage.",
+          "references": "CIS Controls v8 Safeguard 4.12 (IG3)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-05",
+      "name": "CIS Control 5: Account Management",
+      "summary": "Use processes and tools to assign and manage authorization to credentials for user accounts, including administrator accounts, as well as service accounts. 6 Safeguards (IG1: 4; IG2: 6; IG3: 6).",
+      "requirements": [
+        {
+          "id": "5.1",
+          "category": "Users — Identify",
+          "section": "Control 5",
+          "title": "Establish and Maintain an Inventory of Accounts",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain an inventory of all accounts managed in the enterprise, including user, administrator, and service accounts, reviewed quarterly.",
+          "guidance": "Maintain an authoritative directory (IdP/AD/IAM) mapping every account to an owner, department, and creation/review date.",
+          "references": "CIS Controls v8 Safeguard 5.1 (IG1)"
+        },
+        {
+          "id": "5.2",
+          "category": "Users — Protect",
+          "section": "Control 5",
+          "title": "Use Unique Passwords",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Use unique passwords for all enterprise assets: at minimum 8 characters with MFA, or 14 characters without MFA, alongside breached-password screening.",
+          "guidance": "Enforce password length, breach-dictionary checks, and prohibit credential reuse across enterprise and external accounts (aligned with NIST SP 800-63B / ASVS V6).",
+          "references": "CIS Controls v8 Safeguard 5.2 (IG1)"
+        },
+        {
+          "id": "5.3",
+          "category": "Users — Protect",
+          "section": "Control 5",
+          "title": "Disable Dormant Accounts",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Delete or disable any dormant accounts after a period of inactivity of 45 days or less, where supported.",
+          "guidance": "Run automated weekly jobs in AD/IdP/cloud IAM to disable accounts with no authentication in the past 45 days.",
+          "references": "CIS Controls v8 Safeguard 5.3 (IG1)"
+        },
+        {
+          "id": "5.4",
+          "category": "Users — Protect",
+          "section": "Control 5",
+          "title": "Restrict Administrator Privileges to Dedicated Administrator Accounts",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Restrict administrator privileges to dedicated administrator accounts on enterprise assets, ensuring general computing, internet browsing, and email use standard non-privileged accounts.",
+          "guidance": "Issue separate privileged accounts for admin tasks and enforce conditional access/jump-host policies blocking email and web access for admin identities.",
+          "references": "CIS Controls v8 Safeguard 5.4 (IG1)"
+        },
+        {
+          "id": "5.5",
+          "category": "Users — Identify",
+          "section": "Control 5",
+          "title": "Establish and Maintain an Inventory of Service Accounts",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Establish and maintain an inventory of service accounts, documenting owner, purpose, and review dates at least quarterly.",
+          "guidance": "Track all non-human/machine identities, API keys, and service principals, removing unused credentials and migrating to managed identities where supported.",
+          "references": "CIS Controls v8 Safeguard 5.5 (IG2)"
+        },
+        {
+          "id": "5.6",
+          "category": "Users — Protect",
+          "section": "Control 5",
+          "title": "Centralize Account Management",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Centralize account management through a directory or identity service (SSO/IdP) across enterprise assets and SaaS applications.",
+          "guidance": "Integrate applications with corporate SSO (SAML/OIDC) and SCIM provisioning to enforce unified offboarding and MFA.",
+          "references": "CIS Controls v8 Safeguard 5.6 (IG2)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-06",
+      "name": "CIS Control 6: Access Control Management",
+      "summary": "Use processes and tools to create, assign, manage, and revoke access credentials and privileges for user, administrator, and service accounts. 8 Safeguards (IG1: 5; IG2: 7; IG3: 8).",
+      "requirements": [
+        {
+          "id": "6.1",
+          "category": "Users — Protect",
+          "section": "Control 6",
+          "title": "Establish an Access Granting Process",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and follow a process, preferably automated, for granting access to enterprise assets upon new hire, rights grant, or role change.",
+          "guidance": "Require manager/owner approval and role-based entitlement templates before provisioning new access.",
+          "references": "CIS Controls v8 Safeguard 6.1 (IG1)"
+        },
+        {
+          "id": "6.2",
+          "category": "Users — Protect",
+          "section": "Control 6",
+          "title": "Establish an Access Revoking Process",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and follow a process, preferably automated, for revoking access to enterprise assets immediately upon termination, rights revocation, or role change.",
+          "guidance": "Connect HR offboarding events to IdP/SSO suspension so access and active sessions are terminated immediately on departure.",
+          "references": "CIS Controls v8 Safeguard 6.2 (IG1)"
+        },
+        {
+          "id": "6.3",
+          "category": "Users — Protect",
+          "section": "Control 6",
+          "title": "Require MFA for Externally-Exposed Applications",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Require all externally-exposed enterprise or third-party applications to enforce MFA, where supported, preferring phishing-resistant methods.",
+          "guidance": "Mandate FIDO2/WebAuthn or TOTP MFA on all internet-facing webmail, SaaS, cloud consoles, and external portals.",
+          "references": "CIS Controls v8 Safeguard 6.3 (IG1)"
+        },
+        {
+          "id": "6.4",
+          "category": "Users — Protect",
+          "section": "Control 6",
+          "title": "Require MFA for Remote Network Access",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Require MFA for remote network access (VPN, VDI, ZTNA, remote desktop) across all users and administrators.",
+          "guidance": "Enforce phishing-resistant MFA on VPN gateways, bastion hosts, and remote access portals with no legacy bypass.",
+          "references": "CIS Controls v8 Safeguard 6.4 (IG1)"
+        },
+        {
+          "id": "6.5",
+          "category": "Users — Protect",
+          "section": "Control 6",
+          "title": "Require MFA for Administrative Access",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Require MFA for all administrative access accounts, where supported, on all enterprise assets, whether managed on-site or through a third-party provider.",
+          "guidance": "Enforce MFA on root/cloud consoles, domain admins, hypervisors, firewall/switch admin logins, and local elevation.",
+          "references": "CIS Controls v8 Safeguard 6.5 (IG1)"
+        },
+        {
+          "id": "6.6",
+          "category": "Users — Identify",
+          "section": "Control 6",
+          "title": "Establish and Maintain an Inventory of Authentication and Authorization Systems",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Establish and maintain an inventory of the enterprise's authentication and authorization systems, including those hosted on-site or at a remote service provider, reviewed annually.",
+          "guidance": "Document IdPs, AD forests, RADIUS/TACACS+ servers, PAM vaults, and cloud IAM tenants along with their owners.",
+          "references": "CIS Controls v8 Safeguard 6.6 (IG2)"
+        },
+        {
+          "id": "6.7",
+          "category": "Users — Protect",
+          "section": "Control 6",
+          "title": "Centralize Access Control",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Centralize access control for all enterprise assets through a directory service or SSO provider, where supported.",
+          "guidance": "Eliminate local application user silos and administer permissions via central directory groups and RBAC.",
+          "references": "CIS Controls v8 Safeguard 6.7 (IG2)"
+        },
+        {
+          "id": "6.8",
+          "category": "Users — Protect",
+          "section": "Control 6",
+          "title": "Define and Maintain Role-Based Access Control",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Define and maintain role-based access control (RBAC) through determining and documenting the access rights necessary for each role within the enterprise, reviewing annually.",
+          "guidance": "Perform periodic access recertification campaigns ensuring roles reflect current job duties and least-privilege separation.",
+          "references": "CIS Controls v8 Safeguard 6.8 (IG3)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-07",
+      "name": "CIS Control 7: Continuous Vulnerability Management",
+      "summary": "Develop a plan to continuously assess and track vulnerabilities on all enterprise assets within the enterprise's infrastructure, in order to remediate and minimize the window of opportunity for attackers. 7 Safeguards (IG1: 4; IG2: 7; IG3: 7).",
+      "requirements": [
+        {
+          "id": "7.1",
+          "category": "Applications — Protect",
+          "section": "Control 7",
+          "title": "Establish and Maintain a Vulnerability Management Process",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain a documented vulnerability management process for enterprise assets, reviewed and updated annually or upon significant changes.",
+          "guidance": "Define risk-based remediation SLAs (e.g., critical/exploited within 48h–14d) and compensating control procedures.",
+          "references": "CIS Controls v8 Safeguard 7.1 (IG1)"
+        },
+        {
+          "id": "7.2",
+          "category": "Applications — Respond",
+          "section": "Control 7",
+          "title": "Establish and Maintain a Remediation Process",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain a risk-based remediation strategy documented in a remediation process, with monthly or more frequent reviews.",
+          "guidance": "Track open CVEs/findings with assigned owners and due dates and escalate overdue critical/high remediations.",
+          "references": "CIS Controls v8 Safeguard 7.2 (IG1)"
+        },
+        {
+          "id": "7.3",
+          "category": "Applications — Protect",
+          "section": "Control 7",
+          "title": "Perform Automated Operating System Patch Management",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Perform operating system updates on enterprise assets through automated patch management on a monthly or more frequent basis.",
+          "guidance": "Deploy WSUS/Intune/Jamf/Ansible/unattended-upgrades to patch OS kernels and security updates consistently within SLA.",
+          "references": "CIS Controls v8 Safeguard 7.3 (IG1)"
+        },
+        {
+          "id": "7.4",
+          "category": "Applications — Protect",
+          "section": "Control 7",
+          "title": "Perform Automated Application Patch Management",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Perform application updates on enterprise assets through automated patch management on a monthly or more frequent basis.",
+          "guidance": "Automate patching of browsers, PDF/office readers, runtimes, and third-party server packages (aligned with Essential Eight PA).",
+          "references": "CIS Controls v8 Safeguard 7.4 (IG1)"
+        },
+        {
+          "id": "7.5",
+          "category": "Applications — Identify",
+          "section": "Control 7",
+          "title": "Perform Automated Vulnerability Scans of Internal Enterprise Assets",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Perform automated vulnerability scans of internal enterprise assets on a quarterly, or more frequent, basis using both authenticated and unauthenticated scans.",
+          "guidance": "Run credentialed agent or scanner checks against internal servers, workstations, and container images weekly or monthly.",
+          "references": "CIS Controls v8 Safeguard 7.5 (IG2)"
+        },
+        {
+          "id": "7.6",
+          "category": "Applications — Identify",
+          "section": "Control 7",
+          "title": "Perform Automated Vulnerability Scans of Externally-Exposed Enterprise Assets",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Perform automated vulnerability scans of externally-exposed enterprise assets using an external vulnerability scanner monthly or more frequently.",
+          "guidance": "Continuously scan all public IP ranges, cloud endpoints, and web apps for exposed services, weak TLS, and unpatched software.",
+          "references": "CIS Controls v8 Safeguard 7.6 (IG2)"
+        },
+        {
+          "id": "7.7",
+          "category": "Applications — Respond",
+          "section": "Control 7",
+          "title": "Remediate Detected Vulnerabilities",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Remediate detected vulnerabilities in software through processes and tooling on a monthly, or more frequent, basis based on the remediation process.",
+          "guidance": "Verify remediation via follow-up scans and prioritize vulnerabilities with known active exploitation (CISA KEV / high EPSS).",
+          "references": "CIS Controls v8 Safeguard 7.7 (IG2)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-08",
+      "name": "CIS Control 8: Audit Log Management",
+      "summary": "Collect, alert, review, and retain audit logs of events that could help detect, understand, or recover from an attack. 12 Safeguards (IG1: 3; IG2: 11; IG3: 12).",
+      "requirements": [
+        {
+          "id": "8.1",
+          "category": "Network — Protect",
+          "section": "Control 8",
+          "title": "Establish and Maintain an Audit Log Management Process",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain an audit log management process that defines logging requirements (collection, review, and retention) reviewed annually.",
+          "guidance": "Specify minimum retention (typically 90 days hot / 365+ days archive), tamper protections, and critical event categories.",
+          "references": "CIS Controls v8 Safeguard 8.1 (IG1)"
+        },
+        {
+          "id": "8.2",
+          "category": "Network — Detect",
+          "section": "Control 8",
+          "title": "Collect Audit Logs",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Collect audit logs across enterprise assets—ensuring logging is enabled for authentication, authorization, and system changes.",
+          "guidance": "Verify OS security logs, cloud audit trails (CloudTrail/Activity Log), IdP sign-ins, and firewall logs are enabled across all assets.",
+          "references": "CIS Controls v8 Safeguard 8.2 (IG1)"
+        },
+        {
+          "id": "8.3",
+          "category": "Network — Protect",
+          "section": "Control 8",
+          "title": "Ensure Adequate Audit Log Storage",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Ensure that logging destinations maintain adequate storage to comply with the enterprise's audit log management process.",
+          "guidance": "Size local and central log buffers/archives appropriately and alert before storage quotas or log rotation drop recent events.",
+          "references": "CIS Controls v8 Safeguard 8.3 (IG1)"
+        },
+        {
+          "id": "8.4",
+          "category": "Network — Protect",
+          "section": "Control 8",
+          "title": "Standardize Time Synchronization",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Standardize time synchronization across enterprise assets by configuring at least two synchronized time sources (NTP/chrony).",
+          "guidance": "Configure UTC timestamps and authenticated/internal NTP servers across all hosts, network devices, and logging collectors.",
+          "references": "CIS Controls v8 Safeguard 8.4 (IG2)"
+        },
+        {
+          "id": "8.5",
+          "category": "Network — Detect",
+          "section": "Control 8",
+          "title": "Collect Detailed Audit Logs",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Configure detailed audit logging for enterprise assets containing sensitive data, recording event source, date, username, timestamp, source/destination addresses, and action.",
+          "guidance": "Enable PowerShell/process creation logging, database audit logs, and detailed HTTP/API access logs with correlation IDs.",
+          "references": "CIS Controls v8 Safeguard 8.5 (IG2)"
+        },
+        {
+          "id": "8.6",
+          "category": "Network — Detect",
+          "section": "Control 8",
+          "title": "Collect DNS Query Audit Logs",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Collect DNS query audit logs on enterprise assets, where appropriate and supported.",
+          "guidance": "Forward recursive resolver, VPC Route 53/Cloud DNS, and endpoint DNS telemetry to central log analysis.",
+          "references": "CIS Controls v8 Safeguard 8.6 (IG2)"
+        },
+        {
+          "id": "8.7",
+          "category": "Network — Detect",
+          "section": "Control 8",
+          "title": "Collect URL Request Audit Logs",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Collect URL request audit logs on enterprise assets, where appropriate and supported (web proxies, secure web gateways, reverse proxies).",
+          "guidance": "Log HTTP method, host, URL path (redacting secrets/tokens), status code, and client/user identity at gateways.",
+          "references": "CIS Controls v8 Safeguard 8.7 (IG2)"
+        },
+        {
+          "id": "8.8",
+          "category": "Devices — Detect",
+          "section": "Control 8",
+          "title": "Collect Command-Line Audit Logs",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Collect command-line audit logs for command shells such as PowerShell, BASH, and Windows Command Prompt.",
+          "guidance": "Enable Windows Event ID 4688 with command-line arguments, PowerShell Script Block Logging, and Linux auditd execve rules.",
+          "references": "CIS Controls v8 Safeguard 8.8 (IG2)"
+        },
+        {
+          "id": "8.9",
+          "category": "Network — Detect",
+          "section": "Control 8",
+          "title": "Centralize Audit Logs",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Centralize, to the extent possible, audit log collection and retention across enterprise assets into a SIEM or central log management platform.",
+          "guidance": "Ship logs over encrypted channels to an immutable central repository segregated from local administrator modification.",
+          "references": "CIS Controls v8 Safeguard 8.9 (IG2)"
+        },
+        {
+          "id": "8.10",
+          "category": "Network — Protect",
+          "section": "Control 8",
+          "title": "Retain Audit Logs",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Retain audit logs across enterprise assets for a minimum of 90 days.",
+          "guidance": "Enforce WORM / object-lock retention policies matching at least 90 days online (and 365+ days for security/auth logs per regulatory needs).",
+          "references": "CIS Controls v8 Safeguard 8.10 (IG2)"
+        },
+        {
+          "id": "8.11",
+          "category": "Network — Detect",
+          "section": "Control 8",
+          "title": "Conduct Audit Log Reviews",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Conduct reviews of audit logs to detect anomalies or abnormal events, weekly or more frequently, supported by automated correlation rules.",
+          "guidance": "Configure automated SIEM alerts for impossible travel, privilege changes, log clearing, and brute-force attempts alongside regular triage.",
+          "references": "CIS Controls v8 Safeguard 8.11 (IG2)"
+        },
+        {
+          "id": "8.12",
+          "category": "Data — Detect",
+          "section": "Control 8",
+          "title": "Collect Service Provider Logs",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Collect service provider logs, where supported, including authentication, authorization, and data access events from SaaS/IaaS providers.",
+          "guidance": "Ingest Microsoft 365/Google Workspace, AWS CloudTrail, IdP, and SaaS security audit streams into the enterprise SIEM.",
+          "references": "CIS Controls v8 Safeguard 8.12 (IG3)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-09",
+      "name": "CIS Control 9: Email and Web Browser Protections",
+      "summary": "Improve protections and detections of threats from email and web vectors, as these are opportunities for attackers to manipulate human behavior through direct engagement. 7 Safeguards (IG1: 2; IG2: 6; IG3: 7).",
+      "requirements": [
+        {
+          "id": "9.1",
+          "category": "Applications — Protect",
+          "section": "Control 9",
+          "title": "Ensure Use of Only Fully Supported Browsers and Email Clients",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Ensure only fully supported browsers and email clients are allowed to execute in the enterprise, using the latest vendor-supported versions.",
+          "guidance": "Enforce automatic browser updates and block deprecated/EOL browsers via MDM or application control.",
+          "references": "CIS Controls v8 Safeguard 9.1 (IG1)"
+        },
+        {
+          "id": "9.2",
+          "category": "Network — Protect",
+          "section": "Control 9",
+          "title": "Use DNS Filtering Services",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Use DNS filtering services on all enterprise assets to block access to known malicious domains.",
+          "guidance": "Point corporate networks and roaming laptops to protective DNS resolvers blocking malware C2, phishing, and newly registered malicious domains.",
+          "references": "CIS Controls v8 Safeguard 9.2 (IG1)"
+        },
+        {
+          "id": "9.3",
+          "category": "Network — Protect",
+          "section": "Control 9",
+          "title": "Maintain and Enforce Network-Based URL Filters",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Enforce and update network-based URL filters to limit an enterprise asset from connecting to potentially malicious or unapproved websites.",
+          "guidance": "Use secure web gateways or proxy policies to block high-risk categories and inspect untrusted downloads.",
+          "references": "CIS Controls v8 Safeguard 9.3 (IG2)"
+        },
+        {
+          "id": "9.4",
+          "category": "Applications — Protect",
+          "section": "Control 9",
+          "title": "Restrict Unnecessary or Unauthorized Browser and Email Client Extensions",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Restrict, either through uninstalling or disabling, any unauthorized or unnecessary browser or email client plugins, extensions, and add-on applications.",
+          "guidance": "Enforce browser extension allowlists via Chrome/Edge/Firefox enterprise policies and disable unapproved email add-ins.",
+          "references": "CIS Controls v8 Safeguard 9.4 (IG2)"
+        },
+        {
+          "id": "9.5",
+          "category": "Network — Protect",
+          "section": "Control 9",
+          "title": "Implement DMARC",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "To lower the chance of spoofed or modified emails from valid domains, implement DMARC policy and verification, starting with SPF and DKIM.",
+          "guidance": "Publish SPF, DKIM, and DMARC (progressing to p=quarantine / p=reject) across all owned domains and monitor aggregate reports.",
+          "references": "CIS Controls v8 Safeguard 9.5 (IG2)"
+        },
+        {
+          "id": "9.6",
+          "category": "Network — Protect",
+          "section": "Control 9",
+          "title": "Block Unnecessary File Types",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Block unnecessary file types attempting to enter the enterprise's email gateway (such as .exe, .vbs, .iso, .lnk, and macro-enabled archives).",
+          "guidance": "Configure email gateway attachment filtering to strip or quarantine dangerous executable, script, and container file types.",
+          "references": "CIS Controls v8 Safeguard 9.6 (IG2)"
+        },
+        {
+          "id": "9.7",
+          "category": "Network — Protect",
+          "section": "Control 9",
+          "title": "Deploy and Maintain Email Server Anti-Malware Protections",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Deploy and maintain email server anti-malware protections, such as attachment scanning and/or sandboxing.",
+          "guidance": "Enable time-of-click URL rewriting and dynamic attachment detonation/sandboxing at the secure email gateway.",
+          "references": "CIS Controls v8 Safeguard 9.7 (IG3)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-10",
+      "name": "CIS Control 10: Malware Defenses",
+      "summary": "Prevent or control the installation, spread, and execution of malicious applications, code, or scripts on enterprise assets. 7 Safeguards (IG1: 3; IG2: 6; IG3: 7).",
+      "requirements": [
+        {
+          "id": "10.1",
+          "category": "Devices — Protect",
+          "section": "Control 10",
+          "title": "Deploy and Maintain Anti-Malware Software",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Deploy and maintain anti-malware software on all enterprise assets, centrally managed and monitored for health and tamper protection.",
+          "guidance": "Install enterprise EDR/AV across all endpoints and servers with tamper protection enabled and agent health alerts.",
+          "references": "CIS Controls v8 Safeguard 10.1 (IG1)"
+        },
+        {
+          "id": "10.2",
+          "category": "Devices — Protect",
+          "section": "Control 10",
+          "title": "Configure Automatic Anti-Malware Signature Updates",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Configure automatic updates for anti-malware signature files and cloud-lookup intelligence on all enterprise assets.",
+          "guidance": "Ensure signatures and threat intelligence models update automatically multiple times daily without manual intervention.",
+          "references": "CIS Controls v8 Safeguard 10.2 (IG1)"
+        },
+        {
+          "id": "10.3",
+          "category": "Devices — Protect",
+          "section": "Control 10",
+          "title": "Disable Autorun and Autoplay for Removable Media",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Disable autorun and autoplay auto-execute functionality for removable media across all enterprise endpoints.",
+          "guidance": "Enforce OS policies (GPO/MDM) disabling AutoRun/AutoPlay across all drive types.",
+          "references": "CIS Controls v8 Safeguard 10.3 (IG1)"
+        },
+        {
+          "id": "10.4",
+          "category": "Devices — Detect",
+          "section": "Control 10",
+          "title": "Configure Automatic Anti-Malware Scanning of Removable Media",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Configure anti-malware software to automatically scan removable media when inserted or connected.",
+          "guidance": "Enable real-time on-mount scanning of USB and external drives in the endpoint protection policy.",
+          "references": "CIS Controls v8 Safeguard 10.4 (IG2)"
+        },
+        {
+          "id": "10.5",
+          "category": "Devices — Protect",
+          "section": "Control 10",
+          "title": "Enable Anti-Exploitation Features",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Enable anti-exploitation features on enterprise assets and software, where possible, such as Data Execution Prevention (DEP), ASLR, and Exploit Guard.",
+          "guidance": "Harden OS memory and attack-surface-reduction (ASR) rules for browsers, Office apps, and system binaries.",
+          "references": "CIS Controls v8 Safeguard 10.5 (IG2)"
+        },
+        {
+          "id": "10.6",
+          "category": "Devices — Detect",
+          "section": "Control 10",
+          "title": "Centrally Manage Anti-Malware Software",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Centrally manage anti-malware software, logging detections and policy compliance across all assets.",
+          "guidance": "Forward all endpoint malware/EDR alerts to the SOC/SIEM and verify 100% agent check-in compliance.",
+          "references": "CIS Controls v8 Safeguard 10.6 (IG2)"
+        },
+        {
+          "id": "10.7",
+          "category": "Devices — Detect",
+          "section": "Control 10",
+          "title": "Use Behavior-Based Anti-Malware Software",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Use behavior-based anti-malware software (EDR) capable of detecting anomalous process execution, credential dumping, and fileless attacks.",
+          "guidance": "Deploy behavioral EDR sensors with automated host containment and telemetry retention for threat hunting.",
+          "references": "CIS Controls v8 Safeguard 10.7 (IG3)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-11",
+      "name": "CIS Control 11: Data Recovery",
+      "summary": "Establish and maintain data recovery practices sufficient to restore in-scope enterprise assets to a pre-incident and trusted state. 5 Safeguards (IG1: 4; IG2: 5; IG3: 5).",
+      "requirements": [
+        {
+          "id": "11.1",
+          "category": "Data — Recover",
+          "section": "Control 11",
+          "title": "Establish and Maintain a Data Recovery Process",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain a data recovery process defining scope, prioritization, RPO/RTO targets, and security of backup data, reviewed annually.",
+          "guidance": "Document backup schedules, critical system restoration sequence, and verification criteria in the disaster recovery plan.",
+          "references": "CIS Controls v8 Safeguard 11.1 (IG1)"
+        },
+        {
+          "id": "11.2",
+          "category": "Data — Recover",
+          "section": "Control 11",
+          "title": "Perform Automated Backups",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Perform automated backups of in-scope enterprise assets weekly or more frequently, commensurate with data sensitivity and change rate.",
+          "guidance": "Automate daily/weekly backups for databases, VMs, identity stores, and critical file shares with failure alerting.",
+          "references": "CIS Controls v8 Safeguard 11.2 (IG1)"
+        },
+        {
+          "id": "11.3",
+          "category": "Data — Protect",
+          "section": "Control 11",
+          "title": "Protect Recovery Data",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Protect recovery data with equivalent security controls to the original data, including encryption and access separation.",
+          "guidance": "Encrypt backups in transit and at rest and isolate backup control planes from primary domain/cloud admin credentials.",
+          "references": "CIS Controls v8 Safeguard 11.3 (IG1)"
+        },
+        {
+          "id": "11.4",
+          "category": "Data — Recover",
+          "section": "Control 11",
+          "title": "Establish and Maintain an Isolated Instance of Recovery Data",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain an isolated instance of recovery data (offline, immutable, or air-gapped cloud vault) to survive ransomware or admin compromise.",
+          "guidance": "Use WORM/immutable object-lock backups or physically offline storage that cannot be deleted by compromised domain admins.",
+          "references": "CIS Controls v8 Safeguard 11.4 (IG1)"
+        },
+        {
+          "id": "11.5",
+          "category": "Data — Recover",
+          "section": "Control 11",
+          "title": "Test Data Recovery",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Test backup recovery quarterly, or more frequently, for a sampling of in-scope enterprise assets to confirm integrity and RPO/RTO readiness.",
+          "guidance": "Execute isolated restore drills verifying checksums, application startup, and recovery duration, logging test outcomes.",
+          "references": "CIS Controls v8 Safeguard 11.5 (IG2)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-12",
+      "name": "CIS Control 12: Network Infrastructure Management",
+      "summary": "Establish, implement, and actively manage (track, report, correct) network devices, in order to prevent attackers from exploiting vulnerable network services and access points. 8 Safeguards (IG1: 1; IG2: 7; IG3: 8).",
+      "requirements": [
+        {
+          "id": "12.1",
+          "category": "Network — Protect",
+          "section": "Control 12",
+          "title": "Ensure Network Infrastructure is Up-to-Date",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Ensure network infrastructure is kept up-to-date within the enterprise's vulnerability management process (monthly or as critical firmware updates release).",
+          "guidance": "Track firmware/NOS versions on firewalls, routers, switches, and VPN appliances and patch critical CVEs promptly.",
+          "references": "CIS Controls v8 Safeguard 12.1 (IG1)"
+        },
+        {
+          "id": "12.2",
+          "category": "Network — Protect",
+          "section": "Control 12",
+          "title": "Establish and Maintain a Secure Network Architecture",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Establish and maintain a secure network architecture addressing segmentation, least privilege, and availability, reviewed annually.",
+          "guidance": "Separate DMZ, production, corporate user, guest, and management/OT zones with stateful inspection between tiers.",
+          "references": "CIS Controls v8 Safeguard 12.2 (IG2)"
+        },
+        {
+          "id": "12.3",
+          "category": "Network — Protect",
+          "section": "Control 12",
+          "title": "Securely Manage Network Infrastructure",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Securely manage network infrastructure using version-controlled configurations, secure protocols (SSH/HTTPS), and out-of-band management where supported.",
+          "guidance": "Restrict device admin access to bastion/management subnets and back up router/firewall configs automatically.",
+          "references": "CIS Controls v8 Safeguard 12.3 (IG2)"
+        },
+        {
+          "id": "12.4",
+          "category": "Documentation — Identify",
+          "section": "Control 12",
+          "title": "Establish and Maintain Architecture Diagram(s)",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Establish and maintain architecture diagram(s) and/or other network system documentation, updated annually or on major network changes.",
+          "guidance": "Document subnets, cloud VPC peerings, firewall boundaries, VPN tunnels, and external ingress/egress points.",
+          "references": "CIS Controls v8 Safeguard 12.4 (IG2)"
+        },
+        {
+          "id": "12.5",
+          "category": "Network — Protect",
+          "section": "Control 12",
+          "title": "Centralize Network Authentication, Authorization, and Auditing (AAA)",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Centralize network AAA across network devices and remote access gateways using RADIUS, TACACS+, or SAML/OIDC.",
+          "guidance": "Require centralized directory login with MFA for network switch/firewall administration and VPN authentication.",
+          "references": "CIS Controls v8 Safeguard 12.5 (IG2)"
+        },
+        {
+          "id": "12.6",
+          "category": "Network — Protect",
+          "section": "Control 12",
+          "title": "Use of Secure Network Management and Communication Protocols",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Use secure network management and communication protocols (e.g., 802.1X, IPsec, SNMPv3, SSHv2, TLS) rather than cleartext alternatives.",
+          "guidance": "Disable SNMPv1/v2c, HTTP admin panels, and legacy TLS versions across all routers, switches, and wireless controllers.",
+          "references": "CIS Controls v8 Safeguard 12.6 (IG2)"
+        },
+        {
+          "id": "12.7",
+          "category": "Devices — Protect",
+          "section": "Control 12",
+          "title": "Ensure Remote Devices Utilize a VPN and are Connecting to an Enterprise's AAA Infrastructure",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Require users to authenticate to enterprise-managed VPN and AAA services prior to accessing enterprise resources on end-user devices.",
+          "guidance": "Enforce always-on VPN or Zero Trust Network Access (ZTNA) with device posture checks and MFA.",
+          "references": "CIS Controls v8 Safeguard 12.7 (IG2)"
+        },
+        {
+          "id": "12.8",
+          "category": "Devices — Protect",
+          "section": "Control 12",
+          "title": "Establish and Maintain Dedicated Computing Resources for All Administrative Work",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Establish and maintain dedicated computing resources, either physically or logically separated, for all administrative tasks (Privileged Access Workstations / bastion hosts).",
+          "guidance": "Isolate Tier-0/infrastructure administration to hardened PAWs or clean jump hosts with no general email or web browsing.",
+          "references": "CIS Controls v8 Safeguard 12.8 (IG3)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-13",
+      "name": "CIS Control 13: Network Monitoring and Defense",
+      "summary": "Operate processes and tooling to establish and maintain comprehensive network monitoring and defense against security threats across the enterprise's network infrastructure and user base. 11 Safeguards (IG1: 0; IG2: 6; IG3: 11).",
+      "requirements": [
+        {
+          "id": "13.1",
+          "category": "Network — Detect",
+          "section": "Control 13",
+          "title": "Centralize Security Event Alerting",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Centralize security event alerting across enterprise assets for log correlation and analysis (SIEM / log analytics).",
+          "guidance": "Route firewall, IDS/IPS, EDR, cloud security, and identity alerts into a unified SOC triage queue.",
+          "references": "CIS Controls v8 Safeguard 13.1 (IG2)"
+        },
+        {
+          "id": "13.2",
+          "category": "Devices — Detect",
+          "section": "Control 13",
+          "title": "Deploy a Host-Based Intrusion Detection Solution",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Deploy a host-based intrusion detection (HIDS/EDR) solution on enterprise assets, where appropriate and/or supported.",
+          "guidance": "Enable host intrusion/anomaly detection rules on servers and sensitive endpoints to flag suspicious processes and network sockets.",
+          "references": "CIS Controls v8 Safeguard 13.2 (IG2)"
+        },
+        {
+          "id": "13.3",
+          "category": "Network — Detect",
+          "section": "Control 13",
+          "title": "Deploy a Network Intrusion Detection Solution",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Deploy a network intrusion detection (NIDS) solution on enterprise assets, where appropriate, to monitor perimeter and internal East-West traffic.",
+          "guidance": "Inspect ingress, egress, and inter-zone traffic with up-to-date threat signatures and anomaly baselines.",
+          "references": "CIS Controls v8 Safeguard 13.3 (IG2)"
+        },
+        {
+          "id": "13.4",
+          "category": "Network — Protect",
+          "section": "Control 13",
+          "title": "Perform Traffic Filtering Between Network Segments",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Perform traffic filtering between network segments, where appropriate, enforcing least-privilege ACLs between zones.",
+          "guidance": "Block unnecessary East-West lateral protocols (e.g., SMB, RDP, WinRM) between user subnets and server/management VLANs.",
+          "references": "CIS Controls v8 Safeguard 13.4 (IG2)"
+        },
+        {
+          "id": "13.5",
+          "category": "Devices — Protect",
+          "section": "Control 13",
+          "title": "Manage Access Control for Remote Assets",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Manage access control for assets remotely connecting to enterprise resources by verifying configuration, patch, and EDR health before granting access.",
+          "guidance": "Enforce conditional access / NAC posture checks (disk encryption, OS version, active EDR) prior to VPN or SaaS authorization.",
+          "references": "CIS Controls v8 Safeguard 13.5 (IG2)"
+        },
+        {
+          "id": "13.6",
+          "category": "Network — Detect",
+          "section": "Control 13",
+          "title": "Collect Network Traffic Flow Logs",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Collect network traffic flow logs (NetFlow, IPFIX, cloud VPC flow logs) and/or network traffic to review and alert upon from network devices.",
+          "guidance": "Retain flow telemetry across perimeters and cloud VPCs to support lateral movement detection and incident investigation.",
+          "references": "CIS Controls v8 Safeguard 13.6 (IG2)"
+        },
+        {
+          "id": "13.7",
+          "category": "Devices — Protect",
+          "section": "Control 13",
+          "title": "Deploy a Host-Based Intrusion Prevention Solution",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Deploy a host-based intrusion prevention (HIPS) solution on enterprise assets, where appropriate and/or supported, to actively block exploit patterns.",
+          "guidance": "Switch validated host-intrusion detection rules into blocking mode on high-value servers and endpoints.",
+          "references": "CIS Controls v8 Safeguard 13.7 (IG3)"
+        },
+        {
+          "id": "13.8",
+          "category": "Network — Protect",
+          "section": "Control 13",
+          "title": "Deploy a Network Intrusion Prevention Solution",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Deploy a network intrusion prevention (NIPS) solution on enterprise assets, where appropriate, to block known attack payloads in real time.",
+          "guidance": "Run inline IPS at perimeter and critical enclave boundaries with tuned high-confidence blocking rulesets.",
+          "references": "CIS Controls v8 Safeguard 13.8 (IG3)"
+        },
+        {
+          "id": "13.9",
+          "category": "Devices — Protect",
+          "section": "Control 13",
+          "title": "Deploy Port-Level Access Control",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Deploy port-level access control (IEEE 802.1X or equivalent certificate-based NAC) on wired and wireless access ports.",
+          "guidance": "Require mutual device/user authentication before assigning endpoints onto corporate switch VLANs or enterprise Wi-Fi.",
+          "references": "CIS Controls v8 Safeguard 13.9 (IG3)"
+        },
+        {
+          "id": "13.10",
+          "category": "Network — Protect",
+          "section": "Control 13",
+          "title": "Perform Application Layer Filtering",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Perform application layer filtering (layer-7 proxy/WAF/NGFW) to inspect HTTP/TLS/API traffic and enforce protocol compliance.",
+          "guidance": "Deploy WAFs in front of public web apps/APIs and application-aware egress proxies restricting unauthorized tunneling.",
+          "references": "CIS Controls v8 Safeguard 13.10 (IG3)"
+        },
+        {
+          "id": "13.11",
+          "category": "Network — Detect",
+          "section": "Control 13",
+          "title": "Tune Security Event Alerting Thresholds",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Tune security event alerting thresholds monthly, or more frequently, to minimize false positives and maintain high detection fidelity.",
+          "guidance": "Review alert noise and suppression rules monthly with SOC analysts to keep detection rules aligned with ATT&CK coverage.",
+          "references": "CIS Controls v8 Safeguard 13.11 (IG3)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-14",
+      "name": "CIS Control 14: Security Awareness and Skills Training",
+      "summary": "Establish and maintain a security awareness program to influence behavior among the workforce to be security conscious and properly skilled to reduce cybersecurity risks. 9 Safeguards (IG1: 8; IG2: 9; IG3: 9).",
+      "requirements": [
+        {
+          "id": "14.1",
+          "category": "Documentation — Protect",
+          "section": "Control 14",
+          "title": "Establish and Maintain a Security Awareness Program",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain a security awareness program educating the workforce on basic cybersecurity risks and practices at onboarding and at least annually.",
+          "guidance": "Track completion for all employees and contractors annually and update curriculum for emerging threat trends.",
+          "references": "CIS Controls v8 Safeguard 14.1 (IG1)"
+        },
+        {
+          "id": "14.2",
+          "category": "Users — Protect",
+          "section": "Control 14",
+          "title": "Train Workforce Members to Recognize Social Engineering Attacks",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Train workforce members to recognize social engineering attacks, such as phishing, pretexting, MFA fatigue, and tailgating.",
+          "guidance": "Include practical phishing/vishing simulations and clear one-click reporting mechanisms for suspicious messages.",
+          "references": "CIS Controls v8 Safeguard 14.2 (IG1)"
+        },
+        {
+          "id": "14.3",
+          "category": "Users — Protect",
+          "section": "Control 14",
+          "title": "Train Workforce Members on Authentication Best Practices",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Train workforce members on authentication best practices, including strong unique passphrases, password managers, and MFA security.",
+          "guidance": "Instruct users never to share credentials, approve unexpected MFA prompts, or reuse corporate passwords externally.",
+          "references": "CIS Controls v8 Safeguard 14.3 (IG1)"
+        },
+        {
+          "id": "14.4",
+          "category": "Users — Protect",
+          "section": "Control 14",
+          "title": "Train Workforce on Data Handling Best Practices",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Train workforce members on how to identify, properly store, transfer, archive, and destroy sensitive data.",
+          "guidance": "Cover approved file-sharing channels, classification labels, clean-desk practices, and avoiding unapproved external AI/cloud uploads.",
+          "references": "CIS Controls v8 Safeguard 14.4 (IG1)"
+        },
+        {
+          "id": "14.5",
+          "category": "Users — Protect",
+          "section": "Control 14",
+          "title": "Train Workforce Members on Causes of Unintentional Data Exposure",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Train workforce members to be aware of causes for unintentional data exposure, such as misdelivering email, losing portable devices, or publishing files publicly.",
+          "guidance": "Reinforce double-checking recipients, verifying sharing permissions, and reporting lost equipment immediately.",
+          "references": "CIS Controls v8 Safeguard 14.5 (IG1)"
+        },
+        {
+          "id": "14.6",
+          "category": "Users — Detect",
+          "section": "Control 14",
+          "title": "Train Workforce Members on Recognizing and Reporting Security Incidents",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Train workforce members to be able to recognize a potential incident and be able to report such an incident promptly.",
+          "guidance": "Publicize simple incident reporting hotlines/emails/buttons so staff report anomalous device behavior or suspected compromise immediately.",
+          "references": "CIS Controls v8 Safeguard 14.6 (IG1)"
+        },
+        {
+          "id": "14.7",
+          "category": "Users — Protect",
+          "section": "Control 14",
+          "title": "Train Workforce on How to Identify and Report if Their Enterprise Assets are Missing Security Updates",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Train workforce to understand how to verify and report out-of-date software patches or any failures in automated processes and tools.",
+          "guidance": "Teach staff not to defer OS reboots indefinitely and how to contact IT if endpoint management or AV agents report errors.",
+          "references": "CIS Controls v8 Safeguard 14.7 (IG1)"
+        },
+        {
+          "id": "14.8",
+          "category": "Users — Protect",
+          "section": "Control 14",
+          "title": "Train Workforce on the Dangers of Connecting to and Transmitting Enterprise Data Over Insecure Networks",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Train workforce members on the dangers of connecting to and transmitting data over insecure networks for enterprise activities.",
+          "guidance": "Require VPN/ZTNA usage on public Wi-Fi, airport hotspots, and home networks and discourage use of untrusted charging stations.",
+          "references": "CIS Controls v8 Safeguard 14.8 (IG1)"
+        },
+        {
+          "id": "14.9",
+          "category": "Users — Protect",
+          "section": "Control 14",
+          "title": "Conduct Role-Specific Security Awareness and Skills Training",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Conduct role-specific security awareness and skills training for specialized functions such as system administrators, developers, and incident responders.",
+          "guidance": "Provide targeted secure-coding, cloud IAM hardening, and incident triage training annually for technical and privileged teams.",
+          "references": "CIS Controls v8 Safeguard 14.9 (IG2)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-15",
+      "name": "CIS Control 15: Service Provider Management",
+      "summary": "Develop a process to evaluate service providers who hold sensitive data, or are responsible for an enterprise's critical IT platforms or processes, to ensure these providers are protecting those platforms and data appropriately. 7 Safeguards (IG1: 1; IG2: 5; IG3: 7).",
+      "requirements": [
+        {
+          "id": "15.1",
+          "category": "Documentation — Identify",
+          "section": "Control 15",
+          "title": "Establish and Maintain an Inventory of Service Providers",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain an inventory of service providers holding sensitive data or supporting critical enterprise IT platforms, reviewed annually.",
+          "guidance": "Maintain a vendor register recording service classification, data types processed, business owner, and contract renewal dates.",
+          "references": "CIS Controls v8 Safeguard 15.1 (IG1)"
+        },
+        {
+          "id": "15.2",
+          "category": "Documentation — Identify",
+          "section": "Control 15",
+          "title": "Establish and Maintain a Service Provider Management Policy",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Establish and maintain a service provider management policy defining classification, risk assessment, monitoring, and offboarding expectations, reviewed annually.",
+          "guidance": "Require security due diligence before onboarding suppliers and establish periodic reassessment cadence by risk tier.",
+          "references": "CIS Controls v8 Safeguard 15.2 (IG2)"
+        },
+        {
+          "id": "15.3",
+          "category": "Documentation — Identify",
+          "section": "Control 15",
+          "title": "Classify Service Providers",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Classify service providers taking into consideration data sensitivity, data volume, availability requirements, and applicable regulations, reviewed annually.",
+          "guidance": "Tier vendors (e.g., Critical / High / Medium / Low) so assurance depth matches potential business and regulatory impact.",
+          "references": "CIS Controls v8 Safeguard 15.3 (IG2)"
+        },
+        {
+          "id": "15.4",
+          "category": "Documentation — Protect",
+          "section": "Control 15",
+          "title": "Ensure Service Provider Contracts Include Security Requirements",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Ensure service provider contracts include security requirements such as minimum controls, breach notification timelines, encryption, and data disposal.",
+          "guidance": "Standardize Data Processing Addenda and security exhibits covering incident notification SLAs (e.g., 24–72h) and right-to-audit clauses.",
+          "references": "CIS Controls v8 Safeguard 15.4 (IG2)"
+        },
+        {
+          "id": "15.5",
+          "category": "Documentation — Identify",
+          "section": "Control 15",
+          "title": "Assess Service Providers",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Assess service providers consistent with the enterprise's service provider management policy—reviewing SOC 2, ISO 27001, IRAP, or questionnaire evidence annually.",
+          "guidance": "Verify third-party attestations, Complementary User Entity Controls (CUECs), and remediation of material exceptions.",
+          "references": "CIS Controls v8 Safeguard 15.5 (IG3)"
+        },
+        {
+          "id": "15.6",
+          "category": "Data — Detect",
+          "section": "Control 15",
+          "title": "Monitor Service Providers",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Monitor service providers consistent with the enterprise's service provider management policy via periodic reassessment, security ratings, and SLA tracking.",
+          "guidance": "Monitor supplier breach disclosures, external attack-surface alerts, and annual audit reports for high-risk providers.",
+          "references": "CIS Controls v8 Safeguard 15.6 (IG3)"
+        },
+        {
+          "id": "15.7",
+          "category": "Data — Protect",
+          "section": "Control 15",
+          "title": "Securely Decommission Service Providers",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Securely decommission service providers upon contract termination, including revoking accounts/tokens, terminating data flows, and certifying data deletion.",
+          "guidance": "Follow an offboarding checklist revoking SSO/SCIM, OAuth tokens, VPN tunnels, and obtaining written data disposal confirmation.",
+          "references": "CIS Controls v8 Safeguard 15.7 (IG2)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-16",
+      "name": "CIS Control 16: Application Software Security",
+      "summary": "Manage the security life cycle of in-house developed, hosted, or acquired software to prevent, detect, and remediate security weaknesses before they can impact the enterprise. 14 Safeguards (IG1: 0; IG2: 11; IG3: 14).",
+      "requirements": [
+        {
+          "id": "16.1",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Establish and Maintain a Secure Application Development Process",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Establish and maintain a secure application development process covering secure design, code review, testing, and release gates, reviewed annually.",
+          "guidance": "Embed security requirements (e.g., OWASP ASVS) and peer-review gates into the SDLC/CI/CD lifecycle.",
+          "references": "CIS Controls v8 Safeguard 16.1 (IG2)"
+        },
+        {
+          "id": "16.2",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Establish and Maintain a Process to Accept and Address Software Vulnerabilities",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Establish and maintain a process to accept and address reports of software vulnerabilities, including tracking, triaging, and patch verification.",
+          "guidance": "Publish a vulnerability disclosure/intake channel and link confirmed app findings to sprint remediation SLAs.",
+          "references": "CIS Controls v8 Safeguard 16.2 (IG2)"
+        },
+        {
+          "id": "16.3",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Perform Root Cause Analysis on Security Vulnerabilities",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Perform root cause analysis on security vulnerabilities to eliminate systemic coding or architectural defects rather than patching symptoms alone.",
+          "guidance": "After significant bugs, add regression tests, linter rules, or shared safe helper libraries so the vulnerability class cannot recur.",
+          "references": "CIS Controls v8 Safeguard 16.3 (IG2)"
+        },
+        {
+          "id": "16.4",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Establish and Manage an Inventory of Third-Party Software Components",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Establish and manage an updated inventory of third-party components (SBOM / lockfiles) used in development and inspect for known vulnerabilities.",
+          "guidance": "Generate SBOMs and run automated SCA/dependency vulnerability checks (e.g., npm audit, Dependabot, Grype) in CI pipelines.",
+          "references": "CIS Controls v8 Safeguard 16.4 (IG2)"
+        },
+        {
+          "id": "16.5",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Use Up-to-Date and Trusted Third-Party Software Components",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Use up-to-date and trusted third-party software components, preferring actively maintained repositories and signed artifacts.",
+          "guidance": "Pin package digests/lockfiles, avoid abandoned dependencies, and verify artifact provenance before deployment.",
+          "references": "CIS Controls v8 Safeguard 16.5 (IG2)"
+        },
+        {
+          "id": "16.6",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Establish and Maintain a Severity Rating System and Process for Application Vulnerabilities",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Establish and maintain a severity rating system and triage process for application vulnerabilities to prioritize remediation by exploitability and impact.",
+          "guidance": "Classify app findings consistently (e.g., CVSS + business context) and block releases containing unaccepted critical/high defects.",
+          "references": "CIS Controls v8 Safeguard 16.6 (IG2)"
+        },
+        {
+          "id": "16.7",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Use Standard Hardening Configuration Templates for Application Infrastructure",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Use standard, industry-recommended hardening configuration templates for application infrastructure components (containers, web servers, databases).",
+          "guidance": "Maintain golden IaC modules, non-root container images, and hardened TLS/HTTP header defaults across environments.",
+          "references": "CIS Controls v8 Safeguard 16.7 (IG2)"
+        },
+        {
+          "id": "16.8",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Separate Production and Non-Production Systems",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Maintain separate environments for production and non-production systems (dev, test, staging) with distinct credentials, keys, and data.",
+          "guidance": "Never use production secrets or unredacted customer PII in development/staging environments; isolate network and cloud accounts.",
+          "references": "CIS Controls v8 Safeguard 16.8 (IG2)"
+        },
+        {
+          "id": "16.9",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Train Developers in Application Security Concepts and Secure Coding",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Ensure that all software development personnel receive training in writing secure code for their specific development environment and responsibilities.",
+          "guidance": "Provide annual hands-on secure coding training covering OWASP Top 10, authentication, injection prevention, and secrets handling.",
+          "references": "CIS Controls v8 Safeguard 16.9 (IG2)"
+        },
+        {
+          "id": "16.10",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Apply Secure Design Principles in Application Architectures",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Apply secure design principles in application architectures, including least privilege, fail-safe defaults, defense-in-depth, and minimal attack surface.",
+          "guidance": "Verify default-deny authorization, parameterized queries, output encoding, and separation of duties at design review.",
+          "references": "CIS Controls v8 Safeguard 16.10 (IG2)"
+        },
+        {
+          "id": "16.11",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Leverage Vetted Modules or Services for Application Security Components",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Leverage vetted modules or services for application security components, such as identity management, encryption, and auditing and logging.",
+          "guidance": "Use standard crypto libraries (e.g., scrypt/Argon2, WebCrypto/Node crypto) and proven auth frameworks rather than custom algorithms.",
+          "references": "CIS Controls v8 Safeguard 16.11 (IG2)"
+        },
+        {
+          "id": "16.12",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Implement Code-Level Security Checks",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Apply static and dynamic analysis tools (SAST/DAST/secrets scanning) within the application life cycle to verify that secure coding practices are followed.",
+          "guidance": "Run automated SAST, secret scanning, and security regression tests on every pull request before merge.",
+          "references": "CIS Controls v8 Safeguard 16.12 (IG3)"
+        },
+        {
+          "id": "16.13",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Conduct Application Penetration Testing",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Conduct application penetration testing for critical applications prior to major releases and periodically to uncover business-logic and chaining flaws.",
+          "guidance": "Test authentication bypass, IDOR/authorization, SSRF, and API abuse patterns beyond automated scanner coverage.",
+          "references": "CIS Controls v8 Safeguard 16.13 (IG3)"
+        },
+        {
+          "id": "16.14",
+          "category": "Applications — Protect",
+          "section": "Control 16",
+          "title": "Conduct Threat Modeling",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Conduct threat modeling during design of new applications or major architectural changes to identify trust boundaries and high-risk threats early.",
+          "guidance": "Apply structured methodologies (e.g., STRIDE) and document mitigations prior to production build.",
+          "references": "CIS Controls v8 Safeguard 16.14 (IG3)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-17",
+      "name": "CIS Control 17: Incident Response Management",
+      "summary": "Establish a program to develop and maintain an incident response capability (policies, plans, procedures, defined roles, training, and communications) to prepare, detect, and quickly respond to an attack. 9 Safeguards (IG1: 3; IG2: 8; IG3: 9).",
+      "requirements": [
+        {
+          "id": "17.1",
+          "category": "Documentation — Respond",
+          "section": "Control 17",
+          "title": "Designate Personnel to Manage Incident Handling",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Designate one key person, and at least one backup, who will manage the enterprise's incident handling process, reviewed annually.",
+          "guidance": "Maintain an up-to-date on-call roster, escalation tree, and backup contacts available out-of-band.",
+          "references": "CIS Controls v8 Safeguard 17.1 (IG1)"
+        },
+        {
+          "id": "17.2",
+          "category": "Documentation — Respond",
+          "section": "Control 17",
+          "title": "Establish and Maintain Contact Information for Reporting Security Incidents",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain contact information for parties that need to be informed of security incidents (internal teams, regulators, law enforcement, IR retainers), reviewed annually.",
+          "guidance": "Store verified out-of-band phone/email contacts for executive leadership, legal, cyber insurer, APRA/OAIC/ACSC, and hosting providers.",
+          "references": "CIS Controls v8 Safeguard 17.2 (IG1)"
+        },
+        {
+          "id": "17.3",
+          "category": "Documentation — Respond",
+          "section": "Control 17",
+          "title": "Establish and Maintain an Enterprise Process for Reporting Incidents",
+          "level": "IG1",
+          "levels": ["IG1", "IG2", "IG3"],
+          "description": "Establish and maintain an enterprise process for the workforce to report security incidents, including timeframe, reporting mechanism, and minimum details, reviewed annually.",
+          "guidance": "Provide simple reporting channels (dedicated hotline, portal, email alias) and clear triage rules for urgent containment.",
+          "references": "CIS Controls v8 Safeguard 17.3 (IG1)"
+        },
+        {
+          "id": "17.4",
+          "category": "Documentation — Respond",
+          "section": "Control 17",
+          "title": "Establish and Maintain an Incident Response Process",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Establish and maintain an incident response process addressing roles, responsibilities, compliance/regulatory reporting, and communications, reviewed annually.",
+          "guidance": "Cover preparation, detection/analysis, containment, eradication, recovery, and evidence preservation phases.",
+          "references": "CIS Controls v8 Safeguard 17.4 (IG2)"
+        },
+        {
+          "id": "17.5",
+          "category": "Documentation — Respond",
+          "section": "Control 17",
+          "title": "Assign Key Roles and Responsibilities",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Assign key roles and responsibilities for incident response, including staff from legal, IT, information security, facilities, PR, and human resources, reviewed annually.",
+          "guidance": "Publish a RACI matrix defining authority for network isolation, public disclosures, and regulatory filings.",
+          "references": "CIS Controls v8 Safeguard 17.5 (IG2)"
+        },
+        {
+          "id": "17.6",
+          "category": "Documentation — Respond",
+          "section": "Control 17",
+          "title": "Define Mechanisms for Communicating During Incident Response",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Determine which primary and secondary mechanisms will be used to communicate and report during a security incident (assuming corporate email/chat may be compromised).",
+          "guidance": "Establish tested out-of-band encrypted messaging and backup conference bridges independent of corporate AD/email.",
+          "references": "CIS Controls v8 Safeguard 17.6 (IG2)"
+        },
+        {
+          "id": "17.7",
+          "category": "Documentation — Recover",
+          "section": "Control 17",
+          "title": "Conduct Routine Incident Response Exercises",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Plan and conduct routine incident response exercises and scenarios for key personnel annually or more frequently.",
+          "guidance": "Run ransomware, credential-theft, and third-party breach tabletop simulations involving technical, legal, and executive stakeholders.",
+          "references": "CIS Controls v8 Safeguard 17.7 (IG2)"
+        },
+        {
+          "id": "17.8",
+          "category": "Documentation — Recover",
+          "section": "Control 17",
+          "title": "Conduct Post-Incident Reviews",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Conduct post-incident reviews to prevent incident recurrence, identify control gaps, and track corrective actions.",
+          "guidance": "Hold blameless lessons-learned reviews after incidents and track remediation items to closure in the RAID/action register.",
+          "references": "CIS Controls v8 Safeguard 17.8 (IG2)"
+        },
+        {
+          "id": "17.9",
+          "category": "Documentation — Respond",
+          "section": "Control 17",
+          "title": "Establish and Maintain Security Incident Thresholds",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Establish and maintain security incident thresholds, including distinguishing security events from declared incidents and severity escalation tiers.",
+          "guidance": "Define objective Sev-1 to Sev-4 criteria tied to data impact, critical service availability, and statutory notification triggers.",
+          "references": "CIS Controls v8 Safeguard 17.9 (IG3)"
+        }
+      ]
+    },
+    {
+      "code": "CIS-18",
+      "name": "CIS Control 18: Penetration Testing",
+      "summary": "Test the effectiveness and resiliency of enterprise assets through identifying and exploiting weaknesses in controls (people, processes, and technology), and simulating the objectives and actions of an attacker. 5 Safeguards (IG1: 0; IG2: 3; IG3: 5).",
+      "requirements": [
+        {
+          "id": "18.1",
+          "category": "Documentation — Identify",
+          "section": "Control 18",
+          "title": "Establish and Maintain a Penetration Testing Program",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Establish and maintain a penetration testing program appropriate to the size, complexity, and maturity of the enterprise, reviewed annually.",
+          "guidance": "Define annual testing scope, rules of engagement, authorization sign-off, and remediation verification criteria.",
+          "references": "CIS Controls v8 Safeguard 18.1 (IG2)"
+        },
+        {
+          "id": "18.2",
+          "category": "Network — Identify",
+          "section": "Control 18",
+          "title": "Perform Periodic External Penetration Tests",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Perform periodic external penetration tests based on program requirements, no less than annually, across internet-facing applications, APIs, and perimeter services.",
+          "guidance": "Engage qualified independent testers to evaluate external attack paths, authentication, and cloud perimeter exposures.",
+          "references": "CIS Controls v8 Safeguard 18.2 (IG2)"
+        },
+        {
+          "id": "18.3",
+          "category": "Network — Protect",
+          "section": "Control 18",
+          "title": "Remediate Penetration Test Findings",
+          "level": "IG2",
+          "levels": ["IG2", "IG3"],
+          "description": "Remediate penetration test findings based on the enterprise's policy for remediation scope and prioritization, including retesting critical/high findings.",
+          "guidance": "Assign remediation owners and deadlines by severity and require verified retest evidence before closing findings.",
+          "references": "CIS Controls v8 Safeguard 18.3 (IG2)"
+        },
+        {
+          "id": "18.4",
+          "category": "Network — Protect",
+          "section": "Control 18",
+          "title": "Validate Security Measures",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Validate security measures after each penetration test and adjust detection rules, segmentation, and hardening controls accordingly.",
+          "guidance": "Review whether SOC monitoring detected test activity and close blind spots uncovered during adversarial emulation.",
+          "references": "CIS Controls v8 Safeguard 18.4 (IG3)"
+        },
+        {
+          "id": "18.5",
+          "category": "Documentation — Identify",
+          "section": "Control 18",
+          "title": "Perform Periodic Internal Penetration Tests",
+          "level": "IG3",
+          "levels": ["IG3"],
+          "description": "Perform periodic internal penetration tests based on program requirements, no less than annually, simulating an assumed-breach internal attacker.",
+          "guidance": "Evaluate Active Directory privilege escalation, lateral movement, segmentation bypass, and internal secrets exposure.",
+          "references": "CIS Controls v8 Safeguard 18.5 (IG3)"
+        }
+      ]
+    }
+  ]
+}

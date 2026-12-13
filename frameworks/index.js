@@ -16,6 +16,7 @@ const CONFIGS = {
   iso: require('./iso'),
   zta: require('./zta'),
   asvs: require('./asvs'),
+  cis: require('./cis'),
 };
 
 const FRAMEWORK_KEYS = Object.keys(CONFIGS);

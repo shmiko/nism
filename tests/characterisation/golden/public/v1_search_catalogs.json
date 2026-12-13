@@ -2,10 +2,22 @@
   "status": 200,
   "contentType": "application/json; charset=utf-8",
   "body": {
-    "totalCatalogs": 16,
-    "totalControls": 3452,
+    "totalCatalogs": 17,
+    "totalControls": 3605,
     "statsSource": "database",
     "recent": [
+      {
+        "key": "CIS",
+        "label": "CIS Controls v8",
+        "kind": "Framework",
+        "tab": "cis",
+        "release": null,
+        "count": 153,
+        "addedOrder": 17,
+        "addedAt": "2026-12-12 17:55:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
       {
         "key": "ASVS",
         "label": "OWASP ASVS 5.0",
@@ -27,18 +39,6 @@
         "count": 49,
         "addedOrder": 15,
         "addedAt": "2026-12-11 01:05:00",
-        "viewCount": 0,
-        "lastViewedAt": "<null>"
-      },
-      {
-        "key": "ISO",
-        "label": "ISO 27001 / 27002",
-        "kind": "Standard",
-        "tab": "iso",
-        "release": null,
-        "count": 118,
-        "addedOrder": 14,
-        "addedAt": "2026-12-10 12:00:00",
         "viewCount": 0,
         "lastViewedAt": "<null>"
       }
@@ -271,6 +271,18 @@
         "count": 345,
         "addedOrder": 16,
         "addedAt": "2026-12-12 12:30:00",
+        "viewCount": 0,
+        "lastViewedAt": "<null>"
+      },
+      {
+        "key": "CIS",
+        "label": "CIS Controls v8",
+        "kind": "Framework",
+        "tab": "cis",
+        "release": null,
+        "count": 153,
+        "addedOrder": 17,
+        "addedAt": "2026-12-12 17:55:00",
         "viewCount": 0,
         "lastViewedAt": "<null>"
       }

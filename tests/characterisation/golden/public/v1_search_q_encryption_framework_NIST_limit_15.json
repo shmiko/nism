@@ -4,7 +4,7 @@
   "body": {
     "query": "encryption",
     "framework": "NIST",
-    "totalMatches": 64,
+    "totalMatches": 70,
     "countsByFramework": {
       "ISM": 27,
       "PSPF": 1,
@@ -21,7 +21,8 @@
       "CPS234": 1,
       "ISO": 6,
       "ZTA": 3,
-      "ASVS": 11
+      "ASVS": 11,
+      "CIS": 6
     },
     "frameworks": [
       {
@@ -119,6 +120,12 @@
         "label": "OWASP ASVS 5.0",
         "tab": "asvs",
         "count": 11
+      },
+      {
+        "key": "CIS",
+        "label": "CIS Controls v8",
+        "tab": "cis",
+        "count": 6
       }
     ],
     "results": [

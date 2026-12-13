@@ -49,7 +49,7 @@
         {
           name: 'Control Baselines',
           items: [
-            { id: 'cis-v8', name: 'CIS Controls v8', kind: 'Framework', status: 'planned', region: 'Global', authUrl: 'https://www.cisecurity.org/controls/v8', desc: 'Prioritized 18-control technical safeguard baseline across Implementation Groups IG1–IG3.', relatedTabs: ['e8', 'explorer'], searchHint: 'MFA' },
+            { id: 'cis-v8', name: 'CIS Controls v8', kind: 'Framework', status: 'live', tab: 'cis', region: 'Global', badge: 'Live' },
             { id: 'asd-e8', name: 'ASD Essential Eight / Essentials', kind: 'Framework', status: 'live', tab: 'e8', region: 'AU', badge: 'Live' },
             { id: 'asd-ism', name: 'ASD ISM', kind: 'Framework', status: 'live', tab: 'explorer', region: 'AU', badge: 'Live' },
             { id: 'fips-suite', name: 'FIPS Suite (140-3 / 199 / 200 / 201-3)', kind: 'Standard', status: 'live', tab: 'fips', region: 'US / Global', badge: 'Live' },
@@ -162,7 +162,7 @@
     },
   ];
 
-  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre', 'irap', 'soc2', 'cps234', 'iso', 'zta', 'asvs', 'glossary']);
+  const EXPLORER_TABS = new Set(['explorer', 'pspf', 'nist', 'e8', 'disp', 'fips', 'aescsf', 'nato', 'mitre', 'irap', 'soc2', 'cps234', 'iso', 'zta', 'asvs', 'cis', 'glossary']);
   const AU_CORE_TABS = new Set(['explorer', 'e8', 'pspf', 'disp', 'aescsf', 'irap', 'cps234']);
   const AU_CORE_CONFIG = {
     live: [
@@ -195,6 +195,7 @@
     iso: 'ISO 27001 / 27002',
     zta: 'NIST 800-207 (ZTA)',
     asvs: 'OWASP ASVS 5.0',
+    cis: 'CIS Controls v8',
     glossary: 'Glossary',
     soa: 'GRC Workspace',
     reports: 'Reports',
@@ -607,6 +608,7 @@
           <button type="button" class="mega-quick-chip" data-quick-tab="iso">ISO 27001 / 27002</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="zta">NIST 800-207 (ZTA)</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="asvs">OWASP ASVS 5.0</button>
+          <button type="button" class="mega-quick-chip" data-quick-tab="cis">CIS Controls v8</button>
           <button type="button" class="mega-quick-chip" data-quick-tab="glossary">AI Glossary</button>
           <a id="megaDroneQuickLink" class="mega-quick-chip ext" href="${escapeHtml(apiBase() + '/drone')}">Drone Fleet &rarr;</a>
         </div>

@@ -121,6 +121,7 @@ document.addEventListener('DOMContentLoaded', function () {
     else if (tabName === 'iso' && window.initIsoTab) window.initIsoTab();
     else if (tabName === 'zta' && window.initZtaTab) window.initZtaTab();
     else if (tabName === 'asvs' && window.initAsvsTab) window.initAsvsTab();
+    else if (tabName === 'cis' && window.initCisTab) window.initCisTab();
     else if (tabName === 'glossary' && window.initGlossaryTab) window.initGlossaryTab();
     else if (tabName === 'reports' && window.initReportsTab) window.initReportsTab();
 
@@ -180,6 +181,7 @@ document.addEventListener('DOMContentLoaded', function () {
     iso: 'ISO 27001 / 27002',
     zta: 'NIST 800-207 (ZTA)',
     asvs: 'OWASP ASVS 5.0',
+    cis: 'CIS Controls v8',
     glossary: 'Glossary',
     soa: 'GRC Workspace',
     reports: 'Reports'
@@ -286,7 +288,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // 5. Load script files sequentially (always advance idx to avoid infinite loops)
   var files = [
     'explorer.js', 'megaMenu.js', 'globalSearch.js', 'filterReset.js', 'cardActions.js', 'homeReadiness.js', 'vendor/qrcode.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
-    'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'cps234.js', 'iso.js', 'zta.js', 'asvs.js', 'glossary.js', 'reports.js', 'guideWizard.js'
+    'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'cps234.js', 'iso.js', 'zta.js', 'asvs.js', 'cis.js', 'glossary.js', 'reports.js', 'guideWizard.js'
   ];
   var loadedFiles = 0;
 
@@ -302,7 +304,7 @@ document.addEventListener('DOMContentLoaded', function () {
   files.forEach(function (file) {
     var script = document.createElement('script');
     script.async = false;
-    script.src = apiBase + '/ui-assets/' + file + '?v=81';
+    script.src = apiBase + '/ui-assets/' + file + '?v=82';
     script.onload = onScriptSettled;
     script.onerror = onScriptSettled;
     document.body.appendChild(script);

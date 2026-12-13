@@ -101,6 +101,12 @@
         "label": "OWASP ASVS 5.0",
         "tab": "asvs",
         "count": 0
+      },
+      {
+        "key": "CIS",
+        "label": "CIS Controls v8",
+        "tab": "cis",
+        "count": 0
       }
     ],
     "results": []

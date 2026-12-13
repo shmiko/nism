@@ -21,7 +21,8 @@
       "CPS234": 0,
       "ISO": 1,
       "ZTA": 1,
-      "ASVS": 13
+      "ASVS": 13,
+      "CIS": 0
     },
     "frameworks": [
       {
@@ -119,6 +120,12 @@
         "label": "OWASP ASVS 5.0",
         "tab": "asvs",
         "count": 13
+      },
+      {
+        "key": "CIS",
+        "label": "CIS Controls v8",
+        "tab": "cis",
+        "count": 0
       }
     ],
     "results": [

@@ -16,6 +16,7 @@
     { key: 'ISO', label: 'ISO 27001 / 27002' },
     { key: 'ZTA', label: 'NIST 800-207 (ZTA)' },
     { key: 'ASVS', label: 'OWASP ASVS 5.0' },
+    { key: 'CIS', label: 'CIS Controls v8' },
   ];
 
   let selectedSystemId = '';

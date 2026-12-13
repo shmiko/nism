@@ -16,6 +16,7 @@
     { key: 'ISO', label: 'ISO 27001 / 27002 (ISMS)' },
     { key: 'ZTA', label: 'NIST SP 800-207 (Zero Trust Architecture)' },
     { key: 'ASVS', label: 'OWASP ASVS 5.0 (Application Security Verification Standard)' },
+    { key: 'CIS', label: 'CIS Controls v8 (18 Critical Security Controls)' },
   ];
 
   window.initReportsTab = async function () {

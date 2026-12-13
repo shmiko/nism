@@ -3,11 +3,12 @@ function parseFramework(raw) {
   if (f === 'ISO27001' || f === 'ISO27002' || f === 'ISO/IEC27001' || f === 'ISO/IEC27002') return 'ISO';
   if (f === 'NIST800-207' || f === 'NIST-800-207' || f === 'SP800-207' || f === 'ZERO-TRUST' || f === 'ZEROTRUST' || f === '800-207') return 'ZTA';
   if (f === 'OWASP-ASVS' || f === 'OWASPASVS' || f === 'OWASP') return 'ASVS';
-  if (['PSPF', 'NIST', 'E8', 'DISP', 'FIPS', 'AESCSF', 'NATO', 'MITRE', 'IRAP', 'SOC2', 'CPS234', 'ISO', 'ZTA', 'ASVS'].includes(f)) return f;
+  if (f === 'CIS-V8' || f === 'CISV8' || f === 'CIS-CONTROLS' || f === 'CISCONTROLS') return 'CIS';
+  if (['PSPF', 'NIST', 'E8', 'DISP', 'FIPS', 'AESCSF', 'NATO', 'MITRE', 'IRAP', 'SOC2', 'CPS234', 'ISO', 'ZTA', 'ASVS', 'CIS'].includes(f)) return f;
   return 'ISM';
 }
 
-function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore, asvsStore) {
+function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore, asvsStore, cisStore) {
   if (framework === 'PSPF') {
     const rel = pspfStore && pspfStore.getRelease(releaseQuery);
     if (!rel) return { error: 'PSPF release not found' };
@@ -331,6 +332,27 @@ function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore
       })),
     };
   }
+  if (framework === 'CIS') {
+    const rel = cisStore && cisStore.getRelease(releaseQuery);
+    if (!rel) return { error: 'CIS Controls v8 release not found' };
+    return {
+      release: rel.metadata.release,
+      items: rel.controls.map((c) => ({
+        id: c.id,
+        label: c.id,
+        title: c.title || null,
+        revision: 8,
+        updated: rel.metadata.release,
+        guideline: c.standardName || c.standard,
+        section: c.category,
+        topic: c.section || null,
+        applicability: c.levels && c.levels.length ? c.levels : ['IG1', 'IG2', 'IG3'],
+        maturityLevels: [],
+        useSystemScope: false,
+        description: c.description,
+      })),
+    };
+  }
 
 
   const rel = store.getRelease(releaseQuery);
@@ -354,7 +376,7 @@ function loadFrameworkItems(framework, releaseQuery, store, pspfStore, nistStore
   };
 }
 
-function findFrameworkControl(framework, releaseQuery, rawId, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore, asvsStore) {
+function findFrameworkControl(framework, releaseQuery, rawId, store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore, asvsStore, cisStore) {
   if (framework === 'PSPF') {
     const rel = pspfStore && pspfStore.getRelease(releaseQuery);
     if (!rel) return { error: 'PSPF release not found' };
@@ -452,6 +474,12 @@ function findFrameworkControl(framework, releaseQuery, rawId, store, pspfStore, 
     if (!rel) return { error: 'OWASP ASVS release not found' };
     const item = rel.findById(rawId);
     return item ? { control: Object.assign({ revision: 1 }, item) } : { error: `OWASP ASVS requirement ${rawId} not found` };
+  }
+  if (framework === 'CIS') {
+    const rel = cisStore && cisStore.getRelease(releaseQuery);
+    if (!rel) return { error: 'CIS Controls v8 release not found' };
+    const item = rel.findById(rawId);
+    return item ? { control: Object.assign({ revision: 8 }, item) } : { error: `CIS Control Safeguard ${rawId} not found` };
   }
 
 

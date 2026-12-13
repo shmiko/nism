@@ -110,6 +110,7 @@
         'ISO': '/v1/iso/releases',
         'ZTA': '/v1/zta/releases',
         'ASVS': '/v1/asvs/releases',
+        'CIS': '/v1/cis/releases',
         'ISM': '/v1/releases'
       };
       const endpoint = endpoints[soa.framework] || '/v1/releases';

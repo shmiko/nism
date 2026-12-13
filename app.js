@@ -33,7 +33,7 @@ const nistStore = loadNistStore();
 const e8Store = loadE8Store();
 const dispStore = loadDispStore();
 const catalogueStores = loadFrameworkStores();
-const { fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore, asvsStore } = catalogueStores;
+const { fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore, asvsStore, cisStore } = catalogueStores;
 
 app.use(express.json());
 app.use(securityHeaders);
@@ -44,7 +44,7 @@ app.set('trust proxy', 1);
 api.use('/v1/auth', createAuthRouter());
 
 // GRC Assessment Routes
-api.use('/v1', createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore, asvsStore));
+api.use('/v1', createGrcRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore, asvsStore, cisStore));
 
 // RAID ROUTES
 api.use('/v1', createRaidRouter());
@@ -60,10 +60,10 @@ api.get('/v1/e8/requirements', (req, res) => {
   const results = e8Store.search(req.query);
   res.json({ release: e8Store.metadata.release, count: results.length, results });
 });
-// FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, CPS 234, ISO, ZTA and ASVS share one router (frameworks/).
+// FIPS, AESCSF, NATO, MITRE, IRAP, SOC 2, CPS 234, ISO, ZTA, ASVS and CIS share one router (frameworks/).
 for (const key of FRAMEWORK_KEYS) api.use(`/v1/${key}`, createFrameworkRouter(catalogueStores[`${key}Store`]));
 // One router for both mounts, so its rate limiter is shared between them.
-const glossaryRouter = createGlossaryRouter(glossaryStore, { store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore, asvsStore });
+const glossaryRouter = createGlossaryRouter(glossaryStore, { store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore, asvsStore, cisStore });
 api.use('/v1/glossary', glossaryRouter);
 api.use('/api/glossary', glossaryRouter);
 api.get('/v1/disp/releases', (req, res) => res.json({ latest: dispStore.metadata.release, count: 1, releases: [dispStore.metadata] }));
@@ -71,7 +71,7 @@ api.get('/v1/disp/requirements', (req, res) => {
   const results = dispStore.search(req.query);
   res.json({ release: dispStore.metadata.release, count: results.length, results });
 });
-api.use('/v1/mappings', createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore, asvsStore));
+api.use('/v1/mappings', createMappingRouter(store, pspfStore, nistStore, e8Store, dispStore, fipsStore, aescsfStore, natoStore, mitreStore, irapStore, soc2Store, cps234Store, isoStore, ztaStore, asvsStore, cisStore));
 api.use('/v1', createSearchRouter());
 
 // ISM Generic Routes

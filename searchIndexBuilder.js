@@ -30,6 +30,7 @@ const FRAMEWORK_DEFS = [
   { key: 'ISO', label: 'ISO 27001 / 27002', kind: 'Standard', tab: 'iso', release: null, sourceFramework: 'ISO', addedOrder: 14, defaultAddedAt: '2026-12-10 12:00:00' },
   { key: 'ZTA', label: 'NIST 800-207 (ZTA)', kind: 'Standard', tab: 'zta', release: null, sourceFramework: 'ZTA', addedOrder: 15, defaultAddedAt: '2026-12-11 01:05:00' },
   { key: 'ASVS', label: 'OWASP ASVS 5.0', kind: 'Standard', tab: 'asvs', release: null, sourceFramework: 'ASVS', addedOrder: 16, defaultAddedAt: '2026-12-12 12:30:00' },
+  { key: 'CIS', label: 'CIS Controls v8', kind: 'Framework', tab: 'cis', release: null, sourceFramework: 'CIS', addedOrder: 17, defaultAddedAt: '2026-12-12 17:55:00' },
 ];
 
 function computeDataFingerprint() {
@@ -122,7 +123,8 @@ function buildCompactSearchIndex(fingerprint) {
       s.cps234Store,
       s.isoStore,
       s.ztaStore,
-      s.asvsStore
+      s.asvsStore,
+      s.cisStore
     );
     if (!loaded || loaded.error || !Array.isArray(loaded.items)) continue;
 

@@ -180,6 +180,11 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
             if (rel && rel.controls) {
               sampleControls.push(...rel.controls.slice(0, 12).map((c) => ({ framework: 'ASVS', id: c.id, title: c.title, description: c.description })));
             }
+          } else if (fw === 'CIS' && frameworkStores.cisStore) {
+            const rel = frameworkStores.cisStore.getRelease();
+            if (rel && rel.controls) {
+              sampleControls.push(...rel.controls.slice(0, 12).map((c) => ({ framework: 'CIS', id: c.id, title: c.title, description: c.description })));
+            }
           }
         }
       }

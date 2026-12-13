@@ -66,6 +66,10 @@
       searchId: 'asvsSearch',
       selectIds: ['asvsStandardFilter', 'asvsCategoryFilter'],
     },
+    cis: {
+      searchId: 'cisSearch',
+      selectIds: ['cisStandardFilter', 'cisCategoryFilter'],
+    },
   };
 
   const state = {
@@ -523,6 +527,7 @@
       { key: 'ISO', label: 'ISO 27001 / 27002', kind: 'Standard', tab: 'iso', release: null, count: null, addedOrder: 14, viewCount: 0 },
       { key: 'ZTA', label: 'NIST 800-207 (ZTA)', kind: 'Standard', tab: 'zta', release: null, count: null, addedOrder: 15, viewCount: 0 },
       { key: 'ASVS', label: 'OWASP ASVS 5.0', kind: 'Standard', tab: 'asvs', release: null, count: null, addedOrder: 16, viewCount: 0 },
+      { key: 'CIS', label: 'CIS Controls v8', kind: 'Framework', tab: 'cis', release: null, count: null, addedOrder: 17, viewCount: 0 },
     ],
   };
 
@@ -546,6 +551,7 @@
       iso: 'ISO',
       zta: 'ZTA',
       asvs: 'ASVS',
+      cis: 'CIS',
     };
     if (tab === 'e8') {
       return rel === '2024' ? 'E8' : 'ASD_ESSENTIALS';
