@@ -10,6 +10,7 @@ whether the behaviour is right. Nothing in production code was changed to add th
 |---|---|---|
 | `public-routes.test.js` | Every public GET: ISM routes (releases, taxonomy, controls, compare, words, maturity), all 13 catalogues (releases, metadata, list, paging, search, by id, 404s), DISP/E8 extras, search, search catalogues, glossary, mappings, CSV exports, UI pages (by digest), and the `/nism` mount | In-memory mock |
 | `auth-flows.test.js` | One scripted session of ~120 requests: setup → login → systems → assessment upserts → readiness → SoA (+CSV) → RAID → mappings → user admin → drone → glossary/catalogue writes → logout. Recorded as a transcript | Mock, and MariaDB when configured |
+| `framework-stores.test.js` | The ten catalogue stores served by `frameworks/` (AESCSF, ASVS, CPS 234, FIPS, IRAP, ISO, MITRE, NATO, SOC 2, ZTA): metadata, every control, id aliases, a matrix of filters and paging edges, CSV, a synthetic edge-case release, and a missing or empty data folder | In process, from a temporary copy |
 | `known-differences.test.js` | Exactly how the mock and MariaDB transcripts differ (see below). Runs from the committed golden files, no database needed | — |
 
 The app is started as a real child process (`node app.js`) from a temporary copy of

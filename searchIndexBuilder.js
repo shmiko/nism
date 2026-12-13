@@ -5,16 +5,7 @@ const { loadPspfStore } = require('./pspfStore');
 const { loadNistStore } = require('./nistStore');
 const { loadE8Store } = require('./e8Store');
 const { loadDispStore } = require('./dispStore');
-const { loadFipsStore } = require('./fipsStore');
-const { loadAescsfStore } = require('./aescsfStore');
-const { loadNatoStore } = require('./natoStore');
-const { loadMitreStore } = require('./mitreStore');
-const { loadIrapStore } = require('./irapStore');
-const { loadSoc2Store } = require('./soc2Store');
-const { loadCps234Store } = require('./cps234Store');
-const { loadIsoStore } = require('./isoStore');
-const { loadZtaStore } = require('./ztaStore');
-const { loadAsvsStore } = require('./asvsStore');
+const { FRAMEWORK_KEYS, loadFrameworkStore } = require('./frameworks');
 const { loadFrameworkItems } = require('./soaFrameworkHelper');
 
 const DATA_DIR = path.resolve(__dirname, 'data');
@@ -83,16 +74,7 @@ function loadStoreForFramework(fw) {
   if (fw === 'NIST') return { nistStore: loadNistStore({ cacheMax: 1 }) };
   if (fw === 'E8') return { e8Store: loadE8Store() };
   if (fw === 'DISP') return { dispStore: loadDispStore() };
-  if (fw === 'FIPS') return { fipsStore: loadFipsStore() };
-  if (fw === 'AESCSF') return { aescsfStore: loadAescsfStore() };
-  if (fw === 'NATO') return { natoStore: loadNatoStore() };
-  if (fw === 'MITRE') return { mitreStore: loadMitreStore() };
-  if (fw === 'IRAP') return { irapStore: loadIrapStore() };
-  if (fw === 'SOC2') return { soc2Store: loadSoc2Store() };
-  if (fw === 'CPS234') return { cps234Store: loadCps234Store() };
-  if (fw === 'ISO') return { isoStore: loadIsoStore() };
-  if (fw === 'ZTA') return { ztaStore: loadZtaStore() };
-  if (fw === 'ASVS') return { asvsStore: loadAsvsStore() };
+  if (FRAMEWORK_KEYS.includes(fw.toLowerCase())) return { [`${fw.toLowerCase()}Store`]: loadFrameworkStore(fw.toLowerCase()) };
   return {};
 }
 
@@ -148,35 +130,9 @@ function buildCompactSearchIndex(fingerprint) {
     if (fw === 'E8' && s.e8Store && s.e8Store.getRelease) {
       const rel = s.e8Store.getRelease(def.release);
       if (rel && rel.byId) rawMap = rel.byId;
-    } else if (fw === 'AESCSF' && s.aescsfStore && s.aescsfStore.getRelease) {
-      const rel = s.aescsfStore.getRelease(def.release);
-      if (rel && rel.byId) rawMap = rel.byId;
-    } else if (fw === 'FIPS' && s.fipsStore && s.fipsStore.getRelease) {
-      const rel = s.fipsStore.getRelease(def.release);
-      if (rel && rel.byId) rawMap = rel.byId;
-    } else if (fw === 'NATO' && s.natoStore && s.natoStore.getRelease) {
-      const rel = s.natoStore.getRelease(def.release);
-      if (rel && rel.byId) rawMap = rel.byId;
-    } else if (fw === 'MITRE' && s.mitreStore && s.mitreStore.getRelease) {
-      const rel = s.mitreStore.getRelease(def.release);
-      if (rel && rel.byId) rawMap = rel.byId;
-    } else if (fw === 'IRAP' && s.irapStore && s.irapStore.getRelease) {
-      const rel = s.irapStore.getRelease(def.release);
-      if (rel && rel.byId) rawMap = rel.byId;
-    } else if (fw === 'SOC2' && s.soc2Store && s.soc2Store.getRelease) {
-      const rel = s.soc2Store.getRelease(def.release);
-      if (rel && rel.byId) rawMap = rel.byId;
-    } else if (fw === 'CPS234' && s.cps234Store && s.cps234Store.getRelease) {
-      const rel = s.cps234Store.getRelease(def.release);
-      if (rel && rel.byId) rawMap = rel.byId;
-    } else if (fw === 'ISO' && s.isoStore && s.isoStore.getRelease) {
-      const rel = s.isoStore.getRelease(def.release);
-      if (rel && rel.byId) rawMap = rel.byId;
-    } else if (fw === 'ZTA' && s.ztaStore && s.ztaStore.getRelease) {
-      const rel = s.ztaStore.getRelease(def.release);
-      if (rel && rel.byId) rawMap = rel.byId;
-    } else if (fw === 'ASVS' && s.asvsStore && s.asvsStore.getRelease) {
-      const rel = s.asvsStore.getRelease(def.release);
+    } else if (FRAMEWORK_KEYS.includes(fw.toLowerCase())) {
+      const catalogue = s[`${fw.toLowerCase()}Store`];
+      const rel = catalogue && catalogue.getRelease(def.release);
       if (rel && rel.byId) rawMap = rel.byId;
     }
 

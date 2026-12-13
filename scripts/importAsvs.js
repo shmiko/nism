@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Converts the official OWASP ASVS JSON export into data/asvs/asvs_<version>.json,
- * the shape asvsStore.js reads.
+ * the shape frameworks/shapes.js (standards) reads.
  *
  *   node scripts/importAsvs.js <path to OWASP_Application_Security_Verification_Standard_5.0.0_en.json>
  *

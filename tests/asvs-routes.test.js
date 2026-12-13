@@ -2,12 +2,11 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const express = require('express');
-const { loadAsvsStore } = require('../asvsStore');
-const { createAsvsRouter } = require('../asvsRoutes');
+const { loadFrameworkStore, createFrameworkRouter } = require('../frameworks');
 const { parseFramework, findFrameworkControl, loadFrameworkItems } = require('../soaFrameworkHelper');
 const { withServer } = require('./helpers/http');
 
-const store = loadAsvsStore();
+const store = loadFrameworkStore('asvs');
 
 test('the ASVS 5.0.0 data file holds the whole standard', () => {
   assert.equal(store.latestRelease, '5.0.0');
@@ -48,7 +47,7 @@ test('ASVS works in the Statement of Applicability and mappings', () => {
 
 test('ASVS routes list, filter by level, look up and export', async () => {
   const app = express();
-  app.use('/v1/asvs', createAsvsRouter(store));
+  app.use('/v1/asvs', createFrameworkRouter(store));
   await withServer(app, async (baseUrl) => {
     const get = (p) => fetch(baseUrl + p);
     const releases = await (await get('/v1/asvs/releases')).json();

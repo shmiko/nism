@@ -32,14 +32,13 @@ const FRAMEWORKS = [
 ];
 
 // The one place that knows how to get a store out of the code under test.
-const CAP = { aescsf: 'Aescsf', asvs: 'Asvs', cps234: 'Cps234', fips: 'Fips', irap: 'Irap', iso: 'Iso', mitre: 'Mitre', nato: 'Nato', soc2: 'Soc2', zta: 'Zta' };
-
 function openStore(root, fw) {
-  return require(path.join(root, `${fw}Store`))[`load${CAP[fw]}Store`]();
+  const { loadFrameworkStore } = require(path.join(root, 'frameworks'));
+  return loadFrameworkStore(fw);
 }
 
 function csvOf(store, rows) {
-  return store[Object.keys(store).find((k) => /^build.*Csv$/.test(k))](rows);
+  return store.buildCsv(rows);
 }
 
 // A release that exercises the defaults and id aliases. No "release" key, so the
@@ -89,6 +88,7 @@ function makeCopy(fw, files) {
   for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
     if (entry.isFile() && entry.name.endsWith('.js')) fs.copyFileSync(path.join(REPO_ROOT, entry.name), path.join(dir, entry.name));
   }
+  fs.symlinkSync(path.join(REPO_ROOT, 'node_modules'), path.join(dir, 'node_modules'), 'dir');
   if (fs.existsSync(path.join(REPO_ROOT, 'frameworks'))) fs.cpSync(path.join(REPO_ROOT, 'frameworks'), path.join(dir, 'frameworks'), { recursive: true });
   const dataDir = path.join(dir, 'data', fw);
   if (files) {
