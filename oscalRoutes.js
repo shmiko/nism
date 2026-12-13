@@ -302,8 +302,17 @@ function createOscalRouter(options = {}) {
   });
 
   // Serve built static assets & bundled samples under /oscal/
-  router.use(express.static(distDir, { index: false, maxAge: 0 }));
-  router.use(express.static(path.join(__dirname, 'oscal-viewer', 'dist'), { index: false, maxAge: 0 }));
+  // Express 4's mime table has no .mjs, so it would be sent as application/octet-stream,
+  // which browsers refuse for module scripts and workers.
+  const staticOptions = {
+    index: false,
+    maxAge: 0,
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('.mjs')) res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
+    },
+  };
+  router.use(express.static(distDir, staticOptions));
+  router.use(express.static(path.join(__dirname, 'oscal-viewer', 'dist'), staticOptions));
 
   // SPA entry & deep-link fallback with <base href="<mountBase>/"> injection
   router.get('*', (req, res) => {

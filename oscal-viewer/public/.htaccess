@@ -1,0 +1,5 @@
+# For when Apache or LiteSpeed serves public/oscal directly instead of the Node app:
+# type JavaScript modules as JavaScript, or browsers refuse to run them.
+<IfModule mod_mime.c>
+  AddType text/javascript .mjs .js
+</IfModule>
