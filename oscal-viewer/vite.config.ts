@@ -168,6 +168,17 @@ export default defineConfig({
   build: {
     outDir: '../public/oscal',
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        // pdf.js's worker ships as .mjs. Some hosts (and the mime table in Express 4)
+        // serve .mjs as application/octet-stream, which browsers refuse for a module
+        // worker, so emit it as .js, which every server types as JavaScript.
+        assetFileNames: (asset) => {
+          const name = asset.names?.[0] ?? asset.name ?? ''
+          return name.endsWith('.mjs') ? 'assets/[name]-[hash].js' : 'assets/[name]-[hash][extname]'
+        },
+      },
+    },
   },
   server: {
     port: 5173,
