@@ -1,0 +1,1 @@
+import{E as e,g as t}from"./index-DsvK7Bjv.js";import{p as n}from"./PartyDisplay-B5MN1ccZ.js";var r=e();function i({title:e,style:i}){let a=typeof e==`string`?e.trim():``;return a?(0,r.jsx)(`div`,{style:{fontSize:13,fontWeight:700,lineHeight:1.5,color:t.navy,marginBottom:2,...i},children:(0,r.jsx)(n,{text:a})}):null}export{i as t};

@@ -75,6 +75,17 @@ Then open [http://localhost:5173](http://localhost:5173).
 - **Responsive layout** for desktop and mobile screens.
 - **Browser-only processing** so files stay on your machine unless you intentionally load them from a URL.
 
+## Importing an ISM PDF
+
+The Catalog page also takes the Australian Government *Information security manual* (ISM) as ASD publishes it, as a PDF or as a text extract of the PDF. Use it for a release whose OSCAL ASD has not published yet.
+
+- The file is read in the browser with [pdf.js](https://mozilla.github.io/pdf.js/) and is not uploaded. pdf.js loads only when a PDF is dropped, runs in a worker, and loads no fonts or scripts from the file. Files over 40 MB or 1,500 pages are refused.
+- The text becomes an OSCAL catalog shaped like ASD's ([ism-oscal](https://github.com/AustralianCyberSecurityCentre/ism-oscal)): chapters, sections and topics as groups; `ism-NNNN` controls with `revision`, `updated` and `applicability` (NC, OS, P, S, TS) props; the cyber security principles as `ISM-principle` controls.
+- The PDF has no Essential Eight maturity levels, resource links or ASD's UUIDs, so the catalog does not either. Its metadata says it was generated from the PDF.
+- **Download OSCAL JSON** saves it as `ISM_catalog_v<version>.json`, the name NISM's `data/` folder uses, where the version comes from the PDF's "First published" date.
+
+The parser is `src/ism/ismTextToOscal.ts`; `src/ism/pdfText.ts` reads the PDF.
+
 ## Documentation map
 
 Start here, then drill down as needed:
