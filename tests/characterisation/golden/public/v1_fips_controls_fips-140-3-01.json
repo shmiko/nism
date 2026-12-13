@@ -1,0 +1,21 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "FIPS-140-3-01",
+    "standard": "FIPS 140-3",
+    "standardName": "FIPS 140-3: Security Requirements for Cryptographic Modules",
+    "category": "Cryptographic Module Specification",
+    "section": "Section 7.2 — Cryptographic Module Specification",
+    "title": "Cryptographic Boundary, Modes of Operation & Approved Algorithms",
+    "levels": [
+      "Level 1",
+      "Level 2",
+      "Level 3",
+      "Level 4"
+    ],
+    "description": "Define the physical and/or logical cryptographic boundary, identify all hardware/software/firmware components, specify approved and non-approved modes of operation, and enforce use of NIST-approved cryptographic algorithms and security functions.",
+    "guidance": "Level 1–4: All components inside the cryptographic boundary must be documented. Approved mode (e.g., AES, SHA-2/SHA-3, HMAC, RSA/ECDSA/EdDSA, SP 800-90A DRBG) must be clearly distinguishable from non-approved/non-security modes via explicit status indicators.",
+    "references": "ISO/IEC 19790 §7.2; NIST SP 800-140B; CMVP IG"
+  }
+}

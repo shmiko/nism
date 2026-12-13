@@ -1,0 +1,30 @@
+{
+  "missing": {
+    "latestRelease": null,
+    "releases": [],
+    "lookups": {
+      "undefined": null,
+      "null": null,
+      "\"\"": null,
+      "\"latest\"": null,
+      "\"does-not-exist\"": null,
+      "\"0000-edge\"": null
+    }
+  },
+  "empty": {
+    "latestRelease": null,
+    "releases": [],
+    "lookups": {
+      "undefined": null,
+      "null": null,
+      "\"\"": null,
+      "\"latest\"": null,
+      "\"does-not-exist\"": null,
+      "\"0000-edge\"": null
+    }
+  },
+  "afterFileAdded": {
+    "latestRelease": null,
+    "count": 0
+  }
+}

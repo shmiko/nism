@@ -1,0 +1,21 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "id": "AESCSF-RISK-01",
+    "domain": "RISK",
+    "domainName": "Risk Management",
+    "type": "Practice",
+    "objective": "Establish Cyber Risk Strategy",
+    "mil": "MIL-1",
+    "profiles": [
+      "SP-1",
+      "SP-2",
+      "SP-3"
+    ],
+    "title": "Identify & Document Cyber Risks to Energy Operations",
+    "description": "Identify, document, and evaluate cyber security risks to critical energy systems, operational technology (OT), and supporting IT infrastructure.",
+    "guidance": "Maintain an up-to-date cyber risk register aligned with organizational risk appetite and SOCI Act Critical Infrastructure Risk Management Program (CIRMP) obligations.",
+    "references": "AESCSF v2 RISK-1a; C2M2 RISK-1a; SOCI CIRMP Rules"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "release": "v14.1",
+    "total": 25,
+    "limit": 3,
+    "offset": 0,
+    "count": 3,
+    "results": [
+      {
+        "id": "T1566",
+        "standard": "TA0001",
+        "standardName": "Initial Access",
+        "category": "Initial Access",
+        "section": "T1566 — Phishing",
+        "title": "Phishing (Spearphishing Link, Attachment & Service)",
+        "levels": [
+          "Enterprise",
+          "Cloud",
+          "ICS"
+        ],
+        "description": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing (email, links, attachments, collaboration services) rely on social engineering to lure users into executing malicious code or disclosing credentials.",
+        "guidance": "Deploy robust email authentication (SPF, DKIM, DMARC), link rewriting/sandbox inspection, user awareness training, and endpoint script execution blocking (AMSI).",
+        "references": "MITRE ATT&CK T1566; NIST SP 800-53 SC-7, SI-8"
+      },
+      {
+        "id": "T1190",
+        "standard": "TA0001",
+        "standardName": "Initial Access",
+        "category": "Initial Access",
+        "section": "T1190 — Exploit Public-Facing Application",
+        "title": "Exploit Public-Facing Application",
+        "levels": [
+          "Enterprise",
+          "Cloud"
+        ],
+        "description": "Adversaries may attempt to exploit a weakness in an Internet-facing computer or program (e.g., software vulnerabilities, improper access control) to gain initial access.",
+        "guidance": "Implement Web Application Firewalls (WAF), automated vulnerability scanning, secure CI/CD patch management pipelines, and strict input validation.",
+        "references": "MITRE ATT&CK T1190; CIS Control 7"
+      },
+      {
+        "id": "T1078",
+        "standard": "TA0001",
+        "standardName": "Initial Access",
+        "category": "Initial Access",
+        "section": "T1078 — Valid Accounts",
+        "title": "Valid Accounts (Default, Local & Domain Accounts)",
+        "levels": [
+          "Enterprise",
+          "Cloud"
+        ],
+        "description": "Adversaries may steal or abuse credentials of existing accounts (local, domain, cloud service accounts) to bypass access controls and blend in with normal administrative activity.",
+        "guidance": "Enforce mandatory Phishing-Resistant MFA, disable default/dormant accounts, monitor anomalous login locations/times, and implement PAM (Privileged Access Management).",
+        "references": "MITRE ATT&CK T1078; Essential Eight MFA"
+      }
+    ]
+  }
+}

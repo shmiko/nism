@@ -1,0 +1,695 @@
+{
+  "metadata": {
+    "release": "0000-edge",
+    "title": "Edge AESCSF",
+    "filename": "0000-edge.json",
+    "totalControls": 4,
+    "domains": [
+      {
+        "code": "RISK",
+        "name": "RISK",
+        "summary": "",
+        "count": 3
+      },
+      {
+        "code": "",
+        "name": "No code",
+        "summary": "S",
+        "count": 1
+      }
+    ],
+    "mils": [
+      "MIL-1",
+      "MIL-2",
+      "MIL-3"
+    ],
+    "profiles": [
+      "SP-1",
+      "SP-2",
+      "SP-3"
+    ]
+  },
+  "controlCount": 4,
+  "controls": [
+    {
+      "id": "X-1",
+      "domain": "RISK",
+      "domainName": "RISK",
+      "type": "Practice",
+      "objective": "",
+      "mil": "MIL-1",
+      "profiles": [
+        "SP-1"
+      ],
+      "title": "Defaults only",
+      "description": "",
+      "guidance": null,
+      "references": null
+    },
+    {
+      "id": "Y-2",
+      "domain": "RISK",
+      "domainName": "RISK",
+      "type": "Approach",
+      "objective": "Obj",
+      "mil": "MIL-3",
+      "profiles": [
+        "SP-2",
+        "SP-3"
+      ],
+      "title": "",
+      "description": "Access review",
+      "guidance": "Guide",
+      "references": "Refs"
+    },
+    {
+      "id": "Z-3",
+      "domain": "RISK",
+      "domainName": "RISK",
+      "type": "practice",
+      "objective": "",
+      "mil": "MIL-1",
+      "profiles": [
+        "SP-1"
+      ],
+      "title": "",
+      "description": "",
+      "guidance": null,
+      "references": null
+    },
+    {
+      "id": "NC-1",
+      "domain": "",
+      "domainName": "No code",
+      "type": "Practice",
+      "objective": "",
+      "mil": "MIL-2",
+      "profiles": [
+        "SP-1"
+      ],
+      "title": "",
+      "description": "",
+      "guidance": null,
+      "references": null
+    }
+  ],
+  "byIdKeys": [
+    "X-1",
+    "Y-2",
+    "Z-3",
+    "NC-1"
+  ],
+  "byIdTargets": [
+    [
+      "X-1",
+      "X-1"
+    ],
+    [
+      "Y-2",
+      "Y-2"
+    ],
+    [
+      "Z-3",
+      "Z-3"
+    ],
+    [
+      "NC-1",
+      "NC-1"
+    ]
+  ],
+  "search": {
+    "{} max=undefined": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 50,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "limit=100000 max=undefined": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 2000,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "{} max=200": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 50,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "limit=100000 max=200": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 200,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "{} max=500": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 50,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "limit=100000 max=500": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 500,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "{} max=2000": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 50,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "limit=100000 max=2000": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 2000,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "{} max=5000": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 50,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "limit=100000 max=5000": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 5000,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "null filters": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 50,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "limit=0": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 50,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "limit=-5": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 1,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "X-1"
+      ]
+    },
+    "limit=abc": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 50,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "limit=2 offset=3": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 2,
+      "offset": 3,
+      "count": 1,
+      "ids": [
+        "NC-1"
+      ]
+    },
+    "offset=99999": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 50,
+      "offset": 99999,
+      "count": 0,
+      "ids": []
+    },
+    "offset=-1": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 3,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3"
+      ]
+    },
+    "q=Defaults": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "X-1"
+      ]
+    },
+    "q=DEFAULTS (padded)": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "X-1"
+      ]
+    },
+    "q=access control": {
+      "release": "0000-edge",
+      "total": 0,
+      "limit": 5000,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "q=zzzzqqqq": {
+      "release": "0000-edge",
+      "total": 0,
+      "limit": 50,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "q=<first id lower>": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 50,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "X-1"
+      ]
+    },
+    "domain=\"RISK\"": {
+      "release": "0000-edge",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3"
+      ]
+    },
+    "domain=\"risk\"": {
+      "release": "0000-edge",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3"
+      ]
+    },
+    "domain=\"\"": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 5000,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "X-1",
+        "Y-2",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "domain=nope": {
+      "release": "0000-edge",
+      "total": 0,
+      "limit": 50,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "mil=\"MIL-1\"": {
+      "release": "0000-edge",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "X-1",
+        "Z-3"
+      ]
+    },
+    "mil=\"mil-1\"": {
+      "release": "0000-edge",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "X-1",
+        "Z-3"
+      ]
+    },
+    "mil=\"MIL-2\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "NC-1"
+      ]
+    },
+    "mil=\"mil-2\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "NC-1"
+      ]
+    },
+    "mil=\"MIL-3\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "Y-2"
+      ]
+    },
+    "mil=\"mil-3\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "Y-2"
+      ]
+    },
+    "mil=nope": {
+      "release": "0000-edge",
+      "total": 0,
+      "limit": 50,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "profile=\"SP-1\"": {
+      "release": "0000-edge",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "X-1",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "profile=\"sp-1\"": {
+      "release": "0000-edge",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "X-1",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "profile=\"SP-2\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "Y-2"
+      ]
+    },
+    "profile=\"sp-2\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "Y-2"
+      ]
+    },
+    "profile=\"SP-3\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "Y-2"
+      ]
+    },
+    "profile=\"sp-3\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "Y-2"
+      ]
+    },
+    "profile=nope": {
+      "release": "0000-edge",
+      "total": 0,
+      "limit": 50,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "type=\"Practice\"": {
+      "release": "0000-edge",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "X-1",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "type=\"PRACTICE\"": {
+      "release": "0000-edge",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "X-1",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "type=\"Approach\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "Y-2"
+      ]
+    },
+    "type=\"APPROACH\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "Y-2"
+      ]
+    },
+    "type=\"practice\"": {
+      "release": "0000-edge",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "X-1",
+        "Z-3",
+        "NC-1"
+      ]
+    },
+    "type=nope": {
+      "release": "0000-edge",
+      "total": 0,
+      "limit": 50,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "all filters, first value": {
+      "release": "0000-edge",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "X-1",
+        "Z-3"
+      ]
+    },
+    "all filters + q": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "X-1"
+      ]
+    }
+  },
+  "find": {
+    "X-1": {
+      "X-1": "X-1",
+      "x-1": "X-1",
+      " X-1 ": "X-1",
+      "ASVS-X-1": null,
+      "asvs x-1": null,
+      "ISO-X-1": null,
+      "ZTA-X-1": null
+    },
+    "Y-2": {
+      "Y-2": "Y-2",
+      "y-2": "Y-2",
+      " Y-2 ": "Y-2",
+      "ASVS-Y-2": null,
+      "asvs y-2": null,
+      "ISO-Y-2": null,
+      "ZTA-Y-2": null
+    },
+    "Z-3": {
+      "Z-3": "Z-3",
+      "z-3": "Z-3",
+      " Z-3 ": "Z-3",
+      "ASVS-Z-3": null,
+      "asvs z-3": null,
+      "ISO-Z-3": null,
+      "ZTA-Z-3": null
+    },
+    "NC-1": {
+      "NC-1": "NC-1",
+      "nc-1": "NC-1",
+      " NC-1 ": "NC-1",
+      "ASVS-NC-1": null,
+      "asvs nc-1": null,
+      "ISO-NC-1": null,
+      "ZTA-NC-1": null
+    },
+    "<odd>": {
+      "0": null,
+      "undefined": null,
+      "null": null,
+      "\"\"": null,
+      "\"   \"": null,
+      "\"NOPE-0000\"": null
+    }
+  }
+}

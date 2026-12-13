@@ -1,0 +1,908 @@
+{
+  "metadata": {
+    "release": "0000-edge",
+    "title": "NIST SP 800-207 — Zero Trust Architecture (ZTA)",
+    "filename": "0000-edge.json",
+    "totalControls": 7,
+    "standards": [
+      {
+        "code": "std-a",
+        "name": "std-a",
+        "summary": "Summary A",
+        "count": 6
+      },
+      {
+        "code": "B",
+        "name": "Standard B",
+        "summary": "",
+        "count": 1
+      },
+      {
+        "code": "",
+        "name": "No code",
+        "summary": "",
+        "count": 0
+      }
+    ],
+    "categories": [
+      {
+        "category": "General",
+        "standard": "std-a",
+        "count": 4
+      },
+      {
+        "category": "Organisational Controls",
+        "standard": "std-a",
+        "count": 1
+      },
+      {
+        "category": "Organisational",
+        "standard": "std-a",
+        "count": 1
+      },
+      {
+        "category": "Technical",
+        "standard": "B",
+        "count": 1
+      }
+    ],
+    "levels": [
+      "Zero Trust Architecture",
+      "X",
+      "y",
+      "Z"
+    ]
+  },
+  "controlCount": 7,
+  "controls": [
+    {
+      "id": "V9.9.9",
+      "standard": "std-a",
+      "standardName": "std-a",
+      "category": "General",
+      "section": "",
+      "title": "Lower-case id",
+      "levels": [
+        "Zero Trust Architecture"
+      ],
+      "description": "Plain description",
+      "guidance": null,
+      "references": null
+    },
+    {
+      "id": "A.5.1",
+      "standard": "std-a",
+      "standardName": "std-a",
+      "category": "Organisational Controls",
+      "section": "5",
+      "title": "",
+      "levels": [
+        "X",
+        "y"
+      ],
+      "description": "",
+      "guidance": "Some guidance",
+      "references": "Ref 1"
+    },
+    {
+      "id": "ZTA-Q1",
+      "standard": "std-a",
+      "standardName": "std-a",
+      "category": "Organisational",
+      "section": "",
+      "title": "",
+      "levels": [
+        "Zero Trust Architecture"
+      ],
+      "description": "",
+      "guidance": null,
+      "references": null
+    },
+    {
+      "id": "ASVS-V1.2.3",
+      "standard": "std-a",
+      "standardName": "std-a",
+      "category": "General",
+      "section": "",
+      "title": "Prefixed",
+      "levels": [
+        "Zero Trust Architecture"
+      ],
+      "description": "Access control access",
+      "guidance": null,
+      "references": null
+    },
+    {
+      "id": "ISO-7.7",
+      "standard": "std-a",
+      "standardName": "std-a",
+      "category": "General",
+      "section": "",
+      "title": "Iso prefixed",
+      "levels": [
+        "Z"
+      ],
+      "description": "",
+      "guidance": null,
+      "references": null
+    },
+    {
+      "id": "V2.0.1",
+      "standard": "std-a",
+      "standardName": "std-a",
+      "category": "General",
+      "section": "",
+      "title": "V prefixed",
+      "levels": [
+        "Zero Trust Architecture"
+      ],
+      "description": "",
+      "guidance": null,
+      "references": null
+    },
+    {
+      "id": "B-1",
+      "standard": "B",
+      "standardName": "Standard B",
+      "category": "Technical",
+      "section": "",
+      "title": "Only one",
+      "levels": [
+        "Zero Trust Architecture"
+      ],
+      "description": "",
+      "guidance": null,
+      "references": null
+    }
+  ],
+  "byIdKeys": [
+    "V9.9.9",
+    "A.5.1",
+    "ZTA-Q1",
+    "Q1",
+    "ASVS-V1.2.3",
+    "ISO-7.7",
+    "V2.0.1",
+    "B-1"
+  ],
+  "byIdTargets": [
+    [
+      "V9.9.9",
+      "V9.9.9"
+    ],
+    [
+      "A.5.1",
+      "A.5.1"
+    ],
+    [
+      "ZTA-Q1",
+      "ZTA-Q1"
+    ],
+    [
+      "Q1",
+      "ZTA-Q1"
+    ],
+    [
+      "ASVS-V1.2.3",
+      "ASVS-V1.2.3"
+    ],
+    [
+      "ISO-7.7",
+      "ISO-7.7"
+    ],
+    [
+      "V2.0.1",
+      "V2.0.1"
+    ],
+    [
+      "B-1",
+      "B-1"
+    ]
+  ],
+  "search": {
+    "{} max=undefined": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 50,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "limit=100000 max=undefined": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 200,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "{} max=200": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 50,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "limit=100000 max=200": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 200,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "{} max=500": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 50,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "limit=100000 max=500": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 500,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "{} max=2000": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 50,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "limit=100000 max=2000": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 2000,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "{} max=5000": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 50,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "limit=100000 max=5000": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 5000,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "null filters": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 50,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "limit=0": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 50,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "limit=-5": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 1,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "V9.9.9"
+      ]
+    },
+    "limit=abc": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 50,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "limit=2 offset=3": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 2,
+      "offset": 3,
+      "count": 2,
+      "ids": [
+        "ASVS-V1.2.3",
+        "ISO-7.7"
+      ]
+    },
+    "offset=99999": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 50,
+      "offset": 99999,
+      "count": 0,
+      "ids": []
+    },
+    "offset=-1": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 3,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1"
+      ]
+    },
+    "q=Lower-case": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "V9.9.9"
+      ]
+    },
+    "q=LOWER-CASE (padded)": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "V9.9.9"
+      ]
+    },
+    "q=access control": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ASVS-V1.2.3"
+      ]
+    },
+    "q=zzzzqqqq": {
+      "release": "0000-edge",
+      "total": 0,
+      "limit": 50,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "q=<first id lower>": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 50,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "V9.9.9"
+      ]
+    },
+    "standard=\"std-a\"": {
+      "release": "0000-edge",
+      "total": 6,
+      "limit": 5000,
+      "offset": 0,
+      "count": 6,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1"
+      ]
+    },
+    "standard=\" std-a \"": {
+      "release": "0000-edge",
+      "total": 6,
+      "limit": 5000,
+      "offset": 0,
+      "count": 6,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1"
+      ]
+    },
+    "standard=\"B\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "B-1"
+      ]
+    },
+    "standard=\"b\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "B-1"
+      ]
+    },
+    "standard=\" B \"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "B-1"
+      ]
+    },
+    "standard=\"\"": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 5000,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "standard=\"  \"": {
+      "release": "0000-edge",
+      "total": 7,
+      "limit": 5000,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "V9.9.9",
+        "A.5.1",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "standard=nope": {
+      "release": "0000-edge",
+      "total": 0,
+      "limit": 50,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "category=\"General\"": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 5000,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "V9.9.9",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1"
+      ]
+    },
+    "category=\"GENERAL\"": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 5000,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "V9.9.9",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1"
+      ]
+    },
+    "category=\"Gene\"": {
+      "release": "0000-edge",
+      "total": 4,
+      "limit": 5000,
+      "offset": 0,
+      "count": 4,
+      "ids": [
+        "V9.9.9",
+        "ASVS-V1.2.3",
+        "ISO-7.7",
+        "V2.0.1"
+      ]
+    },
+    "category=\"Organisational Controls\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "A.5.1"
+      ]
+    },
+    "category=\"ORGANISATIONAL CONTROLS\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "A.5.1"
+      ]
+    },
+    "category=\"Orga\"": {
+      "release": "0000-edge",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "A.5.1",
+        "ZTA-Q1"
+      ]
+    },
+    "category=\"Organisational\"": {
+      "release": "0000-edge",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "A.5.1",
+        "ZTA-Q1"
+      ]
+    },
+    "category=\"ORGANISATIONAL\"": {
+      "release": "0000-edge",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "A.5.1",
+        "ZTA-Q1"
+      ]
+    },
+    "category=\"Technical\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "B-1"
+      ]
+    },
+    "category=\"TECHNICAL\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "B-1"
+      ]
+    },
+    "category=\"Tech\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "B-1"
+      ]
+    },
+    "category=nope": {
+      "release": "0000-edge",
+      "total": 0,
+      "limit": 50,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "level=\"Zero Trust Architecture\"": {
+      "release": "0000-edge",
+      "total": 5,
+      "limit": 5000,
+      "offset": 0,
+      "count": 5,
+      "ids": [
+        "V9.9.9",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "level=\"ZERO TRUST ARCHITECTURE\"": {
+      "release": "0000-edge",
+      "total": 5,
+      "limit": 5000,
+      "offset": 0,
+      "count": 5,
+      "ids": [
+        "V9.9.9",
+        "ZTA-Q1",
+        "ASVS-V1.2.3",
+        "V2.0.1",
+        "B-1"
+      ]
+    },
+    "level=\"X\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "A.5.1"
+      ]
+    },
+    "level=\"y\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "A.5.1"
+      ]
+    },
+    "level=\"Y\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "A.5.1"
+      ]
+    },
+    "level=\"Z\"": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ISO-7.7"
+      ]
+    },
+    "level=nope": {
+      "release": "0000-edge",
+      "total": 0,
+      "limit": 50,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "all filters, first value": {
+      "release": "0000-edge",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "V9.9.9",
+        "ASVS-V1.2.3",
+        "V2.0.1"
+      ]
+    },
+    "all filters + q": {
+      "release": "0000-edge",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "V9.9.9"
+      ]
+    }
+  },
+  "find": {
+    "V9.9.9": {
+      "V9.9.9": "V9.9.9",
+      "v9.9.9": "V9.9.9",
+      " V9.9.9 ": "V9.9.9",
+      "9.9.9": null,
+      "ASVS-V9.9.9": null,
+      "asvs v9.9.9": null,
+      "ISO-V9.9.9": null,
+      "ZTA-V9.9.9": null
+    },
+    "A.5.1": {
+      "A.5.1": "A.5.1",
+      "a.5.1": "A.5.1",
+      " A.5.1 ": "A.5.1",
+      "5.1": null,
+      "A5.1": null,
+      "ASVS-A.5.1": null,
+      "asvs a.5.1": null,
+      "ISO-A.5.1": null,
+      "ZTA-A.5.1": null
+    },
+    "ZTA-Q1": {
+      "ZTA-Q1": "ZTA-Q1",
+      "zta-q1": "ZTA-Q1",
+      " ZTA-Q1 ": "ZTA-Q1",
+      "Q1": "ZTA-Q1",
+      "ASVS-ZTA-Q1": null,
+      "asvs zta-q1": null,
+      "ISO-ZTA-Q1": null,
+      "ZTA-ZTA-Q1": null
+    },
+    "ASVS-V1.2.3": {
+      "ASVS-V1.2.3": "ASVS-V1.2.3",
+      "asvs-v1.2.3": "ASVS-V1.2.3",
+      " ASVS-V1.2.3 ": "ASVS-V1.2.3",
+      "ASVS-ASVS-V1.2.3": null,
+      "asvs asvs-v1.2.3": null,
+      "ISO-ASVS-V1.2.3": null,
+      "ZTA-ASVS-V1.2.3": null
+    },
+    "ISO-7.7": {
+      "ISO-7.7": "ISO-7.7",
+      "iso-7.7": "ISO-7.7",
+      " ISO-7.7 ": "ISO-7.7",
+      "7.7": null,
+      "ASVS-ISO-7.7": null,
+      "asvs iso-7.7": null,
+      "ISO-ISO-7.7": null,
+      "ZTA-ISO-7.7": null
+    },
+    "V2.0.1": {
+      "V2.0.1": "V2.0.1",
+      "v2.0.1": "V2.0.1",
+      " V2.0.1 ": "V2.0.1",
+      "2.0.1": null,
+      "ASVS-V2.0.1": null,
+      "asvs v2.0.1": null,
+      "ISO-V2.0.1": null,
+      "ZTA-V2.0.1": null
+    },
+    "B-1": {
+      "B-1": "B-1",
+      "b-1": "B-1",
+      " B-1 ": "B-1",
+      "ASVS-B-1": null,
+      "asvs b-1": null,
+      "ISO-B-1": null,
+      "ZTA-B-1": null
+    },
+    "<odd>": {
+      "0": null,
+      "undefined": null,
+      "null": null,
+      "\"\"": null,
+      "\"   \"": null,
+      "\"NOPE-0000\"": null
+    }
+  }
+}

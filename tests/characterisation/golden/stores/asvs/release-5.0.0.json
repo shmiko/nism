@@ -1,0 +1,9 @@
+{
+  "digest": "sha256",
+  "sha256": "236216b8089de8550762f2950dbf57fb95a9595c33e79f6fb760e0cd2c3b66ed",
+  "bytes": 307629,
+  "lines": 1,
+  "head": [
+    "{\"metadata\":{\"release\":\"5.0.0\",\"title\":\"OWASP ASVS 5.0.0 — Application Security Verification Standard\",\"filename\":\"asvs_5.0.0.json\",\"totalControls\":345,\"standards\":[{\"code\":\"V1\",\"name\":\"Encoding and Sanitization\",\"summary\":\"30 requirements. Level 1: 8; Level 2: 27; Level 3: all 30.\",\"count\":30},{\"code\":\"V2\",\"name\":\"Validation and Business Logic\",\"summary\":\"13 requirements. Level 1: 4; Level 2: 11;…"
+  ]
+}

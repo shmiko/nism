@@ -1,0 +1,3964 @@
+{
+  "metadata": {
+    "release": "2020",
+    "title": "NIST SP 800-207 — Zero Trust Architecture (ZTA)",
+    "filename": "zta_2020.json",
+    "totalControls": 49,
+    "standards": [
+      {
+        "code": "ZTA-TENETS",
+        "name": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+        "summary": "The seven foundational Zero Trust tenets and enterprise network assumptions that define resource-centric, identity-verified security independent of network location.",
+        "count": 8
+      },
+      {
+        "code": "ZTA-COMP",
+        "name": "Section 3.1 — Logical Components of Zero Trust Architecture",
+        "summary": "Core Policy Decision/Enforcement Plane components (PE, PA, PEP) and supporting Data/Telemetry Input systems required to govern ZTA access.",
+        "count": 11
+      },
+      {
+        "code": "ZTA-DEPLOY",
+        "name": "Sections 3.2 & 3.3 — Approaches & Deployment Models",
+        "summary": "Architectural approaches (EIG, Micro-Segmentation, SDP) and concrete deployment topologies (Device Agent/Gateway, Enclave, Resource Portal, Application Sandboxing).",
+        "count": 8
+      },
+      {
+        "code": "ZTA-TA",
+        "name": "Section 4 — Trust Algorithm & Policy Evaluation",
+        "summary": "Inputs, scoring paradigms (criteria vs. score-based), and contextual evaluation cycles used by the Policy Engine to continuously calculate access trust.",
+        "count": 8
+      },
+      {
+        "code": "ZTA-MIG",
+        "name": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+        "summary": "Threats unique to Zero Trust Architecture, multi-cloud/NPE deployment scenarios, and the 7-step enterprise migration roadmap.",
+        "count": 14
+      }
+    ],
+    "categories": [
+      {
+        "category": "Zero Trust Tenets",
+        "standard": "ZTA-TENETS",
+        "count": 7
+      },
+      {
+        "category": "Zero Trust Assumptions",
+        "standard": "ZTA-TENETS",
+        "count": 1
+      },
+      {
+        "category": "Core Decision Components",
+        "standard": "ZTA-COMP",
+        "count": 2
+      },
+      {
+        "category": "Core Enforcement Components",
+        "standard": "ZTA-COMP",
+        "count": 1
+      },
+      {
+        "category": "Data & Telemetry Inputs",
+        "standard": "ZTA-COMP",
+        "count": 8
+      },
+      {
+        "category": "ZTA Approaches",
+        "standard": "ZTA-DEPLOY",
+        "count": 3
+      },
+      {
+        "category": "Deployment Topologies",
+        "standard": "ZTA-DEPLOY",
+        "count": 4
+      },
+      {
+        "category": "Network & Plane Separation",
+        "standard": "ZTA-DEPLOY",
+        "count": 1
+      },
+      {
+        "category": "Trust Algorithm Inputs",
+        "standard": "ZTA-TA",
+        "count": 5
+      },
+      {
+        "category": "Trust Algorithm Design",
+        "standard": "ZTA-TA",
+        "count": 3
+      },
+      {
+        "category": "ZTA Threat Mitigations",
+        "standard": "ZTA-MIG",
+        "count": 6
+      },
+      {
+        "category": "Enterprise Scenarios",
+        "standard": "ZTA-MIG",
+        "count": 1
+      },
+      {
+        "category": "7-Step ZTA Migration",
+        "standard": "ZTA-MIG",
+        "count": 7
+      }
+    ],
+    "levels": [
+      "Core Tenet",
+      "Architecture",
+      "Data Plane",
+      "Access Control",
+      "Control Plane",
+      "Telemetry",
+      "Policy Decision",
+      "Session Control",
+      "Enforcement",
+      "Asset Posture",
+      "Governance",
+      "Threat Intel",
+      "Audit",
+      "Cryptography",
+      "Identity",
+      "Detection",
+      "Deployment Model",
+      "Network",
+      "Endpoint",
+      "Trust Algorithm",
+      "Threat Mitigation",
+      "Availability",
+      "Data Protection",
+      "Cloud",
+      "Migration"
+    ]
+  },
+  "controlCount": 49,
+  "controls": [
+    {
+      "id": "ZTA-T1",
+      "standard": "ZTA-TENETS",
+      "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+      "category": "Zero Trust Tenets",
+      "section": "2.1 Tenet 1 — Resource Definition",
+      "title": "All Data Sources and Computing Services Are Considered Resources",
+      "levels": [
+        "Core Tenet",
+        "Architecture"
+      ],
+      "description": "An enterprise network may include many different classes of devices, SaaS applications, cloud workloads, and small-footprint sensors sending data to storage. Every data source and computing service—whether on-premises, cloud-hosted, or personal BYOD accessing enterprise data—is treated as a protected resource.",
+      "guidance": "Design & Audit Evidence: Comprehensive asset, SaaS, API, and data-source inventory treating endpoints, microservices, storage buckets, and OT/IoT telemetry as discrete protected resources rather than implicitly trusted subnet members.",
+      "references": "NIST SP 800-207 Section 2.1 (Tenet 1)"
+    },
+    {
+      "id": "ZTA-T2",
+      "standard": "ZTA-TENETS",
+      "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+      "category": "Zero Trust Tenets",
+      "section": "2.1 Tenet 2 — Transport Security",
+      "title": "All Communication Is Secured Regardless of Network Location",
+      "levels": [
+        "Core Tenet",
+        "Data Plane"
+      ],
+      "description": "Network location alone does not imply trust. Access requests from assets located on enterprise-owned network infrastructure must meet the exact same security, authentication, confidentiality, and integrity requirements as requests originating from any external or non-enterprise network.",
+      "guidance": "Design & Audit Evidence: End-to-end encrypted transport (TLS 1.3, mTLS, IPsec/WireGuard, SSH) enforced across internal LANs, east-west service-to-service traffic, and remote links—eliminating unencrypted cleartext internal protocols.",
+      "references": "NIST SP 800-207 Section 2.1 (Tenet 2)"
+    },
+    {
+      "id": "ZTA-T3",
+      "standard": "ZTA-TENETS",
+      "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+      "category": "Zero Trust Tenets",
+      "section": "2.1 Tenet 3 — Per-Session Access",
+      "title": "Access to Individual Enterprise Resources Is Granted on a Per-Session Basis",
+      "levels": [
+        "Core Tenet",
+        "Access Control"
+      ],
+      "description": "Trust in the requester is evaluated before access is granted, and access is granted with the least privileges needed to complete the task. Authentication and authorization to one resource must not automatically grant access to a different resource.",
+      "guidance": "Design & Audit Evidence: Short-lived session tokens (OIDC/OAuth2/JWT, ephemeral certs), scoped per-application/per-workload authorization policies, and no blanket VPN subnet access granting lateral movement.",
+      "references": "NIST SP 800-207 Section 2.1 (Tenet 3)"
+    },
+    {
+      "id": "ZTA-T4",
+      "standard": "ZTA-TENETS",
+      "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+      "category": "Zero Trust Tenets",
+      "section": "2.1 Tenet 4 — Dynamic Policy",
+      "title": "Access to Resources Is Determined by Dynamic Policy",
+      "levels": [
+        "Core Tenet",
+        "Control Plane"
+      ],
+      "description": "Access decisions are driven by dynamic policies incorporating observable states of client identity, application/service, and the requesting asset, alongside behavioral and environmental attributes (such as device software version, network location, time/date, previously observed usage, and installed credentials).",
+      "guidance": "Design & Audit Evidence: Attribute-Based Access Control (ABAC) / context-aware policy rules evaluating user identity, MFA strength, device compliance posture, geolocation, and behavioral signals prior to issuing session access.",
+      "references": "NIST SP 800-207 Section 2.1 (Tenet 4)"
+    },
+    {
+      "id": "ZTA-T5",
+      "standard": "ZTA-TENETS",
+      "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+      "category": "Zero Trust Tenets",
+      "section": "2.1 Tenet 5 — Asset Integrity Monitoring",
+      "title": "Enterprise Monitors and Measures Integrity and Security Posture of All Owned and Associated Assets",
+      "levels": [
+        "Core Tenet",
+        "Telemetry"
+      ],
+      "description": "No asset is inherently trusted. The enterprise evaluates the security posture of every asset when evaluating a resource request, applies patches and configuration fixes via Continuous Diagnostics and Mitigation (CDM) or equivalent systems, and denies or restricts access to subverted or unpatched assets.",
+      "guidance": "Design & Audit Evidence: Endpoint Detection & Response (EDR), MDM/UEM posture attestation, vulnerability scanning, and automated quarantine/remediation rules integrated directly with Policy Engine decisions.",
+      "references": "NIST SP 800-207 Section 2.1 (Tenet 5)"
+    },
+    {
+      "id": "ZTA-T6",
+      "standard": "ZTA-TENETS",
+      "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+      "category": "Zero Trust Tenets",
+      "section": "2.1 Tenet 6 — Dynamic Authentication & Authorization",
+      "title": "All Resource Authentication and Authorization Are Dynamic and Strictly Enforced Before Access",
+      "levels": [
+        "Core Tenet",
+        "Control Plane"
+      ],
+      "description": "Zero trust is a continuous cycle of obtaining access, scanning and assessing threats, adapting, and continually re-evaluating trust in ongoing communication. Enterprises enforce multi-factor authentication (MFA) and continual re-authentication/re-authorization throughout session lifecycles rather than static once-per-day checks.",
+      "guidance": "Design & Audit Evidence: Phishing-resistant MFA (FIDO2/WebAuthn, PIV/smartcard), Continuous Access Evaluation Protocol (CAEP) / token revocation hooks, and step-up authentication for sensitive actions.",
+      "references": "NIST SP 800-207 Section 2.1 (Tenet 6)"
+    },
+    {
+      "id": "ZTA-T7",
+      "standard": "ZTA-TENETS",
+      "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+      "category": "Zero Trust Tenets",
+      "section": "2.1 Tenet 7 — Telemetry & Posture Improvement",
+      "title": "Collect Information on Asset, Network, and Communications State to Improve Security Posture",
+      "levels": [
+        "Core Tenet",
+        "Telemetry"
+      ],
+      "description": "The enterprise collects as much telemetry as possible about the current state of assets, network infrastructure, and communications, feeding that data back into policy creation, SIEM analytics, and trust algorithms to continuously harden access governance.",
+      "guidance": "Design & Audit Evidence: Centralized logging pipeline capturing authentication events, PEP connection telemetry, DNS/TLS metadata, and asset health feeds used to tune policies and detect anomalous access patterns.",
+      "references": "NIST SP 800-207 Section 2.1 (Tenet 7)"
+    },
+    {
+      "id": "ZTA-V1",
+      "standard": "ZTA-TENETS",
+      "standardName": "Section 2 — Tenets of Zero Trust & Core Assumptions",
+      "category": "Zero Trust Assumptions",
+      "section": "2.2 Zero Trust View of a Network",
+      "title": "Eliminate Implicit Trust Zones and Protect Non-Enterprise & Hybrid Boundaries",
+      "levels": [
+        "Core Tenet",
+        "Architecture"
+      ],
+      "description": "ZTA assumes the entire private network is not an implicit trust zone, devices on the network may not be enterprise-owned or configurable (e.g., BYOD, contractor, partner, and IoT assets), and enterprise resources may reside on cloud/external infrastructure accessed across untrusted networks.",
+      "guidance": "Design & Audit Evidence: Network architecture diagrams showing removal of trusted flat internal zones, explicit boundary mediation for BYOD/contractor assets, and unified policy enforcement across on-premises and cloud workloads.",
+      "references": "NIST SP 800-207 Section 2.2"
+    },
+    {
+      "id": "ZTA-C-PE",
+      "standard": "ZTA-COMP",
+      "standardName": "Section 3.1 — Logical Components of Zero Trust Architecture",
+      "category": "Core Decision Components",
+      "section": "3.1 Policy Engine (PE)",
+      "title": "Policy Engine — Trust Evaluation and Access Decision Point",
+      "levels": [
+        "Control Plane",
+        "Policy Decision"
+      ],
+      "description": "The Policy Engine (PE) is responsible for the ultimate decision to grant, deny, or revoke access to a resource for a given subject. It calculates trust scores/decisions by evaluating enterprise policy against external telemetry inputs via a Trust Algorithm, logs the decision, and instructs the Policy Administrator to execute it.",
+      "guidance": "Design & Audit Evidence: Policy Decision Point (PDP) documentation, declarative access policy repository, trust algorithm configuration, and immutable decision audit logs.",
+      "references": "NIST SP 800-207 Section 3.1 (Policy Engine)"
+    },
+    {
+      "id": "ZTA-C-PA",
+      "standard": "ZTA-COMP",
+      "standardName": "Section 3.1 — Logical Components of Zero Trust Architecture",
+      "category": "Core Decision Components",
+      "section": "3.1 Policy Administrator (PA)",
+      "title": "Policy Administrator — Session Path Orchestration & Token Issuance",
+      "levels": [
+        "Control Plane",
+        "Session Control"
+      ],
+      "description": "The Policy Administrator (PA) establishes and/or shuts down the communication path between a subject and a resource (it acts as the controller signaling the PEP). It generates session-specific authentication tokens or credentials used by a client to access an enterprise resource and commands the PEP to open or terminate sessions.",
+      "guidance": "Design & Audit Evidence: Control-plane orchestration logs, short-lived credential/token issuance configuration (STS/OIDC/ephemeral mTLS), and session teardown latency verification upon PE revocation.",
+      "references": "NIST SP 800-207 Section 3.1 (Policy Administrator)"
+    },
+    {
+      "id": "ZTA-C-PEP",
+      "standard": "ZTA-COMP",
+      "standardName": "Section 3.1 — Logical Components of Zero Trust Architecture",
+      "category": "Core Enforcement Components",
+      "section": "3.1 Policy Enforcement Point (PEP)",
+      "title": "Policy Enforcement Point — Connection Mediation & Termination",
+      "levels": [
+        "Data Plane",
+        "Enforcement"
+      ],
+      "description": "The Policy Enforcement Point (PEP) enables, monitors, and eventually terminates connections between a subject and an enterprise resource. The PEP communicates exclusively with the PA to forward requests and receive policy updates; beyond the PEP lies the implicit trust zone hosting the resource.",
+      "guidance": "Design & Audit Evidence: Reverse proxy / ZTNA gateway / service-mesh sidecar / micro-segmentation firewall configurations verifying default-deny posture and strict separation of client-side and resource-side enforcement.",
+      "references": "NIST SP 800-207 Section 3.1 (Policy Enforcement Point)"
+    },
+    {
+      "id": "ZTA-C-CDM",
+      "standard": "ZTA-COMP",
+      "standardName": "Section 3.1 — Logical Components of Zero Trust Architecture",
+      "category": "Data & Telemetry Inputs",
+      "section": "3.1 Continuous Diagnostics & Mitigation",
+      "title": "Continuous Diagnostics and Mitigation (CDM) System",
+      "levels": [
+        "Telemetry",
+        "Asset Posture"
+      ],
+      "description": "The CDM system gathers information about the enterprise asset's current state and applies updates to configuration and software components. It supplies the Policy Engine with patch status, OS version, known vulnerabilities, integrity checks, and unauthorized hardware/software alerts.",
+      "guidance": "Design & Audit Evidence: MDM/UEM, EDR, and patch management telemetry connectors feeding real-time device compliance attributes into the Policy Engine.",
+      "references": "NIST SP 800-207 Section 3.1 (CDM System)"
+    },
+    {
+      "id": "ZTA-C-IC",
+      "standard": "ZTA-COMP",
+      "standardName": "Section 3.1 — Logical Components of Zero Trust Architecture",
+      "category": "Data & Telemetry Inputs",
+      "section": "3.1 Industry Compliance System",
+      "title": "Industry Compliance System & Regulatory Policy Alignment",
+      "levels": [
+        "Control Plane",
+        "Governance"
+      ],
+      "description": "Ensures the enterprise remains compliant with any regulatory regime that may fall under its purview (e.g., FISMA, ISM, APRA CPS 234, HIPAA, PCI DSS). It feeds mandatory policy rules, data residency constraints, and encryption requirements to the Policy Engine.",
+      "guidance": "Design & Audit Evidence: Traceability matrix linking regulatory mandates (data classification, sovereign hosting, FIPS cryptography, logging retention) to enforceable ZTA policy rules.",
+      "references": "NIST SP 800-207 Section 3.1 (Industry Compliance)"
+    },
+    {
+      "id": "ZTA-C-TI",
+      "standard": "ZTA-COMP",
+      "standardName": "Section 3.1 — Logical Components of Zero Trust Architecture",
+      "category": "Data & Telemetry Inputs",
+      "section": "3.1 Threat Intelligence Feeds",
+      "title": "Threat Intelligence Feeds & Dynamic Risk Signals",
+      "levels": [
+        "Telemetry",
+        "Threat Intel"
+      ],
+      "description": "Provides information from internal or external sources that assist the Policy Engine in making access decisions. Includes newly discovered attacks, zero-day vulnerabilities, malicious IP/domain indicators (IOCs), compromised credential lists, and adversary TTPs.",
+      "guidance": "Design & Audit Evidence: STIX/TAXII or API threat-feed integrations updating Policy Engine blocklists, risk scoring weights, and impossible-travel / malicious-IP risk flags.",
+      "references": "NIST SP 800-207 Section 3.1 (Threat Intelligence)"
+    },
+    {
+      "id": "ZTA-C-NAL",
+      "standard": "ZTA-COMP",
+      "standardName": "Section 3.1 — Logical Components of Zero Trust Architecture",
+      "category": "Data & Telemetry Inputs",
+      "section": "3.1 Network & System Activity Logs",
+      "title": "Network and System Activity Logs",
+      "levels": [
+        "Telemetry",
+        "Audit"
+      ],
+      "description": "Enterprise system aggregating asset logs, network traffic, resource access actions, and other events that provide real-time feedback on the security posture of enterprise information systems.",
+      "guidance": "Design & Audit Evidence: Synchronized (NTP), tamper-evident access and flow logs capturing subject ID, device ID, requested resource, PE decision reason, and PEP session metrics.",
+      "references": "NIST SP 800-207 Section 3.1 (Activity Logs)"
+    },
+    {
+      "id": "ZTA-C-DA",
+      "standard": "ZTA-COMP",
+      "standardName": "Section 3.1 — Logical Components of Zero Trust Architecture",
+      "category": "Data & Telemetry Inputs",
+      "section": "3.1 Data Access Policy",
+      "title": "Data Access Policy & Resource Authorization Rules",
+      "levels": [
+        "Control Plane",
+        "Access Control"
+      ],
+      "description": "The attributes, rules, and policies about access to enterprise resources. These policies can be statically encoded or dynamically generated by the PE and represent the starting point for authorizing access to any resource based on business mission needs.",
+      "guidance": "Design & Audit Evidence: Documented RBAC/ABAC policy sets defining who/what may access each data classification or application tier under specific contextual conditions.",
+      "references": "NIST SP 800-207 Section 3.1 (Data Access Policy)"
+    },
+    {
+      "id": "ZTA-C-PKI",
+      "standard": "ZTA-COMP",
+      "standardName": "Section 3.1 — Logical Components of Zero Trust Architecture",
+      "category": "Data & Telemetry Inputs",
+      "section": "3.1 Enterprise PKI",
+      "title": "Enterprise Public Key Infrastructure (PKI)",
+      "levels": [
+        "Control Plane",
+        "Cryptography"
+      ],
+      "description": "System responsible for generating and logging certificates issued by the enterprise to resources, subjects, services, and applications. Includes global certificate authorities and internal enterprise PKIs supporting mutual TLS and device cryptographic identity.",
+      "guidance": "Design & Audit Evidence: Certificate Authority hierarchy, automated short-lived cert lifecycle (ACME/SCEP/SPIFFE), CRL/OCSP revocation checking, and hardware-backed key storage (TPM/HSM).",
+      "references": "NIST SP 800-207 Section 3.1 (Enterprise PKI)"
+    },
+    {
+      "id": "ZTA-C-IDM",
+      "standard": "ZTA-COMP",
+      "standardName": "Section 3.1 — Logical Components of Zero Trust Architecture",
+      "category": "Data & Telemetry Inputs",
+      "section": "3.1 ID Management System",
+      "title": "ID Management System & Federated Identity Store",
+      "levels": [
+        "Control Plane",
+        "Identity"
+      ],
+      "description": "Responsible for creating, storing, and managing enterprise user accounts and identity records. Contains necessary user information (name, email, certificates) and enterprise characteristics (role, access attributes, assigned assets) often integrated with PKI and federation protocols.",
+      "guidance": "Design & Audit Evidence: Authoritative Identity Provider (IdP) with lifecycle provisioning/deprovisioning (SCIM/HR sync), MFA enrollment records, and Non-Person Entity (NPE) service account governance.",
+      "references": "NIST SP 800-207 Section 3.1 (ID Management)"
+    },
+    {
+      "id": "ZTA-C-SIEM",
+      "standard": "ZTA-COMP",
+      "standardName": "Section 3.1 — Logical Components of Zero Trust Architecture",
+      "category": "Data & Telemetry Inputs",
+      "section": "3.1 SIEM System",
+      "title": "Security Information and Event Management (SIEM) System",
+      "levels": [
+        "Telemetry",
+        "Detection"
+      ],
+      "description": "Collects security-centric information for later analysis. Data is used to refine policies and warn of possible attacks against enterprise assets, feeding insights back to the PE trust algorithm and SOC response workflows.",
+      "guidance": "Design & Audit Evidence: SIEM/SOAR correlation rules covering PEP deny spikes, anomalous credential usage, lateral movement probes, and automated feedback loops to quarantine compromised accounts/assets.",
+      "references": "NIST SP 800-207 Section 3.1 (SIEM System)"
+    },
+    {
+      "id": "ZTA-D-EIG",
+      "standard": "ZTA-DEPLOY",
+      "standardName": "Sections 3.2 & 3.3 — Approaches & Deployment Models",
+      "category": "ZTA Approaches",
+      "section": "3.2.1 Enhanced Identity Governance",
+      "title": "ZTA Using Enhanced Identity Governance (EIG)",
+      "levels": [
+        "Deployment Model",
+        "Identity"
+      ],
+      "description": "Uses the identity of actors as the key component of policy creation. Enterprise resource access policies are based on identity and assigned attributes; open network connectivity may exist, but access to resources is restricted to assets with appropriate identity and device credentials.",
+      "guidance": "Design & Audit Evidence: Identity-aware proxy / OIDC & ABAC enforcement architecture suited for enterprises migrating toward ZTA with SaaS, cloud applications, and remote workforces.",
+      "references": "NIST SP 800-207 Section 3.2.1"
+    },
+    {
+      "id": "ZTA-D-MIC",
+      "standard": "ZTA-DEPLOY",
+      "standardName": "Sections 3.2 & 3.3 — Approaches & Deployment Models",
+      "category": "ZTA Approaches",
+      "section": "3.2.2 Micro-Segmentation",
+      "title": "ZTA Using Micro-Segmentation",
+      "levels": [
+        "Deployment Model",
+        "Network"
+      ],
+      "description": "Places individual or groups of resources on a unique network segment protected by a gateway security component (e.g., host-based firewall, intelligent switch/router, or next-gen gateway acting as PEP). Traffic between segments requires explicit authorization from the PE/PA.",
+      "guidance": "Design & Audit Evidence: Segment/VLAN/security-group policy matrices, east-west firewall rules, and service-mesh NetworkPolicies isolating workloads down to individual services or hosts.",
+      "references": "NIST SP 800-207 Section 3.2.2"
+    },
+    {
+      "id": "ZTA-D-SDP",
+      "standard": "ZTA-DEPLOY",
+      "standardName": "Sections 3.2 & 3.3 — Approaches & Deployment Models",
+      "category": "ZTA Approaches",
+      "section": "3.2.3 Network Infrastructure & SDP",
+      "title": "ZTA Using Network Infrastructure & Software-Defined Perimeters (SDP)",
+      "levels": [
+        "Deployment Model",
+        "Network"
+      ],
+      "description": "Uses network infrastructure (often OSI Layer 7 / overlay networks) to achieve ZTA. The controller acts as PE/PA, establishing encrypted tunnels or micro-perimeters between authenticated clients and gateway PEPs so unauthenticated subjects cannot even discover internal resources.",
+      "guidance": "Design & Audit Evidence: Zero Trust Network Access (ZTNA) / SDP controller and connector topology hiding internal IPs/ports from unauthenticated probes (dark cloud / single-packet authorization).",
+      "references": "NIST SP 800-207 Section 3.2.3"
+    },
+    {
+      "id": "ZTA-M-DEV",
+      "standard": "ZTA-DEPLOY",
+      "standardName": "Sections 3.2 & 3.3 — Approaches & Deployment Models",
+      "category": "Deployment Topologies",
+      "section": "3.3.1 Device Agent / Gateway",
+      "title": "Device Agent / Gateway-Based Deployment Model",
+      "levels": [
+        "Deployment Model",
+        "Data Plane"
+      ],
+      "description": "The PEP is split into two components: an agent installed on the enterprise asset and a gateway located directly in front of the resource. The agent intercepts connection requests, forwards telemetry and identity to the PA, and establishes an authenticated tunnel to the resource gateway.",
+      "guidance": "Design & Audit Evidence: Managed endpoint agent deployment coverage, device certificate provisioning, and gateway configuration allowing connections solely from PA-authorized sessions.",
+      "references": "NIST SP 800-207 Section 3.3.1"
+    },
+    {
+      "id": "ZTA-M-ENC",
+      "standard": "ZTA-DEPLOY",
+      "standardName": "Sections 3.2 & 3.3 — Approaches & Deployment Models",
+      "category": "Deployment Topologies",
+      "section": "3.3.2 Enclave-Based",
+      "title": "Enclave-Based Deployment Model",
+      "levels": [
+        "Deployment Model",
+        "Data Plane"
+      ],
+      "description": "A variation of the Agent/Gateway model where the gateway sits at the boundary of a resource enclave (e.g., an on-premises data center cluster, database tier, or legacy non-agent-capable operational system) rather than individually in front of every single resource.",
+      "guidance": "Design & Audit Evidence: Enclave boundary diagram documenting minimal implicit trust zone sizing, compensating internal controls for legacy systems, and strict gateway ingress filtering.",
+      "references": "NIST SP 800-207 Section 3.3.2"
+    },
+    {
+      "id": "ZTA-M-POR",
+      "standard": "ZTA-DEPLOY",
+      "standardName": "Sections 3.2 & 3.3 — Approaches & Deployment Models",
+      "category": "Deployment Topologies",
+      "section": "3.3.3 Resource Portal",
+      "title": "Resource Portal-Based Deployment Model",
+      "levels": [
+        "Deployment Model",
+        "Data Plane"
+      ],
+      "description": "The PEP is a single gateway/portal component placed in front of resources without requiring a dedicated ZTA agent on the client device. Well-suited for BYOD, partner access, and browser-based applications, though visibility into client device posture is more limited.",
+      "guidance": "Design & Audit Evidence: Identity-aware reverse proxy / web portal configuration with strong MFA, session recording/DLP controls, and reduced trust allowances for unmanaged endpoints.",
+      "references": "NIST SP 800-207 Section 3.3.3"
+    },
+    {
+      "id": "ZTA-M-SAN",
+      "standard": "ZTA-DEPLOY",
+      "standardName": "Sections 3.2 & 3.3 — Approaches & Deployment Models",
+      "category": "Deployment Topologies",
+      "section": "3.3.4 Application Sandboxing",
+      "title": "Device Application Sandboxing Deployment Model",
+      "levels": [
+        "Deployment Model",
+        "Endpoint"
+      ],
+      "description": "Vetted applications or containers run compartmentalized in sandboxes on enterprise or personal assets. Sandboxed apps communicate solely via PA/PEP gateways to enterprise resources while remaining isolated from untrusted processes on the host device.",
+      "guidance": "Design & Audit Evidence: Mobile Application Management (MAM) / VDI / containerized browser isolation policies preventing copy/paste data exfiltration and credential leakage from unmanaged hosts.",
+      "references": "NIST SP 800-207 Section 3.3.4"
+    },
+    {
+      "id": "ZTA-N-CON",
+      "standard": "ZTA-DEPLOY",
+      "standardName": "Sections 3.2 & 3.3 — Approaches & Deployment Models",
+      "category": "Network & Plane Separation",
+      "section": "3.4 Control Plane vs. Data Plane",
+      "title": "Logical Separation of Control Plane and Data Plane",
+      "levels": [
+        "Control Plane",
+        "Data Plane"
+      ],
+      "description": "ZTA enforces logical separation between the control plane (where PE, PA, and PEP exchange policy decisions, posture telemetry, and session signaling) and the data plane (where actual application traffic flows between subject and resource). Resources must never be reachable directly on the control plane.",
+      "guidance": "Design & Audit Evidence: Network and firewall rules separating PE/PA management interfaces from subject data-plane traffic, preventing subjects from reaching or tampering with policy decision infrastructure.",
+      "references": "NIST SP 800-207 Sections 3.1 & 3.4"
+    },
+    {
+      "id": "ZTA-TA-REQ",
+      "standard": "ZTA-TA",
+      "standardName": "Section 4 — Trust Algorithm & Policy Evaluation",
+      "category": "Trust Algorithm Inputs",
+      "section": "4.1 Access Request",
+      "title": "Access Request Metadata & Session Context",
+      "levels": [
+        "Trust Algorithm",
+        "Control Plane"
+      ],
+      "description": "The primary input to the Trust Algorithm is the actual request from the subject, including the requested resource, subject credentials, client application/software version, source IP/network metadata, and requested action/method.",
+      "guidance": "Design & Audit Evidence: Standardized authentication/authorization request schema capturing user/service identity, client app fingerprint, target resource ID, and requested privilege scope.",
+      "references": "NIST SP 800-207 Section 4.1 (Access Request)"
+    },
+    {
+      "id": "ZTA-TA-SUB",
+      "standard": "ZTA-TA",
+      "standardName": "Section 4 — Trust Algorithm & Policy Evaluation",
+      "category": "Trust Algorithm Inputs",
+      "section": "4.1 Subject Database & History",
+      "title": "Subject Database, Privileges & Historical Behavioral Baseline",
+      "levels": [
+        "Trust Algorithm",
+        "Identity"
+      ],
+      "description": "Evaluates the subject's identity record, roles/attributes, time-bound privileges, and historical access behavior patterns (normal working hours, typical resources accessed, peer-group norms) to detect anomalous requests.",
+      "guidance": "Design & Audit Evidence: UEBA / IdP risk engine integration checking subject privilege groups, active entitlement status, and deviations from historical access baselines.",
+      "references": "NIST SP 800-207 Section 4.1 (Subject Database)"
+    },
+    {
+      "id": "ZTA-TA-AST",
+      "standard": "ZTA-TA",
+      "standardName": "Section 4 — Trust Algorithm & Policy Evaluation",
+      "category": "Trust Algorithm Inputs",
+      "section": "4.1 Asset Database & Posture",
+      "title": "Asset Database & Real-Time Endpoint Security Posture",
+      "levels": [
+        "Trust Algorithm",
+        "Asset Posture"
+      ],
+      "description": "Contains the known status of each enterprise-owned (and known BYOD) asset, compared against observable state: OS patch level, disk encryption, EDR agent health, known vulnerabilities, device certificate status, and physical/network location.",
+      "guidance": "Design & Audit Evidence: Conditional Access policies requiring managed/compliant device posture, active EDR health, and encrypted storage before issuing session grants to sensitive workloads.",
+      "references": "NIST SP 800-207 Section 4.1 (Asset Database)"
+    },
+    {
+      "id": "ZTA-TA-RES",
+      "standard": "ZTA-TA",
+      "standardName": "Section 4 — Trust Algorithm & Policy Evaluation",
+      "category": "Trust Algorithm Inputs",
+      "section": "4.1 Resource Requirements",
+      "title": "Resource-Specific Security Requirements & Data Sensitivity",
+      "levels": [
+        "Trust Algorithm",
+        "Governance"
+      ],
+      "description": "Defines the minimum requirements for access to a specific resource based on data sensitivity or mission criticality (e.g., mandatory phishing-resistant MFA, FIPS-validated cryptography, managed-only device, or sovereign network origin).",
+      "guidance": "Design & Audit Evidence: Per-application/data-tier policy profiles mapping classification (OFFICIAL/PROTECTED/SECRET or Restricted/Confidential) to stricter trust thresholds.",
+      "references": "NIST SP 800-207 Section 4.1 (Resource Requirements)"
+    },
+    {
+      "id": "ZTA-TA-THR",
+      "standard": "ZTA-TA",
+      "standardName": "Section 4 — Trust Algorithm & Policy Evaluation",
+      "category": "Trust Algorithm Inputs",
+      "section": "4.1 Threat Intelligence",
+      "title": "Dynamic Threat Intelligence & Active Compromise Signals",
+      "levels": [
+        "Trust Algorithm",
+        "Threat Intel"
+      ],
+      "description": "Real-time intelligence feeds about active threats, malware beacons, newly disclosed CVEs on the requesting asset's software stack, anonymous proxy/Tor exit nodes, and leaked credential alerts fed directly into trust calculation.",
+      "guidance": "Design & Audit Evidence: Automated policy triggers blocking or stepping up authentication when requesting IPs match threat intel feeds or an endpoint triggers a high-severity EDR alert.",
+      "references": "NIST SP 800-207 Section 4.1 (Threat Intelligence)"
+    },
+    {
+      "id": "ZTA-TA-CRIT",
+      "standard": "ZTA-TA",
+      "standardName": "Section 4 — Trust Algorithm & Policy Evaluation",
+      "category": "Trust Algorithm Design",
+      "section": "4.2.1 Criteria vs. Score-Based",
+      "title": "Criteria-Based vs. Score-Based Trust Algorithm Evaluation",
+      "levels": [
+        "Trust Algorithm",
+        "Policy Decision"
+      ],
+      "description": "Criteria-based algorithms require every static/dynamic rule (e.g., valid MFA + compliant patch level + approved country) to pass before granting access. Score-based algorithms compute a weighted confidence score from all inputs and grant access only if the score meets or exceeds the resource's configured confidence threshold.",
+      "guidance": "Design & Audit Evidence: Documented Policy Engine decision logic specifying hard-fail baseline criteria (e.g., revoked user or active malware = immediate deny) combined with risk-score thresholds.",
+      "references": "NIST SP 800-207 Section 4.2.1"
+    },
+    {
+      "id": "ZTA-TA-CONT",
+      "standard": "ZTA-TA",
+      "standardName": "Section 4 — Trust Algorithm & Policy Evaluation",
+      "category": "Trust Algorithm Design",
+      "section": "4.2.2 Singular vs. Contextual",
+      "title": "Singular vs. Contextual Request Evaluation",
+      "levels": [
+        "Trust Algorithm",
+        "Detection"
+      ],
+      "description": "Singular trust algorithms evaluate each access request in isolation, which is fast but blind to attack sequences. Contextual trust algorithms inspect the subject's recent request history across resources and sessions to detect impossible travel, rapid credential spraying, or multi-stage lateral exploration.",
+      "guidance": "Design & Audit Evidence: Session correlation rules flagging rapid cross-resource access spikes, concurrent sessions from disparate geographies, or unusual data download volumes.",
+      "references": "NIST SP 800-207 Section 4.2.2"
+    },
+    {
+      "id": "ZTA-TA-REV",
+      "standard": "ZTA-TA",
+      "standardName": "Section 4 — Trust Algorithm & Policy Evaluation",
+      "category": "Trust Algorithm Design",
+      "section": "4.2 Continuous Re-evaluation",
+      "title": "Continuous Session Re-evaluation and Dynamic Revocation",
+      "levels": [
+        "Trust Algorithm",
+        "Session Control"
+      ],
+      "description": "Changes in subject behavior, asset posture (e.g., EDR detects suspicious execution mid-session), or threat intelligence must trigger re-evaluation of active sessions. If confidence drops below threshold, the PA immediately instructs the PEP to revoke tokens and terminate the connection.",
+      "guidance": "Design & Audit Evidence: Tested continuous access evaluation / Shared Signals Framework (SSF/CAEP) integration demonstrating automatic session termination within seconds of user lock or EDR quarantine.",
+      "references": "NIST SP 800-207 Sections 3.1 & 4.2"
+    },
+    {
+      "id": "ZTA-TH-SUB",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "ZTA Threat Mitigations",
+      "section": "5.1 Subversion of ZTA Decision Process",
+      "title": "Protect the Policy Engine and Policy Administrator from Subversion",
+      "levels": [
+        "Threat Mitigation",
+        "Control Plane"
+      ],
+      "description": "Because the PE and PA form the central control plane governing all enterprise access, compromising or tampering with PE/PA policies gives an attacker persistent access or disables the enterprise. Control-plane components must be rigorously hardened, monitored, and restricted to minimal privileged administrators.",
+      "guidance": "Design & Audit Evidence: Dedicated privileged access workstations (PAWs), phishing-resistant MFA, change-control approvals (four-eyes principle) for PE policy edits, and high-availability control-plane isolation.",
+      "references": "NIST SP 800-207 Section 5.1"
+    },
+    {
+      "id": "ZTA-TH-DOS",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "ZTA Threat Mitigations",
+      "section": "5.2 Denial-of-Service & Availability",
+      "title": "Ensure Resilience Against Denial-of-Service and Network Disruption",
+      "levels": [
+        "Threat Mitigation",
+        "Availability"
+      ],
+      "description": "If PE, PA, or PEP components become unreachable or overwhelmed by DDoS/traffic spikes, legitimate enterprise operations halt. Enterprises must design redundant, distributed PE/PA/PEP clusters and defined fail-closed/contingency behaviors.",
+      "guidance": "Design & Audit Evidence: Multi-region active-active IdP/PE/PEP architecture, DDoS protection, rate limiting, and tested business continuity/break-glass emergency access procedures.",
+      "references": "NIST SP 800-207 Section 5.2"
+    },
+    {
+      "id": "ZTA-TH-CRED",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "ZTA Threat Mitigations",
+      "section": "5.3 Stolen Credentials & Insider Threat",
+      "title": "Mitigate Stolen Credentials and Malicious Insider Activity",
+      "levels": [
+        "Threat Mitigation",
+        "Identity"
+      ],
+      "description": "An attacker with valid stolen credentials or a malicious insider can still threaten resources. Contextual trust algorithms, phishing-resistant MFA, least privilege, micro-segmentation, and behavioral anomaly detection limit blast radius and detect misuse.",
+      "guidance": "Design & Audit Evidence: Hardware-bound MFA (FIDO2), Just-In-Time (JIT) privileged elevation, behavioral UEBA alerts, and per-session least-privilege boundaries.",
+      "references": "NIST SP 800-207 Section 5.3"
+    },
+    {
+      "id": "ZTA-TH-VIS",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "ZTA Threat Mitigations",
+      "section": "5.4 Visibility on the Network",
+      "title": "Maintain Visibility Across Encrypted Traffic Without Weakening Security",
+      "levels": [
+        "Threat Mitigation",
+        "Telemetry"
+      ],
+      "description": "Because ZTA relies heavily on end-to-end encrypted communication (Tenet 2), legacy deep packet inspection appliances cannot trivially inspect payloads. Enterprises must leverage metadata analysis, PEP/endpoint telemetry, TLS fingerprinting, and vetted TLS inspection proxies where policy permits.",
+      "guidance": "Design & Audit Evidence: Flow/metadata analytics (JA3/JA4, DNS, TLS SNI), PEP/service-mesh application-layer logging, and endpoint telemetry compensating for encrypted payloads.",
+      "references": "NIST SP 800-207 Section 5.4"
+    },
+    {
+      "id": "ZTA-TH-STO",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "ZTA Threat Mitigations",
+      "section": "5.5 Storage of System & Network Info",
+      "title": "Secure Centralized Telemetry, Identity Stores, and SIEM Repositories",
+      "levels": [
+        "Threat Mitigation",
+        "Data Protection"
+      ],
+      "description": "The centralized storage of network activity logs, SIEM analytics, asset inventories, and identity schemas creates a high-value reconnaissance target for adversaries. These repositories require stringent access control, encryption, and integrity protection.",
+      "guidance": "Design & Audit Evidence: Separate administrative plane for SIEM/IdP stores, immutable WORM log retention, field-level PII masking, and strict RBAC on security telemetry lakes.",
+      "references": "NIST SP 800-207 Section 5.5"
+    },
+    {
+      "id": "ZTA-TH-DEP",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "ZTA Threat Mitigations",
+      "section": "5.6 & 5.7 Proprietary Ecosystems & NPEs",
+      "title": "Avoid Proprietary Lock-In and Authenticate Non-Person Entities (NPEs)",
+      "levels": [
+        "Threat Mitigation",
+        "Architecture"
+      ],
+      "description": "Proprietary APIs between PE, PA, and PEP can create vendor lock-in and integration blind spots. Furthermore, automated services, APIs, microservices, and AI agents (Non-Person Entities) must be strongly authenticated via cryptographic workload identities (e.g., SPIFFE/mTLS) rather than static shared API keys.",
+      "guidance": "Design & Audit Evidence: Open-standards interoperability (OIDC, OAuth2, SCIM, SAML, SPIFFE/SPIRE, X.509 mTLS) and automated rotation/short-lived tokens for all service-to-service NPE identities.",
+      "references": "NIST SP 800-207 Sections 5.6 & 5.7"
+    },
+    {
+      "id": "ZTA-E-CLOUD",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "Enterprise Scenarios",
+      "section": "6.1–6.5 Hybrid, Multi-Cloud & Partner Access",
+      "title": "Extend Zero Trust Across Multi-Cloud, SaaS, Contractors, and Public Services",
+      "levels": [
+        "Deployment Model",
+        "Cloud"
+      ],
+      "description": "ZTA covers enterprises with satellite facilities, multi-cloud IaaS/PaaS deployments, roaming/remote employees, contractor/partner collaboration (federated IDs), and public-facing services (separating unauthenticated public front-ends from internal administrative/data tiers).",
+      "guidance": "Design & Audit Evidence: Federated identity trust agreements for B2B/partners, unified PE/PEP policy across AWS/Azure/GCP/SaaS, and strict separation of public web planes from internal admin planes.",
+      "references": "NIST SP 800-207 Section 6"
+    },
+    {
+      "id": "ZTA-MIG-1",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "7-Step ZTA Migration",
+      "section": "7.2.1 Step 1 — Identify Actors",
+      "title": "Migration Step 1: Identify Actors (Human Users & NPEs) on the Enterprise",
+      "levels": [
+        "Migration",
+        "Identity"
+      ],
+      "description": "Inventory all human users (employees, privileged administrators, contractors, partners) and Non-Person Entities (service accounts, workloads, automated scripts) requiring access, documenting their roles and privileges.",
+      "guidance": "Design & Audit Evidence: Completed Actor & Identity Register mapping all human user personas and service identities to business functions and privilege levels.",
+      "references": "NIST SP 800-207 Section 7.2.1"
+    },
+    {
+      "id": "ZTA-MIG-2",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "7-Step ZTA Migration",
+      "section": "7.2.2 Step 2 — Identify Assets",
+      "title": "Migration Step 2: Identify Enterprise-Owned and Associated Assets",
+      "levels": [
+        "Migration",
+        "Asset Posture"
+      ],
+      "description": "Identify and catalog all enterprise-owned devices, cloud workloads, virtual infrastructure, OT/IoT assets, and BYOD/partner devices accessing enterprise services, along with the ability to observe their security posture.",
+      "guidance": "Design & Audit Evidence: Unified CMDB / asset inventory linked to CDM/MDM/cloud discovery tools identifying managed vs. unmanaged assets.",
+      "references": "NIST SP 800-207 Section 7.2.2"
+    },
+    {
+      "id": "ZTA-MIG-3",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "7-Step ZTA Migration",
+      "section": "7.2.3 Step 3 — Key Processes & Risk",
+      "title": "Migration Step 3: Identify Key Processes and Evaluate Risks",
+      "levels": [
+        "Migration",
+        "Governance"
+      ],
+      "description": "Rank business processes, applications, and data flows by mission criticality and risk exposure to select an initial low-disruption, high-value candidate workflow for ZTA migration rather than attempting a disruptive 'big bang' cutover.",
+      "guidance": "Design & Audit Evidence: Business process & data-flow mapping matrix with risk scoring and prioritized ZTA migration backlog.",
+      "references": "NIST SP 800-207 Section 7.2.3"
+    },
+    {
+      "id": "ZTA-MIG-4",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "7-Step ZTA Migration",
+      "section": "7.2.4 Step 4 — Formulate Policies",
+      "title": "Migration Step 4: Formulate ZTA Policies for the Candidate Workflow",
+      "levels": [
+        "Migration",
+        "Control Plane"
+      ],
+      "description": "Define explicit subject, asset posture, and resource requirements for the candidate business process, translating business needs into Trust Algorithm criteria and confidence thresholds.",
+      "guidance": "Design & Audit Evidence: Approved ZTA Policy Specification detailing allowed actors, required MFA/device posture, segmentation rules, and session lifetimes for the candidate workload.",
+      "references": "NIST SP 800-207 Section 7.2.4"
+    },
+    {
+      "id": "ZTA-MIG-5",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "7-Step ZTA Migration",
+      "section": "7.2.5 Step 5 — Candidate Solutions",
+      "title": "Migration Step 5: Identify and Select Candidate ZTA Solutions",
+      "levels": [
+        "Migration",
+        "Architecture"
+      ],
+      "description": "Evaluate and select specific PE, PA, PEP, IdP, CDM, and micro-segmentation components based on existing infrastructure, deployment model fit (EIG, Micro-Segmentation, SDP), and open standards compatibility.",
+      "guidance": "Design & Audit Evidence: Solution architecture design and gap analysis against existing IdP, EDR, firewall, and cloud gateway capabilities.",
+      "references": "NIST SP 800-207 Section 7.2.5"
+    },
+    {
+      "id": "ZTA-MIG-6",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "7-Step ZTA Migration",
+      "section": "7.2.6 Step 6 — Initial Deployment",
+      "title": "Migration Step 6: Initial Deployment and Passive Monitoring Phase",
+      "levels": [
+        "Migration",
+        "Detection"
+      ],
+      "description": "Deploy the candidate ZTA architecture alongside legacy perimeter access in 'monitor/audit-only' mode first. Analyze real traffic logs and policy triggers to tune trust thresholds and eliminate false positives before enabling hard enforcement.",
+      "guidance": "Design & Audit Evidence: Pilot deployment telemetry report, false-positive tuning log, and user readiness sign-off prior to switching PEP policies from Report-Only to Enforce.",
+      "references": "NIST SP 800-207 Section 7.2.6"
+    },
+    {
+      "id": "ZTA-MIG-7",
+      "standard": "ZTA-MIG",
+      "standardName": "Sections 5, 6 & 7 — Threats, Cloud Scenarios & Migration",
+      "category": "7-Step ZTA Migration",
+      "section": "7.2.7 Step 7 — Expanding ZTA",
+      "title": "Migration Step 7: Expand ZTA and Decommission Legacy Implicit Trust",
+      "levels": [
+        "Migration",
+        "Architecture"
+      ],
+      "description": "Iteratively onboard additional business processes, refactor legacy tightly-coupled applications where needed, decommission flat VPNs and perimeter-only trust zones, and continuously refine policies using SIEM and CDM feedback.",
+      "guidance": "Design & Audit Evidence: Phased ZTA maturity roadmap tracking percentage of applications behind PEP/ZTA, VPN deprecation milestones, and continual posture review cadence.",
+      "references": "NIST SP 800-207 Section 7.2.7"
+    }
+  ],
+  "byIdKeys": [
+    "ZTA-T1",
+    "T1",
+    "ZTA-T2",
+    "T2",
+    "ZTA-T3",
+    "T3",
+    "ZTA-T4",
+    "T4",
+    "ZTA-T5",
+    "T5",
+    "ZTA-T6",
+    "T6",
+    "ZTA-T7",
+    "T7",
+    "ZTA-V1",
+    "V1",
+    "ZTA-C-PE",
+    "C-PE",
+    "ZTA-C-PA",
+    "C-PA",
+    "ZTA-C-PEP",
+    "C-PEP",
+    "ZTA-C-CDM",
+    "C-CDM",
+    "ZTA-C-IC",
+    "C-IC",
+    "ZTA-C-TI",
+    "C-TI",
+    "ZTA-C-NAL",
+    "C-NAL",
+    "ZTA-C-DA",
+    "C-DA",
+    "ZTA-C-PKI",
+    "C-PKI",
+    "ZTA-C-IDM",
+    "C-IDM",
+    "ZTA-C-SIEM",
+    "C-SIEM",
+    "ZTA-D-EIG",
+    "D-EIG",
+    "ZTA-D-MIC",
+    "D-MIC",
+    "ZTA-D-SDP",
+    "D-SDP",
+    "ZTA-M-DEV",
+    "M-DEV",
+    "ZTA-M-ENC",
+    "M-ENC",
+    "ZTA-M-POR",
+    "M-POR",
+    "ZTA-M-SAN",
+    "M-SAN",
+    "ZTA-N-CON",
+    "N-CON",
+    "ZTA-TA-REQ",
+    "TA-REQ",
+    "ZTA-TA-SUB",
+    "TA-SUB",
+    "ZTA-TA-AST",
+    "TA-AST",
+    "ZTA-TA-RES",
+    "TA-RES",
+    "ZTA-TA-THR",
+    "TA-THR",
+    "ZTA-TA-CRIT",
+    "TA-CRIT",
+    "ZTA-TA-CONT",
+    "TA-CONT",
+    "ZTA-TA-REV",
+    "TA-REV",
+    "ZTA-TH-SUB",
+    "TH-SUB",
+    "ZTA-TH-DOS",
+    "TH-DOS",
+    "ZTA-TH-CRED",
+    "TH-CRED",
+    "ZTA-TH-VIS",
+    "TH-VIS",
+    "ZTA-TH-STO",
+    "TH-STO",
+    "ZTA-TH-DEP",
+    "TH-DEP",
+    "ZTA-E-CLOUD",
+    "E-CLOUD",
+    "ZTA-MIG-1",
+    "MIG-1",
+    "ZTA-MIG-2",
+    "MIG-2",
+    "ZTA-MIG-3",
+    "MIG-3",
+    "ZTA-MIG-4",
+    "MIG-4",
+    "ZTA-MIG-5",
+    "MIG-5",
+    "ZTA-MIG-6",
+    "MIG-6",
+    "ZTA-MIG-7",
+    "MIG-7"
+  ],
+  "byIdTargets": [
+    [
+      "ZTA-T1",
+      "ZTA-T1"
+    ],
+    [
+      "T1",
+      "ZTA-T1"
+    ],
+    [
+      "ZTA-T2",
+      "ZTA-T2"
+    ],
+    [
+      "T2",
+      "ZTA-T2"
+    ],
+    [
+      "ZTA-T3",
+      "ZTA-T3"
+    ],
+    [
+      "T3",
+      "ZTA-T3"
+    ],
+    [
+      "ZTA-T4",
+      "ZTA-T4"
+    ],
+    [
+      "T4",
+      "ZTA-T4"
+    ],
+    [
+      "ZTA-T5",
+      "ZTA-T5"
+    ],
+    [
+      "T5",
+      "ZTA-T5"
+    ],
+    [
+      "ZTA-T6",
+      "ZTA-T6"
+    ],
+    [
+      "T6",
+      "ZTA-T6"
+    ],
+    [
+      "ZTA-T7",
+      "ZTA-T7"
+    ],
+    [
+      "T7",
+      "ZTA-T7"
+    ],
+    [
+      "ZTA-V1",
+      "ZTA-V1"
+    ],
+    [
+      "V1",
+      "ZTA-V1"
+    ],
+    [
+      "ZTA-C-PE",
+      "ZTA-C-PE"
+    ],
+    [
+      "C-PE",
+      "ZTA-C-PE"
+    ],
+    [
+      "ZTA-C-PA",
+      "ZTA-C-PA"
+    ],
+    [
+      "C-PA",
+      "ZTA-C-PA"
+    ],
+    [
+      "ZTA-C-PEP",
+      "ZTA-C-PEP"
+    ],
+    [
+      "C-PEP",
+      "ZTA-C-PEP"
+    ],
+    [
+      "ZTA-C-CDM",
+      "ZTA-C-CDM"
+    ],
+    [
+      "C-CDM",
+      "ZTA-C-CDM"
+    ],
+    [
+      "ZTA-C-IC",
+      "ZTA-C-IC"
+    ],
+    [
+      "C-IC",
+      "ZTA-C-IC"
+    ],
+    [
+      "ZTA-C-TI",
+      "ZTA-C-TI"
+    ],
+    [
+      "C-TI",
+      "ZTA-C-TI"
+    ],
+    [
+      "ZTA-C-NAL",
+      "ZTA-C-NAL"
+    ],
+    [
+      "C-NAL",
+      "ZTA-C-NAL"
+    ],
+    [
+      "ZTA-C-DA",
+      "ZTA-C-DA"
+    ],
+    [
+      "C-DA",
+      "ZTA-C-DA"
+    ],
+    [
+      "ZTA-C-PKI",
+      "ZTA-C-PKI"
+    ],
+    [
+      "C-PKI",
+      "ZTA-C-PKI"
+    ],
+    [
+      "ZTA-C-IDM",
+      "ZTA-C-IDM"
+    ],
+    [
+      "C-IDM",
+      "ZTA-C-IDM"
+    ],
+    [
+      "ZTA-C-SIEM",
+      "ZTA-C-SIEM"
+    ],
+    [
+      "C-SIEM",
+      "ZTA-C-SIEM"
+    ],
+    [
+      "ZTA-D-EIG",
+      "ZTA-D-EIG"
+    ],
+    [
+      "D-EIG",
+      "ZTA-D-EIG"
+    ],
+    [
+      "ZTA-D-MIC",
+      "ZTA-D-MIC"
+    ],
+    [
+      "D-MIC",
+      "ZTA-D-MIC"
+    ],
+    [
+      "ZTA-D-SDP",
+      "ZTA-D-SDP"
+    ],
+    [
+      "D-SDP",
+      "ZTA-D-SDP"
+    ],
+    [
+      "ZTA-M-DEV",
+      "ZTA-M-DEV"
+    ],
+    [
+      "M-DEV",
+      "ZTA-M-DEV"
+    ],
+    [
+      "ZTA-M-ENC",
+      "ZTA-M-ENC"
+    ],
+    [
+      "M-ENC",
+      "ZTA-M-ENC"
+    ],
+    [
+      "ZTA-M-POR",
+      "ZTA-M-POR"
+    ],
+    [
+      "M-POR",
+      "ZTA-M-POR"
+    ],
+    [
+      "ZTA-M-SAN",
+      "ZTA-M-SAN"
+    ],
+    [
+      "M-SAN",
+      "ZTA-M-SAN"
+    ],
+    [
+      "ZTA-N-CON",
+      "ZTA-N-CON"
+    ],
+    [
+      "N-CON",
+      "ZTA-N-CON"
+    ],
+    [
+      "ZTA-TA-REQ",
+      "ZTA-TA-REQ"
+    ],
+    [
+      "TA-REQ",
+      "ZTA-TA-REQ"
+    ],
+    [
+      "ZTA-TA-SUB",
+      "ZTA-TA-SUB"
+    ],
+    [
+      "TA-SUB",
+      "ZTA-TA-SUB"
+    ],
+    [
+      "ZTA-TA-AST",
+      "ZTA-TA-AST"
+    ],
+    [
+      "TA-AST",
+      "ZTA-TA-AST"
+    ],
+    [
+      "ZTA-TA-RES",
+      "ZTA-TA-RES"
+    ],
+    [
+      "TA-RES",
+      "ZTA-TA-RES"
+    ],
+    [
+      "ZTA-TA-THR",
+      "ZTA-TA-THR"
+    ],
+    [
+      "TA-THR",
+      "ZTA-TA-THR"
+    ],
+    [
+      "ZTA-TA-CRIT",
+      "ZTA-TA-CRIT"
+    ],
+    [
+      "TA-CRIT",
+      "ZTA-TA-CRIT"
+    ],
+    [
+      "ZTA-TA-CONT",
+      "ZTA-TA-CONT"
+    ],
+    [
+      "TA-CONT",
+      "ZTA-TA-CONT"
+    ],
+    [
+      "ZTA-TA-REV",
+      "ZTA-TA-REV"
+    ],
+    [
+      "TA-REV",
+      "ZTA-TA-REV"
+    ],
+    [
+      "ZTA-TH-SUB",
+      "ZTA-TH-SUB"
+    ],
+    [
+      "TH-SUB",
+      "ZTA-TH-SUB"
+    ],
+    [
+      "ZTA-TH-DOS",
+      "ZTA-TH-DOS"
+    ],
+    [
+      "TH-DOS",
+      "ZTA-TH-DOS"
+    ],
+    [
+      "ZTA-TH-CRED",
+      "ZTA-TH-CRED"
+    ],
+    [
+      "TH-CRED",
+      "ZTA-TH-CRED"
+    ],
+    [
+      "ZTA-TH-VIS",
+      "ZTA-TH-VIS"
+    ],
+    [
+      "TH-VIS",
+      "ZTA-TH-VIS"
+    ],
+    [
+      "ZTA-TH-STO",
+      "ZTA-TH-STO"
+    ],
+    [
+      "TH-STO",
+      "ZTA-TH-STO"
+    ],
+    [
+      "ZTA-TH-DEP",
+      "ZTA-TH-DEP"
+    ],
+    [
+      "TH-DEP",
+      "ZTA-TH-DEP"
+    ],
+    [
+      "ZTA-E-CLOUD",
+      "ZTA-E-CLOUD"
+    ],
+    [
+      "E-CLOUD",
+      "ZTA-E-CLOUD"
+    ],
+    [
+      "ZTA-MIG-1",
+      "ZTA-MIG-1"
+    ],
+    [
+      "MIG-1",
+      "ZTA-MIG-1"
+    ],
+    [
+      "ZTA-MIG-2",
+      "ZTA-MIG-2"
+    ],
+    [
+      "MIG-2",
+      "ZTA-MIG-2"
+    ],
+    [
+      "ZTA-MIG-3",
+      "ZTA-MIG-3"
+    ],
+    [
+      "MIG-3",
+      "ZTA-MIG-3"
+    ],
+    [
+      "ZTA-MIG-4",
+      "ZTA-MIG-4"
+    ],
+    [
+      "MIG-4",
+      "ZTA-MIG-4"
+    ],
+    [
+      "ZTA-MIG-5",
+      "ZTA-MIG-5"
+    ],
+    [
+      "MIG-5",
+      "ZTA-MIG-5"
+    ],
+    [
+      "ZTA-MIG-6",
+      "ZTA-MIG-6"
+    ],
+    [
+      "MIG-6",
+      "ZTA-MIG-6"
+    ],
+    [
+      "ZTA-MIG-7",
+      "ZTA-MIG-7"
+    ],
+    [
+      "MIG-7",
+      "ZTA-MIG-7"
+    ]
+  ],
+  "search": {
+    "{} max=undefined": {
+      "release": "2020",
+      "total": 49,
+      "limit": 50,
+      "offset": 0,
+      "count": 49,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM",
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "limit=100000 max=undefined": {
+      "release": "2020",
+      "total": 49,
+      "limit": 200,
+      "offset": 0,
+      "count": 49,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM",
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "{} max=200": {
+      "release": "2020",
+      "total": 49,
+      "limit": 50,
+      "offset": 0,
+      "count": 49,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM",
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "limit=100000 max=200": {
+      "release": "2020",
+      "total": 49,
+      "limit": 200,
+      "offset": 0,
+      "count": 49,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM",
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "{} max=500": {
+      "release": "2020",
+      "total": 49,
+      "limit": 50,
+      "offset": 0,
+      "count": 49,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM",
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "limit=100000 max=500": {
+      "release": "2020",
+      "total": 49,
+      "limit": 500,
+      "offset": 0,
+      "count": 49,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM",
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "{} max=2000": {
+      "release": "2020",
+      "total": 49,
+      "limit": 50,
+      "offset": 0,
+      "count": 49,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM",
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "limit=100000 max=2000": {
+      "release": "2020",
+      "total": 49,
+      "limit": 2000,
+      "offset": 0,
+      "count": 49,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM",
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "{} max=5000": {
+      "release": "2020",
+      "total": 49,
+      "limit": 50,
+      "offset": 0,
+      "count": 49,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM",
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "limit=100000 max=5000": {
+      "release": "2020",
+      "total": 49,
+      "limit": 5000,
+      "offset": 0,
+      "count": 49,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM",
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "null filters": {
+      "release": "2020",
+      "total": 49,
+      "limit": 50,
+      "offset": 0,
+      "count": 49,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM",
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "limit=0": {
+      "release": "2020",
+      "total": 49,
+      "limit": 50,
+      "offset": 0,
+      "count": 49,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM",
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "limit=-5": {
+      "release": "2020",
+      "total": 49,
+      "limit": 1,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-T1"
+      ]
+    },
+    "limit=abc": {
+      "release": "2020",
+      "total": 49,
+      "limit": 50,
+      "offset": 0,
+      "count": 49,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM",
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "limit=2 offset=3": {
+      "release": "2020",
+      "total": 49,
+      "limit": 2,
+      "offset": 3,
+      "count": 2,
+      "ids": [
+        "ZTA-T4",
+        "ZTA-T5"
+      ]
+    },
+    "offset=99999": {
+      "release": "2020",
+      "total": 49,
+      "limit": 50,
+      "offset": 99999,
+      "count": 0,
+      "ids": []
+    },
+    "offset=-1": {
+      "release": "2020",
+      "total": 49,
+      "limit": 3,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3"
+      ]
+    },
+    "q=All": {
+      "release": "2020",
+      "total": 22,
+      "limit": 5000,
+      "offset": 0,
+      "count": 22,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-C-PEP",
+        "ZTA-C-IC",
+        "ZTA-C-DA",
+        "ZTA-D-MIC",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-N-CON",
+        "ZTA-TA-CRIT",
+        "ZTA-TH-SUB",
+        "ZTA-TH-VIS",
+        "ZTA-TH-DEP",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5"
+      ]
+    },
+    "q=ALL (padded)": {
+      "release": "2020",
+      "total": 22,
+      "limit": 5000,
+      "offset": 0,
+      "count": 22,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-C-PEP",
+        "ZTA-C-IC",
+        "ZTA-C-DA",
+        "ZTA-D-MIC",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-N-CON",
+        "ZTA-TA-CRIT",
+        "ZTA-TH-SUB",
+        "ZTA-TH-VIS",
+        "ZTA-TH-DEP",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5"
+      ]
+    },
+    "q=access control": {
+      "release": "2020",
+      "total": 6,
+      "limit": 5000,
+      "offset": 0,
+      "count": 6,
+      "ids": [
+        "ZTA-T4",
+        "ZTA-C-PA",
+        "ZTA-D-SDP",
+        "ZTA-M-POR",
+        "ZTA-TH-SUB",
+        "ZTA-TH-STO"
+      ]
+    },
+    "q=zzzzqqqq": {
+      "release": "2020",
+      "total": 0,
+      "limit": 50,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "q=<first id lower>": {
+      "release": "2020",
+      "total": 1,
+      "limit": 50,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-T1"
+      ]
+    },
+    "standard=\"ZTA-TENETS\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1"
+      ]
+    },
+    "standard=\"zta-tenets\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1"
+      ]
+    },
+    "standard=\" ZTA-TENETS \"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1"
+      ]
+    },
+    "standard=\"ZTA-COMP\"": {
+      "release": "2020",
+      "total": 11,
+      "limit": 5000,
+      "offset": 0,
+      "count": 11,
+      "ids": [
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM"
+      ]
+    },
+    "standard=\"zta-comp\"": {
+      "release": "2020",
+      "total": 11,
+      "limit": 5000,
+      "offset": 0,
+      "count": 11,
+      "ids": [
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM"
+      ]
+    },
+    "standard=\" ZTA-COMP \"": {
+      "release": "2020",
+      "total": 11,
+      "limit": 5000,
+      "offset": 0,
+      "count": 11,
+      "ids": [
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP",
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM"
+      ]
+    },
+    "standard=\"ZTA-DEPLOY\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON"
+      ]
+    },
+    "standard=\"zta-deploy\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON"
+      ]
+    },
+    "standard=\" ZTA-DEPLOY \"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-N-CON"
+      ]
+    },
+    "standard=\"ZTA-TA\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV"
+      ]
+    },
+    "standard=\"zta-ta\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV"
+      ]
+    },
+    "standard=\" ZTA-TA \"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV"
+      ]
+    },
+    "standard=\"ZTA-MIG\"": {
+      "release": "2020",
+      "total": 14,
+      "limit": 5000,
+      "offset": 0,
+      "count": 14,
+      "ids": [
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "standard=\"zta-mig\"": {
+      "release": "2020",
+      "total": 14,
+      "limit": 5000,
+      "offset": 0,
+      "count": 14,
+      "ids": [
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "standard=\" ZTA-MIG \"": {
+      "release": "2020",
+      "total": 14,
+      "limit": 5000,
+      "offset": 0,
+      "count": 14,
+      "ids": [
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-E-CLOUD",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "standard=nope": {
+      "release": "2020",
+      "total": 0,
+      "limit": 50,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "category=\"Zero Trust Tenets\"": {
+      "release": "2020",
+      "total": 7,
+      "limit": 5000,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7"
+      ]
+    },
+    "category=\"ZERO TRUST TENETS\"": {
+      "release": "2020",
+      "total": 7,
+      "limit": 5000,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7"
+      ]
+    },
+    "category=\"Zero\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1"
+      ]
+    },
+    "category=\"Zero Trust Assumptions\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-V1"
+      ]
+    },
+    "category=\"ZERO TRUST ASSUMPTIONS\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-V1"
+      ]
+    },
+    "category=\"Core Decision Components\"": {
+      "release": "2020",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "ZTA-C-PE",
+        "ZTA-C-PA"
+      ]
+    },
+    "category=\"CORE DECISION COMPONENTS\"": {
+      "release": "2020",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "ZTA-C-PE",
+        "ZTA-C-PA"
+      ]
+    },
+    "category=\"Core\"": {
+      "release": "2020",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-PEP"
+      ]
+    },
+    "category=\"Core Enforcement Components\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-C-PEP"
+      ]
+    },
+    "category=\"CORE ENFORCEMENT COMPONENTS\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-C-PEP"
+      ]
+    },
+    "category=\"Data & Telemetry Inputs\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM"
+      ]
+    },
+    "category=\"DATA & TELEMETRY INPUTS\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM"
+      ]
+    },
+    "category=\"Data\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-C-CDM",
+        "ZTA-C-IC",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-C-SIEM"
+      ]
+    },
+    "category=\"ZTA Approaches\"": {
+      "release": "2020",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP"
+      ]
+    },
+    "category=\"ZTA APPROACHES\"": {
+      "release": "2020",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP"
+      ]
+    },
+    "category=\"ZTA \"": {
+      "release": "2020",
+      "total": 16,
+      "limit": 5000,
+      "offset": 0,
+      "count": 16,
+      "ids": [
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP",
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "category=nope": {
+      "release": "2020",
+      "total": 0,
+      "limit": 50,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "level=\"Core Tenet\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1"
+      ]
+    },
+    "level=\"CORE TENET\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7",
+        "ZTA-V1"
+      ]
+    },
+    "level=\"Architecture\"": {
+      "release": "2020",
+      "total": 5,
+      "limit": 5000,
+      "offset": 0,
+      "count": 5,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-V1",
+        "ZTA-TH-DEP",
+        "ZTA-MIG-5",
+        "ZTA-MIG-7"
+      ]
+    },
+    "level=\"ARCHITECTURE\"": {
+      "release": "2020",
+      "total": 5,
+      "limit": 5000,
+      "offset": 0,
+      "count": 5,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-V1",
+        "ZTA-TH-DEP",
+        "ZTA-MIG-5",
+        "ZTA-MIG-7"
+      ]
+    },
+    "level=\"Data Plane\"": {
+      "release": "2020",
+      "total": 6,
+      "limit": 5000,
+      "offset": 0,
+      "count": 6,
+      "ids": [
+        "ZTA-T2",
+        "ZTA-C-PEP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-N-CON"
+      ]
+    },
+    "level=\"DATA PLANE\"": {
+      "release": "2020",
+      "total": 6,
+      "limit": 5000,
+      "offset": 0,
+      "count": 6,
+      "ids": [
+        "ZTA-T2",
+        "ZTA-C-PEP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-N-CON"
+      ]
+    },
+    "level=\"Access Control\"": {
+      "release": "2020",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "ZTA-T3",
+        "ZTA-C-DA"
+      ]
+    },
+    "level=\"ACCESS CONTROL\"": {
+      "release": "2020",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "ZTA-T3",
+        "ZTA-C-DA"
+      ]
+    },
+    "level=\"Control Plane\"": {
+      "release": "2020",
+      "total": 12,
+      "limit": 5000,
+      "offset": 0,
+      "count": 12,
+      "ids": [
+        "ZTA-T4",
+        "ZTA-T6",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-IC",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TH-SUB",
+        "ZTA-MIG-4"
+      ]
+    },
+    "level=\"CONTROL PLANE\"": {
+      "release": "2020",
+      "total": 12,
+      "limit": 5000,
+      "offset": 0,
+      "count": 12,
+      "ids": [
+        "ZTA-T4",
+        "ZTA-T6",
+        "ZTA-C-PE",
+        "ZTA-C-PA",
+        "ZTA-C-IC",
+        "ZTA-C-DA",
+        "ZTA-C-PKI",
+        "ZTA-C-IDM",
+        "ZTA-N-CON",
+        "ZTA-TA-REQ",
+        "ZTA-TH-SUB",
+        "ZTA-MIG-4"
+      ]
+    },
+    "level=\"Telemetry\"": {
+      "release": "2020",
+      "total": 7,
+      "limit": 5000,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "ZTA-T5",
+        "ZTA-T7",
+        "ZTA-C-CDM",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-SIEM",
+        "ZTA-TH-VIS"
+      ]
+    },
+    "level=\"TELEMETRY\"": {
+      "release": "2020",
+      "total": 7,
+      "limit": 5000,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "ZTA-T5",
+        "ZTA-T7",
+        "ZTA-C-CDM",
+        "ZTA-C-TI",
+        "ZTA-C-NAL",
+        "ZTA-C-SIEM",
+        "ZTA-TH-VIS"
+      ]
+    },
+    "level=\"Policy Decision\"": {
+      "release": "2020",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "ZTA-C-PE",
+        "ZTA-TA-CRIT"
+      ]
+    },
+    "level=\"POLICY DECISION\"": {
+      "release": "2020",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "ZTA-C-PE",
+        "ZTA-TA-CRIT"
+      ]
+    },
+    "level=\"Session Control\"": {
+      "release": "2020",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "ZTA-C-PA",
+        "ZTA-TA-REV"
+      ]
+    },
+    "level=\"SESSION CONTROL\"": {
+      "release": "2020",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "ZTA-C-PA",
+        "ZTA-TA-REV"
+      ]
+    },
+    "level=\"Enforcement\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-C-PEP"
+      ]
+    },
+    "level=\"ENFORCEMENT\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-C-PEP"
+      ]
+    },
+    "level=\"Asset Posture\"": {
+      "release": "2020",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "ZTA-C-CDM",
+        "ZTA-TA-AST",
+        "ZTA-MIG-2"
+      ]
+    },
+    "level=\"ASSET POSTURE\"": {
+      "release": "2020",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "ZTA-C-CDM",
+        "ZTA-TA-AST",
+        "ZTA-MIG-2"
+      ]
+    },
+    "level=\"Governance\"": {
+      "release": "2020",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "ZTA-C-IC",
+        "ZTA-TA-RES",
+        "ZTA-MIG-3"
+      ]
+    },
+    "level=\"GOVERNANCE\"": {
+      "release": "2020",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "ZTA-C-IC",
+        "ZTA-TA-RES",
+        "ZTA-MIG-3"
+      ]
+    },
+    "level=\"Threat Intel\"": {
+      "release": "2020",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "ZTA-C-TI",
+        "ZTA-TA-THR"
+      ]
+    },
+    "level=\"THREAT INTEL\"": {
+      "release": "2020",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "ZTA-C-TI",
+        "ZTA-TA-THR"
+      ]
+    },
+    "level=\"Audit\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-C-NAL"
+      ]
+    },
+    "level=\"AUDIT\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-C-NAL"
+      ]
+    },
+    "level=\"Cryptography\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-C-PKI"
+      ]
+    },
+    "level=\"CRYPTOGRAPHY\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-C-PKI"
+      ]
+    },
+    "level=\"Identity\"": {
+      "release": "2020",
+      "total": 5,
+      "limit": 5000,
+      "offset": 0,
+      "count": 5,
+      "ids": [
+        "ZTA-C-IDM",
+        "ZTA-D-EIG",
+        "ZTA-TA-SUB",
+        "ZTA-TH-CRED",
+        "ZTA-MIG-1"
+      ]
+    },
+    "level=\"IDENTITY\"": {
+      "release": "2020",
+      "total": 5,
+      "limit": 5000,
+      "offset": 0,
+      "count": 5,
+      "ids": [
+        "ZTA-C-IDM",
+        "ZTA-D-EIG",
+        "ZTA-TA-SUB",
+        "ZTA-TH-CRED",
+        "ZTA-MIG-1"
+      ]
+    },
+    "level=\"Detection\"": {
+      "release": "2020",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "ZTA-C-SIEM",
+        "ZTA-TA-CONT",
+        "ZTA-MIG-6"
+      ]
+    },
+    "level=\"DETECTION\"": {
+      "release": "2020",
+      "total": 3,
+      "limit": 5000,
+      "offset": 0,
+      "count": 3,
+      "ids": [
+        "ZTA-C-SIEM",
+        "ZTA-TA-CONT",
+        "ZTA-MIG-6"
+      ]
+    },
+    "level=\"Deployment Model\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-E-CLOUD"
+      ]
+    },
+    "level=\"DEPLOYMENT MODEL\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-D-EIG",
+        "ZTA-D-MIC",
+        "ZTA-D-SDP",
+        "ZTA-M-DEV",
+        "ZTA-M-ENC",
+        "ZTA-M-POR",
+        "ZTA-M-SAN",
+        "ZTA-E-CLOUD"
+      ]
+    },
+    "level=\"Network\"": {
+      "release": "2020",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "ZTA-D-MIC",
+        "ZTA-D-SDP"
+      ]
+    },
+    "level=\"NETWORK\"": {
+      "release": "2020",
+      "total": 2,
+      "limit": 5000,
+      "offset": 0,
+      "count": 2,
+      "ids": [
+        "ZTA-D-MIC",
+        "ZTA-D-SDP"
+      ]
+    },
+    "level=\"Endpoint\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-M-SAN"
+      ]
+    },
+    "level=\"ENDPOINT\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-M-SAN"
+      ]
+    },
+    "level=\"Trust Algorithm\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV"
+      ]
+    },
+    "level=\"TRUST ALGORITHM\"": {
+      "release": "2020",
+      "total": 8,
+      "limit": 5000,
+      "offset": 0,
+      "count": 8,
+      "ids": [
+        "ZTA-TA-REQ",
+        "ZTA-TA-SUB",
+        "ZTA-TA-AST",
+        "ZTA-TA-RES",
+        "ZTA-TA-THR",
+        "ZTA-TA-CRIT",
+        "ZTA-TA-CONT",
+        "ZTA-TA-REV"
+      ]
+    },
+    "level=\"Threat Mitigation\"": {
+      "release": "2020",
+      "total": 6,
+      "limit": 5000,
+      "offset": 0,
+      "count": 6,
+      "ids": [
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP"
+      ]
+    },
+    "level=\"THREAT MITIGATION\"": {
+      "release": "2020",
+      "total": 6,
+      "limit": 5000,
+      "offset": 0,
+      "count": 6,
+      "ids": [
+        "ZTA-TH-SUB",
+        "ZTA-TH-DOS",
+        "ZTA-TH-CRED",
+        "ZTA-TH-VIS",
+        "ZTA-TH-STO",
+        "ZTA-TH-DEP"
+      ]
+    },
+    "level=\"Availability\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-TH-DOS"
+      ]
+    },
+    "level=\"AVAILABILITY\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-TH-DOS"
+      ]
+    },
+    "level=\"Data Protection\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-TH-STO"
+      ]
+    },
+    "level=\"DATA PROTECTION\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-TH-STO"
+      ]
+    },
+    "level=\"Cloud\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-E-CLOUD"
+      ]
+    },
+    "level=\"CLOUD\"": {
+      "release": "2020",
+      "total": 1,
+      "limit": 5000,
+      "offset": 0,
+      "count": 1,
+      "ids": [
+        "ZTA-E-CLOUD"
+      ]
+    },
+    "level=\"Migration\"": {
+      "release": "2020",
+      "total": 7,
+      "limit": 5000,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "level=\"MIGRATION\"": {
+      "release": "2020",
+      "total": 7,
+      "limit": 5000,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "ZTA-MIG-1",
+        "ZTA-MIG-2",
+        "ZTA-MIG-3",
+        "ZTA-MIG-4",
+        "ZTA-MIG-5",
+        "ZTA-MIG-6",
+        "ZTA-MIG-7"
+      ]
+    },
+    "level=nope": {
+      "release": "2020",
+      "total": 0,
+      "limit": 50,
+      "offset": 0,
+      "count": 0,
+      "ids": []
+    },
+    "all filters, first value": {
+      "release": "2020",
+      "total": 7,
+      "limit": 5000,
+      "offset": 0,
+      "count": 7,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6",
+        "ZTA-T7"
+      ]
+    },
+    "all filters + q": {
+      "release": "2020",
+      "total": 6,
+      "limit": 5000,
+      "offset": 0,
+      "count": 6,
+      "ids": [
+        "ZTA-T1",
+        "ZTA-T2",
+        "ZTA-T3",
+        "ZTA-T4",
+        "ZTA-T5",
+        "ZTA-T6"
+      ]
+    }
+  },
+  "find": {
+    "ZTA-T1": {
+      "ZTA-T1": "ZTA-T1",
+      "zta-t1": "ZTA-T1",
+      " ZTA-T1 ": "ZTA-T1",
+      "T1": "ZTA-T1",
+      "ASVS-ZTA-T1": null,
+      "asvs zta-t1": null,
+      "ISO-ZTA-T1": null,
+      "ZTA-ZTA-T1": null
+    },
+    "ZTA-T2": {
+      "ZTA-T2": "ZTA-T2",
+      "zta-t2": "ZTA-T2",
+      " ZTA-T2 ": "ZTA-T2",
+      "T2": "ZTA-T2",
+      "ASVS-ZTA-T2": null,
+      "asvs zta-t2": null,
+      "ISO-ZTA-T2": null,
+      "ZTA-ZTA-T2": null
+    },
+    "ZTA-T3": {
+      "ZTA-T3": "ZTA-T3",
+      "zta-t3": "ZTA-T3",
+      " ZTA-T3 ": "ZTA-T3",
+      "T3": "ZTA-T3",
+      "ASVS-ZTA-T3": null,
+      "asvs zta-t3": null,
+      "ISO-ZTA-T3": null,
+      "ZTA-ZTA-T3": null
+    },
+    "ZTA-T4": {
+      "ZTA-T4": "ZTA-T4",
+      "zta-t4": "ZTA-T4",
+      " ZTA-T4 ": "ZTA-T4",
+      "T4": "ZTA-T4",
+      "ASVS-ZTA-T4": null,
+      "asvs zta-t4": null,
+      "ISO-ZTA-T4": null,
+      "ZTA-ZTA-T4": null
+    },
+    "ZTA-T5": {
+      "ZTA-T5": "ZTA-T5",
+      "zta-t5": "ZTA-T5",
+      " ZTA-T5 ": "ZTA-T5",
+      "T5": "ZTA-T5",
+      "ASVS-ZTA-T5": null,
+      "asvs zta-t5": null,
+      "ISO-ZTA-T5": null,
+      "ZTA-ZTA-T5": null
+    },
+    "ZTA-T6": {
+      "ZTA-T6": "ZTA-T6",
+      "zta-t6": "ZTA-T6",
+      " ZTA-T6 ": "ZTA-T6",
+      "T6": "ZTA-T6",
+      "ASVS-ZTA-T6": null,
+      "asvs zta-t6": null,
+      "ISO-ZTA-T6": null,
+      "ZTA-ZTA-T6": null
+    },
+    "ZTA-T7": {
+      "ZTA-T7": "ZTA-T7",
+      "zta-t7": "ZTA-T7",
+      " ZTA-T7 ": "ZTA-T7",
+      "T7": "ZTA-T7",
+      "ASVS-ZTA-T7": null,
+      "asvs zta-t7": null,
+      "ISO-ZTA-T7": null,
+      "ZTA-ZTA-T7": null
+    },
+    "ZTA-V1": {
+      "ZTA-V1": "ZTA-V1",
+      "zta-v1": "ZTA-V1",
+      " ZTA-V1 ": "ZTA-V1",
+      "V1": "ZTA-V1",
+      "ASVS-ZTA-V1": null,
+      "asvs zta-v1": null,
+      "ISO-ZTA-V1": null,
+      "ZTA-ZTA-V1": null
+    },
+    "ZTA-C-PE": {
+      "ZTA-C-PE": "ZTA-C-PE",
+      "zta-c-pe": "ZTA-C-PE",
+      " ZTA-C-PE ": "ZTA-C-PE",
+      "C-PE": "ZTA-C-PE",
+      "ASVS-ZTA-C-PE": null,
+      "asvs zta-c-pe": null,
+      "ISO-ZTA-C-PE": null,
+      "ZTA-ZTA-C-PE": null
+    },
+    "ZTA-C-PA": {
+      "ZTA-C-PA": "ZTA-C-PA",
+      "zta-c-pa": "ZTA-C-PA",
+      " ZTA-C-PA ": "ZTA-C-PA",
+      "C-PA": "ZTA-C-PA",
+      "ASVS-ZTA-C-PA": null,
+      "asvs zta-c-pa": null,
+      "ISO-ZTA-C-PA": null,
+      "ZTA-ZTA-C-PA": null
+    },
+    "ZTA-C-PEP": {
+      "ZTA-C-PEP": "ZTA-C-PEP",
+      "zta-c-pep": "ZTA-C-PEP",
+      " ZTA-C-PEP ": "ZTA-C-PEP",
+      "C-PEP": "ZTA-C-PEP",
+      "ASVS-ZTA-C-PEP": null,
+      "asvs zta-c-pep": null,
+      "ISO-ZTA-C-PEP": null,
+      "ZTA-ZTA-C-PEP": null
+    },
+    "ZTA-C-CDM": {
+      "ZTA-C-CDM": "ZTA-C-CDM",
+      "zta-c-cdm": "ZTA-C-CDM",
+      " ZTA-C-CDM ": "ZTA-C-CDM",
+      "C-CDM": "ZTA-C-CDM",
+      "ASVS-ZTA-C-CDM": null,
+      "asvs zta-c-cdm": null,
+      "ISO-ZTA-C-CDM": null,
+      "ZTA-ZTA-C-CDM": null
+    },
+    "ZTA-C-IC": {
+      "ZTA-C-IC": "ZTA-C-IC",
+      "zta-c-ic": "ZTA-C-IC",
+      " ZTA-C-IC ": "ZTA-C-IC",
+      "C-IC": "ZTA-C-IC",
+      "ASVS-ZTA-C-IC": null,
+      "asvs zta-c-ic": null,
+      "ISO-ZTA-C-IC": null,
+      "ZTA-ZTA-C-IC": null
+    },
+    "ZTA-C-TI": {
+      "ZTA-C-TI": "ZTA-C-TI",
+      "zta-c-ti": "ZTA-C-TI",
+      " ZTA-C-TI ": "ZTA-C-TI",
+      "C-TI": "ZTA-C-TI",
+      "ASVS-ZTA-C-TI": null,
+      "asvs zta-c-ti": null,
+      "ISO-ZTA-C-TI": null,
+      "ZTA-ZTA-C-TI": null
+    },
+    "ZTA-C-NAL": {
+      "ZTA-C-NAL": "ZTA-C-NAL",
+      "zta-c-nal": "ZTA-C-NAL",
+      " ZTA-C-NAL ": "ZTA-C-NAL",
+      "C-NAL": "ZTA-C-NAL",
+      "ASVS-ZTA-C-NAL": null,
+      "asvs zta-c-nal": null,
+      "ISO-ZTA-C-NAL": null,
+      "ZTA-ZTA-C-NAL": null
+    },
+    "ZTA-C-DA": {
+      "ZTA-C-DA": "ZTA-C-DA",
+      "zta-c-da": "ZTA-C-DA",
+      " ZTA-C-DA ": "ZTA-C-DA",
+      "C-DA": "ZTA-C-DA",
+      "ASVS-ZTA-C-DA": null,
+      "asvs zta-c-da": null,
+      "ISO-ZTA-C-DA": null,
+      "ZTA-ZTA-C-DA": null
+    },
+    "ZTA-C-PKI": {
+      "ZTA-C-PKI": "ZTA-C-PKI",
+      "zta-c-pki": "ZTA-C-PKI",
+      " ZTA-C-PKI ": "ZTA-C-PKI",
+      "C-PKI": "ZTA-C-PKI",
+      "ASVS-ZTA-C-PKI": null,
+      "asvs zta-c-pki": null,
+      "ISO-ZTA-C-PKI": null,
+      "ZTA-ZTA-C-PKI": null
+    },
+    "ZTA-C-IDM": {
+      "ZTA-C-IDM": "ZTA-C-IDM",
+      "zta-c-idm": "ZTA-C-IDM",
+      " ZTA-C-IDM ": "ZTA-C-IDM",
+      "C-IDM": "ZTA-C-IDM",
+      "ASVS-ZTA-C-IDM": null,
+      "asvs zta-c-idm": null,
+      "ISO-ZTA-C-IDM": null,
+      "ZTA-ZTA-C-IDM": null
+    },
+    "ZTA-C-SIEM": {
+      "ZTA-C-SIEM": "ZTA-C-SIEM",
+      "zta-c-siem": "ZTA-C-SIEM",
+      " ZTA-C-SIEM ": "ZTA-C-SIEM",
+      "C-SIEM": "ZTA-C-SIEM",
+      "ASVS-ZTA-C-SIEM": null,
+      "asvs zta-c-siem": null,
+      "ISO-ZTA-C-SIEM": null,
+      "ZTA-ZTA-C-SIEM": null
+    },
+    "ZTA-D-EIG": {
+      "ZTA-D-EIG": "ZTA-D-EIG",
+      "zta-d-eig": "ZTA-D-EIG",
+      " ZTA-D-EIG ": "ZTA-D-EIG",
+      "D-EIG": "ZTA-D-EIG",
+      "ASVS-ZTA-D-EIG": null,
+      "asvs zta-d-eig": null,
+      "ISO-ZTA-D-EIG": null,
+      "ZTA-ZTA-D-EIG": null
+    },
+    "ZTA-D-MIC": {
+      "ZTA-D-MIC": "ZTA-D-MIC",
+      "zta-d-mic": "ZTA-D-MIC",
+      " ZTA-D-MIC ": "ZTA-D-MIC",
+      "D-MIC": "ZTA-D-MIC",
+      "ASVS-ZTA-D-MIC": null,
+      "asvs zta-d-mic": null,
+      "ISO-ZTA-D-MIC": null,
+      "ZTA-ZTA-D-MIC": null
+    },
+    "ZTA-D-SDP": {
+      "ZTA-D-SDP": "ZTA-D-SDP",
+      "zta-d-sdp": "ZTA-D-SDP",
+      " ZTA-D-SDP ": "ZTA-D-SDP",
+      "D-SDP": "ZTA-D-SDP",
+      "ASVS-ZTA-D-SDP": null,
+      "asvs zta-d-sdp": null,
+      "ISO-ZTA-D-SDP": null,
+      "ZTA-ZTA-D-SDP": null
+    },
+    "ZTA-M-DEV": {
+      "ZTA-M-DEV": "ZTA-M-DEV",
+      "zta-m-dev": "ZTA-M-DEV",
+      " ZTA-M-DEV ": "ZTA-M-DEV",
+      "M-DEV": "ZTA-M-DEV",
+      "ASVS-ZTA-M-DEV": null,
+      "asvs zta-m-dev": null,
+      "ISO-ZTA-M-DEV": null,
+      "ZTA-ZTA-M-DEV": null
+    },
+    "ZTA-M-ENC": {
+      "ZTA-M-ENC": "ZTA-M-ENC",
+      "zta-m-enc": "ZTA-M-ENC",
+      " ZTA-M-ENC ": "ZTA-M-ENC",
+      "M-ENC": "ZTA-M-ENC",
+      "ASVS-ZTA-M-ENC": null,
+      "asvs zta-m-enc": null,
+      "ISO-ZTA-M-ENC": null,
+      "ZTA-ZTA-M-ENC": null
+    },
+    "ZTA-M-POR": {
+      "ZTA-M-POR": "ZTA-M-POR",
+      "zta-m-por": "ZTA-M-POR",
+      " ZTA-M-POR ": "ZTA-M-POR",
+      "M-POR": "ZTA-M-POR",
+      "ASVS-ZTA-M-POR": null,
+      "asvs zta-m-por": null,
+      "ISO-ZTA-M-POR": null,
+      "ZTA-ZTA-M-POR": null
+    },
+    "ZTA-M-SAN": {
+      "ZTA-M-SAN": "ZTA-M-SAN",
+      "zta-m-san": "ZTA-M-SAN",
+      " ZTA-M-SAN ": "ZTA-M-SAN",
+      "M-SAN": "ZTA-M-SAN",
+      "ASVS-ZTA-M-SAN": null,
+      "asvs zta-m-san": null,
+      "ISO-ZTA-M-SAN": null,
+      "ZTA-ZTA-M-SAN": null
+    },
+    "ZTA-N-CON": {
+      "ZTA-N-CON": "ZTA-N-CON",
+      "zta-n-con": "ZTA-N-CON",
+      " ZTA-N-CON ": "ZTA-N-CON",
+      "N-CON": "ZTA-N-CON",
+      "ASVS-ZTA-N-CON": null,
+      "asvs zta-n-con": null,
+      "ISO-ZTA-N-CON": null,
+      "ZTA-ZTA-N-CON": null
+    },
+    "ZTA-TA-REQ": {
+      "ZTA-TA-REQ": "ZTA-TA-REQ",
+      "zta-ta-req": "ZTA-TA-REQ",
+      " ZTA-TA-REQ ": "ZTA-TA-REQ",
+      "TA-REQ": "ZTA-TA-REQ",
+      "ASVS-ZTA-TA-REQ": null,
+      "asvs zta-ta-req": null,
+      "ISO-ZTA-TA-REQ": null,
+      "ZTA-ZTA-TA-REQ": null
+    },
+    "ZTA-TA-SUB": {
+      "ZTA-TA-SUB": "ZTA-TA-SUB",
+      "zta-ta-sub": "ZTA-TA-SUB",
+      " ZTA-TA-SUB ": "ZTA-TA-SUB",
+      "TA-SUB": "ZTA-TA-SUB",
+      "ASVS-ZTA-TA-SUB": null,
+      "asvs zta-ta-sub": null,
+      "ISO-ZTA-TA-SUB": null,
+      "ZTA-ZTA-TA-SUB": null
+    },
+    "ZTA-TA-AST": {
+      "ZTA-TA-AST": "ZTA-TA-AST",
+      "zta-ta-ast": "ZTA-TA-AST",
+      " ZTA-TA-AST ": "ZTA-TA-AST",
+      "TA-AST": "ZTA-TA-AST",
+      "ASVS-ZTA-TA-AST": null,
+      "asvs zta-ta-ast": null,
+      "ISO-ZTA-TA-AST": null,
+      "ZTA-ZTA-TA-AST": null
+    },
+    "ZTA-TA-RES": {
+      "ZTA-TA-RES": "ZTA-TA-RES",
+      "zta-ta-res": "ZTA-TA-RES",
+      " ZTA-TA-RES ": "ZTA-TA-RES",
+      "TA-RES": "ZTA-TA-RES",
+      "ASVS-ZTA-TA-RES": null,
+      "asvs zta-ta-res": null,
+      "ISO-ZTA-TA-RES": null,
+      "ZTA-ZTA-TA-RES": null
+    },
+    "ZTA-TA-THR": {
+      "ZTA-TA-THR": "ZTA-TA-THR",
+      "zta-ta-thr": "ZTA-TA-THR",
+      " ZTA-TA-THR ": "ZTA-TA-THR",
+      "TA-THR": "ZTA-TA-THR",
+      "ASVS-ZTA-TA-THR": null,
+      "asvs zta-ta-thr": null,
+      "ISO-ZTA-TA-THR": null,
+      "ZTA-ZTA-TA-THR": null
+    },
+    "ZTA-TA-CRIT": {
+      "ZTA-TA-CRIT": "ZTA-TA-CRIT",
+      "zta-ta-crit": "ZTA-TA-CRIT",
+      " ZTA-TA-CRIT ": "ZTA-TA-CRIT",
+      "TA-CRIT": "ZTA-TA-CRIT",
+      "ASVS-ZTA-TA-CRIT": null,
+      "asvs zta-ta-crit": null,
+      "ISO-ZTA-TA-CRIT": null,
+      "ZTA-ZTA-TA-CRIT": null
+    },
+    "ZTA-TA-CONT": {
+      "ZTA-TA-CONT": "ZTA-TA-CONT",
+      "zta-ta-cont": "ZTA-TA-CONT",
+      " ZTA-TA-CONT ": "ZTA-TA-CONT",
+      "TA-CONT": "ZTA-TA-CONT",
+      "ASVS-ZTA-TA-CONT": null,
+      "asvs zta-ta-cont": null,
+      "ISO-ZTA-TA-CONT": null,
+      "ZTA-ZTA-TA-CONT": null
+    },
+    "ZTA-TA-REV": {
+      "ZTA-TA-REV": "ZTA-TA-REV",
+      "zta-ta-rev": "ZTA-TA-REV",
+      " ZTA-TA-REV ": "ZTA-TA-REV",
+      "TA-REV": "ZTA-TA-REV",
+      "ASVS-ZTA-TA-REV": null,
+      "asvs zta-ta-rev": null,
+      "ISO-ZTA-TA-REV": null,
+      "ZTA-ZTA-TA-REV": null
+    },
+    "ZTA-TH-SUB": {
+      "ZTA-TH-SUB": "ZTA-TH-SUB",
+      "zta-th-sub": "ZTA-TH-SUB",
+      " ZTA-TH-SUB ": "ZTA-TH-SUB",
+      "TH-SUB": "ZTA-TH-SUB",
+      "ASVS-ZTA-TH-SUB": null,
+      "asvs zta-th-sub": null,
+      "ISO-ZTA-TH-SUB": null,
+      "ZTA-ZTA-TH-SUB": null
+    },
+    "ZTA-TH-DOS": {
+      "ZTA-TH-DOS": "ZTA-TH-DOS",
+      "zta-th-dos": "ZTA-TH-DOS",
+      " ZTA-TH-DOS ": "ZTA-TH-DOS",
+      "TH-DOS": "ZTA-TH-DOS",
+      "ASVS-ZTA-TH-DOS": null,
+      "asvs zta-th-dos": null,
+      "ISO-ZTA-TH-DOS": null,
+      "ZTA-ZTA-TH-DOS": null
+    },
+    "ZTA-TH-CRED": {
+      "ZTA-TH-CRED": "ZTA-TH-CRED",
+      "zta-th-cred": "ZTA-TH-CRED",
+      " ZTA-TH-CRED ": "ZTA-TH-CRED",
+      "TH-CRED": "ZTA-TH-CRED",
+      "ASVS-ZTA-TH-CRED": null,
+      "asvs zta-th-cred": null,
+      "ISO-ZTA-TH-CRED": null,
+      "ZTA-ZTA-TH-CRED": null
+    },
+    "ZTA-TH-VIS": {
+      "ZTA-TH-VIS": "ZTA-TH-VIS",
+      "zta-th-vis": "ZTA-TH-VIS",
+      " ZTA-TH-VIS ": "ZTA-TH-VIS",
+      "TH-VIS": "ZTA-TH-VIS",
+      "ASVS-ZTA-TH-VIS": null,
+      "asvs zta-th-vis": null,
+      "ISO-ZTA-TH-VIS": null,
+      "ZTA-ZTA-TH-VIS": null
+    },
+    "ZTA-TH-STO": {
+      "ZTA-TH-STO": "ZTA-TH-STO",
+      "zta-th-sto": "ZTA-TH-STO",
+      " ZTA-TH-STO ": "ZTA-TH-STO",
+      "TH-STO": "ZTA-TH-STO",
+      "ASVS-ZTA-TH-STO": null,
+      "asvs zta-th-sto": null,
+      "ISO-ZTA-TH-STO": null,
+      "ZTA-ZTA-TH-STO": null
+    },
+    "ZTA-TH-DEP": {
+      "ZTA-TH-DEP": "ZTA-TH-DEP",
+      "zta-th-dep": "ZTA-TH-DEP",
+      " ZTA-TH-DEP ": "ZTA-TH-DEP",
+      "TH-DEP": "ZTA-TH-DEP",
+      "ASVS-ZTA-TH-DEP": null,
+      "asvs zta-th-dep": null,
+      "ISO-ZTA-TH-DEP": null,
+      "ZTA-ZTA-TH-DEP": null
+    },
+    "ZTA-E-CLOUD": {
+      "ZTA-E-CLOUD": "ZTA-E-CLOUD",
+      "zta-e-cloud": "ZTA-E-CLOUD",
+      " ZTA-E-CLOUD ": "ZTA-E-CLOUD",
+      "E-CLOUD": "ZTA-E-CLOUD",
+      "ASVS-ZTA-E-CLOUD": null,
+      "asvs zta-e-cloud": null,
+      "ISO-ZTA-E-CLOUD": null,
+      "ZTA-ZTA-E-CLOUD": null
+    },
+    "ZTA-MIG-1": {
+      "ZTA-MIG-1": "ZTA-MIG-1",
+      "zta-mig-1": "ZTA-MIG-1",
+      " ZTA-MIG-1 ": "ZTA-MIG-1",
+      "MIG-1": "ZTA-MIG-1",
+      "ASVS-ZTA-MIG-1": null,
+      "asvs zta-mig-1": null,
+      "ISO-ZTA-MIG-1": null,
+      "ZTA-ZTA-MIG-1": null
+    },
+    "ZTA-MIG-2": {
+      "ZTA-MIG-2": "ZTA-MIG-2",
+      "zta-mig-2": "ZTA-MIG-2",
+      " ZTA-MIG-2 ": "ZTA-MIG-2",
+      "MIG-2": "ZTA-MIG-2",
+      "ASVS-ZTA-MIG-2": null,
+      "asvs zta-mig-2": null,
+      "ISO-ZTA-MIG-2": null,
+      "ZTA-ZTA-MIG-2": null
+    },
+    "ZTA-MIG-3": {
+      "ZTA-MIG-3": "ZTA-MIG-3",
+      "zta-mig-3": "ZTA-MIG-3",
+      " ZTA-MIG-3 ": "ZTA-MIG-3",
+      "MIG-3": "ZTA-MIG-3",
+      "ASVS-ZTA-MIG-3": null,
+      "asvs zta-mig-3": null,
+      "ISO-ZTA-MIG-3": null,
+      "ZTA-ZTA-MIG-3": null
+    },
+    "ZTA-MIG-4": {
+      "ZTA-MIG-4": "ZTA-MIG-4",
+      "zta-mig-4": "ZTA-MIG-4",
+      " ZTA-MIG-4 ": "ZTA-MIG-4",
+      "MIG-4": "ZTA-MIG-4",
+      "ASVS-ZTA-MIG-4": null,
+      "asvs zta-mig-4": null,
+      "ISO-ZTA-MIG-4": null,
+      "ZTA-ZTA-MIG-4": null
+    },
+    "ZTA-MIG-5": {
+      "ZTA-MIG-5": "ZTA-MIG-5",
+      "zta-mig-5": "ZTA-MIG-5",
+      " ZTA-MIG-5 ": "ZTA-MIG-5",
+      "MIG-5": "ZTA-MIG-5",
+      "ASVS-ZTA-MIG-5": null,
+      "asvs zta-mig-5": null,
+      "ISO-ZTA-MIG-5": null,
+      "ZTA-ZTA-MIG-5": null
+    },
+    "ZTA-MIG-6": {
+      "ZTA-MIG-6": "ZTA-MIG-6",
+      "zta-mig-6": "ZTA-MIG-6",
+      " ZTA-MIG-6 ": "ZTA-MIG-6",
+      "MIG-6": "ZTA-MIG-6",
+      "ASVS-ZTA-MIG-6": null,
+      "asvs zta-mig-6": null,
+      "ISO-ZTA-MIG-6": null,
+      "ZTA-ZTA-MIG-6": null
+    },
+    "ZTA-MIG-7": {
+      "ZTA-MIG-7": "ZTA-MIG-7",
+      "zta-mig-7": "ZTA-MIG-7",
+      " ZTA-MIG-7 ": "ZTA-MIG-7",
+      "MIG-7": "ZTA-MIG-7",
+      "ASVS-ZTA-MIG-7": null,
+      "asvs zta-mig-7": null,
+      "ISO-ZTA-MIG-7": null,
+      "ZTA-ZTA-MIG-7": null
+    },
+    "<odd>": {
+      "0": null,
+      "undefined": null,
+      "null": null,
+      "\"\"": null,
+      "\"   \"": null,
+      "\"NOPE-0000\"": null
+    }
+  }
+}

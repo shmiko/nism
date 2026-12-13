@@ -98,6 +98,10 @@ for (const [fw, meta, id] of CATALOGUES) {
     `/v1/${fw}/controls?release=does-not-exist`,
     `/v1/${fw}/controls/${encodeURIComponent(id)}`,
     `/v1/${fw}/controls/NOPE-0000`,
+    // Added before the shared framework module: the list cap, the 'latest' alias and a lower-case id.
+    `/v1/${fw}/controls?limit=100000`,
+    `/v1/${fw}/controls?release=latest&limit=3`,
+    `/v1/${fw}/controls/${encodeURIComponent(id.toLowerCase())}`,
   );
 }
 
@@ -109,6 +113,8 @@ const CSV_ROUTES = [
   '/v1/pspf/export.csv',
   '/v1/glossary/export.csv',
   ...CATALOGUES.map(([fw]) => `/v1/${fw}/export.csv`),
+  ...CATALOGUES.map(([fw]) => `/v1/${fw}/export.csv?q=access&limit=3&offset=2`),
+  ...CATALOGUES.map(([fw]) => `/v1/${fw}/export.csv?release=does-not-exist`),
 ];
 
 // Non-JSON UI routes: pin status, content type and a digest of the body.

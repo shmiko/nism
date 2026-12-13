@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const express = require('express');
-const { createFipsRouter } = require('../fipsRoutes');
+const { CONFIGS, createFrameworkRouter } = require('../frameworks');
 const { withServer } = require('./helpers/http');
 
 const controls = [
@@ -25,15 +25,16 @@ const release = {
   findById(id) { return controls.find((control) => control.id === id) || null; },
 };
 const store = {
+  config: CONFIGS.fips,
   releases: [release.metadata],
   latestRelease: 'fixture-1',
   getRelease(id) { return !id || id === 'fixture-1' ? release : null; },
-  buildFipsCsv(rows) { return '\uFEFF' + rows.map((row) => row.id).join('\r\n'); },
+  buildCsv(rows) { return '\uFEFF' + rows.map((row) => row.id).join('\r\n'); },
 };
 
 test('FIPS routes return release metadata, filter controls, and handle missing records', async () => {
   const app = express();
-  app.use('/v1/fips', createFipsRouter(store));
+  app.use('/v1/fips', createFrameworkRouter(store));
   await withServer(app, async (baseUrl) => {
     const releases = await fetch(`${baseUrl}/v1/fips/releases`).then((response) => response.json());
     assert.equal(releases.latest, 'fixture-1');
