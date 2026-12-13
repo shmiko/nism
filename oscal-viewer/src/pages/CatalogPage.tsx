@@ -33,6 +33,7 @@ import { IcoBook, IcoBulb, IcoCheck, IcoChev, IcoCloud, IcoCode, IcoFolder, IcoH
 import { PartyCardGrid, ResponsiblePartiesList } from "../components/PartyDisplay";
 import { backMatterBase64Link, backMatterResourceType, backMatterResourceVisual, isBackMatterResourceTypeProp, isWithdrawnStatusProp } from "../utils/oscalVisuals";
 import { groupKeys } from "../utils/groupKeys";
+import { downloadCatalogJson, importIsmDocument, ismSourceKind, IsmParseError, PdfReadError, type IsmImportResult } from "../ism/importIsmDocument";
 import type {
   Catalog,
   Control,
@@ -260,6 +261,10 @@ export default function CatalogPage() {
   const catalog = oscal.catalog?.data ?? null;
   const fileName = oscal.catalog?.fileName ?? "";
   const [error, setError] = useState("");
+  /* An ISM PDF turned into a catalog here: kept so the page can offer the JSON and show what the import found. */
+  const [ismImport, setIsmImport] = useState<IsmImportResult | null>(null);
+  const [importStatus, setImportStatus] = useState("");
+  const importAbort = useRef<AbortController | null>(null);
   const [view, setView] = useState("overview"); // "overview" | "metadata" | "ctrl-{id}" | "group-{key}" (utils/groupKeys)
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [searchTerm, setSearchTerm] = useState("");
@@ -309,8 +314,7 @@ export default function CatalogPage() {
     setMobilePath((prev) => prev.slice(0, idx));
   }, []);
 
-  const loadFile = useCallback((file: File) => {
-    setError("");
+  const loadJsonFile = useCallback((file: File) => {
     const reader = new FileReader();
     reader.onload = (e) => {
       try {
@@ -318,6 +322,7 @@ export default function CatalogPage() {
         const data = json["catalog"] ?? json;
         if (!data.metadata)
           throw new Error("Not an OSCAL Catalog — no metadata found.");
+        setIsmImport(null);
         oscal.setCatalog(data as Catalog, file.name);
         setView("overview");
         setCollapsed({});
@@ -329,8 +334,35 @@ export default function CatalogPage() {
     reader.readAsText(file);
   }, [oscal]);
 
+  const loadFile = useCallback(async (file: File) => {
+    setError("");
+    const kind = await ismSourceKind(file).catch(() => null);
+    if (!kind) { loadJsonFile(file); return; }
+    importAbort.current?.abort();
+    const controller = new AbortController();
+    importAbort.current = controller;
+    setImportStatus("Reading the file…");
+    try {
+      const result = await importIsmDocument(file, kind, { signal: controller.signal, onProgress: setImportStatus });
+      if (controller.signal.aborted) return;
+      setIsmImport(result);
+      oscal.setCatalog(result.catalog, result.fileName);
+      setView("overview");
+      setCollapsed({});
+      setSearchTerm("");
+    } catch (err) {
+      if (controller.signal.aborted) return;
+      setError(err instanceof IsmParseError || err instanceof PdfReadError ? err.message : "The file could not be imported.");
+    } finally {
+      if (importAbort.current === controller) { importAbort.current = null; setImportStatus(""); }
+    }
+  }, [oscal, loadJsonFile]);
+
+  useEffect(() => () => importAbort.current?.abort(), []);
+
   const handleNewFile = useCallback(() => {
     oscal.clearCatalog();
+    setIsmImport(null);
     setError("");
     setView("overview");
     setSearchTerm("");
@@ -372,9 +404,12 @@ export default function CatalogPage() {
   if (!catalog) {
     return (
       <div style={S.emptyWrap}>
-        {urlDoc.isLoading
-          ? <div style={{ textAlign: "center", padding: 48 }}>
-              <p style={{ fontSize: 15, color: colors.gray }}>Loading document from URL…</p>
+        {urlDoc.isLoading || importStatus
+          ? <div style={{ textAlign: "center", padding: 48 }} role="status">
+              <p style={{ fontSize: 15, color: colors.gray }}>{importStatus || "Loading document from URL…"}</p>
+              {importStatus && (
+                <button type="button" onClick={() => importAbort.current?.abort()} style={{ ...S.topBtn, color: colors.navy, borderColor: colors.paleGray }}>Cancel</button>
+              )}
             </div>
           : <DropZone onFile={loadFile} error={urlDoc.error || error} sourceUrl={urlDoc.sourceUrl} />}
       </div>
@@ -401,6 +436,9 @@ export default function CatalogPage() {
       <div style={S.shell}>
         <div style={S.topBar}>
           <div style={{ fontSize: 14, fontWeight: 700, color: colors.white }}>Catalog</div>
+          {ismImport && ismImport.catalog === catalog && (
+            <button style={S.topBtn} onClick={() => downloadCatalogJson(ismImport)}>Download JSON</button>
+          )}
           <button style={S.topBtn} onClick={handleNewFile}>New</button>
         </div>
         <MobileDrillDown
@@ -427,6 +465,9 @@ export default function CatalogPage() {
           </div>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
+          {ismImport && ismImport.catalog === catalog && (
+            <button style={S.topBtn} onClick={() => downloadCatalogJson(ismImport)} title={`Save as ${ismImport.fileName}`}>Download OSCAL JSON</button>
+          )}
           <button style={S.topBtn} onClick={handleNewFile}>New File</button>
         </div>
       </div>
@@ -473,6 +514,7 @@ export default function CatalogPage() {
 
         {/* ── CONTENT PANEL ── */}
         <div ref={contentRef} style={S.content}>
+          {ismImport && ismImport.catalog === catalog && view === "overview" && <IsmImportNotice result={ismImport} />}
           <ViewRouter view={view} catalog={catalog} navigate={navigate} />
         </div>
       </div>
@@ -1001,7 +1043,7 @@ function DropZone({ onFile, error, sourceUrl }: { onFile: (f: File) => void; err
   const handleDrop = (e: DragEvent) => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files[0]; if (f) onFile(f); };
   const handleClick = () => {
     const input = document.createElement("input");
-    input.type = "file"; input.accept = ".json";
+    input.type = "file"; input.accept = ".json,.pdf,.txt,application/json,application/pdf,text/plain";
     input.onchange = () => { const f = input.files?.[0]; if (f) onFile(f); };
     input.click();
   };
@@ -1032,6 +1074,9 @@ function DropZone({ onFile, error, sourceUrl }: { onFile: (f: File) => void; err
           Drop an OSCAL <strong>Catalog</strong> JSON file here
         </p>
         <p style={{ fontSize: 12, color: colors.gray, marginTop: 4 }}>or click to browse</p>
+        <p style={{ fontSize: 12, color: colors.gray, marginTop: 8, maxWidth: 420 }}>
+          You can also drop an <strong>ISM PDF</strong> from ASD (or a text extract of one). It is turned into an OSCAL catalog here in your browser and is not uploaded.
+        </p>
         {error && (
           <div onClick={(e) => e.stopPropagation()} style={{ marginTop: 16, padding: "12px 16px", backgroundColor: colors.errorBg, border: `1px solid ${colors.red}`, borderRadius: radii.md, textAlign: "left", maxWidth: 480, width: "100%" }}>
             <p style={{ fontSize: 13, color: colors.red, fontWeight: 600, margin: 0 }}>{error}</p>
@@ -1080,6 +1125,32 @@ function DropZone({ onFile, error, sourceUrl }: { onFile: (f: File) => void; err
           </button>
         </form>
       </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ISM IMPORT NOTICE — what an ISM PDF import found, shown above the overview
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+function IsmImportNotice({ result }: { result: IsmImportResult }) {
+  const { stats, warnings } = result;
+  return (
+    <div role="note" style={{ marginBottom: 16, padding: "12px 16px", border: `1px solid ${colors.paleGray}`, borderLeft: `4px solid ${colors.orange}`, borderRadius: radii.md, backgroundColor: colors.card, fontSize: 13, color: colors.black }}>
+      <p style={{ margin: 0, fontWeight: 600 }}>Generated from an ISM PDF, not published by ASD</p>
+      <p style={{ margin: "6px 0 0" }}>
+        Found {stats.chapters} chapters, {stats.sections} sections, {stats.topics} topics, {stats.controls} controls and {stats.principles} principles.
+        The PDF has no Essential Eight maturity levels or resource links, so this catalog doesn't either.
+        Use <strong>Download OSCAL JSON</strong> to keep it as <code style={{ fontFamily: fonts.mono }}>{result.fileName}</code>.
+      </p>
+      {warnings.length > 0 && (
+        <details style={{ marginTop: 6 }}>
+          <summary style={{ cursor: "pointer", color: colors.gray }}>{warnings.length} thing{warnings.length === 1 ? "" : "s"} to check</summary>
+          <ul style={{ margin: "6px 0 0", paddingLeft: 18 }}>
+            {warnings.map((w, i) => <li key={i}>{w}</li>)}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }

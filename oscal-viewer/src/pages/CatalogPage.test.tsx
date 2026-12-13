@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { useEffect } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
@@ -222,5 +225,69 @@ describe("CatalogPage Markdown prose (issue #104)", () => {
     await openAc2();
     fireEvent.click(screen.getByRole("link", { name: "the policy" }));
     expect(heading("Audit Policy")).toBeInTheDocument();
+  });
+});
+
+describe("CatalogPage ISM PDF import", () => {
+  const excerpt = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../ism/__fixtures__/ism-excerpt.txt"), "utf8");
+
+  function renderEmptyPage() {
+    Element.prototype.scrollTo = vi.fn();
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: false, media: query, onchange: null,
+      addEventListener: vi.fn(), removeEventListener: vi.fn(),
+      addListener: vi.fn(), removeListener: vi.fn(), dispatchEvent: vi.fn(),
+    }));
+    return render(
+      <MemoryRouter initialEntries={["/catalog"]}>
+        <AuthProvider>
+          <OscalProvider>
+            <CatalogPage />
+          </OscalProvider>
+        </AuthProvider>
+      </MemoryRouter>,
+    );
+  }
+
+  const drop = (file: File) => fireEvent.drop(screen.getByText(/Drop an OSCAL/).closest("div")!, { dataTransfer: { files: [file] } });
+
+  it("turns a dropped ISM text extract into a catalog, says it is not ASD's, and offers the JSON", async () => {
+    renderEmptyPage();
+    drop(new File([excerpt], "Information security manual December 2026.pdf.txt", { type: "text/plain" }));
+
+    expect(await screen.findByText("Generated from an ISM PDF, not published by ASD")).toBeInTheDocument();
+    expect(screen.getByText(/Found 3 chapters, 4 sections, 6 topics, 7 controls and 2 principles/)).toBeInTheDocument();
+    expect(screen.getAllByText("ISM_catalog_v2026.12.3.json").length).toBeGreaterThan(0);
+    fireEvent.click(screen.getAllByText("Guidelines for system hardening")[0]);
+    expect(heading("Guidelines for system hardening")).toBeInTheDocument();
+
+    const createObjectURL = vi.fn(() => "blob:test");
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = vi.fn();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    fireEvent.click(screen.getByText("Download OSCAL JSON"));
+    expect(click).toHaveBeenCalled();
+    const blob = (createObjectURL.mock.calls[0] as unknown as [Blob])[0];
+    const saved = JSON.parse(await blob.text());
+    expect(saved.catalog.metadata.version).toBe("2026.12.3");
+  });
+
+  it("explains why a text file that is not an ISM was refused", async () => {
+    renderEmptyPage();
+    drop(new File(["Shopping list\nMilk"], "notes.txt", { type: "text/plain" }));
+    expect(await screen.findByText(/no table of contents was found/)).toBeInTheDocument();
+  });
+
+  it("refuses a file named .pdf that is not a PDF", async () => {
+    renderEmptyPage();
+    drop(new File(["<html>not a pdf</html>"], "ism.pdf", { type: "application/pdf" }));
+    expect(await screen.findByText("This file is not a PDF.")).toBeInTheDocument();
+  });
+
+  it("still opens OSCAL catalog JSON as before", async () => {
+    renderEmptyPage();
+    drop(new File([JSON.stringify({ catalog })], "catalog.json", { type: "application/json" }));
+    expect((await screen.findAllByText("Organizational Controls (no id)")).length).toBeGreaterThan(0);
+    expect(screen.queryByText("Download OSCAL JSON")).not.toBeInTheDocument();
   });
 });

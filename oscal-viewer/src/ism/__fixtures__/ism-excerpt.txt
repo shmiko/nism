@@ -1,0 +1,75 @@
+Information security 
+manual
+December 2026
+First published: 03 December 2026
+
+Information security manual | December 2026 ii
+Table of contents
+Cyber security principles........................................................................................ 7
+The cyber security principles...................................................................................................... 7
+Guidelines for cyber security roles........................................................................13
+Chief information security officer ............................................................................................ 13
+Guidelines for system hardening...........................................................................14
+Operating system hardening.................................................................................................... 14
+User application hardening..................................................................................................... 15
+
+Information security manual | December 2026 7
+Cyber security principles
+The cyber security principles
+Purpose of the cyber security principles
+The purpose of the cyber security principles is to provide strategic guidance on how an 
+organisation can protect their systems from cyber threats.
+Govern cyber security principles
+The Govern (GOV) cyber security principles are:
+ GOV-01 – Executive cyber security accountability: The board of directors or executive 
+committee is accountable for cyber security.
+ GOV-08 – Executive artificial intelligence accountability: The board of directors or executive 
+committee is accountable for ensuring that artificial intelligence is secure, controllable, 
+human-supervised and used in an ethical and accountable manner.
+
+Information security manual | December 2026 13
+Guidelines for cyber security roles
+Chief information security officer
+Context
+The role of the chief information security officer (CISO) is to anticipate changes in the threat and 
+technology environment and lead proportionate and evidence-based improvements.
+Providing cyber security leadership and guidance
+To provide cyber security leadership and guidance within an organisation (for IT and OT), it is 
+important that the organisation appoints a CISO.
+Control: ISM-0714; Revision: 6; Updated: Jun-24; Applicable: NC, OS, P, S, TS
+A CISO is appointed to provide cyber security leadership and guidance for their organisation 
+(covering IT and OT).
+Further information
+Further information on responding to cyber security incidents can be found in the ‘Managing cyber 
+security incidents’ section of the Guidelines for cyber security incidents.
+
+Information security manual | December 2026 14
+Guidelines for system hardening
+Operating system hardening
+Hardening operating system configurations
+Control: ISM-1491; Revision: 4; Updated: Sep-26; Applicable: NC, OS, P, S, TS
+Unprivileged human users are prevented from running script execution engines, including:
+ Windows Script Host (cscript.exe and wscript.exe)
+ PowerShell (powershell.exe, powershell_ise.exe and pwsh.exe)
+ Microsoft Hypertext Markup Language (HTML) Application Host (mshta.exe).
+Application control
+Application control can be an effective way to both prevent malicious code from executing on 
+workstations and servers and ensure only approved applications can execute. However, malicious 
+actors may also abuse legitimate applications.
+Control: ISM-0843; Revision: 9; Updated: Sep-21; Applicable: NC, OS, P, S, TS
+Application control is implemented on workstations.
+Control: ISM-1490; Revision: 3; Updated: Sep-21; Applicable: NC, OS, P, S, TS
+Application control is implemented on internet-facing servers.
+
+Information security manual | December 2026 15
+Control: ISM-1657; Revision: 1; Updated: Sep-25; Applicable: NC, OS, P, S, TS
+Application control restricts the execution of executables, libraries, scripts, installers, compiled 
+HTML, HTML applications and control panel applets to an organisation-approved set.
+Control: ISM-1732; Revision: 1; Updated: Sep-25; Applicable: S, TS
+Intrusion remediation activities are coordinated to minimise opportunities for recompromise of a 
+system.
+User application hardening
+Microsoft Office macros
+Control: ISM-1671; Revision: 2; Updated: Sep-26; Applicable: NC, OS, P
+Microsoft Office macros are disabled for human users that do not have a demonstrated business 
+requirement.
