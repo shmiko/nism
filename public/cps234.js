@@ -1,6 +1,6 @@
 (function () {
   const API_BASE = window.API_BASE || '';
-  const { escapeHtml, highlightText, fetchJson, renderPagination } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson, renderPagination, filterByAlpha, applyAlphaBar } = window.NismHelpers;
 
   const cps234 = {
     initialized: false,
@@ -13,6 +13,7 @@
     category: '',
     levels: {},
     search: '',
+    alpha: '',
     limit: 50,
     offset: 0,
   };
@@ -124,7 +125,7 @@
     const activeLevels = Object.keys(cps234.levels).filter((l) => cps234.levels[l]);
     const terms = cps234.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    const filtered = cps234.items.filter((c) => {
+    const baseFiltered = cps234.items.filter((c) => {
       if (cps234.standard && c.standard !== cps234.standard) return false;
       if (cps234.category && c.category !== cps234.category) return false;
       if (activeLevels.length && !activeLevels.some((l) => (c.levels || []).includes(l))) return false;
@@ -138,6 +139,25 @@
       return true;
     });
 
+    const getAlphaText = (c) => c.title || c.description || c.id;
+    const listEl = document.getElementById('cps234List');
+    const pagerEl = document.getElementById('cps234Pager');
+    applyAlphaBar({
+      listEl,
+      barId: 'cps234AlphaBar',
+      totalUnfiltered: cps234.items.length,
+      itemsForCounts: baseFiltered,
+      selected: cps234.alpha,
+      getText: getAlphaText,
+      onSelect: (nextAlpha) => {
+        cps234.alpha = nextAlpha;
+        cps234.offset = 0;
+        renderCps234List();
+      },
+    });
+
+    const filtered = filterByAlpha(baseFiltered, cps234.alpha, getAlphaText);
+
     const total = filtered.length;
     if (cps234.offset >= total) cps234.offset = 0;
     const pageSlice = filtered.slice(cps234.offset, cps234.offset + cps234.limit);
@@ -147,9 +167,6 @@
     document.getElementById('cps234MatchCount').innerHTML = total > 0
       ? `Showing <b>${startNum}&ndash;${endNum}</b> of <b>${total}</b> matching CPS 234 paragraphs`
       : 'Showing <b>0</b> matching CPS 234 paragraphs';
-
-    const listEl = document.getElementById('cps234List');
-    const pagerEl = document.getElementById('cps234Pager');
 
     if (!filtered.length) {
       listEl.innerHTML = '<div class="empty">No APRA CPS 234 obligations match the selected filters.</div>';

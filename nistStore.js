@@ -100,6 +100,8 @@ function loadCatalogRelease(json, filename, baselinesByControl) {
       ? new Set(baselinesRaw.split(',').map((s) => s.trim().toUpperCase()).filter(Boolean))
       : null;
     const includeEnh = String(opts.enhancements || 'true').toLowerCase() !== 'false';
+    const alphaRaw = String(opts.alpha || '').trim().toUpperCase();
+    const alpha = /^[A-Z]$/.test(alphaRaw) || alphaRaw === '#' ? alphaRaw : '';
     const cap = maxLimit || 2000;
     const limit = Math.max(1, Math.min(cap, parseInt(opts.limit, 10) || 50));
     const offset = Math.max(0, parseInt(opts.offset, 10) || 0);
@@ -114,6 +116,12 @@ function loadCatalogRelease(json, filename, baselinesByControl) {
         if (!c.baselines.some((b) => baselinesSet.has(b))) return false;
       } else if (baseline && !c.baselines.includes(baseline)) {
         return false;
+      }
+      if (alpha) {
+        const txt = String(c.title || c.description || c.label || '').trim().replace(/^[^a-zA-Z0-9]+/, '');
+        const ch = txt ? txt.charAt(0).toUpperCase() : '#';
+        const init = ch >= 'A' && ch <= 'Z' ? ch : '#';
+        if (init !== alpha) return false;
       }
       if (terms.length) {
         const hay = searchIndex.get(c.id) || '';

@@ -146,6 +146,14 @@
       if (groupDiffs > 0) count += groupDiffs;
     });
 
+    const panel = document.querySelector(cfg.panelSelector);
+    const tab = panel && panel.closest ? panel.closest('.tab-panel') : null;
+    if (tab) {
+      tab.querySelectorAll('.alpha-filter-bar[data-alpha-active]').forEach((bar) => {
+        if (bar.dataset.alphaActive) count += 1;
+      });
+    }
+
     return count;
   }
 
@@ -184,6 +192,16 @@
         }
       });
     });
+
+    const panel = document.querySelector(cfg.panelSelector);
+    const tab = panel && panel.closest ? panel.closest('.tab-panel') : null;
+    if (tab) {
+      tab.querySelectorAll('.alpha-filter-bar[data-alpha-active]').forEach((bar) => {
+        if (bar.dataset.alphaActive) {
+          bar.dispatchEvent(new CustomEvent('nism:reset-alpha', { bubbles: true }));
+        }
+      });
+    }
   }
 
   function findFilterCardTitle(panel, cfg) {
@@ -297,6 +315,13 @@
   document.addEventListener('input', (e) => {
     const p = e.target && e.target.closest ? e.target.closest('.side-panel') : null;
     if (p && p._syncFilterCount) setTimeout(p._syncFilterCount, 0);
+  });
+  document.addEventListener('click', (e) => {
+    const alphaBtn = e.target && e.target.closest ? e.target.closest('.alpha-btn, .alpha-clear-link') : null;
+    if (!alphaBtn) return;
+    const tab = alphaBtn.closest('.tab-panel');
+    const p = tab ? tab.querySelector('.side-panel') : null;
+    if (p && p._syncFilterCount) setTimeout(p._syncFilterCount, 20);
   });
 
   if (document.readyState === 'loading') {

@@ -20,6 +20,30 @@ const CACHE_DIR = path.join(DATA_DIR, '.cache');
 const MANIFEST_PATH = path.join(CACHE_DIR, 'ism-manifest.json');
 const MANIFEST_VERSION = 2; // 2: skip non-catalog JSON (e.g. glossary.json) when discovering releases
 
+function normalizeAlpha(raw) {
+  const s = String(raw || '').trim().toUpperCase();
+  if (!s || s === 'ALL') return '';
+  if (/^[A-Z]$/.test(s)) return s;
+  if (s === '#') return '#';
+  return '';
+}
+
+function alphaInitial(text) {
+  const clean = String(text || '').trim().replace(/^[^a-zA-Z0-9]+/, '');
+  if (!clean) return '#';
+  const ch = clean.charAt(0).toUpperCase();
+  return ch >= 'A' && ch <= 'Z' ? ch : '#';
+}
+
+function ismAlphaText(c) {
+  if (!c) return '';
+  if (c.topic) return c.topic;
+  if (c.title && !/^Control:\s*ism-/i.test(c.title)) return c.title;
+  if (c.new && c.new.description) return c.new.description;
+  if (c.old && c.old.description) return c.old.description;
+  return c.description || c.section || c.guideline || '';
+}
+
 function resolveSafeDataFile(filename) {
   const base = path.basename(String(filename || ''));
   const resolved = path.resolve(DATA_DIR, base);
@@ -124,6 +148,7 @@ function loadCatalogData(json, filename, maturityByControl, prebuiltTaxonomy) {
     const topic = (opts.topic || '').trim().toLowerCase();
     const updated = (opts.updated || '').trim().toLowerCase();
     const revision = opts.revision !== undefined && opts.revision !== '' ? String(opts.revision).trim() : null;
+    const alpha = normalizeAlpha(opts.alpha);
 
     const cap = maxLimit || 2000;
     const limit = Math.max(1, Math.min(cap, parseInt(opts.limit, 10) || 50));
@@ -157,6 +182,7 @@ function loadCatalogData(json, filename, maturityByControl, prebuiltTaxonomy) {
       if (topic && (!c.topic || c.topic.toLowerCase().indexOf(topic) === -1)) continue;
       if (updated && (!c.updated || c.updated.toLowerCase() !== updated)) continue;
       if (revision !== null && String(c.revision) !== revision) continue;
+      if (alpha && alphaInitial(ismAlphaText(c)) !== alpha) continue;
       matched.push(c);
     }
 
@@ -441,6 +467,7 @@ function loadStore(options) {
     const exactGuideline = String(opts.exactGuideline || '').toLowerCase() === 'true';
     const q = (opts.q || '').trim().toLowerCase();
     const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+    const alpha = normalizeAlpha(opts.alpha);
     const cap = maxLimit || 5000;
     const limit = Math.max(1, Math.min(cap, parseInt(opts.limit, 10) || 50));
     const offset = Math.max(0, parseInt(opts.offset, 10) || 0);
@@ -470,6 +497,8 @@ function loadStore(options) {
         const ig = item.guideline ? item.guideline.toLowerCase() : '';
         if (!ig || (exactGuideline ? ig !== guideline : ig.indexOf(guideline) === -1)) return false;
       }
+
+      if (alpha && alphaInitial(ismAlphaText(item)) !== alpha) return false;
 
       if (terms.length > 0) {
         const hay = [item.id, item.guideline, item.section, item.topic, item.new ? item.new.description : '', item.old ? item.old.description : ''].join(' ').toLowerCase();

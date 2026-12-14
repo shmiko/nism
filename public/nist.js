@@ -12,6 +12,7 @@
     family: '',
     includeEnhancements: true,
     search: '',
+    alpha: '',
     limit: 50,
     offset: 0,
     totalMatched: 0,
@@ -69,7 +70,8 @@
     const activeBaselines = Object.keys(nist.baselines).filter((b) => nist.baselines[b]).join(',');
     document.getElementById('nistExportBtn').href =
       `${API_BASE}/v1/nist/export.csv?release=${encodeURIComponent(nist.release)}&family=${encodeURIComponent(nist.family)}&exactFamily=true&q=${encodeURIComponent(nist.search)}&enhancements=${nist.includeEnhancements}` +
-      (activeBaselines ? `&baselines=${encodeURIComponent(activeBaselines)}` : '');
+      (activeBaselines ? `&baselines=${encodeURIComponent(activeBaselines)}` : '') +
+      (nist.alpha ? `&alpha=${encodeURIComponent(nist.alpha)}` : '');
   }
 
   async function loadNistPage() {
@@ -94,6 +96,7 @@
     const activeBaselines = Object.keys(nist.baselines).filter((b) => nist.baselines[b]);
     if (activeBaselines.length) params.set('baselines', activeBaselines.join(','));
     if (nist.search.trim()) params.set('q', nist.search.trim());
+    if (nist.alpha) params.set('alpha', nist.alpha);
 
     const data = await fetchJson('/v1/nist/controls?' + params.toString(), reqOpts);
     if (nist.controller !== controller) return;
@@ -115,6 +118,19 @@
 
     const listEl = document.getElementById('nistList');
     const pagerEl = document.getElementById('nistPager');
+    const meta = nist.releases.find((r) => r.release === nist.release);
+    if (window.NismHelpers && window.NismHelpers.applyAlphaBar) {
+      window.NismHelpers.applyAlphaBar({
+        listEl,
+        barId: 'nistAlphaBar',
+        totalUnfiltered: meta ? Number(meta.totalControls) : total,
+        selected: nist.alpha,
+        onSelect: (nextAlpha) => {
+          nist.alpha = nextAlpha;
+          scheduleReload(true);
+        },
+      });
+    }
 
     if (!nist.items.length) {
       listEl.innerHTML = '<div class="empty">No NIST controls match the selected filters.</div>';

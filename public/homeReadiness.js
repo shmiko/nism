@@ -31,17 +31,17 @@
     container.innerHTML = `
       <section class="readiness-card readiness-guest">
         <div class="readiness-guest-body">
-          <div>
-            <div class="readiness-eyebrow">&#9670; Live System Readiness</div>
-            <h3 class="readiness-guest-title">Track live compliance across your systems &amp; frameworks</h3>
+          <div class="readiness-guest-copy">
+            <span class="readiness-eyebrow">System Readiness</span>
+            <h3 class="readiness-guest-title">Track live compliance across your systems</h3>
             <p class="readiness-guest-sub">
               ${needsSetup
-                ? 'Create your admin account in GRC Workspace to register systems and track live Statement of Applicability readiness.'
-                : 'Sign in on GRC Workspace to display live control readiness, re-review alerts, and open RAID risks right here.'}
+                ? 'Set up your admin account in GRC Workspace to record SoA status and RAID risks.'
+                : 'Sign in on GRC Workspace to display control readiness and open RAID alerts here.'}
             </p>
           </div>
           <div class="readiness-actions">
-            <button type="button" class="btn primary" id="snapSignInBtn">${needsSetup ? 'Set Up Workspace' : 'Sign In to View Readiness'} &rarr;</button>
+            <button type="button" class="btn primary" id="snapSignInBtn">${needsSetup ? 'Set Up Workspace' : 'Sign In'} &rarr;</button>
           </div>
         </div>
       </section>
@@ -58,13 +58,13 @@
     container.innerHTML = `
       <section class="readiness-card readiness-guest">
         <div class="readiness-guest-body">
-          <div>
-            <div class="readiness-eyebrow">&#9670; Live System Readiness &bull; Signed in as ${escapeHtml(user.username)}</div>
+          <div class="readiness-guest-copy">
+            <span class="readiness-eyebrow">System Readiness &bull; ${escapeHtml(user.username)}</span>
             <h3 class="readiness-guest-title">No systems registered yet</h3>
-            <p class="readiness-guest-sub">Create your first system profile in GRC Workspace to start tracking readiness across all frameworks.</p>
+            <p class="readiness-guest-sub">Create a system profile in GRC Workspace to track live compliance readiness.</p>
           </div>
           <div class="readiness-actions">
-            <button type="button" class="btn primary" id="snapCreateSysBtn">Create System in SoA &rarr;</button>
+            <button type="button" class="btn primary" id="snapCreateSysBtn">Create System &rarr;</button>
           </div>
         </div>
       </section>

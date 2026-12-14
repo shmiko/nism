@@ -1,6 +1,6 @@
 (function () {
   const API_BASE = window.API_BASE || '';
-  const { escapeHtml, highlightText, fetchJson } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson, filterByAlpha, applyAlphaBar } = window.NismHelpers;
 
   const mitre = {
     initialized: false,
@@ -13,6 +13,7 @@
     category: '',
     levels: {},
     search: '',
+    alpha: '',
     renderLimit: 200,
   };
 
@@ -120,7 +121,7 @@
     const activeLevels = Object.keys(mitre.levels).filter((l) => mitre.levels[l]);
     const terms = mitre.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    const filtered = mitre.items.filter((c) => {
+    const baseFiltered = mitre.items.filter((c) => {
       if (mitre.standard && c.standard !== mitre.standard) return false;
       if (mitre.category && c.category !== mitre.category) return false;
       if (activeLevels.length && !activeLevels.some((l) => (c.levels || []).includes(l))) return false;
@@ -134,10 +135,27 @@
       return true;
     });
 
+    const getAlphaText = (c) => c.title || c.description || c.id;
+    const listEl = document.getElementById('mitreList');
+    applyAlphaBar({
+      listEl,
+      barId: 'mitreAlphaBar',
+      totalUnfiltered: mitre.items.length,
+      itemsForCounts: baseFiltered,
+      selected: mitre.alpha,
+      getText: getAlphaText,
+      onSelect: (nextAlpha) => {
+        mitre.alpha = nextAlpha;
+        mitre.renderLimit = 200;
+        renderMitreList();
+      },
+    });
+
+    const filtered = filterByAlpha(baseFiltered, mitre.alpha, getAlphaText);
+
     document.getElementById('mitreMatchCount').innerHTML =
       `Showing <b>${Math.min(filtered.length, mitre.renderLimit)}</b> of <b>${filtered.length}</b> matching MITRE ATT&CK techniques`;
 
-    const listEl = document.getElementById('mitreList');
     if (!filtered.length) {
       listEl.innerHTML = '<div class="empty">No MITRE ATT&CK techniques match the selected filters.</div>';
       document.getElementById('mitreShowAllBtn').style.display = 'none';

@@ -1,6 +1,6 @@
 (function () {
   const API_BASE = window.API_BASE || '';
-  const { escapeHtml, highlightText, fetchJson, renderPagination } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson, renderPagination, filterByAlpha, applyAlphaBar } = window.NismHelpers;
 
   const asvs = {
     initialized: false,
@@ -13,6 +13,7 @@
     category: '',
     levels: {},
     search: '',
+    alpha: '',
     limit: 50,
     offset: 0,
   };
@@ -124,7 +125,7 @@
     const activeLevels = Object.keys(asvs.levels).filter((l) => asvs.levels[l]);
     const terms = asvs.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    const filtered = asvs.items.filter((c) => {
+    const baseFiltered = asvs.items.filter((c) => {
       if (asvs.standard && c.standard !== asvs.standard) return false;
       if (asvs.category && c.category !== asvs.category) return false;
       if (activeLevels.length && !activeLevels.some((l) => (c.levels || []).includes(l))) return false;
@@ -138,6 +139,25 @@
       return true;
     });
 
+    const getAlphaText = (c) => c.title || c.description || c.id;
+    const listEl = document.getElementById('asvsList');
+    const pagerEl = document.getElementById('asvsPager');
+    applyAlphaBar({
+      listEl,
+      barId: 'asvsAlphaBar',
+      totalUnfiltered: asvs.items.length,
+      itemsForCounts: baseFiltered,
+      selected: asvs.alpha,
+      getText: getAlphaText,
+      onSelect: (nextAlpha) => {
+        asvs.alpha = nextAlpha;
+        asvs.offset = 0;
+        renderAsvsList();
+      },
+    });
+
+    const filtered = filterByAlpha(baseFiltered, asvs.alpha, getAlphaText);
+
     const total = filtered.length;
     if (asvs.offset >= total) asvs.offset = 0;
     const pageSlice = filtered.slice(asvs.offset, asvs.offset + asvs.limit);
@@ -147,9 +167,6 @@
     document.getElementById('asvsMatchCount').innerHTML = total > 0
       ? `Showing <b>${startNum}&ndash;${endNum}</b> of <b>${total}</b> matching OWASP ASVS requirements`
       : 'Showing <b>0</b> matching OWASP ASVS requirements';
-
-    const listEl = document.getElementById('asvsList');
-    const pagerEl = document.getElementById('asvsPager');
 
     if (!filtered.length) {
       listEl.innerHTML = '<div class="empty">No OWASP ASVS requirements match the selected filters.</div>';

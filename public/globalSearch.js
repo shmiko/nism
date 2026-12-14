@@ -596,14 +596,14 @@
     const relAttr = c.release ? ` data-live-release="${escapeHtml(c.release)}"` : '';
     return `
       <button type="button" class="hero-cat-tile" data-live-fw="${escapeHtml(c.key)}" data-live-tab="${escapeHtml(c.tab)}"${relAttr} title="Open ${escapeHtml(c.label)} or filter hero query within it">
-        <div class="hero-cat-top">
+        <span class="hero-cat-main">
           <span class="hero-cat-name">${escapeHtml(c.label)}</span>
+          <span class="hero-cat-stat">${escapeHtml(subLabel)} &middot; ${escapeHtml(kind)}</span>
+        </span>
+        <span class="hero-cat-right">
           <span class="hero-cat-count">${escapeHtml(tileCount)}</span>
-        </div>
-        <div class="hero-cat-meta">
-          <span class="hero-live-kind kind-${escapeHtml(kind.toLowerCase())}">${escapeHtml(kind)}</span>
-          <span class="hero-cat-stat">${escapeHtml(subLabel)}</span>
-        </div>
+          <span class="snap-row-arrow" aria-hidden="true">&rarr;</span>
+        </span>
       </button>
     `;
   }
@@ -646,12 +646,14 @@
     if (!meta || !Array.isArray(meta.catalogs)) return;
     const count = meta.totalCatalogs || meta.catalogs.length;
     const hasTotals = Number(meta.totalControls) > 0;
-    const totalCtrls = hasTotals ? Number(meta.totalControls).toLocaleString() : '';
+    const totalCtrls = hasTotals ? Number(meta.totalControls).toLocaleString() : '—';
 
     const kindCounts = { Framework: 0, Standard: 0, Policy: 0 };
+    const byKey = {};
     meta.catalogs.forEach((c) => {
       const k = c.kind || 'Framework';
       kindCounts[k] = (kindCounts[k] || 0) + 1;
+      byKey[c.key] = c;
     });
     const breakdown = [
       kindCounts.Framework ? `${kindCounts.Framework} Frameworks` : '',
@@ -662,31 +664,35 @@
     const inputEl = document.getElementById('heroGlobalSearchInput');
     if (inputEl) {
       inputEl.placeholder = hasTotals
-        ? `Search ${count} LIVE catalogs (${totalCtrls} controls) — e.g. "MFA", "ISM-1507", "AC-2"...`
-        : `Search ${count} LIVE catalogs — e.g. "MFA", "ISM-1507", "AC-2"...`;
+        ? `Search ${count} live catalogs (${totalCtrls} controls) — e.g. "MFA", "ISM-1507", "AC-2"...`
+        : `Search ${count} live catalogs — e.g. "MFA", "ISM-1507", "AC-2"...`;
     }
     const submitBtn = document.getElementById('heroGlobalSearchBtn');
     if (submitBtn) {
-      submitBtn.textContent = `Search ${count} Live`;
+      submitBtn.textContent = 'Search';
     }
 
     const navTrigger = document.getElementById('globalSearchTrigger');
     if (navTrigger) {
       const tip = hasTotals
-        ? `Search across ${count} LIVE catalogs (${totalCtrls} controls) — Ctrl+K or /`
-        : `Search across ${count} LIVE catalogs — Ctrl+K or /`;
+        ? `Search across ${count} live catalogs (${totalCtrls} controls) — Ctrl+K or /`
+        : `Search across ${count} live catalogs — Ctrl+K or /`;
       navTrigger.title = tip;
       navTrigger.setAttribute('aria-label', tip);
     }
 
-    const metricVal = document.getElementById('heroMetricLiveCount');
-    const metricLbl = document.getElementById('heroMetricLiveList');
-    if (metricVal) metricVal.textContent = `${count} LIVE Catalogs`;
-    if (metricLbl) {
-      metricLbl.textContent = hasTotals
-        ? `${totalCtrls} indexed controls across ${breakdown}`
-        : `${breakdown} — auto-synced search scope`;
-    }
+    document.querySelectorAll('[data-fw-count-key]').forEach((el) => {
+      const cat = byKey[el.dataset.fwCountKey];
+      if (cat && cat.count != null) {
+        const unit = cat.key === 'MITRE' ? 'techniques' : 'controls';
+        el.textContent = `${Number(cat.count).toLocaleString()} ${unit}`;
+      }
+    });
+    document.querySelectorAll('[data-fw-count-pair]').forEach((el) => {
+      const keys = String(el.dataset.fwCountPair || '').split(',').map((k) => k.trim()).filter(Boolean);
+      const sum = keys.reduce((acc, k) => acc + (byKey[k] && byKey[k].count != null ? Number(byKey[k].count) : 0), 0);
+      if (sum > 0) el.textContent = `${sum.toLocaleString()} controls`;
+    });
 
     const modalSub = document.getElementById('gsModalSub');
     if (modalSub) modalSub.textContent = catalogSummaryText();
@@ -695,58 +701,54 @@
     if (scopeHost) {
       const { recent, popular } = getHighlights(meta);
       const showAll = state.showAllCatalogs || meta.catalogs.length <= 6;
-      const bodyHtml = showAll
-        ? `
-          <div class="hero-catalog-grid">
-            ${meta.catalogs.map((c) => renderCatalogTile(c, formatViewLabel(c.viewCount))).join('')}
-          </div>
-        `
-        : `
-          <div class="hero-highlight-split">
-            <div class="hero-highlight-col">
-              <div class="hero-highlight-head">
-                <span class="hero-highlight-title">Recently Added</span>
-                <span class="hero-highlight-note">Latest ${recent.length}</span>
-              </div>
-              <div class="hero-highlight-list">
-                ${recent.map((c) => renderCatalogTile(c, formatAddedShort(c.addedAt))).join('')}
-              </div>
+      scopeHost.classList.toggle('is-expanded', showAll);
+
+      if (showAll) {
+        scopeHost.innerHTML = `
+          <div class="snap-panel-card">
+            <div class="snap-panel-head">
+              <span class="snap-panel-title">All Live Catalogs (${Number(count)})</span>
+              <span class="snap-panel-note">${escapeHtml(breakdown)}</span>
             </div>
-            <div class="hero-highlight-col">
-              <div class="hero-highlight-head">
-                <span class="hero-highlight-title">Most Popular</span>
-                <span class="hero-highlight-note">Top ${popular.length} views</span>
+            <div class="hero-catalog-grid">
+              ${meta.catalogs.map((c) => renderCatalogTile(c, formatViewLabel(c.viewCount))).join('')}
+            </div>
+            ${meta.catalogs.length > 6 ? `
+              <div class="snap-panel-foot">
+                <button type="button" class="hero-tax-link" id="heroToggleAllBtn">Show Highlights (6)</button>
               </div>
-              <div class="hero-highlight-list">
-                ${popular.map((c) => renderCatalogTile(c, formatViewLabel(c.viewCount))).join('')}
-              </div>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        scopeHost.innerHTML = `
+          <div class="snap-panel-card">
+            <div class="snap-panel-head">
+              <span class="snap-panel-title">Recently Added</span>
+              <span class="snap-panel-note">Latest ${Number(recent.length)}</span>
+            </div>
+            <div class="hero-highlight-list">
+              ${recent.map((c) => renderCatalogTile(c, formatAddedShort(c.addedAt))).join('')}
+            </div>
+            <div class="snap-panel-foot">
+              <button type="button" class="hero-tax-link" id="heroToggleAllBtn">View All (${Number(count)})</button>
+            </div>
+          </div>
+          <div class="snap-panel-card">
+            <div class="snap-panel-head">
+              <span class="snap-panel-title">Most Viewed</span>
+              <span class="snap-panel-note">Top ${Number(popular.length)}</span>
+            </div>
+            <div class="hero-highlight-list">
+              ${popular.map((c) => renderCatalogTile(c, formatViewLabel(c.viewCount))).join('')}
+            </div>
+            <div class="snap-panel-foot">
+              <span class="snap-panel-note">Ctrl+K searches all catalogs</span>
             </div>
           </div>
         `;
+      }
 
-      const subText = showAll
-        ? `${breakdown} · showing all ${count} active catalogs`
-        : `${breakdown} · highlighting 3 newest & 3 most viewed`;
-
-      scopeHost.innerHTML = `
-        <div class="hero-live-panel-head">
-          <div>
-            <div class="hero-live-title-row">
-              <span class="hero-live-badge"><span class="live-dot" aria-hidden="true"></span> ${count} LIVE Searchable Catalogs</span>
-              ${hasTotals ? `<span class="hero-live-total">${totalCtrls} controls</span>` : ''}
-            </div>
-            <div class="hero-live-sub">${escapeHtml(subText)}</div>
-          </div>
-        </div>
-        ${bodyHtml}
-        <div class="hero-live-panel-foot">
-          <span>Press <kbd class="hero-kbd">Ctrl+K</kbd> anytime, or click a tile</span>
-          <div class="hero-foot-actions">
-            ${meta.catalogs.length > 6 ? `<button type="button" class="hero-tax-link" id="heroToggleAllBtn">${showAll ? 'Show Highlights (6)' : `View All (${count})`}</button><span class="hero-foot-sep" aria-hidden="true">&middot;</span>` : ''}
-            <button type="button" class="hero-tax-link" id="heroOpenTaxBtn">Full Taxonomy &rarr;</button>
-          </div>
-        </div>
-      `;
       scopeHost.querySelectorAll('[data-live-fw]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const fwKey = btn.dataset.liveFw;
@@ -769,13 +771,6 @@
         toggleBtn.addEventListener('click', () => {
           state.showAllCatalogs = !state.showAllCatalogs;
           renderHeroLiveScope(state.catalogMeta || meta);
-        });
-      }
-      const taxBtn = document.getElementById('heroOpenTaxBtn');
-      if (taxBtn) {
-        taxBtn.addEventListener('click', () => {
-          if (window.openFrameworksMegaMenu) window.openFrameworksMegaMenu();
-          else openSearchModal();
         });
       }
     }

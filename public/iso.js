@@ -1,6 +1,6 @@
 (function () {
   const API_BASE = window.API_BASE || '';
-  const { escapeHtml, highlightText, fetchJson, renderPagination } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson, renderPagination, filterByAlpha, applyAlphaBar } = window.NismHelpers;
 
   const iso = {
     initialized: false,
@@ -13,6 +13,7 @@
     category: '',
     levels: {},
     search: '',
+    alpha: '',
     limit: 50,
     offset: 0,
   };
@@ -124,7 +125,7 @@
     const activeLevels = Object.keys(iso.levels).filter((l) => iso.levels[l]);
     const terms = iso.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    const filtered = iso.items.filter((c) => {
+    const baseFiltered = iso.items.filter((c) => {
       if (iso.standard && c.standard !== iso.standard) return false;
       if (iso.category && c.category !== iso.category) return false;
       if (activeLevels.length && !activeLevels.some((l) => (c.levels || []).includes(l))) return false;
@@ -138,6 +139,25 @@
       return true;
     });
 
+    const getAlphaText = (c) => c.title || c.description || c.id;
+    const listEl = document.getElementById('isoList');
+    const pagerEl = document.getElementById('isoPager');
+    applyAlphaBar({
+      listEl,
+      barId: 'isoAlphaBar',
+      totalUnfiltered: iso.items.length,
+      itemsForCounts: baseFiltered,
+      selected: iso.alpha,
+      getText: getAlphaText,
+      onSelect: (nextAlpha) => {
+        iso.alpha = nextAlpha;
+        iso.offset = 0;
+        renderIsoList();
+      },
+    });
+
+    const filtered = filterByAlpha(baseFiltered, iso.alpha, getAlphaText);
+
     const total = filtered.length;
     if (iso.offset >= total) iso.offset = 0;
     const pageSlice = filtered.slice(iso.offset, iso.offset + iso.limit);
@@ -147,9 +167,6 @@
     document.getElementById('isoMatchCount').innerHTML = total > 0
       ? `Showing <b>${startNum}&ndash;${endNum}</b> of <b>${total}</b> matching ISO controls &amp; clauses`
       : 'Showing <b>0</b> matching ISO controls &amp; clauses';
-
-    const listEl = document.getElementById('isoList');
-    const pagerEl = document.getElementById('isoPager');
 
     if (!filtered.length) {
       listEl.innerHTML = '<div class="empty">No ISO 27001/27002 controls match the selected filters.</div>';

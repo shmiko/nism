@@ -1,6 +1,6 @@
 (function () {
   const API_BASE = window.API_BASE || '';
-  const { escapeHtml, highlightText, fetchJson, renderPagination } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson, renderPagination, filterByAlpha, applyAlphaBar } = window.NismHelpers;
 
   const cis = {
     initialized: false,
@@ -13,6 +13,7 @@
     category: '',
     levels: {},
     search: '',
+    alpha: '',
     limit: 50,
     offset: 0,
   };
@@ -132,7 +133,7 @@
     const activeLevels = Object.keys(cis.levels).filter((l) => cis.levels[l]);
     const terms = cis.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    const filtered = cis.items.filter((c) => {
+    const baseFiltered = cis.items.filter((c) => {
       if (cis.standard && c.standard !== cis.standard) return false;
       if (cis.category && c.category !== cis.category) return false;
       if (activeLevels.length && !activeLevels.some((l) => (c.levels || []).includes(l))) return false;
@@ -146,6 +147,25 @@
       return true;
     });
 
+    const getAlphaText = (c) => c.title || c.description || c.id;
+    const listEl = document.getElementById('cisList');
+    const pagerEl = document.getElementById('cisPager');
+    applyAlphaBar({
+      listEl,
+      barId: 'cisAlphaBar',
+      totalUnfiltered: cis.items.length,
+      itemsForCounts: baseFiltered,
+      selected: cis.alpha,
+      getText: getAlphaText,
+      onSelect: (nextAlpha) => {
+        cis.alpha = nextAlpha;
+        cis.offset = 0;
+        renderCisList();
+      },
+    });
+
+    const filtered = filterByAlpha(baseFiltered, cis.alpha, getAlphaText);
+
     const total = filtered.length;
     if (cis.offset >= total) cis.offset = 0;
     const pageSlice = filtered.slice(cis.offset, cis.offset + cis.limit);
@@ -155,9 +175,6 @@
     document.getElementById('cisMatchCount').innerHTML = total > 0
       ? `Showing <b>${Number(startNum)}&ndash;${Number(endNum)}</b> of <b>${Number(total)}</b> matching CIS Controls v8 safeguards`
       : 'Showing <b>0</b> matching CIS Controls v8 safeguards';
-
-    const listEl = document.getElementById('cisList');
-    const pagerEl = document.getElementById('cisPager');
 
     if (!filtered.length) {
       listEl.innerHTML = '<div class="empty">No CIS Controls v8 safeguards match the selected filters.</div>';

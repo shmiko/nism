@@ -16,7 +16,7 @@
     statuses: { added: true, updated: true, removed: true, original: false, nochange: false },
     markings: { NC: true, OS: true, P: true, S: true, TS: true },
     maturities: { ML1: false, ML2: false, ML3: false },
-    guideline: '', search: '',
+    guideline: '', search: '', alpha: '',
     limit: 50, offset: 0, totalMatched: 0,
     controller: null, searchTimer: null, filterTimer: null,
   };
@@ -128,22 +128,25 @@
 
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
-        if (currentPage > 1 && opts.onPageChange) {
-          opts.onPageChange(Math.max(0, (currentPage - 2) * limit));
-        }
+        if (currentPage <= 1) return;
+        const nextOffset = Math.max(0, (currentPage - 2) * limit);
+        if (opts.onPageChange) opts.onPageChange(nextOffset);
+        else if (opts.onChange) opts.onChange(nextOffset, limit);
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        if (currentPage < totalPages && opts.onPageChange) {
-          opts.onPageChange(currentPage * limit);
-        }
+        if (currentPage >= totalPages) return;
+        const nextOffset = currentPage * limit;
+        if (opts.onPageChange) opts.onPageChange(nextOffset);
+        else if (opts.onChange) opts.onChange(nextOffset, limit);
       });
     }
     if (sizeSel) {
       sizeSel.addEventListener('change', (e) => {
         const nextLimit = parseInt(e.target.value, 10) || 50;
         if (opts.onLimitChange) opts.onLimitChange(nextLimit);
+        else if (opts.onChange) opts.onChange(0, nextLimit);
       });
     }
   }
@@ -228,7 +231,8 @@
     const maturitiesVal = getMaturitiesQueryValue();
     const extraParams =
       (markingsVal ? `&classifications=${encodeURIComponent(markingsVal)}` : '') +
-      (maturitiesVal ? `&maturities=${encodeURIComponent(maturitiesVal)}` : '');
+      (maturitiesVal ? `&maturities=${encodeURIComponent(maturitiesVal)}` : '') +
+      (state.alpha ? `&alpha=${encodeURIComponent(state.alpha)}` : '');
 
     document.getElementById('exportCurrentBtn').href =
       `${API_BASE}/v1/export.csv?release=${encodeURIComponent(state.toRelease)}&q=${encodeURIComponent(state.search)}&guideline=${encodeURIComponent(state.guideline)}&exactGuideline=true${extraParams}`;
@@ -279,6 +283,7 @@
     if (markingsVal) params.set('classifications', markingsVal);
     const maturitiesVal = getMaturitiesQueryValue();
     if (maturitiesVal) params.set('maturities', maturitiesVal);
+    if (state.alpha) params.set('alpha', state.alpha);
 
     if (state.fromRelease) {
       params.set('from', state.fromRelease);
@@ -324,6 +329,19 @@
 
     const listEl = document.getElementById('controlsList');
     const pagerEl = document.getElementById('controlsPager');
+    const toMeta = state.releases.find((r) => r.release === state.toRelease);
+    if (window.NismHelpers && window.NismHelpers.applyAlphaBar) {
+      window.NismHelpers.applyAlphaBar({
+        listEl,
+        barId: 'ismAlphaBar',
+        totalUnfiltered: toMeta ? Number(toMeta.totalControls) : total,
+        selected: state.alpha,
+        onSelect: (nextAlpha) => {
+          state.alpha = nextAlpha;
+          scheduleReload(true);
+        },
+      });
+    }
 
     if (!state.items.length) {
       listEl.innerHTML = '<div class="empty">No controls match the selected filters.</div>';

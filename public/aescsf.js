@@ -1,6 +1,6 @@
 (function () {
   const API_BASE = window.API_BASE || '';
-  const { escapeHtml, highlightText, fetchJson } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson, filterByAlpha, applyAlphaBar } = window.NismHelpers;
 
   const aescsf = {
     initialized: false,
@@ -13,6 +13,7 @@
     mils: { 'MIL-1': false, 'MIL-2': false, 'MIL-3': false },
     profiles: { 'SP-1': false, 'SP-2': false, 'SP-3': false },
     search: '',
+    alpha: '',
     renderLimit: 200,
   };
 
@@ -111,7 +112,7 @@
 
     const terms = aescsf.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    const filtered = aescsf.items.filter((c) => {
+    const baseFiltered = aescsf.items.filter((c) => {
       if (aescsf.domain && c.domain !== aescsf.domain) return false;
       if (aescsf.type && c.type !== aescsf.type) return false;
       if (activeMils.length && !activeMils.includes(c.mil)) return false;
@@ -126,10 +127,27 @@
       return true;
     });
 
+    const getAlphaText = (c) => c.title || c.description || c.id;
+    const listEl = document.getElementById('aescsfList');
+    applyAlphaBar({
+      listEl,
+      barId: 'aescsfAlphaBar',
+      totalUnfiltered: aescsf.items.length,
+      itemsForCounts: baseFiltered,
+      selected: aescsf.alpha,
+      getText: getAlphaText,
+      onSelect: (nextAlpha) => {
+        aescsf.alpha = nextAlpha;
+        aescsf.renderLimit = 200;
+        renderAescsfList();
+      },
+    });
+
+    const filtered = filterByAlpha(baseFiltered, aescsf.alpha, getAlphaText);
+
     document.getElementById('aescsfMatchCount').innerHTML =
       `Showing <b>${Math.min(filtered.length, aescsf.renderLimit)}</b> of <b>${filtered.length}</b> matching AESCSF items`;
 
-    const listEl = document.getElementById('aescsfList');
     if (!filtered.length) {
       listEl.innerHTML = '<div class="empty">No AESCSF practices or anti-patterns match the selected filters.</div>';
       document.getElementById('aescsfShowAllBtn').style.display = 'none';

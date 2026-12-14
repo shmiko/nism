@@ -30,10 +30,60 @@ document.addEventListener('DOMContentLoaded', function () {
   if (document.getElementById('introApiDocsBtn')) document.getElementById('introApiDocsBtn').href = apiBase + '/api';
   if (document.getElementById('introDroneBtn')) document.getElementById('introDroneBtn').href = apiBase + '/drone';
   if (document.getElementById('introHeroDroneBtn')) document.getElementById('introHeroDroneBtn').href = apiBase + '/drone';
+  if (document.getElementById('snapOscalBtn')) document.getElementById('snapOscalBtn').href = apiBase + '/oscal/';
+
+  var snapTaxBtn = document.getElementById('snapOpenAllTaxBtn');
+  if (snapTaxBtn) {
+    snapTaxBtn.addEventListener('click', function () {
+      if (window.openFrameworksMegaMenu) window.openFrameworksMegaMenu();
+      else if (window.openGlobalSearch) window.openGlobalSearch();
+    });
+  }
+
+  var snapCatTabs = document.getElementById('snapFwCatTabs');
+  var snapFwFilter = document.getElementById('snapFwFilter');
+  var snapFwGrid = document.getElementById('snapFwGrid');
+  var snapFwEmpty = document.getElementById('snapFwEmpty');
+  var activeSnapCat = 'all';
+
+  function applySnapDirectoryFilter() {
+    if (!snapFwGrid) return;
+    var q = (snapFwFilter ? snapFwFilter.value : '').trim().toLowerCase();
+    var terms = q ? q.split(/\s+/).filter(Boolean) : [];
+    var cards = snapFwGrid.querySelectorAll('.snap-fw-card');
+    var visible = 0;
+    cards.forEach(function (card) {
+      var cats = String(card.dataset.fwcat || '').split(/\s+/).filter(Boolean);
+      var catOk = activeSnapCat === 'all' || cats.indexOf(activeSnapCat) !== -1;
+      var hay = ((card.dataset.fwsearch || '') + ' ' + (card.textContent || '')).toLowerCase();
+      var textOk = !terms.length || terms.every(function (t) { return hay.indexOf(t) !== -1; });
+      var show = catOk && textOk;
+      card.style.display = show ? '' : 'none';
+      if (show) visible += 1;
+    });
+    if (snapFwEmpty) snapFwEmpty.style.display = visible === 0 ? '' : 'none';
+  }
+
+  if (snapCatTabs) {
+    snapCatTabs.querySelectorAll('[data-fwcat]').forEach(function (tabBtn) {
+      tabBtn.addEventListener('click', function () {
+        activeSnapCat = tabBtn.dataset.fwcat || 'all';
+        snapCatTabs.querySelectorAll('[data-fwcat]').forEach(function (btn) {
+          var isOn = btn === tabBtn;
+          btn.classList.toggle('is-active', isOn);
+          btn.setAttribute('aria-selected', isOn ? 'true' : 'false');
+        });
+        applySnapDirectoryFilter();
+      });
+    });
+  }
+  if (snapFwFilter) {
+    snapFwFilter.addEventListener('input', applySnapDirectoryFilter);
+  }
 
   // 2. Built-in DISP explorer (Essential Eight & AESCSF use e8.js & aescsf.js)
   var fwState = {
-    disp: { loaded: false, bound: false, items: [], pillar: '', levels: {}, search: '' }
+    disp: { loaded: false, bound: false, items: [], pillar: '', levels: {}, search: '', alpha: '' }
   };
 
   function renderDispList() {
@@ -41,7 +91,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var st = fwState.disp;
     var activeLvls = Object.keys(st.levels).filter(function (k) { return st.levels[k]; });
     var terms = st.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    var filtered = st.items.filter(function (r) {
+    var baseFiltered = st.items.filter(function (r) {
       if (st.pillar && r.pillarName !== st.pillar) return false;
       if (activeLvls.length && !activeLvls.includes(r.level)) return false;
       if (terms.length) {
@@ -50,8 +100,21 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       return true;
     });
-    document.getElementById('dispMatchCount').innerHTML = 'Showing <b>' + filtered.length + '</b> of <b>' + st.items.length + '</b> DISP requirements';
+    var getAlphaText = function (r) { return r.title || r.description || r.id; };
     var listEl = document.getElementById('dispList');
+    if (H && H.applyAlphaBar) {
+      H.applyAlphaBar({
+        listEl: listEl,
+        barId: 'dispAlphaBar',
+        totalUnfiltered: st.items.length,
+        itemsForCounts: baseFiltered,
+        selected: st.alpha,
+        getText: getAlphaText,
+        onSelect: function (nextAlpha) { st.alpha = nextAlpha; renderDispList(); },
+      });
+    }
+    var filtered = H && H.filterByAlpha ? H.filterByAlpha(baseFiltered, st.alpha, getAlphaText) : baseFiltered;
+    document.getElementById('dispMatchCount').innerHTML = 'Showing <b>' + filtered.length + '</b> of <b>' + st.items.length + '</b> DISP requirements';
     if (!filtered.length) {
       listEl.innerHTML = '<div class="empty">No DISP requirements match the selected filters.</div>';
       return;
@@ -287,7 +350,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // 5. Load script files sequentially (always advance idx to avoid infinite loops)
   var files = [
-    'explorer.js', 'megaMenu.js', 'globalSearch.js', 'filterReset.js', 'cardActions.js', 'homeReadiness.js', 'vendor/qrcode.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
+    'explorer.js', 'alphaFilter.js', 'megaMenu.js', 'globalSearch.js', 'filterReset.js', 'cardActions.js', 'homeReadiness.js', 'vendor/qrcode.js', 'authUi.js', 'soaDashboard.js', 'mappingsUi.js',
     'raidUi.js', 'soa.js', 'e8.js', 'pspf.js', 'nist.js', 'fips.js', 'aescsf.js', 'nato.js', 'mitre.js', 'irap.js', 'soc2.js', 'cps234.js', 'iso.js', 'zta.js', 'asvs.js', 'cis.js', 'glossary.js', 'reports.js', 'guideWizard.js'
   ];
   var loadedFiles = 0;
@@ -304,7 +367,7 @@ document.addEventListener('DOMContentLoaded', function () {
   files.forEach(function (file) {
     var script = document.createElement('script');
     script.async = false;
-    script.src = apiBase + '/ui-assets/' + file + '?v=82';
+    script.src = apiBase + '/ui-assets/' + file + '?v=84';
     script.onload = onScriptSettled;
     script.onerror = onScriptSettled;
     document.body.appendChild(script);

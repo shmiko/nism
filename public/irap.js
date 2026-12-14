@@ -1,6 +1,6 @@
 (function () {
   const API_BASE = window.API_BASE || '';
-  const { escapeHtml, highlightText, fetchJson, renderPagination } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson, renderPagination, filterByAlpha, applyAlphaBar } = window.NismHelpers;
 
   const irap = {
     initialized: false,
@@ -13,6 +13,7 @@
     category: '',
     levels: {},
     search: '',
+    alpha: '',
     limit: 50,
     offset: 0,
   };
@@ -124,7 +125,7 @@
     const activeLevels = Object.keys(irap.levels).filter((l) => irap.levels[l]);
     const terms = irap.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    const filtered = irap.items.filter((c) => {
+    const baseFiltered = irap.items.filter((c) => {
       if (irap.standard && c.standard !== irap.standard) return false;
       if (irap.category && c.category !== irap.category) return false;
       if (activeLevels.length && !activeLevels.some((l) => (c.levels || []).includes(l))) return false;
@@ -138,6 +139,25 @@
       return true;
     });
 
+    const getAlphaText = (c) => c.title || c.description || c.id;
+    const listEl = document.getElementById('irapList');
+    const pagerEl = document.getElementById('irapPager');
+    applyAlphaBar({
+      listEl,
+      barId: 'irapAlphaBar',
+      totalUnfiltered: irap.items.length,
+      itemsForCounts: baseFiltered,
+      selected: irap.alpha,
+      getText: getAlphaText,
+      onSelect: (nextAlpha) => {
+        irap.alpha = nextAlpha;
+        irap.offset = 0;
+        renderIrapList();
+      },
+    });
+
+    const filtered = filterByAlpha(baseFiltered, irap.alpha, getAlphaText);
+
     const total = filtered.length;
     if (irap.offset >= total) irap.offset = 0;
     const pageSlice = filtered.slice(irap.offset, irap.offset + irap.limit);
@@ -147,9 +167,6 @@
     document.getElementById('irapMatchCount').innerHTML = total > 0
       ? `Showing <b>${startNum}&ndash;${endNum}</b> of <b>${total}</b> matching IRAP items`
       : 'Showing <b>0</b> matching IRAP items';
-
-    const listEl = document.getElementById('irapList');
-    const pagerEl = document.getElementById('irapPager');
 
     if (!filtered.length) {
       listEl.innerHTML = '<div class="empty">No IRAP requirements match the selected filters.</div>';

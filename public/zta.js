@@ -1,6 +1,6 @@
 (function () {
   const API_BASE = window.API_BASE || '';
-  const { escapeHtml, highlightText, fetchJson, renderPagination } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson, renderPagination, filterByAlpha, applyAlphaBar } = window.NismHelpers;
 
   const zta = {
     initialized: false,
@@ -13,6 +13,7 @@
     category: '',
     levels: {},
     search: '',
+    alpha: '',
     limit: 50,
     offset: 0,
   };
@@ -124,7 +125,7 @@
     const activeLevels = Object.keys(zta.levels).filter((l) => zta.levels[l]);
     const terms = zta.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    const filtered = zta.items.filter((c) => {
+    const baseFiltered = zta.items.filter((c) => {
       if (zta.standard && c.standard !== zta.standard) return false;
       if (zta.category && c.category !== zta.category) return false;
       if (activeLevels.length && !activeLevels.some((l) => (c.levels || []).includes(l))) return false;
@@ -138,6 +139,25 @@
       return true;
     });
 
+    const getAlphaText = (c) => c.title || c.description || c.id;
+    const listEl = document.getElementById('ztaList');
+    const pagerEl = document.getElementById('ztaPager');
+    applyAlphaBar({
+      listEl,
+      barId: 'ztaAlphaBar',
+      totalUnfiltered: zta.items.length,
+      itemsForCounts: baseFiltered,
+      selected: zta.alpha,
+      getText: getAlphaText,
+      onSelect: (nextAlpha) => {
+        zta.alpha = nextAlpha;
+        zta.offset = 0;
+        renderZtaList();
+      },
+    });
+
+    const filtered = filterByAlpha(baseFiltered, zta.alpha, getAlphaText);
+
     const total = filtered.length;
     if (zta.offset >= total) zta.offset = 0;
     const pageSlice = filtered.slice(zta.offset, zta.offset + zta.limit);
@@ -147,9 +167,6 @@
     document.getElementById('ztaMatchCount').innerHTML = total > 0
       ? `Showing <b>${startNum}&ndash;${endNum}</b> of <b>${total}</b> matching NIST SP 800-207 items`
       : 'Showing <b>0</b> matching NIST SP 800-207 items';
-
-    const listEl = document.getElementById('ztaList');
-    const pagerEl = document.getElementById('ztaPager');
 
     if (!filtered.length) {
       listEl.innerHTML = '<div class="empty">No NIST SP 800-207 items match the selected filters.</div>';

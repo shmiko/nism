@@ -1,6 +1,6 @@
 (function () {
   const API_BASE = window.API_BASE || '';
-  const { escapeHtml, highlightText, fetchJson } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson, filterByAlpha, applyAlphaBar } = window.NismHelpers;
 
   const e8 = {
     initialized: false,
@@ -16,6 +16,7 @@
     functions: {},
     levels: {},
     search: '',
+    alpha: '',
     renderLimit: 200,
   };
 
@@ -39,6 +40,7 @@
         e8.chapter = '';
         e8.functions = {};
         e8.levels = {};
+        e8.alpha = '';
         document.getElementById('e8Release').value = nextRel;
         loadE8Data();
       });
@@ -190,7 +192,7 @@
 
     const terms = e8.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    const filtered = e8.items.filter((c) => {
+    const baseFiltered = e8.items.filter((c) => {
       if (e8.isEssentials) {
         if (e8.chapter && c.chapter !== e8.chapter) return false;
         if (e8.strategy && c.domain !== e8.strategy) return false;
@@ -210,11 +212,28 @@
       return true;
     });
 
+    const getAlphaText = (c) => c.title || c.description || c.id;
+    const listEl = document.getElementById('e8List');
+    applyAlphaBar({
+      listEl,
+      barId: 'e8AlphaBar',
+      totalUnfiltered: e8.items.length,
+      itemsForCounts: baseFiltered,
+      selected: e8.alpha,
+      getText: getAlphaText,
+      onSelect: (nextAlpha) => {
+        e8.alpha = nextAlpha;
+        e8.renderLimit = 200;
+        renderE8List();
+      },
+    });
+
+    const filtered = filterByAlpha(baseFiltered, e8.alpha, getAlphaText);
+
     const itemNoun = e8.isEssentials ? 'ASD Essentials actions' : 'Essential Eight requirements';
     document.getElementById('e8MatchCount').innerHTML =
       `Showing <b>${Math.min(filtered.length, e8.renderLimit)}</b> of <b>${filtered.length}</b> matching ${itemNoun}`;
 
-    const listEl = document.getElementById('e8List');
     if (!filtered.length) {
       listEl.innerHTML = `<div class="empty">No ${itemNoun} match the selected filters.</div>`;
       document.getElementById('e8ShowAllBtn').style.display = 'none';

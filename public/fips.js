@@ -1,6 +1,6 @@
 (function () {
   const API_BASE = window.API_BASE || '';
-  const { escapeHtml, highlightText, fetchJson } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson, filterByAlpha, applyAlphaBar } = window.NismHelpers;
 
   const fips = {
     initialized: false,
@@ -13,6 +13,7 @@
     category: '',
     levels: {},
     search: '',
+    alpha: '',
     renderLimit: 200,
   };
 
@@ -120,7 +121,7 @@
     const activeLevels = Object.keys(fips.levels).filter((l) => fips.levels[l]);
     const terms = fips.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    const filtered = fips.items.filter((c) => {
+    const baseFiltered = fips.items.filter((c) => {
       if (fips.standard && c.standard !== fips.standard) return false;
       if (fips.category && c.category !== fips.category) return false;
       if (activeLevels.length && !activeLevels.some((l) => (c.levels || []).includes(l))) return false;
@@ -134,10 +135,27 @@
       return true;
     });
 
+    const getAlphaText = (c) => c.title || c.description || c.id;
+    const listEl = document.getElementById('fipsList');
+    applyAlphaBar({
+      listEl,
+      barId: 'fipsAlphaBar',
+      totalUnfiltered: fips.items.length,
+      itemsForCounts: baseFiltered,
+      selected: fips.alpha,
+      getText: getAlphaText,
+      onSelect: (nextAlpha) => {
+        fips.alpha = nextAlpha;
+        fips.renderLimit = 200;
+        renderFipsList();
+      },
+    });
+
+    const filtered = filterByAlpha(baseFiltered, fips.alpha, getAlphaText);
+
     document.getElementById('fipsMatchCount').innerHTML =
       `Showing <b>${Math.min(filtered.length, fips.renderLimit)}</b> of <b>${filtered.length}</b> matching FIPS items`;
 
-    const listEl = document.getElementById('fipsList');
     if (!filtered.length) {
       listEl.innerHTML = '<div class="empty">No FIPS requirements match the selected filters.</div>';
       document.getElementById('fipsShowAllBtn').style.display = 'none';

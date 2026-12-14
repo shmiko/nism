@@ -1,6 +1,6 @@
 (function () {
   const API_BASE = window.API_BASE || '';
-  const { escapeHtml, highlightText, fetchJson } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson, filterByAlpha, applyAlphaBar } = window.NismHelpers;
 
   const MARKINGS = ['NC', 'OS', 'P', 'S', 'TS'];
   const ENTITIES = [
@@ -23,6 +23,7 @@
     entities: { ALL: true, NCE: true, CCE: true },
     section: '',
     search: '',
+    alpha: '',
     renderLimit: 250,
   };
 
@@ -135,7 +136,7 @@
     const activeEntities = new Set(Object.keys(pspf.entities).filter((k) => pspf.entities[k]));
     const terms = pspf.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    const filtered = pspf.items.filter((item) => {
+    const baseFiltered = pspf.items.filter((item) => {
       if (pspf.fromRelease && !pspf.statuses[item.status]) return false;
       if (pspf.domains[item.domain] === false) return false;
       if (pspf.section && item.section !== pspf.section) return false;
@@ -155,8 +156,24 @@
       return true;
     });
 
-    document.getElementById('pspfMatchCount').innerHTML = `Showing <b>${Math.min(filtered.length, pspf.renderLimit)}</b> of <b>${filtered.length}</b> matching requirements`;
+    const getAlphaText = (r) => (r.new && r.new.description) || (r.old && r.old.description) || r.section || r.id;
     const listEl = document.getElementById('pspfList');
+    applyAlphaBar({
+      listEl,
+      barId: 'pspfAlphaBar',
+      totalUnfiltered: pspf.items.length,
+      itemsForCounts: baseFiltered,
+      selected: pspf.alpha,
+      getText: getAlphaText,
+      onSelect: (nextAlpha) => {
+        pspf.alpha = nextAlpha;
+        renderPspfList();
+      },
+    });
+
+    const filtered = filterByAlpha(baseFiltered, pspf.alpha, getAlphaText);
+
+    document.getElementById('pspfMatchCount').innerHTML = `Showing <b>${Math.min(filtered.length, pspf.renderLimit)}</b> of <b>${filtered.length}</b> matching requirements`;
     if (!filtered.length) {
       listEl.innerHTML = '<div class="empty">No PSPF requirements match the selected filters.</div>';
       return;

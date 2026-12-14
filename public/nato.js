@@ -1,6 +1,6 @@
 (function () {
   const API_BASE = window.API_BASE || '';
-  const { escapeHtml, highlightText, fetchJson } = window.NismHelpers;
+  const { escapeHtml, highlightText, fetchJson, filterByAlpha, applyAlphaBar } = window.NismHelpers;
 
   const nato = {
     initialized: false,
@@ -13,6 +13,7 @@
     category: '',
     levels: {},
     search: '',
+    alpha: '',
     renderLimit: 200,
   };
 
@@ -120,7 +121,7 @@
     const activeLevels = Object.keys(nato.levels).filter((l) => nato.levels[l]);
     const terms = nato.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    const filtered = nato.items.filter((c) => {
+    const baseFiltered = nato.items.filter((c) => {
       if (nato.standard && c.standard !== nato.standard) return false;
       if (nato.category && c.category !== nato.category) return false;
       if (activeLevels.length && !activeLevels.some((l) => (c.levels || []).includes(l))) return false;
@@ -134,10 +135,27 @@
       return true;
     });
 
+    const getAlphaText = (c) => c.title || c.description || c.id;
+    const listEl = document.getElementById('natoList');
+    applyAlphaBar({
+      listEl,
+      barId: 'natoAlphaBar',
+      totalUnfiltered: nato.items.length,
+      itemsForCounts: baseFiltered,
+      selected: nato.alpha,
+      getText: getAlphaText,
+      onSelect: (nextAlpha) => {
+        nato.alpha = nextAlpha;
+        nato.renderLimit = 200;
+        renderNatoList();
+      },
+    });
+
+    const filtered = filterByAlpha(baseFiltered, nato.alpha, getAlphaText);
+
     document.getElementById('natoMatchCount').innerHTML =
       `Showing <b>${Math.min(filtered.length, nato.renderLimit)}</b> of <b>${filtered.length}</b> matching NATO requirements`;
 
-    const listEl = document.getElementById('natoList');
     if (!filtered.length) {
       listEl.innerHTML = '<div class="empty">No NATO requirements match the selected filters.</div>';
       document.getElementById('natoShowAllBtn').style.display = 'none';
