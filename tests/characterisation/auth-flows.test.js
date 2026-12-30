@@ -223,8 +223,10 @@ async function runFlows(baseUrl) {
   await call('glossary delete term (signed in)', 'DELETE', '/v1/glossary/terms/ZZTEST', { token });
   // ---- Public writes backed by the DB (no auth required) ----
   await call('catalog view invalid', 'POST', '/v1/search/catalogs/view', { body: { catalog: 'NOPE' } });
-  await call('catalog view NIST', 'POST', '/v1/search/catalogs/view', { body: { catalog: 'nist' } });
+  // NIST last: popular sorts by view time (whole seconds), then size, so NIST comes first
+  // whether or not the clock ticks over between the two views.
   await call('catalog view by tab', 'POST', '/v1/search/catalogs/view', { body: { tab: 'e8', release: '2024' } });
+  await call('catalog view NIST', 'POST', '/v1/search/catalogs/view', { body: { catalog: 'nist' } });
   await call('catalogs after views', 'GET', '/v1/search/catalogs');
 
   // ---- Logout ----
