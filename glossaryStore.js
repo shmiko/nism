@@ -9,7 +9,7 @@ const SEED_TERMS = [
     category: "Governance & Risk",
     definition: "A systematic approach to managing sensitive company information so that it remains secure, encompassing people, processes, and IT systems as codified in ISO/IEC 27001.",
     frameworks: ["ISO", "ISM", "NIST"],
-    sampleContext: "Clause 4.4: The organization shall establish, implement, maintain and continually improve an ISMS.",
+    sampleContext: "ISO/IEC 27001:2022 clause 4.4.",
     source: "Standard"
   },
   {
@@ -29,7 +29,7 @@ const SEED_TERMS = [
     category: "Identity & Access",
     definition: "Cybersecurity strategies and technologies that control, monitor, secure, and audit all human and non-human identities possessing elevated administrative permissions across an enterprise.",
     frameworks: ["E8", "ISM", "NIST", "ISO", "SOC2"],
-    sampleContext: "ISO 27002 Control 8.2: The allocation and use of privileged access rights shall be restricted and managed.",
+    sampleContext: "ISO/IEC 27002:2022 control 8.2.",
     source: "Standard"
   },
   {
@@ -39,7 +39,7 @@ const SEED_TERMS = [
     category: "Governance & Risk",
     definition: "A mandatory document in ISO/IEC 27001 that identifies the controls selected from Annex A, justifies their inclusion, states their implementation status, and justifies any exclusions.",
     frameworks: ["ISO", "PSPF", "DISP"],
-    sampleContext: "ISO 27001 Clause 6.1.3(d): Produce a Statement of Applicability that contains the necessary controls.",
+    sampleContext: "ISO/IEC 27001:2022 clause 6.1.3.",
     source: "Standard"
   },
   {
@@ -59,7 +59,7 @@ const SEED_TERMS = [
     category: "Incident & Resilience",
     definition: "A security solution that aggregates, correlates, and analyzes log and event data from multiple enterprise sources to provide real-time threat monitoring, event correlation, and incident investigation.",
     frameworks: ["ISM", "NIST", "ISO", "SOC2", "CPS234"],
-    sampleContext: "ISO 27002 Control 8.15 & 8.16: Event logging and centralized monitoring activities.",
+    sampleContext: "ISO/IEC 27002:2022 controls 8.15 and 8.16.",
     source: "Standard"
   },
   {
@@ -89,7 +89,7 @@ const SEED_TERMS = [
     category: "Incident & Resilience",
     definition: "The maximum acceptable amount of time that a computer, system, network, or application can be down after an unplanned disruption before significant business harm occurs.",
     frameworks: ["ISO", "CPS234", "NIST"],
-    sampleContext: "ISO 27002 Control 5.30: ICT readiness for business continuity based on RTO and RPO targets.",
+    sampleContext: "ISO/IEC 27002:2022 control 5.30.",
     source: "Standard"
   },
   {
@@ -119,7 +119,7 @@ const SEED_TERMS = [
     category: "Threat Intelligence",
     definition: "Evidence-based knowledge, including context, mechanisms, indicators, implications, and action-oriented advice, about an existing or emerging menace or hazard to assets.",
     frameworks: ["ISO", "MITRE", "ISM", "CPS234"],
-    sampleContext: "ISO 27002 Control 5.7: Threat intelligence collection and analysis.",
+    sampleContext: "ISO/IEC 27002:2022 control 5.7.",
     source: "Standard"
   },
   {
@@ -229,7 +229,7 @@ const SEED_TERMS = [
     category: "Data Protection & Privacy",
     definition: "Any representation of information that permits the identity of an individual to whom the information applies to be reasonably inferred by either direct or indirect means.",
     frameworks: ["ISO", "SOC2", "CPS234", "PSPF"],
-    sampleContext: "ISO 27002 Control 5.34 and Privacy Act 1988: Protection of PII and privacy notices.",
+    sampleContext: "ISO/IEC 27002:2022 control 5.34; Privacy Act 1988.",
     source: "Standard"
   },
   {
@@ -237,7 +237,7 @@ const SEED_TERMS = [
     term: "PIMS",
     expansion: "Privacy Information Management System",
     category: "Data Protection & Privacy",
-    definition: "An extension to an ISO/IEC 27001 ISMS that specifies requirements and provides guidance for establishing, implementing, maintaining and continually improving privacy management under ISO/IEC 27701.",
+    definition: "A management system for handling personal information responsibly, often run alongside an ISO/IEC 27001 ISMS. ISO/IEC 27701 is the related standard.",
     frameworks: ["ISO", "SOC2"],
     sampleContext: "ISO/IEC 27701 PIMS guidance for PII controllers and processors.",
     source: "Standard"
@@ -249,7 +249,7 @@ const SEED_TERMS = [
     category: "Data Protection & Privacy",
     definition: "A set of tools and processes used to ensure that sensitive data is not lost, misused, or accessed by unauthorized users, monitoring data in use, in motion, and at rest.",
     frameworks: ["ISO", "ISM", "NIST"],
-    sampleContext: "ISO 27002 Control 8.12: Data leakage prevention measures applied to systems and networks.",
+    sampleContext: "ISO/IEC 27002:2022 control 8.12.",
     source: "Standard"
   },
   {
@@ -259,7 +259,7 @@ const SEED_TERMS = [
     category: "Application Security",
     definition: "A white-box testing methodology that analyzes source code, bytecode, or binaries for security vulnerabilities and coding defects without executing the application.",
     frameworks: ["ISO", "ISM", "NIST"],
-    sampleContext: "ISO 27002 Control 8.28: Automated secure coding checks in CI/CD pipeline pre-merge.",
+    sampleContext: "ISO/IEC 27002:2022 control 8.28.",
     source: "Standard"
   },
   {
@@ -269,7 +269,7 @@ const SEED_TERMS = [
     category: "Application Security",
     definition: "A black-box security testing methodology in which an application is tested in its running state from the outside without insight into internal source code.",
     frameworks: ["ISO", "ISM", "NIST"],
-    sampleContext: "ISO 27002 Control 8.29: Automated dynamic penetration scans of staging environments.",
+    sampleContext: "ISO/IEC 27002:2022 control 8.29.",
     source: "Standard"
   },
   {
@@ -279,7 +279,7 @@ const SEED_TERMS = [
     category: "Cloud & Supply Chain",
     definition: "A formal machine-readable inventory of software components, open-source libraries, and dependencies present in a software artifact and their hierarchical supply chain relationships.",
     frameworks: ["ISO", "NIST", "ISM"],
-    sampleContext: "ISO 27002 Control 5.21 & US Executive Order 14028: Tracking component vulnerabilities.",
+    sampleContext: "ISO/IEC 27002:2022 control 5.21; US Executive Order 14028.",
     source: "Standard"
   },
   {
@@ -409,7 +409,7 @@ const SEED_TERMS = [
     category: "Governance & Risk",
     definition: "A quantifiable measure of performance over time for a specific objective, such as mean time to detect (MTTD) or training completion rates.",
     frameworks: ["ISO", "SOC2"],
-    sampleContext: "ISO 27001 Clause 9.1: Monitoring and measuring security objective performance.",
+    sampleContext: "ISO/IEC 27001:2022 clause 9.1.",
     source: "Standard"
   },
   {

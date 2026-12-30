@@ -150,12 +150,8 @@ function createGlossaryRouter(glossaryStore, frameworkStores = {}, options = {})
       const sampleControls = [];
       if (!text && frameworkStores) {
         for (const fw of requestedFws) {
-          if (fw === 'ISO' && frameworkStores.isoStore) {
-            const rel = frameworkStores.isoStore.getRelease();
-            if (rel && rel.controls) {
-              sampleControls.push(...rel.controls.slice(0, 15).map((c) => ({ framework: 'ISO', id: c.id, title: c.title, description: c.description })));
-            }
-          } else if (fw === 'CPS234' && frameworkStores.cps234Store) {
+          // ISO has no samples: NISM holds its reference numbers only, not its text.
+          if (fw === 'CPS234' && frameworkStores.cps234Store) {
             const rel = frameworkStores.cps234Store.getRelease();
             if (rel && rel.controls) {
               sampleControls.push(...rel.controls.slice(0, 12).map((c) => ({ framework: 'CPS234', id: c.id, title: c.title, description: c.description })));
