@@ -29,9 +29,10 @@
     el.innerHTML = `
       <div class="dash-box">
         <div class="dash-head">
-          <span>ISO/IEC 27001 &amp; ISO/IEC 27002 Structure (click a card to filter)</span>
-          <span class="meta-line">${iso.standard ? 'Filtered: ' + escapeHtml(iso.standard) + ' (click again to clear)' : 'Showing all 5 standard groups & themes'}</span>
+          <span>ISO/IEC 27001 &amp; ISO/IEC 27002 groups (click a card to filter)</span>
+          <span class="meta-line">${iso.standard ? 'Filtered: ' + escapeHtml(iso.standard) + ' (click again to clear)' : 'Showing all 5 groups'}</span>
         </div>
+        <p class="meta-line" style="margin:0 0 8px;">Clauses and controls are listed by number only, because ISO holds the copyright in the text. Use them with your own copy, available from <a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener noreferrer">iso.org</a>.</p>
         <div class="e8-grid">
           ${iso.standards.map((s) => `
             <div class="e8-card ${iso.standard === s.code ? 'active' : ''}" data-istd="${escapeHtml(s.code)}" title="${escapeHtml(s.summary || s.name)}">

@@ -4,7 +4,7 @@
   "body": {
     "query": "encryption",
     "framework": "NIST",
-    "totalMatches": 70,
+    "totalMatches": 64,
     "countsByFramework": {
       "ISM": 27,
       "PSPF": 1,
@@ -19,7 +19,7 @@
       "IRAP": 2,
       "SOC2": 3,
       "CPS234": 1,
-      "ISO": 6,
+      "ISO": 0,
       "ZTA": 3,
       "ASVS": 11,
       "CIS": 6
@@ -107,7 +107,7 @@
         "key": "ISO",
         "label": "ISO 27001 / 27002",
         "tab": "iso",
-        "count": 6
+        "count": 0
       },
       {
         "key": "ZTA",

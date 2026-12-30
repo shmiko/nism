@@ -4,7 +4,7 @@
   "body": {
     "query": "multi-factor authentication",
     "framework": "ALL",
-    "totalMatches": 48,
+    "totalMatches": 47,
     "countsByFramework": {
       "ISM": 23,
       "PSPF": 1,
@@ -19,7 +19,7 @@
       "IRAP": 0,
       "SOC2": 0,
       "CPS234": 0,
-      "ISO": 1,
+      "ISO": 0,
       "ZTA": 1,
       "ASVS": 13,
       "CIS": 0
@@ -107,7 +107,7 @@
         "key": "ISO",
         "label": "ISO 27001 / 27002",
         "tab": "iso",
-        "count": 1
+        "count": 0
       },
       {
         "key": "ZTA",
@@ -290,25 +290,6 @@
         "score": 25
       },
       {
-        "framework": "ISO",
-        "frameworkLabel": "ISO 27001 / 27002",
-        "tab": "iso",
-        "release": "2022",
-        "id": "A.8.5",
-        "label": "A.8.5",
-        "title": "Secure authentication",
-        "guideline": "Theme 8: Technological Controls (ISO 27002:2022 / Annex A.8)",
-        "section": "Theme 8 — Technological",
-        "topic": "ISO 27002:2022 Clause 8.5",
-        "badges": [
-          "Technological Controls",
-          "Technical Controls"
-        ],
-        "description": "Secure authentication technologies and procedures shall be implemented based on information access restrictions and the topic-specific policy on access control.",
-        "guidance": "Audit Evidence: Multi-Factor Authentication (MFA) enforcement on all remote and admin logins, certificate-based authentication, and adaptive risk-based auth.",
-        "score": 25
-      },
-      {
         "framework": "PSPF",
         "frameworkLabel": "PSPF",
         "tab": "pspf",
@@ -329,6 +310,29 @@
         "description": "Multi-factor authentication mitigation strategy is implemented to Maturity Level Two under ASD’s Essential Eight Maturity Model. (14. Cyber Security Strategies)",
         "guidance": "",
         "score": 0
+      },
+      {
+        "framework": "E8",
+        "frameworkLabel": "Essential Eight (2024)",
+        "tab": "e8",
+        "release": "2024",
+        "id": "E8-MFA-02",
+        "label": "E8-MFA-02",
+        "title": "Multi-Factor Authentication (ML2)",
+        "guideline": "Multi-Factor Authentication",
+        "section": "ML2",
+        "topic": "",
+        "badges": [
+          "ML2",
+          "NC",
+          "OS",
+          "P",
+          "S",
+          "TS"
+        ],
+        "description": "MFA is required for all administrative access and for users processing sensitive information on internal networks.",
+        "guidance": "Require phishing-resistant MFA (FIDO2/WebAuthn security keys, Windows Hello for Business, or smart cards) for all privileged accounts and internet-facing user access; log successful and failed MFA events centrally.",
+        "score": 340
       }
     ]
   }

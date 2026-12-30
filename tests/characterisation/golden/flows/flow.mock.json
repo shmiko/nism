@@ -5220,23 +5220,6 @@
     }
   },
   {
-    "step": "catalog view NIST",
-    "request": {
-      "method": "POST",
-      "path": "/v1/search/catalogs/view",
-      "body": {
-        "catalog": "nist"
-      }
-    },
-    "status": 200,
-    "body": {
-      "ok": true,
-      "catalog": "NIST",
-      "viewCount": 1,
-      "lastViewedAt": "<datetime:sql>"
-    }
-  },
-  {
     "step": "catalog view by tab",
     "request": {
       "method": "POST",
@@ -5250,6 +5233,23 @@
     "body": {
       "ok": true,
       "catalog": "E8",
+      "viewCount": 1,
+      "lastViewedAt": "<datetime:sql>"
+    }
+  },
+  {
+    "step": "catalog view NIST",
+    "request": {
+      "method": "POST",
+      "path": "/v1/search/catalogs/view",
+      "body": {
+        "catalog": "nist"
+      }
+    },
+    "status": 200,
+    "body": {
+      "ok": true,
+      "catalog": "NIST",
       "viewCount": 1,
       "lastViewedAt": "<datetime:sql>"
     }
